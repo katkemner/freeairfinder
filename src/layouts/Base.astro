@@ -7,6 +7,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Find air' },
+  { href: '/route/', label: 'Route' },
   { href: '/chains/', label: 'Chains' },
   { href: '/states/', label: 'States' },
   { href: '/free-air-laws/', label: 'Laws' },
@@ -34,6 +35,7 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
   <script is:inline src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script is:inline src="/js/faf.js"></script>
+  <script is:inline src="/js/core.js"></script>
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <slot name="head" />
 </head>
@@ -80,12 +82,14 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
       </div>
     </div>
     <div class="wrap credits small">
-      Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0) · Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors · ZIP search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0)
+      Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0) · Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors · Directions: <a href="https://project-osrm.org/" rel="nofollow">OSRM</a> · ZIP search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0)
     </div>
   </footer>
+  <script is:inline>FAFCore.refreshBadges();</script>
 </body>
 </html>
 <style is:global>
+  [hidden] { display: none !important; }
   :root {
     --bg: #f5f8fc; --bg-2: #eaf2fd; --surface: #ffffff; --surface-2: #f8fafd;
     --text: #0b1220; --muted: #5b6b80; --faint: #8a98aa; --border: #e3e9f1; --border-2: #d3dce8;
@@ -155,6 +159,14 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
   .badge.confirmed { background: var(--ok-soft); color: var(--ok); }
   .badge.reported { background: var(--warn-soft); color: var(--warn); }
   .badge.law { background: var(--law-soft); color: var(--law); }
+  a.badge { text-decoration: none; transition: filter .15s; }
+  a.badge:hover { filter: brightness(.95) saturate(1.2); }
+  .badge.fresh { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; padding: 3px 10px 3px 7px; box-shadow: 0 4px 10px -4px rgba(14,165,233,.6); }
+  .badge.fresh::before, .badge.problem::before { display: none; }
+  .badge.fresh svg { width: 13px; height: 13px; }
+  .badge.problem { background: color-mix(in srgb, #ef4444 13%, transparent); color: #dc2626; }
+  .loc-conf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 2px; }
+  .conf-date { font-size: .8rem; color: var(--muted); font-weight: 500; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--grad); color: #fff; border: 0; border-radius: 999px; padding: 12px 20px; font: 700 .98rem var(--font); cursor: pointer; text-decoration: none; box-shadow: 0 8px 20px -8px rgba(37, 99, 235, .6); transition: transform .15s, box-shadow .15s; }
   .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -10px rgba(37, 99, 235, .7); }
   .btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border-2); box-shadow: var(--shadow-sm); }

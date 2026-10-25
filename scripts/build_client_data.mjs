@@ -1,7 +1,7 @@
 // Builds the compact files the in-browser locator loads.
 // public/data/points.json  -> every location, as short arrays
 // public/data/places.json  -> searchable cities and ZIP codes with a center point
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const locs = JSON.parse(readFileSync('src/data/locations.json', 'utf8'));
 const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
@@ -9,10 +9,32 @@ const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
 const chainSlugs = [...meta.chains.map((c) => c.slug), 'state-law'];
 const chainIdx = Object.fromEntries(chainSlugs.map((s, i) => [s, i]));
 
-// [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours]
+// User confirmations: data/confirmations.csv (key,date,result,source,note).
+// result is one of: working, not_working, charges. The newest row per key wins.
+const RESULTS = new Set(['working', 'not_working', 'charges']);
+const keys = new Set(locs.map((r) => r.key));
+const conf = {};
+let confRows = 0, confUnknown = 0;
+if (existsSync('data/confirmations.csv')) {
+  const lines = readFileSync('data/confirmations.csv', 'utf8').trim().split(/\r?\n/).slice(1);
+  for (const line of lines) {
+    const [key, date, result] = line.split(',').map((x) => (x || '').trim());
+    if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !RESULTS.has(result)) continue;
+    if (!keys.has(key)) { confUnknown++; continue; }
+    confRows++;
+    const prev = conf[key];
+    if (!prev || date >= prev.date) conf[key] = { date, result, count: (prev?.count || 0) + 1 };
+    else prev.count++;
+  }
+}
+writeFileSync('src/data/confirmations.json', JSON.stringify(conf));
+console.log(`confirmations: ${confRows} rows, ${Object.keys(conf).length} places${confUnknown ? `, ${confUnknown} unknown keys skipped` : ''}`);
+
+// [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours, key, [confDate, confResult] | 0]
 const points = locs.map((r) => [
   r.lat, r.lon, chainIdx[r.chain], r.status === 'law' ? 1 : 0,
   r.brand, r.addr, r.city, r.state, r.zip, r.hours,
+  r.key, conf[r.key] ? [conf[r.key].date, conf[r.key].result] : 0,
 ]);
 
 const acc = new Map();

@@ -1,5 +1,6 @@
 ---
-import { type Loc, confidenceLabel, mapsLink, chainName } from '../lib/data';
+import { type Loc, confidenceLabel, mapsLink, reportLink } from '../lib/data';
+import ConfBadge from './ConfBadge.astro';
 interface Props { items: Loc[]; showCity?: boolean; limit?: number; }
 const { items, showCity = true, limit } = Astro.props;
 const list = limit ? items.slice(0, limit) : items;
@@ -14,17 +15,16 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
         <div class="loc-body">
           <div class="loc-top">
             <span class="loc-name">{l.brand}</span>
-            <span class={`badge ${b.cls}`}>{b.text}</span>
+            <a class={`badge ${b.cls}`} href={l.chain !== 'state-law' ? `/chains/${l.chain}/` : '/free-air-laws/'} title="Why we list this as free air">{b.text}</a>
           </div>
+          <ConfBadge loc={l} />
           <div class="loc-addr">{l.addr}{showCity && <>, {l.city}, {l.state}</>}{l.zip && ` ${l.zip}`}</div>
           {l.hours && <div class="loc-hours">{l.hours.replace(/;/g, ' ·')}</div>}
           <div class="loc-actions">
             <a href={mapsLink(l)} rel="nofollow noopener" target="_blank" class="loc-link">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>Directions
             </a>
-            {l.chain !== 'state-law'
-              ? <a href={`/chains/${l.chain}/`} class="loc-link subtle">{chainName(l.chain)} policy</a>
-              : <a href="/free-air-laws/" class="loc-link subtle">State law</a>}
+            <a href={reportLink(l)} class="loc-link subtle">Is it working?</a>
           </div>
         </div>
       </li>

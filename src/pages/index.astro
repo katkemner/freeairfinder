@@ -51,6 +51,10 @@ const faq = [
         <span class="muted small">Try:</span>
         {['Columbus, OH', 'Phoenix, AZ', 'Philadelphia, PA', 'Milwaukee, WI'].map((c) => <button type="button" class="quick-chip" data-q={c}>{c}</button>)}
       </div>
+      <a class="route-cta" href="/route/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Road trip? <strong>Find free air along your route</strong> <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 
@@ -132,6 +136,7 @@ const faq = [
 
   <script is:inline>
   (function () {
+    const C = FAFCore;
     const statusEl = document.getElementById('status');
     const resultsEl = document.getElementById('results');
     const emptyEl = document.getElementById('results-empty');
@@ -139,29 +144,21 @@ const faq = [
     const map = L.map('map', { preferCanvas: true, scrollWheelZoom: false, zoomControl: true }).setView([38.5, -95], 4);
     FAF.tiles(map);
 
-    let data = null, places = null, confirmed = new Set(), overview = null, layer = L.layerGroup().addTo(map), you = null, markers = [];
-    const cls = (p) => p[3] === 1 ? 'law' : (confirmed.has(data.chains[p[2]]) ? 'confirmed' : 'reported');
-    const label = { confirmed: 'Chain policy', reported: 'Reported', law: 'State law' };
-    const initials = (s) => String(s).replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-    const esc = (s) => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let overview = null, layer = L.layerGroup().addTo(map), you = null, markers = [];
+    const esc = C.esc;
 
     async function load() {
-      if (data) return;
-      const [a, b] = await Promise.all([fetch('/data/points.json').then(r => r.json()), fetch('/data/places.json').then(r => r.json())]);
-      data = a; places = b; confirmed = new Set(a.confirmed || []);
-      document.getElementById('place-list').innerHTML = places.filter(p => p[0] === 'c' && p[4] >= 2).sort((x, y) => y[4] - x[4]).slice(0, 1500)
-        .map(p => `<option value="${esc(p[1])}"></option>`).join('');
+      await C.load();
+      if (overview) return;
+      C.fillDatalist(document.getElementById('place-list'));
       overview = L.layerGroup();
-      data.points.forEach(p => L.circleMarker([p[0], p[1]], { radius: 2.4, stroke: false, fillColor: FAF.COLORS[cls(p)], fillOpacity: .75 }).addTo(overview));
+      C.data.points.forEach(p => L.circleMarker([p[0], p[1]], { radius: 2.4, stroke: false, fillColor: FAF.COLORS[C.cls(p)], fillOpacity: .75 }).addTo(overview));
       overview.addTo(map);
     }
     load();
 
-    const R = 3958.8, rad = Math.PI / 180;
-    const dist = (a, b, c, d) => { const x = Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
-
     function show(lat, lon, where) {
-      const near = data.points.map(p => [dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]).slice(0, 25);
+      const near = C.data.points.map(p => [C.dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]).slice(0, 25);
       layer.clearLayers(); markers = [];
       if (you) map.removeLayer(you);
       you = L.marker([lat, lon], { icon: FAF.youPin(), zIndexOffset: 1000 }).addTo(map).bindPopup(esc(where));
@@ -175,23 +172,14 @@ const faq = [
       emptyEl.style.display = 'none';
       const bounds = [[lat, lon]];
       resultsEl.innerHTML = near.map(([d, p], i) => {
-        const c = cls(p), slug = data.chains[p[2]];
-        const m = L.marker([p[0], p[1]], { icon: FAF.pin(c, i + 1) })
+        const m = L.marker([p[0], p[1]], { icon: FAF.pin(C.cls(p), i + 1) })
           .bindPopup(`<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>${d.toFixed(1)} mi</b>`).addTo(layer);
         markers.push(m); bounds.push([p[0], p[1]]);
-        const policy = slug !== 'state-law' ? `<a class="loc-link subtle" href="/chains/${slug}/">Free air policy</a>` : `<a class="loc-link subtle" href="/free-air-laws/">State law</a>`;
-        return `<li class="loc ${c}" data-i="${i}">
-          <span class="loc-avatar num">${i + 1}</span>
-          <div class="loc-body">
-            <div class="loc-top"><span class="loc-name">${esc(p[4])}</span><span class="dist">${d.toFixed(1)} mi</span></div>
-            <div class="loc-addr">${esc(p[5])}, ${esc(p[6])}, ${esc(p[7])} ${esc(p[8])}</div>
-            ${p[9] ? `<div class="loc-hours">${esc(p[9]).replace(/;/g, ' ·')}</div>` : ''}
-            <div class="loc-actions"><span class="badge ${c}">${label[c]}</span>
-              <a class="loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions</a>${policy}</div>
-          </div></li>`;
+        return C.locHTML(p, i, { right: `<span class="dist">${d.toFixed(1)} mi</span>` });
       }).join('');
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
-      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles.`;
+      const fresh = resultsEl.querySelectorAll('.badge.fresh').length;
+      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fresh ? `, ${fresh} confirmed working recently` : ''}.`;
       if (window.innerWidth < 860) document.getElementById('locator').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -205,38 +193,11 @@ const faq = [
       const m = markers[+li.dataset.i]; if (m) { map.setView(m.getLatLng(), Math.max(map.getZoom(), 14)); m.openPopup(); }
     });
 
-    const cache = {};
-    const getJSON = async (u) => (cache[u] ??= fetch(u).then(r => r.ok ? r.json() : null).catch(() => null));
-    async function geocode(q) {
-      const zip = q.match(/\b(\d{5})\b/);
-      if (zip) {
-        const shard = await getJSON(`/data/zips/${zip[1].slice(0, 3)}.json`);
-        const z = shard && shard[zip[1]];
-        if (z) return { lat: z[0], lon: z[1], label: `${zip[1]} (${z[2]})` };
-      }
-      const [cityPart, stPart] = q.split(',').map(s => s.trim());
-      if (!cityPart) return null;
-      const exact = places.find(p => p[0] === 'c' && p[1].toLowerCase() === `${cityPart}, ${stPart || ''}`.trim());
-      if (exact) return { lat: exact[2], lon: exact[3], label: exact[1] };
-      const letter = /[a-z]/.test(cityPart[0]) ? cityPart[0] : '_';
-      const towns = (await getJSON(`/data/towns/${letter}.json`)) || [];
-      let matches = towns.filter(t => t[0].toLowerCase().split(', ')[0] === cityPart);
-      if (stPart) matches = matches.filter(t => t[0].toLowerCase().endsWith(', ' + stPart.slice(0, 2)));
-      if (!matches.length && !stPart) matches = towns.filter(t => t[0].toLowerCase().startsWith(cityPart));
-      if (!matches.length) {
-        const ours = places.filter(p => p[0] === 'c' && p[1].toLowerCase().startsWith(cityPart)).sort((a, b) => b[4] - a[4])[0];
-        return ours ? { lat: ours[2], lon: ours[3], label: ours[1] } : null;
-      }
-      const score = (t) => data.points.reduce((n, p) => n + (Math.abs(p[0] - t[1]) < .4 && Math.abs(p[1] - t[2]) < .5 ? 1 : 0), 0);
-      const best = matches.length === 1 ? matches[0] : matches.map(t => [score(t), t]).sort((a, b) => b[0] - a[0])[0][1];
-      return { lat: best[1], lon: best[2], label: best[0] };
-    }
-
     async function run(q) {
       await load();
-      q = q.trim().toLowerCase(); if (!q) return;
+      if (!q.trim()) return;
       statusEl.textContent = 'Searching…';
-      const hit = await geocode(q);
+      const hit = await C.geocode(q);
       if (!hit) {
         statusEl.textContent = 'We couldn\'t find that place. Try "City, ST" or a 5-digit ZIP, or use Near me.';
         resultsEl.innerHTML = ''; emptyEl.style.display = 'grid'; return;
@@ -285,6 +246,10 @@ const faq = [
   .status { min-height: 1.4em; margin: 14px 0 6px; color: var(--muted); font-size: .92rem; }
   .quick { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; }
   .quick-chip { background: transparent; border: 1px dashed var(--border-2); color: var(--muted); border-radius: 999px; padding: 5px 12px; font: 500 .85rem var(--font); cursor: pointer; }
+  .route-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 16px; border-radius: 999px; background: var(--brand-soft); color: var(--text); text-decoration: none; font-size: .92rem; border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); transition: transform .15s, box-shadow .15s; }
+  .route-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .route-cta svg { width: 18px; height: 18px; color: var(--brand); }
+  .route-cta strong { color: var(--brand); }
   .quick-chip:hover { border-style: solid; color: var(--text); border-color: var(--brand); }
 
   .locator { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 10px; scroll-margin-top: 80px; }

@@ -5,14 +5,98 @@ import { SITE } from '../config';
 const subject = encodeURIComponent('Free air report');
 const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / no / broken / needs token):\nDate you checked:\n');
 ---
-<Base title={`Report Free Air or a Change | ${SITE.name}`} description="Know a place with free air, or found a listing that's wrong? Tell us and we'll update the map.">
-  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Report' }]} title="Report free air or a change" />
+<Base title={`Report Free Air or a Change | ${SITE.name}`} description="Was the air free and working? Know a place with free air, or found a listing that's wrong? Tell us and we'll update the map.">
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Report' }]} title="Is the air working?" />
   <div class="wrap narrow">
-    <p>Found free air we don't list? Or a listing that charges now, or a broken machine? Tell us. Reports with the date you checked are the most helpful.</p>
-    {SITE.reportFormUrl
-      ? <a class="btn" href={SITE.reportFormUrl} target="_blank" rel="noopener">Open the report form</a>
-      : <a class="btn" href={`mailto:${SITE.contactEmail}?subject=${subject}&body=${body}`}>Email a report</a>}
-    <p class="muted small">Please include the place name, address, whether the air was free, and when you checked.</p>
+    <form id="confirm" class="card confirm" hidden>
+      <p class="place-label muted small">You're reporting on</p>
+      <p class="place" id="place"></p>
+
+      <fieldset>
+        <legend>What did you find?</legend>
+        <label class="opt"><input type="radio" name="result" value="working" checked /><span class="opt-box ok"><b>Free and working</b><small>Air worked and I didn't pay</small></span></label>
+        <label class="opt"><input type="radio" name="result" value="charges" /><span class="opt-box warn"><b>They charge for air</b><small>Coins, card or a token needed</small></span></label>
+        <label class="opt"><input type="radio" name="result" value="not_working" /><span class="opt-box bad"><b>Not working</b><small>Broken, missing or switched off</small></span></label>
+      </fieldset>
+
+      <div class="row">
+        <label class="field"><span>When did you check?</span><input type="date" name="date" id="date" required /></label>
+      </div>
+      <label class="field"><span>Anything else? <span class="muted small">(optional)</span></span><textarea name="note" rows="3" maxlength="500" placeholder="e.g. Ask inside for the air to be turned on"></textarea></label>
+      <button class="btn" type="submit">Send report</button>
+      <p id="done" class="note" hidden></p>
+    </form>
+
+    <div id="general">
+      <p>Found free air we don't list? Or a listing that charges now, or a broken machine? Tell us. Reports with the date you checked are the most helpful.</p>
+      <p class="muted small">Tip: to confirm a specific location, tap <strong>Is it working?</strong> on its listing. Places confirmed in the last {90} days get a <span class="badge fresh">Working recently</span> badge.</p>
+      {SITE.reportFormUrl
+        ? <a class="btn" href={SITE.reportFormUrl} target="_blank" rel="noopener">Open the report form</a>
+        : <a class="btn" href={`mailto:${SITE.contactEmail}?subject=${subject}&body=${body}`}>Email a report</a>}
+    </div>
   </div>
+  <script is:inline define:vars={{ endpoint: SITE.confirmEndpoint, email: SITE.contactEmail }}>
+    const qs = new URLSearchParams(location.search);
+    const key = qs.get('key'), place = qs.get('place');
+    if (key && /^[a-z0-9-]{3,60}$/.test(key)) {
+      const form = document.getElementById('confirm');
+      form.hidden = false;
+      document.getElementById('general').hidden = true;
+      document.getElementById('place').textContent = place || key;
+      const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      const today = d.toISOString().slice(0, 10);
+      const dateEl = document.getElementById('date');
+      dateEl.value = today; dateEl.max = today;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = new FormData(form);
+        const report = { key, place, result: f.get('result'), date: f.get('date'), note: (f.get('note') || '').trim() };
+        const done = document.getElementById('done');
+        const btn = form.querySelector('button');
+        if (endpoint) {
+          btn.disabled = true; btn.textContent = 'Sending…';
+          try {
+            const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(report) });
+            if (!r.ok) throw new Error();
+            done.textContent = 'Thanks! Your report helps other drivers. We review reports before they show on the map.';
+            btn.hidden = true;
+          } catch {
+            done.textContent = 'That didn\'t send. Please try again in a minute.';
+            btn.disabled = false; btn.textContent = 'Send report';
+          }
+          done.hidden = false;
+        } else {
+          const words = { working: 'Free and working', charges: 'They charge for air', not_working: 'Not working' };
+          const body = `Place: ${place}\nListing ID: ${key}\nResult: ${words[report.result]}\nDate checked: ${report.date}\nNote: ${report.note}\n\n(CSV: ${key},${report.date},${report.result},email,)`;
+          location.href = `mailto:${email}?subject=${encodeURIComponent('Free air report: ' + (place || key))}&body=${encodeURIComponent(body)}`;
+          done.textContent = 'Your email app should open with the report filled in. Just hit send.';
+          done.hidden = false;
+        }
+      });
+    }
+  </script>
 </Base>
-<style> .narrow { max-width: 780px; } </style>
+<style>
+  .narrow { max-width: 680px; }
+  .confirm { padding: 24px; display: grid; gap: 16px; }
+  .place-label { margin: 0; }
+  .place { margin: -12px 0 0; font: 700 1.15rem var(--display); }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+  legend { font-weight: 700; margin-bottom: 10px; }
+  .opt { cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; }
+  .opt-box { display: grid; gap: 2px; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px 12px 44px; position: relative; background: var(--surface); transition: border-color .15s, background .15s; }
+  .opt-box::before { content: ''; position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--border-2); background: var(--surface); }
+  .opt-box small { color: var(--muted); }
+  .opt input:checked + .opt-box.ok { border-color: #10b981; background: var(--ok-soft); }
+  .opt input:checked + .opt-box.warn { border-color: #f59e0b; background: var(--warn-soft); }
+  .opt input:checked + .opt-box.bad { border-color: #ef4444; background: color-mix(in srgb, #ef4444 10%, transparent); }
+  .opt input:checked + .opt-box::before { border: 6px solid currentColor; }
+  .opt-box.ok { color: #10b981; } .opt-box.warn { color: #f59e0b; } .opt-box.bad { color: #ef4444; }
+  .opt-box b { color: var(--text); }
+  .opt input:focus-visible + .opt-box { outline: 3px solid color-mix(in srgb, var(--brand) 40%, transparent); }
+  .field { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+  .field input, .field textarea { font: 500 1rem var(--font); color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .field input:focus, .field textarea:focus { outline: 0; border-color: var(--brand); }
+  .confirm .btn { justify-self: start; }
+</style>

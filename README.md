@@ -22,6 +22,8 @@ npm run build      # outputs dist/
 | `contactEmail` | An inbox you check |
 | `reportFormUrl` | Optional: a Tally / Google Form for "report a change" (otherwise it opens an email) |
 | `amazonTag` | Your Amazon Associates tag. The "portable tire inflator" box only shows once this is set. |
+| `confirmEndpoint` | Optional: a URL that accepts a JSON POST for "Is it working?" reports (Formspree, Zapier webhook, Supabase function). Blank = reports open a pre-filled email. |
+| `routerUrl` | Directions server for the route planner. The default OSRM demo server is for testing only; use a hosted OSRM, Stadia Maps, or your own before real traffic. |
 
 ## Deploy (Vercel, free tier)
 
@@ -62,9 +64,33 @@ Edit `scripts/chains.json`: set `spiders` (All the Places spider names), `confid
 - **Reported** (amber): on free-air lists but not confirmed.
 - **State law** (purple): any gas station in CA or CT. California requires it only for fuel customers, and Connecticut only during business hours at larger stations.
 
+## "Working recently" badges (confirmations)
+
+Every listing has an **Is it working?** link that opens `/report/` for that exact store. Each store has a stable ID (`key`, e.g. `wawa-3fa91c`) made from its chain and coordinates, so it survives data refreshes.
+
+Reports go to `confirmEndpoint` if set, otherwise to your email (the email includes a ready-made CSV line). Review them, then add rows to `data/confirmations.csv`:
+
+```
+key,date,result,source,note
+wawa-3fa91c,2026-10-21,working,email,
+sheetz-0b12aa,2026-10-19,charges,email,Card reader on the machine now
+```
+
+`result` is `working`, `charges` or `not_working`. The newest row per store wins. Then rebuild (`npm run build`).
+
+- Newest report is **working** and less than 90 days old: blue **Working recently** badge with the date.
+- Newest report is **charges** / **not working** and less than 90 days old: red warning badge with the date.
+- Older than 90 days: a plain "Last checked" date.
+
+Badges also expire in the visitor's browser, so a stale "Working recently" never shows even if you haven't rebuilt in a while.
+
+## Route planner (`/route/`)
+
+Enter a start and destination; the page gets driving directions from `routerUrl` (OSRM API), then finds every location within 0.5 / 1 / 2 / 5 miles of the route. Stops can be sorted along the route, by smallest detour, or as "Best every 50 mi" (the smallest detour in each 50-mile stretch). Detour time is an estimate (out and back at ~35 mph on roads 1.3x longer than a straight line). "Add to route" opens Google Maps with the stop as a waypoint. Routes are shareable: the URL keeps `?from=&to=&off=`.
+
 ## Ideas for next versions
 
-1. **User reports with dates** ("confirmed free on Oct 2026"). Add Supabase plus a small form, and show "last confirmed" on each listing. Fresh data is the main way to beat the competitor.
+1. **Collect reports in a database** (Supabase or a Zapier → Google Sheet) and generate `confirmations.csv` automatically on each deploy.
 2. **More chains**: research and add more chains with free air (Buc-ee's, Love's, Pilot / Flying J, GetGo has only 14 stores in the data so far).
 3. **Bike repair stations** (fix-it stands with free pumps) from OpenStreetMap `amenity=bicycle_repair_station`.
 4. **Ads**: placeholders are marked with `class="ad-slot"`. Start with Google AdSense, then Mediavine or Raptive once you pass their traffic minimums.

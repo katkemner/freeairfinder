@@ -1,17 +1,36 @@
 import locationsRaw from '../data/locations.json';
 import meta from '../data/meta.json';
+import confirmationsRaw from '../data/confirmations.json';
 
 export type Loc = {
   id: number; chain: string; brand: string; addr: string; city: string; state: string;
   zip: string; lat: number; lon: number; kind: string; status: 'chain' | 'law';
-  hours: string; url: string; citySlug: string;
+  hours: string; url: string; citySlug: string; key: string;
+  conf?: Confirmation;
 };
+export type Confirmation = { date: string; result: 'working' | 'not_working' | 'charges'; count: number };
 export type Chain = {
   slug: string; name: string; kind: string; confidence: 'confirmed' | 'reported';
   checked: string; policy: string; sources: string[];
 };
 
-export const locations = locationsRaw as Loc[];
+const confirmations = confirmationsRaw as Record<string, Confirmation>;
+export const locations = (locationsRaw as Loc[]).map((l) => (confirmations[l.key] ? { ...l, conf: confirmations[l.key] } : l));
+export const confirmedCount = Object.keys(confirmations).length;
+
+// "Working recently" = the newest report says it worked, within this many days.
+// The page also re-checks this in the browser, so badges expire even between rebuilds.
+export const FRESH_DAYS = 90;
+export const fmtDate = (iso: string, year = true) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+export function confState(l: Loc, now = Date.now()) {
+  if (!l.conf) return null;
+  const age = (now - Date.parse(l.conf.date + 'T12:00:00Z')) / 864e5;
+  if (age > FRESH_DAYS) return { kind: 'old' as const, ...l.conf };
+  return { kind: l.conf.result === 'working' ? ('fresh' as const) : ('problem' as const), ...l.conf };
+}
+export const reportLink = (l: Loc) =>
+  `/report/?key=${encodeURIComponent(l.key)}&place=${encodeURIComponent(`${l.brand}, ${l.addr}, ${l.city}, ${l.state}`)}`;
 export const chains = meta.chains as Chain[];
 export const states = meta.states as Record<string, string>;
 export const stateLaws = meta.stateLaws as Record<string, { name: string; summary: string; sources: string[] }>;

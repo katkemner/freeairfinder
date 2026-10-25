@@ -1,0 +1,21 @@
+---
+// "Working recently" line for a listing. Mirrors confInner() in public/js/core.js,
+// which re-runs in the browser so badges expire between rebuilds.
+import { type Loc, confState, fmtDate } from '../lib/data';
+interface Props { loc: Loc; }
+const s = confState(Astro.props.loc);
+const thisYear = s ? s.date.slice(0, 4) === String(new Date().getUTCFullYear()) : false;
+---
+{s && (
+  <div class="loc-conf" data-conf={s.date} data-result={s.result}>
+    {s.kind === 'fresh' && <>
+      <span class="badge fresh"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Working recently</span>
+      <span class="conf-date">Confirmed {fmtDate(s.date, !thisYear)}</span>
+    </>}
+    {s.kind === 'problem' && <>
+      <span class="badge problem">{s.result === 'charges' ? 'Reported charging for air' : 'Reported not working'}</span>
+      <span class="conf-date">{fmtDate(s.date, !thisYear)}</span>
+    </>}
+    {s.kind === 'old' && <span class="conf-date">Last checked {fmtDate(s.date)}</span>}
+  </div>
+)}

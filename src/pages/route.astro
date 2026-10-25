@@ -1,0 +1,337 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config';
+import { locations, fmtNum } from '../lib/data';
+
+const faq = [
+  { q: 'How do you find free air along my route?', a: 'We get driving directions between your start and end, then check every free air location we know of to see how far it is off the road you will be on. You choose how far off route you are willing to go.' },
+  { q: 'How is the detour time estimated?', a: 'We assume you leave the route, drive to the stop and come back, on roads that wind a bit more than a straight line, at around 35 mph. It\'s a rough guide: an exit right off the highway is usually quicker, and a stop in town can take longer.' },
+  { q: 'What does "Best every 50 mi" do?', a: 'It splits your trip into 50-mile stretches and keeps only the stop with the smallest detour in each one. It\'s the quickest way to plan a couple of tire checks on a long drive.' },
+  { q: 'Can I add a stop to Google Maps?', a: 'Yes. Tap "Add to route" on any stop to open Google Maps with your start, that stop and your destination already filled in.' },
+];
+const examples = [
+  ['Philadelphia, PA', 'Pittsburgh, PA'],
+  ['Chicago, IL', 'Milwaukee, WI'],
+  ['Dallas, TX', 'Houston, TX'],
+  ['Phoenix, AZ', 'Tucson, AZ'],
+];
+---
+<Base
+  title={`Free Air Along Your Route: Road Trip Tire Stops | ${SITE.name}`}
+  description={`Plan a road trip and find free air for your tires along the way. Enter a start and destination to see ${fmtNum(locations.length)}+ free air stops ranked by how small the detour is.`}
+  schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}
+>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Route planner' }]} title="Free air along your route"
+    lede="Enter where you're starting and where you're headed. We'll show free air stops on the way, with the smallest detours first.">
+    <form id="route-form" class="route-form" autocomplete="off">
+      <div class="ends">
+        <div class="end">
+          <span class="end-dot a" aria-hidden="true">A</span>
+          <label for="from" class="sr">Starting point</label>
+          <input id="from" list="place-list" placeholder="Start: city, state or ZIP" required />
+          <button type="button" class="mini" id="locate" title="Start from my location" aria-label="Start from my location">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <button type="button" class="swap" id="swap" title="Swap start and destination" aria-label="Swap start and destination">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="end">
+          <span class="end-dot b" aria-hidden="true">B</span>
+          <label for="to" class="sr">Destination</label>
+          <input id="to" list="place-list" placeholder="Destination: city, state or ZIP" required />
+        </div>
+      </div>
+      <datalist id="place-list"></datalist>
+      <div class="opts">
+        <label class="sel">Max detour
+          <select id="off">
+            <option value="0.5">0.5 mi off route</option>
+            <option value="1">1 mi off route</option>
+            <option value="2" selected>2 mi off route</option>
+            <option value="5">5 mi off route</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Find free air</button>
+      </div>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div class="quick">
+      <span class="muted small">Try:</span>
+      {examples.map(([a, b]) => <button type="button" class="quick-chip" data-from={a} data-to={b}>{a.split(',')[0]} → {b.split(',')[0]}</button>)}
+    </div>
+  </PageHero>
+
+  <section class="wrap planner">
+    <div class="map-frame"><div id="map" class="planner-map" aria-label="Route map"></div></div>
+    <div class="results-panel">
+      <div class="results-head">
+        <div>
+          <strong id="results-title">Stops on your route</strong>
+          <div id="trip" class="trip muted small"></div>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Sort stops">
+          <button type="button" data-sort="route" class="on" role="radio" aria-checked="true">Along route</button>
+          <button type="button" data-sort="detour" role="radio" aria-checked="false">Smallest detour</button>
+          <button type="button" data-sort="best" role="radio" aria-checked="false">Best every 50 mi</button>
+        </div>
+        <div class="filters">
+          <label><input type="checkbox" id="f-policy" /> Policy &amp; state law only</label>
+          <label id="f-fresh-wrap" hidden><input type="checkbox" id="f-fresh" /> Working recently only</label>
+        </div>
+      </div>
+      <ul id="results" class="loc-list"></ul>
+      <div id="results-empty" class="empty">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38c8 0 8-10 14-14s14-6 14-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="10" cy="38" r="4" fill="currentColor"/><circle cx="38" cy="10" r="4" fill="currentColor"/></svg>
+        <p>Enter a start and destination to see free air stops along the way.</p>
+      </div>
+      <p id="more" class="muted small more" hidden></p>
+    </div>
+  </section>
+
+  <section class="wrap narrow">
+    <h2>Road trip tire tips</h2>
+    <p>Check tire pressure when the tires are cold, before you set off, and again after a few hours of highway driving or a big change in temperature. Fill to the pressure on the sticker inside the driver's door, not the number on the tire. A loaded car for a road trip may need the higher "full load" pressure listed there.</p>
+    <h2>Route planner questions</h2>
+    <Faq items={faq} />
+  </section>
+
+  <script is:inline define:vars={{ ROUTER: SITE.routerUrl }}>
+  (function () {
+    const C = FAFCore, esc = C.esc, rad = Math.PI / 180;
+    const $ = (id) => document.getElementById(id);
+    const statusEl = $('status'), resultsEl = $('results'), emptyEl = $('results-empty'), moreEl = $('more');
+    const map = L.map('map', { preferCanvas: true, scrollWheelZoom: false }).setView([38.5, -95], 4);
+    FAF.tiles(map);
+    const routeLayer = L.layerGroup().addTo(map), stopLayer = L.layerGroup().addTo(map);
+    let trip = null, stops = [], shown = [], markers = [], sort = 'route', myPos = null;
+
+    C.load().then(() => C.fillDatalist($('place-list')));
+
+    const endIcon = (t) => L.divIcon({ className: 'faf-end', html: `<span class="end-dot ${t.toLowerCase()}">${t}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] });
+    const fmtMi = (m) => (m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString('en-US'));
+    const fmtDur = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return h ? `${h} hr ${m} min` : `${m} min`; };
+
+    async function getRoute(a, b) {
+      const url = `${ROUTER.replace(/\/$/, '')}/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`;
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('router');
+      const j = await r.json();
+      if (j.code !== 'Ok' || !j.routes?.length) throw new Error(j.code === 'NoRoute' ? 'noroute' : 'router');
+      const rt = j.routes[0];
+      return { line: rt.geometry.coordinates.map(([lo, la]) => [la, lo]), miles: rt.distance / 1609.34, mins: rt.duration / 60 };
+    }
+
+    // Find every known location within maxOff miles of the route line.
+    function stopsAlong(line, maxOff) {
+      const pts = [line[0]];
+      for (let i = 1; i < line.length; i++) {
+        const l = pts[pts.length - 1];
+        if (C.dist(l[0], l[1], line[i][0], line[i][1]) >= 0.1 || i === line.length - 1) pts.push(line[i]);
+      }
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + C.dist(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]));
+      const CELL = 0.2, grid = new Map(), cell = (la, lo) => `${Math.floor(la / CELL)}:${Math.floor(lo / CELL)}`;
+      let minLa = 90, maxLa = -90, minLo = 180, maxLo = -180;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [a1, o1] = pts[i], [a2, o2] = pts[i + 1];
+        for (let y = Math.floor(Math.min(a1, a2) / CELL); y <= Math.floor(Math.max(a1, a2) / CELL); y++)
+          for (let x = Math.floor(Math.min(o1, o2) / CELL); x <= Math.floor(Math.max(o1, o2) / CELL); x++) {
+            const k = `${y}:${x}`; (grid.get(k) || grid.set(k, []).get(k)).push(i);
+          }
+        minLa = Math.min(minLa, a1, a2); maxLa = Math.max(maxLa, a1, a2); minLo = Math.min(minLo, o1, o2); maxLo = Math.max(maxLo, o1, o2);
+      }
+      const pad = maxOff / 50 + 0.05, out = [];
+      for (const p of C.data.points) {
+        if (p[0] < minLa - pad || p[0] > maxLa + pad || p[1] < minLo - pad || p[1] > maxLo + pad) continue;
+        const fy = Math.floor(p[0] / CELL), fx = Math.floor(p[1] / CELL), seen = new Set();
+        const kx = 69.17 * Math.cos(p[0] * rad), ky = 69.05;
+        let best = Infinity, at = 0;
+        for (let y = fy - 1; y <= fy + 1; y++) for (let x = fx - 1; x <= fx + 1; x++) {
+          for (const i of grid.get(`${y}:${x}`) || []) {
+            if (seen.has(i)) continue; seen.add(i);
+            const ax = (pts[i][1] - p[1]) * kx, ay = (pts[i][0] - p[0]) * ky;
+            const bx = (pts[i + 1][1] - p[1]) * kx, by = (pts[i + 1][0] - p[0]) * ky;
+            const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+            const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
+            const d = Math.hypot(ax + t * dx, ay + t * dy);
+            if (d < best) { best = d; at = cum[i] + t * (cum[i + 1] - cum[i]); }
+          }
+        }
+        if (best <= maxOff) {
+          // Leave the route, reach the stop and come back on real roads (~1.3x straight line) at ~35 mph.
+          const detourMin = best < 0.15 ? 1 : Math.max(2, Math.round((best * 2 * 1.3) / 35 * 60));
+          out.push({ p, off: best, at, detourMin });
+        }
+      }
+      return out;
+    }
+
+    function render() {
+      const policyOnly = $('f-policy').checked, freshOnly = $('f-fresh').checked;
+      let list = stops.filter((s) => (!policyOnly || C.cls(s.p) !== 'reported') && (!freshOnly || (s.p[11] && s.p[11][1] === 'working' && (Date.now() - Date.parse(s.p[11][0])) / 864e5 <= C.FRESH_DAYS)));
+      if (sort === 'route') list.sort((a, b) => a.at - b.at);
+      else if (sort === 'detour') list.sort((a, b) => a.off - b.off || a.at - b.at);
+      else {
+        const by = new Map();
+        for (const s of list) { const k = Math.floor(s.at / 50); const cur = by.get(k); if (!cur || s.off < cur.off) by.set(k, s); }
+        list = [...by.values()].sort((a, b) => a.at - b.at);
+      }
+      const MAX = 150;
+      shown = list.slice(0, MAX);
+      stopLayer.clearLayers(); markers = [];
+      const pinned = shown.length <= 60;
+      resultsEl.innerHTML = shown.map((s, i) => {
+        const p = s.p, c = C.cls(p);
+        const pop = `<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>Mile ${fmtMi(s.at)}</b> · ${s.off < 0.15 ? 'on your route' : `${fmtMi(s.off)} mi off route`}`;
+        const m = pinned
+          ? L.marker([p[0], p[1]], { icon: FAF.pin(c, i + 1) })
+          : L.circleMarker([p[0], p[1]], { radius: 6, color: '#fff', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
+        markers.push(m.bindPopup(pop).addTo(stopLayer));
+        const dir = `https://www.google.com/maps/dir/?api=1&origin=${trip.a.lat},${trip.a.lon}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
+        const extra = `<div class="detour"><span class="mile">Mile ${fmtMi(s.at)}</span><span>${s.off < 0.15 ? 'Right on your route' : `${fmtMi(s.off)} mi off route`} · about ${s.detourMin} min detour</span></div>`;
+        return C.locHTML(p, i, { right: `<span class="dist">${s.off < 0.15 ? 'On route' : `+${s.detourMin} min`}</span>`, directions: dir, extra })
+          .replace('>Directions</a>', '>Add to route</a>');
+      }).join('');
+      emptyEl.style.display = shown.length ? 'none' : 'grid';
+      if (!shown.length) emptyEl.querySelector('p').innerHTML = stops.length
+        ? 'No stops match those filters. Try turning a filter off.'
+        : `We don't know of free air within ${$('off').value} mi of this route. Try a bigger detour, or <a href="/report/">tell us about a spot</a>.`;
+      moreEl.hidden = list.length <= MAX;
+      moreEl.textContent = `Showing the first ${MAX} of ${list.length} stops. Pick a smaller detour or "Best every 50 mi" to narrow it down.`;
+    }
+
+    async function plan(fromQ, toQ, opts = {}) {
+      await C.load();
+      statusEl.textContent = 'Finding places…';
+      const a = fromQ.trim().toLowerCase() === 'my location' && myPos ? myPos : await C.geocode(fromQ);
+      const b = await C.geocode(toQ);
+      if (!a || !b) { statusEl.textContent = `We couldn't find ${!a ? 'the starting point' : 'the destination'}. Try "City, ST" or a 5-digit ZIP.`; return; }
+      statusEl.textContent = 'Getting directions…';
+      let r;
+      try { r = await getRoute(a, b); }
+      catch (e) { statusEl.textContent = e.message === 'noroute' ? 'We couldn\'t find a driving route between those places.' : 'The directions service is busy. Please try again in a moment.'; return; }
+      const maxOff = +$('off').value;
+      trip = { a, b, ...r };
+      stops = stopsAlong(r.line, maxOff);
+      routeLayer.clearLayers();
+      L.polyline(r.line, { color: '#fff', weight: 9, opacity: .9 }).addTo(routeLayer);
+      L.polyline(r.line, { color: '#2563eb', weight: 5, opacity: .9 }).addTo(routeLayer);
+      L.marker([a.lat, a.lon], { icon: endIcon('A'), zIndexOffset: 1000 }).bindPopup(esc(a.label)).addTo(routeLayer);
+      L.marker([b.lat, b.lon], { icon: endIcon('B'), zIndexOffset: 1000 }).bindPopup(esc(b.label)).addTo(routeLayer);
+      map.fitBounds(L.latLngBounds(r.line), { padding: [30, 30] });
+      $('results-title').textContent = `${a.label.replace(/^\d{5} \((.*)\)$/, '$1')} → ${b.label.replace(/^\d{5} \((.*)\)$/, '$1')}`;
+      $('trip').textContent = `${fmtMi(r.miles)} mi · about ${fmtDur(r.mins)} driving`;
+      const hasFresh = stops.some((s) => s.p[11] && s.p[11][1] === 'working');
+      $('f-fresh-wrap').hidden = !hasFresh; if (!hasFresh) $('f-fresh').checked = false;
+      if (r.miles > 200 && sort === 'route' && !opts.keepSort) setSort('best', false);
+      render();
+      const fresh = stops.filter((s) => s.p[11] && s.p[11][1] === 'working').length;
+      statusEl.textContent = stops.length
+        ? `${stops.length} free air stop${stops.length === 1 ? '' : 's'} within ${maxOff} mi of your route${fresh ? `, ${fresh} confirmed working recently` : ''}.`
+        : `No free air found within ${maxOff} mi of this route.`;
+      if (fromQ.trim().toLowerCase() !== 'my location') {
+        const qs = new URLSearchParams({ from: fromQ.trim(), to: toQ.trim(), off: String(maxOff) });
+        history.replaceState(null, '', `?${qs}`);
+      }
+      if (window.innerWidth < 860) document.querySelector('.planner').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setSort(s, rerender = true) {
+      sort = s;
+      document.querySelectorAll('.seg button').forEach((b) => { const on = b.dataset.sort === s; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      if (rerender && trip) render();
+    }
+    document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setSort(b.dataset.sort)));
+    $('f-policy').addEventListener('change', () => trip && render());
+    $('f-fresh').addEventListener('change', () => trip && render());
+    $('off').addEventListener('change', () => { if (trip) plan($('from').value, $('to').value, { keepSort: true }); });
+
+    resultsEl.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const li = e.target.closest('li[data-i]'); if (!li) return;
+      const m = markers[+li.dataset.i]; if (m) { map.setView(m.getLatLng(), Math.max(map.getZoom(), 13)); m.openPopup(); }
+    });
+
+    $('route-form').addEventListener('submit', (e) => { e.preventDefault(); plan($('from').value, $('to').value); });
+    $('swap').addEventListener('click', () => { const f = $('from').value; $('from').value = $('to').value; $('to').value = f; if (trip) plan($('from').value, $('to').value, { keepSort: true }); });
+    document.querySelectorAll('.quick-chip').forEach((b) => b.addEventListener('click', () => { $('from').value = b.dataset.from; $('to').value = b.dataset.to; plan(b.dataset.from, b.dataset.to); }));
+    $('locate').addEventListener('click', () => {
+      if (!navigator.geolocation) { statusEl.textContent = 'Your browser doesn\'t share location. Type a city or ZIP instead.'; return; }
+      statusEl.textContent = 'Finding your location…';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => { myPos = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: 'Your location' }; $('from').value = 'My location'; statusEl.textContent = ''; if ($('to').value.trim()) plan('My location', $('to').value); else $('to').focus(); },
+        () => { statusEl.textContent = 'Location was blocked. Type a city or ZIP instead.'; },
+        { timeout: 10000, maximumAge: 300000 }
+      );
+    });
+
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('from') && qs.get('to')) {
+      $('from').value = qs.get('from'); $('to').value = qs.get('to');
+      if (['0.5', '1', '2', '5'].includes(qs.get('off'))) $('off').value = qs.get('off');
+      plan(qs.get('from'), qs.get('to'));
+    }
+  })();
+  </script>
+</Base>
+<style>
+  .route-form { margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 14px; box-shadow: var(--shadow-lg); display: grid; gap: 12px; max-width: 860px; }
+  .ends { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+  .end { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px; padding: 6px 6px 6px 10px; transition: border-color .15s; }
+  .end:focus-within { border-color: var(--brand); }
+  .end input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: 500 1rem var(--font); padding: 8px 2px; }
+  .end input::placeholder { color: var(--faint); }
+  :global(.end-dot) { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 800 .78rem var(--font); color: #fff; box-shadow: 0 0 0 3px var(--surface); }
+  :global(.end-dot.a) { background: #2563eb; }
+  :global(.end-dot.b) { background: #0f172a; }
+  @media (prefers-color-scheme: dark) { :global(.end-dot.b) { background: #e2e8f0; color: #0f172a; } }
+  .mini, .swap { display: grid; place-items: center; border: 1px solid var(--border); background: var(--surface); color: var(--brand); border-radius: 10px; width: 36px; height: 36px; cursor: pointer; }
+  .mini:hover, .swap:hover { background: var(--brand-soft); }
+  .mini svg, .swap svg { width: 18px; height: 18px; }
+  .swap { transform: rotate(90deg); border-radius: 50%; }
+  .opts { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sel { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; color: var(--muted); }
+  .sel select { font: 600 .92rem var(--font); color: var(--text); background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .status { min-height: 1.4em; margin: 14px 0 6px; color: var(--muted); font-size: .92rem; }
+  .quick { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .quick-chip { background: transparent; border: 1px dashed var(--border-2); color: var(--muted); border-radius: 999px; padding: 5px 12px; font: 500 .85rem var(--font); cursor: pointer; }
+  .quick-chip:hover { border-style: solid; color: var(--text); border-color: var(--brand); }
+
+  .planner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 8px; scroll-margin-top: 80px; }
+  .planner-map { height: 640px; }
+  .results-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 640px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+  .results-head { display: grid; gap: 10px; position: sticky; top: -14px; background: var(--surface-2); padding: 4px 2px 10px; z-index: 2; border-bottom: 1px solid var(--border); }
+  .results-head strong { font-family: var(--display); font-size: 1.1rem; }
+  .trip { margin-top: 2px; }
+  .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg button { flex: 1; border: 0; background: transparent; color: var(--muted); font: 600 .8rem var(--font); padding: 7px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .seg button.on { background: var(--brand); color: #fff; box-shadow: var(--shadow-sm); }
+  .filters { display: flex; gap: 14px; flex-wrap: wrap; font-size: .84rem; color: var(--muted); }
+  .filters label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .filters input { accent-color: var(--brand); }
+  .empty { display: grid; place-items: center; text-align: center; gap: 10px; padding: 40px 18px; color: var(--muted); }
+  .empty svg { width: 56px; height: 56px; color: var(--brand); opacity: .55; }
+  .empty p { margin: 0; max-width: 320px; }
+  .more { text-align: center; margin: 4px 0; }
+  :global(.loc-avatar.num) { border-radius: 50%; font-size: .9rem; }
+  :global(.dist) { font-weight: 700; font-size: .85rem; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  :global(#results .loc) { cursor: pointer; }
+  :global(.detour) { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .84rem; color: var(--muted); margin-top: 4px; }
+  :global(.detour .mile) { font-weight: 700; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 0 7px; font-variant-numeric: tabular-nums; }
+  :global(.faf-end) { background: none; border: 0; }
+  .narrow { max-width: 780px; margin-top: 40px; }
+
+  @media (max-width: 860px) {
+    .planner { grid-template-columns: 1fr; }
+    .planner-map { height: 380px; }
+    .results-panel { max-height: none; }
+    .ends { grid-template-columns: 1fr; }
+    .swap { justify-self: end; margin: -6px 8px; transform: none; width: 32px; height: 32px; }
+  }
+  .opts .btn { white-space: nowrap; }
+  @media (max-width: 560px) { .opts { flex-direction: column; align-items: stretch; } .sel { justify-content: space-between; } .sel select { flex: 1; max-width: 220px; } .seg button { font-size: .74rem; padding: 7px 4px; } }
+</style>

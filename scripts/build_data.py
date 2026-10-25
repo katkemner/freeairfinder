@@ -4,6 +4,7 @@ Run:  python3 scripts/build_data.py
 Reads data/raw/*.geojson and scripts/chains.json.
 Writes src/data/locations.json and src/data/meta.json.
 """
+import hashlib
 import json
 import math
 import re
@@ -194,8 +195,17 @@ def main():
         if best["state"] == r["state"] and dist_m(best, r) < 25000:
             r["city"] = best["city"]
 
+    # Stable key per store (chain + location), so user confirmations survive data refreshes.
+    seen = set()
     for i, r in enumerate(kept):
         r["id"] = i
+        base = f"{r['chain']}-" + hashlib.sha1(f"{r['lat']:.4f},{r['lon']:.4f}".encode()).hexdigest()[:6]
+        key, n = base, 1
+        while key in seen:
+            n += 1
+            key = f"{base}-{n}"
+        seen.add(key)
+        r["key"] = key
         r["citySlug"] = slug(f"{r['city']}-{r['state']}") if r["city"] else ""
 
     OUT.mkdir(parents=True, exist_ok=True)
