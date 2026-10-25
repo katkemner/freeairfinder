@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { chains, byChain, fmtNum } from '../../lib/data';
+const gas = chains.filter((c) => c.kind === 'gas');
+const tire = chains.filter((c) => c.kind !== 'gas');
+const row = (c: (typeof chains)[number]) => ({ c, n: byChain.get(c.slug)?.length ?? 0 });
+---
+<Base title={`Gas Stations and Tire Shops With Free Air (Chain List) | ${SITE.name}`}
+  description="Which gas station chains and tire shops offer free air? See each chain's free air policy, how sure we are, and every location on a map.">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> › Chains</div>
+    <h1>Gas stations and tire shops with free air</h1>
+    <p class="muted">Each chain is marked <span class="badge confirmed">Free air policy</span> when several independent sources report free air at all or most locations, or <span class="badge reported">Reported</span> when it shows up on free-air lists but we couldn't confirm it.</p>
+    <h2>Gas stations</h2>
+    <ul class="loc-list">
+      {gas.map(row).map(({ c, n }) => (
+        <li class="loc"><div class="loc-top"><a class="loc-name" href={`/chains/${c.slug}/`}>{c.name}</a><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free air policy' : 'Reported'}</span></div>
+        <div class="loc-meta">{c.policy}</div><div class="loc-meta small">{fmtNum(n)} locations</div></li>
+      ))}
+    </ul>
+    <h2>Tire shops and warehouse clubs</h2>
+    <ul class="loc-list">
+      {tire.map(row).map(({ c, n }) => (
+        <li class="loc"><div class="loc-top"><a class="loc-name" href={`/chains/${c.slug}/`}>{c.name}</a><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free air policy' : 'Reported'}</span></div>
+        <div class="loc-meta">{c.policy}</div><div class="loc-meta small">{fmtNum(n)} locations</div></li>
+      ))}
+    </ul>
+    <h2>A note on Kum &amp; Go</h2>
+    <p>Older free-air lists still include Kum &amp; Go. Maverik bought Kum &amp; Go in 2023 and has been converting stores to the Maverik name market by market (<a href="https://www.convenience.org/stay-current/news/2024/november/7/3-maverik-to-rebrand-all-kum-go-stores_ops" rel="nofollow noopener" target="_blank">NACS</a>). We haven't confirmed that converted stores keep free air, so we don't list them outside the <a href="/free-air-laws/">states that require free air by law</a>.</p>
+  </div>
+</Base>

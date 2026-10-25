@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.freeairfinder.com/sitemap-index.xml

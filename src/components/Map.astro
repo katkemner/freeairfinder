@@ -1,0 +1,31 @@
+---
+import { type Loc, confidenceLabel } from '../lib/data';
+interface Props { items: Loc[]; height?: string; }
+const { items, height = '360px' } = Astro.props;
+const pts = items.map((l) => [l.lat, l.lon, l.brand, `${l.addr}, ${l.city}`, confidenceLabel(l).cls]);
+---
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+<div class="static-map" style={`height:${height}`} data-points={JSON.stringify(pts)}></div>
+<script is:inline src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script is:inline>
+  document.querySelectorAll('.static-map').forEach((el) => {
+    if (el.dataset.ready) return; el.dataset.ready = '1';
+    const pts = JSON.parse(el.dataset.points || '[]');
+    const map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map);
+    const color = { confirmed: '#0f8a4b', reported: '#c58400', law: '#6b3fd6' };
+    const group = [];
+    pts.forEach(([lat, lon, name, addr, cls]) => {
+      const m = L.circleMarker([lat, lon], { radius: 7, color: '#fff', weight: 2, fillColor: color[cls] || '#0a6cff', fillOpacity: 1 })
+        .bindPopup(`<strong>${name}</strong><br>${addr}`).addTo(map);
+      group.push([lat, lon]);
+    });
+    if (group.length) map.fitBounds(group, { padding: [24, 24], maxZoom: 13 });
+    else map.setView([39.5, -98.35], 4);
+  });
+</script>
+<style>
+  .static-map { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); z-index: 0; }
+</style>

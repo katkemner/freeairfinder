@@ -1,0 +1,223 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import InflatorBox from '../components/InflatorBox.astro';
+import { SITE } from '../config';
+import { chains, locations, byChain, byState, states, stateSlug, fmtNum, cityPages } from '../lib/data';
+
+const total = locations.length;
+const topCities = [...cityPages].sort((a, b) => b.count - a.count).slice(0, 24);
+const stateList = Object.keys(states).filter((s) => byState.has(s)).sort((a, b) => states[a].localeCompare(states[b]));
+
+const faq = [
+  { q: 'Which gas stations have free air?', a: 'Chains widely reported to offer free air include <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a>, <a href="/chains/kwik-trip/">Kwik Trip / Kwik Star</a> and <a href="/chains/stewarts-shops/">Stewart\'s Shops</a>. Tire shops like <a href="/chains/discount-tire/">Discount Tire</a> and <a href="/chains/les-schwab/">Les Schwab</a> also top off tires for free during store hours.' },
+  { q: 'Is free air required by law?', a: 'Only in two states. <a href="/free-air-laws/">California</a> requires free air and water for fuel customers, and <a href="/free-air-laws/">Connecticut</a> requires it during business hours at larger stations. Everywhere else it\'s up to the station.' },
+  { q: 'How accurate is this map?', a: `Locations come from each chain's own store list (refreshed regularly), and every listing shows why we think it has free air: a chain policy, a reported policy, or a state law. Individual machines can be broken or switched off, so check before you rely on it, and <a href="/report/">tell us</a> if something's wrong.` },
+  { q: 'How much air should I put in my tires?', a: 'Use the pressure on the sticker inside the driver\'s door jamb, not the number on the tire sidewall (that\'s the maximum). Check when tires are cold, before driving.' },
+];
+---
+<Base
+  title={`Free Air Near Me: ${fmtNum(total)} Places With Free Tire Air | ${SITE.name}`}
+  description={`Find gas stations and tire shops with free air for tires near you. ${fmtNum(total)} locations, including Wawa, Sheetz, QuikTrip, Kwik Trip and Discount Tire, with the reason each one is free.`}
+  canonicalPath="/"
+  schema={{
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
+  }}
+>
+  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <section class="wrap hero">
+    <h1>Free air near me</h1>
+    <p class="lead">Find gas stations and tire shops that fill your tires for free. We track <strong>{fmtNum(total)}</strong> locations, and every listing says <em>why</em> it's free.</p>
+
+    <form id="search" class="search card" autocomplete="off">
+      <label for="q" class="sr">City, state or ZIP</label>
+      <input id="q" list="place-list" placeholder="City, state or ZIP" inputmode="search" />
+      <datalist id="place-list"></datalist>
+      <button class="btn" type="submit">Search</button>
+      <button class="btn secondary" type="button" id="locate">Use my location</button>
+    </form>
+    <p id="status" class="muted small" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="wrap locator">
+    <div id="map" class="locator-map" aria-label="Map of free air locations"></div>
+    <div class="results">
+      <div class="legend small">
+        <span><span class="dot confirmed"></span>Chain policy</span>
+        <span><span class="dot reported"></span>Reported</span>
+        <span><span class="dot law"></span>State law</span>
+      </div>
+      <ul id="results" class="loc-list"></ul>
+      <p id="results-empty" class="muted">Search a city or ZIP, or tap <strong>Use my location</strong>, to see the closest free air.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="ad-slot" data-slot="home-mid"></div>
+    <h2>Chains with free air</h2>
+    <div class="grid">
+      {chains.map((c) => (
+        <a class="card chain-card" href={`/chains/${c.slug}/`}>
+          <strong>{c.name}</strong>
+          <span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free air policy' : 'Reported'}</span>
+          <span class="muted small">{fmtNum(byChain.get(c.slug)?.length ?? 0)} locations</span>
+        </a>
+      ))}
+    </div>
+
+    <h2>Popular cities</h2>
+    <div class="pill-list">
+      {topCities.map((c) => <a class="pill" href={`/cities/${c.slug}/`}>{c.city}, {c.state} <span class="muted">({c.count})</span></a>)}
+    </div>
+
+    <h2>Free air by state</h2>
+    <div class="pill-list">
+      {stateList.map((s) => <a class="pill" href={`/states/${stateSlug(s)}/`}>{states[s]} <span class="muted">({fmtNum(byState.get(s)!.length)})</span></a>)}
+    </div>
+
+    <InflatorBox />
+
+    <h2>Free air questions</h2>
+    <Faq items={faq} />
+  </section>
+
+  <script is:inline src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script is:inline>
+  (function () {
+    const COLORS = { confirmed: '#0f8a4b', reported: '#c58400', law: '#6b3fd6' };
+    const statusEl = document.getElementById('status');
+    const resultsEl = document.getElementById('results');
+    const emptyEl = document.getElementById('results-empty');
+    const map = L.map('map', { preferCanvas: true, scrollWheelZoom: false }).setView([39.5, -96], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+
+    let data = null, places = null, chainMeta = {}, layer = L.layerGroup().addTo(map), you = null;
+    let confirmed = new Set();
+    const cls = (p) => p[3] === 1 ? 'law' : (confirmed.has(data.chains[p[2]]) ? 'confirmed' : 'reported');
+    const label = { confirmed: 'Chain policy: free air', reported: 'Reported free air', law: 'Required by state law' };
+
+    async function load() {
+      if (data) return;
+      statusEl.textContent = 'Loading locations…';
+      const [a, b] = await Promise.all([fetch('/data/points.json').then(r => r.json()), fetch('/data/places.json').then(r => r.json())]);
+      data = a; places = b; confirmed = new Set(a.confirmed || []); statusEl.textContent = '';
+      const dl = document.getElementById('place-list');
+      dl.innerHTML = places.filter(p => p[0] === 'c' && p[4] >= 2).sort((x, y) => y[4] - x[4]).slice(0, 1500)
+        .map(p => `<option value="${p[1]}"></option>`).join('');
+      // Overview: every location as a small dot.
+      const all = L.layerGroup();
+      data.points.forEach(p => L.circleMarker([p[0], p[1]], { radius: 2, stroke: false, fillColor: COLORS[cls(p)], fillOpacity: .7 }).addTo(all));
+      all.addTo(map);
+    }
+    load();
+
+    const R = 3958.8, rad = Math.PI / 180;
+    const dist = (a, b, c, d) => { const x = Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+    const esc = (s) => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function show(lat, lon, where) {
+      const near = data.points.map(p => [dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]).slice(0, 25);
+      layer.clearLayers();
+      if (you) map.removeLayer(you);
+      you = L.circleMarker([lat, lon], { radius: 8, color: '#0a6cff', weight: 3, fillColor: '#fff', fillOpacity: 1 }).addTo(map).bindPopup(where);
+      if (!near.length) {
+        resultsEl.innerHTML = ''; emptyEl.style.display = 'block';
+        statusEl.textContent = '';
+        emptyEl.innerHTML = `We don't know of free air within 30 miles of <strong>${esc(where)}</strong> yet. Tire shops and car repair shops will often top off tires for free, so it's worth asking. <a href="/report/">Know a spot? Tell us.</a>`;
+        map.setView([lat, lon], 10); return;
+      }
+      emptyEl.style.display = 'none';
+      const bounds = [[lat, lon]];
+      resultsEl.innerHTML = near.map(([d, p]) => {
+        const c = cls(p), slug = data.chains[p[2]];
+        L.circleMarker([p[0], p[1]], { radius: 8, color: '#fff', weight: 2, fillColor: COLORS[c], fillOpacity: 1 })
+          .bindPopup(`<strong>${esc(p[4])}</strong><br>${esc(p[5])}, ${esc(p[6])}<br>${d.toFixed(1)} mi`).addTo(layer);
+        bounds.push([p[0], p[1]]);
+        const policy = slug !== 'state-law' ? ` · <a href="/chains/${slug}/">Free air policy</a>` : ` · <a href="/free-air-laws/">State law</a>`;
+        return `<li class="loc"><div class="loc-top"><span class="loc-name">${esc(p[4])}</span><span class="badge ${c}">${label[c]}</span></div>
+          <div class="loc-meta">${esc(p[5])}, ${esc(p[6])}, ${esc(p[7])} ${esc(p[8])} · <strong>${d.toFixed(1)} mi</strong></div>
+          ${p[9] ? `<div class="loc-meta small">Hours: ${esc(p[9]).replace(/;/g, ' ·')}</div>` : ''}
+          <div class="loc-meta small"><a href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions</a>${policy}</div></li>`;
+      }).join('');
+      map.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 });
+      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles of ${where}.`;
+    }
+
+    // Turn "City, ST", "City" or a ZIP into a point, using our own data first,
+    // then the full US ZIP/town list (loaded in small pieces on demand).
+    const cache = {};
+    const getJSON = async (u) => (cache[u] ??= fetch(u).then(r => r.ok ? r.json() : null).catch(() => null));
+    async function geocode(q) {
+      const zip = q.match(/\b(\d{5})\b/);
+      if (zip) {
+        const shard = await getJSON(`/data/zips/${zip[1].slice(0, 3)}.json`);
+        const z = shard && shard[zip[1]];
+        if (z) return { lat: z[0], lon: z[1], label: `${zip[1]} (${z[2]})` };
+      }
+      const [cityPart, stPart] = q.split(',').map(s => s.trim());
+      if (!cityPart) return null;
+      const exact = places.find(p => p[0] === 'c' && p[1].toLowerCase() === `${cityPart}, ${stPart || ''}`.trim());
+      if (exact) return { lat: exact[2], lon: exact[3], label: exact[1] };
+      const letter = /[a-z]/.test(cityPart[0]) ? cityPart[0] : '_';
+      const towns = (await getJSON(`/data/towns/${letter}.json`)) || [];
+      let matches = towns.filter(t => t[0].toLowerCase().split(', ')[0] === cityPart);
+      if (stPart) matches = matches.filter(t => t[0].toLowerCase().endsWith(', ' + stPart.slice(0, 2)));
+      if (!matches.length && !stPart) matches = towns.filter(t => t[0].toLowerCase().startsWith(cityPart));
+      if (!matches.length) {
+        const ours = places.filter(p => p[0] === 'c' && p[1].toLowerCase().startsWith(cityPart)).sort((a, b) => b[4] - a[4])[0];
+        return ours ? { lat: ours[2], lon: ours[3], label: ours[1] } : null;
+      }
+      // Several towns share a name (Springfield): prefer the one with the most free air nearby.
+      const score = (t) => data.points.reduce((n, p) => n + (Math.abs(p[0] - t[1]) < .4 && Math.abs(p[1] - t[2]) < .5 ? 1 : 0), 0);
+      const best = matches.length === 1 ? matches[0] : matches.map(t => [score(t), t]).sort((a, b) => b[0] - a[0])[0][1];
+      return { lat: best[1], lon: best[2], label: best[0] };
+    }
+
+    document.getElementById('search').addEventListener('submit', async (e) => {
+      e.preventDefault(); await load();
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      if (!q) return;
+      const hit = await geocode(q);
+      if (!hit) {
+        statusEl.textContent = 'We couldn\'t find that place. Try "City, ST" or a 5-digit ZIP, or use your location.';
+        resultsEl.innerHTML = ''; emptyEl.style.display = 'none'; return;
+      }
+      show(hit.lat, hit.lon, hit.label);
+    });
+
+    document.getElementById('locate').addEventListener('click', async () => {
+      await load();
+      if (!navigator.geolocation) { statusEl.textContent = 'Your browser doesn\'t share location. Search by city or ZIP instead.'; return; }
+      statusEl.textContent = 'Finding your location…';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => show(pos.coords.latitude, pos.coords.longitude, 'your location'),
+        () => { statusEl.textContent = 'Location was blocked. Search by city or ZIP instead.'; },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      );
+    });
+  })();
+  </script>
+</Base>
+<style>
+  .hero { padding-top: 8px; }
+  .lead { font-size: 1.1rem; color: var(--muted); max-width: 720px; }
+  .search { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px; }
+  .search input { flex: 1 1 260px; min-width: 0; padding: 11px 12px; font-size: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .locator { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 8px; }
+  .locator-map { height: 520px; border-radius: var(--radius); border: 1px solid var(--border); z-index: 0; }
+  .results { max-height: 520px; overflow: auto; }
+  .legend { display: flex; gap: 14px; margin-bottom: 8px; color: var(--muted); flex-wrap: wrap; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .dot.confirmed { background: #0f8a4b; } .dot.reported { background: #c58400; } .dot.law { background: #6b3fd6; }
+  .chain-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); }
+  .chain-card .badge { align-self: flex-start; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; text-decoration: none; color: var(--text); font-size: .92rem; }
+  @media (max-width: 820px) {
+    .locator { grid-template-columns: 1fr; }
+    .locator-map { height: 340px; }
+    .results { max-height: none; }
+  }
+</style>

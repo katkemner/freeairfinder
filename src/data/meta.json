@@ -1,0 +1,375 @@
+{
+ "total": 9399,
+ "byChain": {
+  "belle-tire": 185,
+  "costco": 655,
+  "discount-tire": 1130,
+  "family-express": 86,
+  "getgo": 14,
+  "kwik-trip": 920,
+  "les-schwab": 607,
+  "mavis": 1633,
+  "quickchek": 145,
+  "quiktrip": 1120,
+  "sheetz": 865,
+  "stewarts-shops": 389,
+  "wawa": 948,
+  "state-law": 702
+ },
+ "byState": {
+  "IN": 184,
+  "IL": 149,
+  "OH": 269,
+  "MI": 204,
+  "HI": 8,
+  "FL": 763,
+  "TX": 749,
+  "LA": 51,
+  "AL": 97,
+  "GA": 397,
+  "AZ": 244,
+  "MS": 22,
+  "CA": 913,
+  "SC": 185,
+  "NC": 375,
+  "AR": 18,
+  "TN": 61,
+  "NM": 24,
+  "OK": 96,
+  "NV": 45,
+  "VA": 364,
+  "UT": 77,
+  "MO": 156,
+  "KS": 83,
+  "KY": 23,
+  "MD": 161,
+  "CO": 150,
+  "DC": 5,
+  "DE": 9,
+  "NJ": 442,
+  "PA": 648,
+  "NY": 607,
+  "NE": 27,
+  "CT": 94,
+  "IA": 193,
+  "MA": 18,
+  "OR": 138,
+  "WI": 536,
+  "ID": 75,
+  "NH": 7,
+  "SD": 29,
+  "ME": 1,
+  "MN": 296,
+  "VT": 33,
+  "WA": 213,
+  "MT": 38,
+  "ND": 18,
+  "AK": 7,
+  "WV": 77,
+  "WY": 16,
+  "RI": 4
+ },
+ "states": {
+  "AL": "Alabama",
+  "AK": "Alaska",
+  "AZ": "Arizona",
+  "AR": "Arkansas",
+  "CA": "California",
+  "CO": "Colorado",
+  "CT": "Connecticut",
+  "DE": "Delaware",
+  "DC": "District of Columbia",
+  "FL": "Florida",
+  "GA": "Georgia",
+  "HI": "Hawaii",
+  "ID": "Idaho",
+  "IL": "Illinois",
+  "IN": "Indiana",
+  "IA": "Iowa",
+  "KS": "Kansas",
+  "KY": "Kentucky",
+  "LA": "Louisiana",
+  "ME": "Maine",
+  "MD": "Maryland",
+  "MA": "Massachusetts",
+  "MI": "Michigan",
+  "MN": "Minnesota",
+  "MS": "Mississippi",
+  "MO": "Missouri",
+  "MT": "Montana",
+  "NE": "Nebraska",
+  "NV": "Nevada",
+  "NH": "New Hampshire",
+  "NJ": "New Jersey",
+  "NM": "New Mexico",
+  "NY": "New York",
+  "NC": "North Carolina",
+  "ND": "North Dakota",
+  "OH": "Ohio",
+  "OK": "Oklahoma",
+  "OR": "Oregon",
+  "PA": "Pennsylvania",
+  "RI": "Rhode Island",
+  "SC": "South Carolina",
+  "SD": "South Dakota",
+  "TN": "Tennessee",
+  "TX": "Texas",
+  "UT": "Utah",
+  "VT": "Vermont",
+  "VA": "Virginia",
+  "WA": "Washington",
+  "WV": "West Virginia",
+  "WI": "Wisconsin",
+  "WY": "Wyoming"
+ },
+ "chains": [
+  {
+   "slug": "wawa",
+   "name": "Wawa",
+   "spiders": [
+    "wawa"
+   ],
+   "types": [
+    "fuel",
+    "convenience"
+   ],
+   "kind": "gas",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Wawa is widely reported to offer free air at its fuel locations. Most stores are on the East Coast (PA, NJ, DE, MD, VA, FL) with newer stores in the Southeast and Midwest.",
+   "sources": [
+    "https://www.supermoney.com/free-air-for-tires-where-to-find-free-tire-air-services",
+    "https://clark.com/cars/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "sheetz",
+   "name": "Sheetz",
+   "spiders": [
+    "sheetz"
+   ],
+   "types": [
+    "fuel"
+   ],
+   "kind": "gas",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Sheetz is widely reported to offer free air at most of its locations in Pennsylvania, Ohio, West Virginia, Virginia, Maryland and North Carolina.",
+   "sources": [
+    "https://www.supermoney.com/free-air-for-tires-where-to-find-free-tire-air-services",
+    "https://clark.com/cars/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "quiktrip",
+   "name": "QuikTrip",
+   "spiders": [
+    "quiktrip_us"
+   ],
+   "types": [
+    "fuel"
+   ],
+   "kind": "gas",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "QuikTrip is widely reported to offer free air at most of its locations across the Midwest and South.",
+   "sources": [
+    "https://clark.com/cars/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "kwik-trip",
+   "name": "Kwik Trip / Kwik Star",
+   "spiders": [
+    "kwik_trip"
+   ],
+   "types": [
+    "fuel"
+   ],
+   "kind": "gas",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Kwik Trip (called Kwik Star in Iowa) is widely reported to offer free air at its locations in Wisconsin, Minnesota, Iowa and nearby states.",
+   "sources": [
+    "https://clark.com/cars/free-air-for-tires/",
+    "https://hip2save.com/tips/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "stewarts-shops",
+   "name": "Stewart's Shops",
+   "spiders": [
+    "stewarts_shops_us"
+   ],
+   "types": [
+    "fuel",
+    "convenience"
+   ],
+   "kind": "gas",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Stewart's Shops is reported to offer free air at its stores in upstate New York and Vermont.",
+   "sources": [
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "getgo",
+   "name": "GetGo",
+   "spiders": [
+    "giant_eagle_us"
+   ],
+   "types": [
+    "convenience",
+    "fuel"
+   ],
+   "brand_filter": [
+    "GetGo"
+   ],
+   "kind": "gas",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "GetGo (owned by Giant Eagle) is reported to offer free air at many locations in Pennsylvania, Ohio and nearby states. Coverage may not be uniform.",
+   "sources": [
+    "https://clark.com/cars/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "quickchek",
+   "name": "QuickChek",
+   "spiders": [
+    "quickchek_us"
+   ],
+   "types": [
+    "fuel",
+    "convenience"
+   ],
+   "kind": "gas",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "QuickChek appears on several free-air lists for its New Jersey and New York stores. Confirm at the pump.",
+   "sources": [
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "family-express",
+   "name": "Family Express",
+   "spiders": [
+    "family_express_us"
+   ],
+   "types": [
+    "fuel",
+    "convenience"
+   ],
+   "kind": "gas",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Family Express (Indiana) appears on free-air lists. Confirm at the store.",
+   "sources": [
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "discount-tire",
+   "name": "Discount Tire",
+   "spiders": [
+    "discount_tire"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Discount Tire says it offers free air pressure checks during store hours: staff adjust your tires to the proper PSI. You don't need to be a customer.",
+   "sources": [
+    "https://www.discounttire.com/blog/tire-services"
+   ]
+  },
+  {
+   "slug": "les-schwab",
+   "name": "Les Schwab",
+   "spiders": [
+    "les_schwab_us"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Les Schwab is reported to offer free air at all of its stores during business hours, even if you didn't buy your tires there.",
+   "sources": [
+    "https://www.slashgear.com/1938317/places-to-get-free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "belle-tire",
+   "name": "Belle Tire",
+   "spiders": [
+    "belle_tire_us"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Belle Tire (Michigan, Ohio, Indiana) appears on free-air lists. Ask at the service desk during store hours.",
+   "sources": []
+  },
+  {
+   "slug": "mavis",
+   "name": "Mavis / NTB / Tire Kingdom",
+   "spiders": [
+    "mavis_us"
+   ],
+   "types": [
+    "tyres",
+    "car_repair"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Mavis Discount Tire and its sister brands (NTB, Tire Kingdom) appear on free-air lists. Tire shops generally top off air during business hours. Ask at the service desk.",
+   "sources": []
+  },
+  {
+   "slug": "costco",
+   "name": "Costco Tire Center",
+   "spiders": [
+    "costco_ca_gb_us"
+   ],
+   "types": [
+    "wholesale"
+   ],
+   "country": "US",
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Many Costco warehouses with a Tire Center have a nitrogen or air station that members (and often non-members) can use during Tire Center hours. Not every warehouse has one.",
+   "sources": [
+    "https://clark.com/cars/free-air-for-tires/"
+   ]
+  }
+ ],
+ "stateLaws": {
+  "CA": {
+   "name": "California",
+   "summary": "California law requires gas stations to provide free air and water to customers who buy fuel. You may need to ask the attendant to switch on the machine or give you a token.",
+   "sources": [
+    "https://morganhilltimes.com/pay-to-peddle-applies-to-california-service-stations"
+   ]
+  },
+  "CT": {
+   "name": "Connecticut",
+   "summary": "Connecticut law requires gas stations that sell more than 10,000 gallons a month to provide free air during business hours and post a sign. After hours, coin-operated machines may charge.",
+   "sources": [
+    "https://www.theday.com/?p=66433"
+   ]
+  }
+ },
+ "dataDate": "2026-10-17"
+}

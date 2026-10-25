@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const subject = encodeURIComponent('Free air report');
+const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / no / broken / needs token):\nDate you checked:\n');
+---
+<Base title={`Report Free Air or a Change | ${SITE.name}`} description="Know a place with free air, or found a listing that's wrong? Tell us and we'll update the map.">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="/">Home</a> › Report</div>
+    <h1>Report free air or a change</h1>
+    <p>Found free air we don't list? Or a listing that charges now, or a broken machine? Tell us. Reports with the date you checked are the most helpful.</p>
+    {SITE.reportFormUrl
+      ? <a class="btn" href={SITE.reportFormUrl} target="_blank" rel="noopener">Open the report form</a>
+      : <a class="btn" href={`mailto:${SITE.contactEmail}?subject=${subject}&body=${body}`}>Email a report</a>}
+    <p class="muted small">Please include the place name, address, whether the air was free, and when you checked.</p>
+  </div>
+</Base>
+<style> .narrow { max-width: 780px; } </style>

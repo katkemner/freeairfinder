@@ -1,0 +1,27 @@
+---
+import { type Loc, confidenceLabel, mapsLink, chainName } from '../lib/data';
+interface Props { items: Loc[]; showCity?: boolean; limit?: number; }
+const { items, showCity = true, limit } = Astro.props;
+const list = limit ? items.slice(0, limit) : items;
+---
+<ul class="loc-list">
+  {list.map((l) => {
+    const b = confidenceLabel(l);
+    return (
+      <li class="loc">
+        <div class="loc-top">
+          <span class="loc-name">{l.brand}</span>
+          <span class={`badge ${b.cls}`}>{b.text}</span>
+        </div>
+        <div class="loc-meta">
+          {l.addr}{showCity && <>, {l.city}, {l.state}</>}{l.zip && ` ${l.zip}`}
+        </div>
+        {l.hours && <div class="loc-meta small">Hours: {l.hours.replace(/;/g, ' ·')}</div>}
+        <div class="loc-meta small">
+          <a href={mapsLink(l)} rel="nofollow noopener" target="_blank">Directions</a>
+          {l.chain !== 'state-law' && <> · <a href={`/chains/${l.chain}/`}>{chainName(l.chain)} free air policy</a></>}
+        </div>
+      </li>
+    );
+  })}
+</ul>

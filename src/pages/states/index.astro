@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { byState, states, stateSlug, stateLaws, fmtNum } from '../../lib/data';
+const list = [...byState.keys()].sort((a, b) => states[a].localeCompare(states[b]));
+---
+<Base title={`Free Air for Tires by State | ${SITE.name}`} description="Find gas stations and tire shops with free air in every state. See which states require free air by law.">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> › States</div>
+    <h1>Free air for tires by state</h1>
+    <p class="muted">Only California and Connecticut require gas stations to provide free air (<a href="/free-air-laws/">details</a>). Everywhere else, these chains offer it by choice.</p>
+    <table class="card">
+      <thead><tr><th>State</th><th>Free air locations</th><th></th></tr></thead>
+      <tbody>
+        {list.map((s) => (
+          <tr>
+            <td><a href={`/states/${stateSlug(s)}/`}>{states[s]}</a></td>
+            <td>{fmtNum(byState.get(s)!.length)}</td>
+            <td>{stateLaws[s] && <span class="badge law">Required by law</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>
+<style> table.card { padding: 0; overflow: hidden; } </style>

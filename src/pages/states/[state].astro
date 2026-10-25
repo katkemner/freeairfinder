@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import Map from '../../components/Map.astro';
+import LocationList from '../../components/LocationList.astro';
+import InflatorBox from '../../components/InflatorBox.astro';
+import { SITE } from '../../config';
+import { byState, states, stateSlug, stateLaws, cityPages, chainName, fmtNum, groupBy } from '../../lib/data';
+
+export function getStaticPaths() {
+  return [...byState.keys()].map((code) => ({ params: { state: stateSlug(code) }, props: { code } }));
+}
+const { code } = Astro.props as { code: string };
+const name = states[code];
+const locs = byState.get(code)!;
+const law = stateLaws[code];
+const cities = cityPages.filter((c) => c.state === code).sort((a, b) => b.count - a.count);
+const smallCities = [...groupBy(locs, (l) => l.city).entries()]
+  .filter(([city]) => !cities.some((c) => c.city === city))
+  .sort((a, b) => a[0].localeCompare(b[0]));
+const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1].length - a[1].length);
+---
+<Base
+  title={`Free Air for Tires in ${name}: ${fmtNum(locs.length)} Locations | ${SITE.name}`}
+  description={`Find free air for tires in ${name}. ${fmtNum(locs.length)} gas stations and tire shops${law ? ', plus what state law requires' : ''}, with addresses, hours and directions.`}
+>
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> › <a href="/states/">States</a> › {name}</div>
+    <h1>Free air for tires in {name}</h1>
+    <p class="muted">{fmtNum(locs.length)} places in {name} that offer free air, from {perChain.length} chain{perChain.length === 1 ? '' : 's'}{law ? ' and state law' : ''}.</p>
+
+    {law && (
+      <div class="card law-box">
+        <span class="badge law">State law</span>
+        <p><strong>{name} requires free air.</strong> {law.summary} <a href="/free-air-laws/">Read more about free air laws</a>.</p>
+      </div>
+    )}
+
+    <Map items={locs} height="420px" />
+
+    {cities.length > 0 && (
+      <>
+        <h2>Cities in {name}</h2>
+        <div class="pill-list">
+          {cities.map((c) => <a class="pill" href={`/cities/${c.slug}/`}>{c.city} <span class="muted">({c.count})</span></a>)}
+        </div>
+      </>
+    )}
+
+    <h2>Free air in {name} by chain</h2>
+    <table class="card">
+      <thead><tr><th>Chain</th><th>Locations</th></tr></thead>
+      <tbody>
+        {perChain.map(([slug, v]) => (
+          <tr><td>{slug === 'state-law' ? <a href="/free-air-laws/">Other gas stations (state law)</a> : <a href={`/chains/${slug}/`}>{chainName(slug)}</a>}</td><td>{fmtNum(v.length)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    <InflatorBox />
+    <div class="ad-slot" data-slot="state-mid"></div>
+
+    {smallCities.length > 0 && (
+      <>
+        <h2>Other towns in {name}</h2>
+        {smallCities.map(([city, v]) => (
+          <section>
+            <h3>{city}</h3>
+            <LocationList items={v} showCity={false} />
+          </section>
+        ))}
+      </>
+    )}
+  </div>
+</Base>
+<style>
+  .law-box { margin: 12px 0 16px; }
+  .law-box p { margin: .5em 0 0; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; text-decoration: none; color: var(--text); font-size: .92rem; }
+  table.card { padding: 0; overflow: hidden; }
+</style>

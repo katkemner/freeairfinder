@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { chains, locations, dataDate, fmtNum } from '../lib/data';
+---
+<Base title={`About ${SITE.name} and Our Data`} description={`How ${SITE.name} finds free air for tires: where the locations come from and how we decide what counts as free.`}>
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="/">Home</a> › About</div>
+    <h1>About {SITE.name}</h1>
+    <p>{SITE.name} helps drivers and cyclists find free air for their tires. Paying $2 to fill a tire is annoying, and Google Maps can show you gas stations but not which ones have free air.</p>
+
+    <h2>Where the locations come from</h2>
+    <p>We currently list <strong>{fmtNum(locations.length)}</strong> locations. Store addresses and hours come from each chain's own store list, collected by the open-data project <a href="https://www.alltheplaces.xyz/" rel="nofollow noopener">All the Places</a> (CC0 license). Data last refreshed {dataDate}.</p>
+
+    <h2>How we decide a place has free air</h2>
+    <ul>
+      <li><span class="badge confirmed">Chain policy</span>: several independent sources report the chain offers free air at all or most locations.</li>
+      <li><span class="badge reported">Reported</span>: the chain shows up on free-air lists, but we couldn't confirm a policy. Worth trying, but ask first.</li>
+      <li><span class="badge law">State law</span>: the station is in California or Connecticut, where <a href="/free-air-laws/">the law requires free air</a> (with conditions).</li>
+    </ul>
+    <p>Individual machines can be broken, switched off or need an attendant. If a listing is wrong, please <a href="/report/">report it</a>.</p>
+
+    <h2>Chains we track</h2>
+    <p>{chains.map((c, i) => <><a href={`/chains/${c.slug}/`}>{c.name}</a>{i < chains.length - 1 ? ', ' : '.'}</>)}</p>
+
+    <h2>Contact</h2>
+    <p>Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  </div>
+</Base>
+<style> .narrow { max-width: 780px; } li { margin: .4em 0; } </style>

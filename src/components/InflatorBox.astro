@@ -1,0 +1,18 @@
+---
+import { SITE } from '../config';
+const link = SITE.amazonTag
+  ? `https://www.amazon.com/s?k=portable+tire+inflator&tag=${encodeURIComponent(SITE.amazonTag)}`
+  : '';
+---
+{link && (
+  <aside class="card inflator">
+    <strong>Tired of hunting for air?</strong>
+    <p class="muted">A portable tire inflator plugs into your car and fills a tire in a few minutes. It's handy when the nearest free air is closed or broken.</p>
+    <a class="btn secondary" href={link} rel="sponsored nofollow noopener" target="_blank">See portable tire inflators</a>
+    <p class="small muted">As an Amazon Associate we earn from qualifying purchases.</p>
+  </aside>
+)}
+<style>
+  .inflator { margin: 20px 0; }
+  .inflator p { margin: .4em 0 .8em; }
+</style>

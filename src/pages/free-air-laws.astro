@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config';
+import { stateLaws, byState, fmtNum, stateSlug } from '../lib/data';
+const faq = [
+  { q: 'Which states require free air at gas stations?', a: 'California and Connecticut. No other state has a statewide free-air law, although some cities have local rules (Baltimore, for example).' },
+  { q: 'Do I have to buy gas to get free air in California?', a: 'Under California law, stations must give free air and water to customers who buy fuel. If you didn\'t buy fuel, the station can charge. You may need to ask the attendant to turn the machine on.' },
+  { q: 'Can a Connecticut station charge for air after hours?', a: 'Yes. The free-air rule applies during business hours at stations selling more than 10,000 gallons a month. After hours, coin-operated machines may charge.' },
+  { q: 'What should I do if a station refuses free air?', a: 'Politely mention the state law and ask for a token or for the machine to be switched on. In California you can report it to your county\'s weights and measures office. In Connecticut, contact the Department of Consumer Protection.' },
+];
+---
+<Base title={`Free Air Laws: Which States Require Free Air at Gas Stations? | ${SITE.name}`}
+  description="California and Connecticut are the only states that require gas stations to provide free air. Here's what each law covers and what to do if a station charges you."
+  schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}>
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="/">Home</a> › Free air laws</div>
+    <h1>Which states require free air at gas stations?</h1>
+    <p class="lead">Only <strong>California</strong> and <strong>Connecticut</strong> have statewide laws requiring gas stations to provide free air. In every other state, free air is up to the station, which is why it helps to know <a href="/chains/">which chains offer it</a>.</p>
+
+    {Object.entries(stateLaws).map(([code, law]) => (
+      <section class="card law">
+        <h2>{law.name}</h2>
+        <p>{law.summary}</p>
+        <p class="small muted">Source: {law.sources.map((s) => <a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>)}</p>
+        <a class="btn secondary" href={`/states/${stateSlug(code)}/`}>See {fmtNum(byState.get(code)?.length ?? 0)} free air locations in {law.name}</a>
+      </section>
+    ))}
+
+    <h2>Everywhere else</h2>
+    <p>Outside those two states, stations can charge for air (usually $1.50 to $2.50). Many chains still offer it free as a perk. Tire shops will usually top off your tires for free during business hours too.</p>
+    <p class="note">This page is general information, not legal advice. Laws change, so check your state's consumer protection office for the current rules.</p>
+
+    <h2>Free air law FAQ</h2>
+    <Faq items={faq} />
+  </div>
+</Base>
+<style>
+  .narrow { max-width: 780px; }
+  .lead { font-size: 1.08rem; }
+  .law { margin: 14px 0; }
+  .law h2 { margin-top: 0; }
+</style>

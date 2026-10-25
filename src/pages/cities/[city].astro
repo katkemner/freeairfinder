@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Map from '../../components/Map.astro';
+import LocationList from '../../components/LocationList.astro';
+import InflatorBox from '../../components/InflatorBox.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../config';
+import { byCity, cityPages, locations, states, stateSlug, stateLaws, chainName, distanceMi, fmtNum, groupBy, citySet } from '../../lib/data';
+
+export function getStaticPaths() {
+  return cityPages.map((c) => ({ params: { city: c.slug }, props: { slug: c.slug } }));
+}
+const { slug } = Astro.props as { slug: string };
+const locs = byCity.get(slug)!;
+const { city, state } = locs[0];
+const center = {
+  lat: locs.reduce((s, l) => s + l.lat, 0) / locs.length,
+  lon: locs.reduce((s, l) => s + l.lon, 0) / locs.length,
+};
+const nearby = locations
+  .filter((l) => l.citySlug !== slug)
+  .map((l) => ({ l, d: distanceMi(center, l) }))
+  .filter((x) => x.d <= 15)
+  .sort((a, b) => a.d - b.d)
+  .slice(0, 12)
+  .map((x) => x.l);
+const nearbyCities = [...new Set(nearby.map((l) => l.citySlug))].filter((s) => citySet.has(s)).slice(0, 8);
+const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1].length - a[1].length);
+const chainNames = perChain.filter(([s]) => s !== 'state-law').map(([s]) => chainName(s));
+const law = stateLaws[state];
+const faq = [
+  { q: `Where can I get free air for my tires in ${city}?`, a: `We list ${locs.length} places in ${city}, ${state} with free air${chainNames.length ? `, including ${chainNames.slice(0, 3).join(', ')}` : ''}. See the list and map above for addresses and directions.` },
+  { q: `Is free air required by law in ${states[state]}?`, a: law ? law.summary : `No. ${states[state]} doesn't require gas stations to offer free air, so it depends on the station. Chains on this page offer it by policy.` },
+];
+---
+<Base
+  title={`Free Air Near ${city}, ${state}: ${locs.length} Places With Free Tire Air | ${SITE.name}`}
+  description={`${locs.length} gas stations and tire shops with free air in ${city}, ${state}${chainNames.length ? `, including ${chainNames.slice(0, 2).join(' and ')}` : ''}. Addresses, hours and directions.`}
+  schema={{
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }}
+>
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> › <a href={`/states/${stateSlug(state)}/`}>{states[state]}</a> › {city}</div>
+    <h1>Free air in {city}, {state}</h1>
+    <p class="muted">{locs.length} places in {city} that offer free air for tires{nearby.length ? `, plus ${nearby.length} more within 15 miles` : ''}.</p>
+    {law && <p class="note"><strong>{states[state]} law:</strong> {law.summary}</p>}
+    <Map items={[...locs, ...nearby]} height="380px" />
+    <h2>Free air locations in {city}</h2>
+    <LocationList items={locs} showCity={false} />
+    <InflatorBox />
+    <div class="ad-slot" data-slot="city-mid"></div>
+    {nearby.length > 0 && (
+      <>
+        <h2>Nearby free air (within 15 miles)</h2>
+        <LocationList items={nearby} />
+      </>
+    )}
+    {nearbyCities.length > 0 && (
+      <p class="muted">Nearby cities: {nearbyCities.map((s, i) => {
+        const c = byCity.get(s)![0];
+        return <><a href={`/cities/${s}/`}>{c.city}</a>{i < nearbyCities.length - 1 ? ', ' : ''}</>;
+      })}</p>
+    )}
+    <h2>Free air in {city}: FAQ</h2>
+    <Faq items={faq} />
+  </div>
+</Base>

@@ -1,0 +1,108 @@
+---
+import { SITE } from '../config';
+interface Props { title: string; description: string; canonicalPath?: string; schema?: object | object[]; }
+const { title, description, canonicalPath, schema } = Astro.props;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="logo"><span class="logo-dot" aria-hidden="true"></span>{SITE.name}</a>
+      <nav aria-label="Main">
+        <a href="/">Find free air</a>
+        <a href="/chains/">Chains</a>
+        <a href="/states/">States</a>
+        <a href="/free-air-laws/">Laws</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>{SITE.name}</strong> lists places that offer free air for tires, based on chain policies and state laws. Policies can vary by location, so check at the pump before you rely on it.</p>
+      <p class="footer-links">
+        <a href="/about/">About &amp; data sources</a>
+        <a href="/report/">Report a change</a>
+        <a href="/privacy/">Privacy</a>
+      </p>
+      <p class="small">Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0). Map data &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors. ZIP and town search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0).</p>
+    </div>
+  </footer>
+</body>
+</html>
+<style is:global>
+  :root {
+    --bg: #f7f8fa; --surface: #ffffff; --text: #16202c; --muted: #5a6776; --border: #e2e6eb;
+    --brand: #0a6cff; --brand-ink: #ffffff; --brand-soft: #e8f1ff;
+    --ok: #0f8a4b; --ok-soft: #e5f6ec; --warn: #9a6400; --warn-soft: #fff4dc; --law: #6b3fd6; --law-soft: #efe9fd;
+    --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141a; --surface: #161d25; --text: #e8edf2; --muted: #9aa7b4; --border: #26313d;
+      --brand: #5aa0ff; --brand-ink: #0b1220; --brand-soft: #14243b;
+      --ok: #4fd18b; --ok-soft: #10291d; --warn: #f0b545; --warn-soft: #2d2410; --law: #b49bff; --law-soft: #221a3a;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--brand); }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: .2em 0 .4em; letter-spacing: -.01em; }
+  h2 { font-size: 1.35rem; margin: 1.6em 0 .6em; }
+  h3 { font-size: 1.05rem; margin: 1.2em 0 .4em; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .site-header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; }
+  .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  nav a:hover { color: var(--text); }
+  main { padding: 20px 0 40px; }
+  .site-footer { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 24px 0; font-size: .92rem; }
+  .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .small { font-size: .82rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+  .muted { color: var(--muted); }
+  .badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .badge.confirmed { background: var(--ok-soft); color: var(--ok); }
+  .badge.reported { background: var(--warn-soft); color: var(--warn); }
+  .badge.law { background: var(--law-soft); color: var(--law); }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .loc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .loc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .loc-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .loc-name { font-weight: 700; }
+  .loc-meta { color: var(--muted); font-size: .92rem; }
+  .crumbs { font-size: .88rem; color: var(--muted); margin-bottom: 4px; }
+  .crumbs a { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 1rem; cursor: pointer; text-decoration: none; }
+  .btn.secondary { background: var(--brand-soft); color: var(--brand); }
+  .note { background: var(--warn-soft); border-radius: var(--radius); padding: 12px 14px; font-size: .95rem; }
+  .ad-slot { min-height: 0; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  @media (max-width: 560px) { nav { gap: 10px; } nav a { font-size: .88rem; } }
+</style>

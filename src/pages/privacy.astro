@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title={`Privacy Policy | ${SITE.name}`} description={`How ${SITE.name} handles your information.`}>
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="/">Home</a> › Privacy</div>
+    <h1>Privacy policy</h1>
+    <p><strong>Location:</strong> if you tap "Use my location", your browser shares your approximate position with this page so we can sort nearby results. It's used in your browser only and isn't sent to us or stored.</p>
+    <p><strong>Maps:</strong> map images load from OpenStreetMap's tile servers, which see your IP address like any website you visit.</p>
+    <p><strong>Ads and affiliate links:</strong> this site may show ads and use affiliate links (for example, Amazon). Those partners may use cookies to measure clicks and show relevant ads. As an Amazon Associate we earn from qualifying purchases.</p>
+    <p><strong>Contact:</strong> <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+    <p class="muted small">Update this page with your ad network's required wording before you turn ads on.</p>
+  </div>
+</Base>
+<style> .narrow { max-width: 780px; } </style>

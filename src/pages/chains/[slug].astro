@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Map from '../../components/Map.astro';
+import Faq from '../../components/Faq.astro';
+import InflatorBox from '../../components/InflatorBox.astro';
+import { SITE } from '../../config';
+import { chains, byChain, states, stateSlug, fmtNum, groupBy, type Chain } from '../../lib/data';
+
+export function getStaticPaths() {
+  return chains.map((c) => ({ params: { slug: c.slug }, props: { chain: c } }));
+}
+const { chain } = Astro.props as { chain: Chain };
+const locs = byChain.get(chain.slug) ?? [];
+const perState = [...groupBy(locs, (l) => l.state).entries()].sort((a, b) => b[1].length - a[1].length);
+const short = chain.name.split(' / ')[0].replace(' Tire Center', '');
+const isTire = chain.kind === 'tire';
+const answer = chain.confidence === 'confirmed'
+  ? `Yes. ${chain.policy}`
+  : `Often, but it isn't guaranteed. ${chain.policy}`;
+const faq = [
+  { q: `Does ${short} have free air?`, a: answer },
+  { q: `Do I have to buy something to use the air at ${short}?`, a: isTire
+      ? `Tire shops generally top off tires for anyone during store hours, but staff may be busy. Ask at the service desk.`
+      : `Usually not, but policies can vary by store. In California, stations are only required to give free air to fuel customers.` },
+  { q: `How many ${short} locations are there?`, a: `We list ${fmtNum(locs.length)} ${short} locations in ${perState.length} state${perState.length === 1 ? '' : 's'}, from the chain's own store list.` },
+  { q: `What if the air machine at ${short} charges or is broken?`, a: `Ask an employee. Some stations need staff to switch the machine on. If a location no longer offers free air, <a href="/report/">let us know</a> and we'll update the listing.` },
+];
+const title = `Does ${short} Have Free Air? ${fmtNum(locs.length)} Locations | ${SITE.name}`;
+---
+<Base
+  title={title}
+  description={`${answer.slice(0, 140)} See all ${fmtNum(locs.length)} ${short} locations on a map.`}
+  schema={{
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
+  }}
+>
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> › <a href="/chains/">Chains</a> › {short}</div>
+    <h1>Does {short} have free air?</h1>
+    <div class="card answer">
+      <span class={`badge ${chain.confidence}`}>{chain.confidence === 'confirmed' ? 'Free air policy' : 'Reported, not confirmed'}</span>
+      <p><strong>{chain.confidence === 'confirmed' ? 'Yes.' : 'Often.'}</strong> {chain.policy}</p>
+      <p class="small muted">Last checked {chain.checked}.
+        {chain.sources.length > 0 && <>Sources: {chain.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < chain.sources.length - 1 ? ', ' : ''}</>)}.</>}
+      </p>
+    </div>
+
+    <h2>{short} locations with free air ({fmtNum(locs.length)})</h2>
+    <Map items={locs} height="420px" />
+
+    <h2>{short} free air by state</h2>
+    <table class="card">
+      <thead><tr><th>State</th><th>Locations</th></tr></thead>
+      <tbody>
+        {perState.map(([s, v]) => (
+          <tr><td><a href={`/states/${stateSlug(s)}/`}>{states[s]}</a></td><td>{fmtNum(v.length)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+
+    <InflatorBox />
+    <div class="ad-slot" data-slot="chain-bottom"></div>
+
+    <h2>{short} free air FAQ</h2>
+    <Faq items={faq} />
+  </div>
+</Base>
+<style>
+  .answer p { margin: .5em 0; font-size: 1.05rem; }
+  table.card { padding: 0; overflow: hidden; }
+</style>
