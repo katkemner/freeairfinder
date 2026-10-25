@@ -47,8 +47,10 @@ const extras = existsSync('src/data/extras.json') ? JSON.parse(readFileSync('src
 const prices = existsSync('src/data/prices.json') ? JSON.parse(readFileSync('src/data/prices.json', 'utf8')) : null;
 const restroomChains = meta.chains.filter((c) => c.restrooms).map((c) => c.slug);
 
-// Point: [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours, key, info | 0]
+// Point: [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours, key, info | 0, tzIndex]
 // info: { c:[date,result], rc:[1|0,date], ap:[1|0,date], pr:[price,date], hw:[road, driveMi], ev:[fast 1|0, ...networks] }
+const tzs = [...new Set(Object.values(extras).map((x) => x.tz).filter(Boolean))].sort();
+const tzIdx = Object.fromEntries(tzs.map((t, i) => [t, i]));
 const points = locs.map((r) => {
   const c = conf[r.key], x = extras[r.key], info = {};
   if (c?.date) info.c = [c.date, c.result];
@@ -60,7 +62,7 @@ const points = locs.map((r) => {
   return [
     r.lat, r.lon, chainIdx[r.chain], r.status === 'law' ? 1 : 0,
     r.brand, r.addr, r.city, r.state, r.zip, r.hours,
-    r.key, Object.keys(info).length ? info : 0,
+    r.key, Object.keys(info).length ? info : 0, x?.tz != null ? tzIdx[x.tz] : -1,
   ];
 });
 
@@ -109,6 +111,6 @@ for (const [k, v] of Object.entries(townShards)) writeFileSync(`public/data/town
 console.log(`zips: ${geo.length} in ${Object.keys(zipShards).length} files, towns: ${townAcc.size}`);
 
 const confirmed = meta.chains.filter((c) => c.confidence === 'confirmed').map((c) => c.slug);
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, restroomChains, prices, points }));
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, restroomChains, prices, tzs, points }));
 writeFileSync('public/data/places.json', JSON.stringify(places));
 console.log(`points: ${points.length}, places: ${places.length}`);

@@ -97,6 +97,8 @@ Listings show amenity chips, and the locator and route planner have filter chips
 | **Auto-stop air (set your PSI)** | Driver reports only (last 365 days). No public data says which machines auto-stop. | `confirmations.csv` |
 | **Regular $x.xx** on a listing | A driver report in the last 7 days. | `confirmations.csv` |
 
+**Open now / closes at:** listings show live open/closed status from each store's hours, in the store's own time zone (e.g. "Open now · Closes 6 PM CDT"). Time zones come from the nearest town in the same state (`data/geo/us_city_tz.tsv`, GeoNames cities500, CC BY 4.0), so split states like TX, FL, IN, KY and TN are handled. Status updates every minute in the browser. There's an "Open now" filter on the locator and route planner.
+
 **Gas prices:** state and city pages, search results and the route planner show the EIA weekly average for regular gas (the state's own average for CA, CO, FL, MA, MN, NY, OH, TX, WA; the regional average elsewhere). Station-by-station live prices need a licensed feed (e.g. OPIS or GasBuddy's business API). To refresh weekly (EIA publishes Mondays):
 
 ```

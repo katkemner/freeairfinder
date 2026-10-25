@@ -38,6 +38,11 @@ const faq = [
         <h1>Fill your tires.<br /><span class="accent-text">Pay nothing.</span></h1>
         <p class="lede">Gas stations and tire shops that fill your tires for free, with the reason each one is free. No $2 air machines.</p>
 
+        <button type="button" class="near-big" id="locate-big">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor" transform="rotate(45 12 12)"/></svg>
+          Find free air near me
+        </button>
+        <p class="or-line"><span>or search a city or ZIP</span></p>
         <form id="search" class="search" autocomplete="off" role="search">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <label for="q" class="sr">City, state or ZIP</label>
@@ -63,19 +68,22 @@ const faq = [
     </div>
   </section>
 
-  <section class="wrap locator" id="locator">
+  <section class="wrap locator" id="locator" data-view="list">
+    <div class="view-toggle" role="tablist" aria-label="Show results as">
+      <button type="button" role="tab" data-view="list" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>List</button>
+      <button type="button" role="tab" data-view="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Map</button>
+    </div>
     <div class="map-frame locator-map-frame"><div id="map" class="locator-map" aria-label="Map of free air locations"></div></div>
     <div class="results-panel">
       <div class="results-head">
         <strong id="results-title">Closest free air</strong>
         <div class="legend">
-          <span><i class="dot confirmed"></i>Policy</span>
-          <span><i class="dot reported"></i>Reported</span>
-          <span><i class="dot law"></i>Law</span>
+          <span><i class="dot confirmed"></i>Free here</span>
+          <span><i class="dot reported"></i>Ask first</span>
+          <span><i class="dot law"></i>State law</span>
         </div>
         <div id="filters" class="fbar" aria-label="Filter results"></div>
       </div>
-      <div id="price" class="price-wrap"></div>
       <ul id="results" class="loc-list"></ul>
       <div id="results-empty" class="empty">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>
@@ -88,15 +96,15 @@ const faq = [
     <div class="section-head"><h2>Every listing tells you why it's free</h2></div>
     <div class="how">
       <div class="how-card">
-        <span class="how-top"><span class="sw confirmed"></span><span class="eyebrow-mono">01 · Chain policy</span></span>
+        <span class="how-top"><span class="sw confirmed"></span><span class="eyebrow-mono">Free here</span></span>
         <p>Several independent sources report the chain offers free air at all or most stores, like Wawa, Sheetz and QuikTrip.</p>
       </div>
       <div class="how-card">
-        <span class="how-top"><span class="sw reported"></span><span class="eyebrow-mono">02 · Reported</span></span>
+        <span class="how-top"><span class="sw reported"></span><span class="eyebrow-mono">Usually free · ask</span></span>
         <p>The chain shows up on free-air lists, but we couldn't confirm a policy. Worth a try, but ask first.</p>
       </div>
       <div class="how-card">
-        <span class="how-top"><span class="sw law"></span><span class="eyebrow-mono">03 · State law</span></span>
+        <span class="how-top"><span class="sw law"></span><span class="eyebrow-mono">Free by state law</span></span>
         <p>California and Connecticut require gas stations to give free air, with conditions. <a href="/free-air-laws/">See the rules</a>.</p>
       </div>
     </div>
@@ -128,7 +136,7 @@ const faq = [
           <span class="chain-mono" aria-hidden="true">{initials(c.name)}</span>
           <span class="chain-info">
             <strong>{c.name}</strong>
-            <span class="muted small">{fmtNum(byChain.get(c.slug)?.length ?? 0)} · {c.kind === 'gas' ? 'Gas' : 'Tires'} · {c.confidence === 'confirmed' ? 'Policy' : 'Reported'}</span>
+            <span class="muted small">{fmtNum(byChain.get(c.slug)?.length ?? 0)} · {c.kind === 'gas' ? 'Gas' : 'Tires'} · {c.confidence === 'confirmed' ? 'Free here' : 'Ask first'}</span>
           </span>
           <span class="chain-arrow" aria-hidden="true">→</span>
         </a>
@@ -190,7 +198,7 @@ const faq = [
       const all = C.data.points.map(p => [C.dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]);
       fb.counts(all.slice(0, 200).map(x => x[1]));
       const near = all.filter(x => C.passes(x[1], fb.active)).slice(0, 25);
-      document.getElementById('price').innerHTML = C.priceLine(nearestState(lat, lon));
+      const priceHTML = C.priceLine(nearestState(lat, lon));
       layer.clearLayers(); markers = [];
       if (you) map.removeLayer(you);
       you = L.marker([lat, lon], { icon: FAF.youPin(), zIndexOffset: 1000 }).addTo(map).bindPopup(esc(where));
@@ -206,14 +214,14 @@ const faq = [
       const bounds = [[lat, lon]];
       resultsEl.innerHTML = near.map(([d, p], i) => {
         const m = L.marker([p[0], p[1]], { icon: FAF.pin(C.cls(p), i + 1) })
-          .bindPopup(`<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>${d.toFixed(1)} mi</b>`).addTo(layer);
+          .bindPopup(`<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>${d.toFixed(1)} mi</b><br><a class="pop-go" href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions →</a>`).addTo(layer);
         markers.push(m); bounds.push([p[0], p[1]]);
-        return C.locHTML(p, i, { right: `<span class="dist">${d.toFixed(1)} mi</span>` });
+        return C.locHTML(p, i, { right: `<span class="dist">${d.toFixed(1)} mi</span>` }) + (i === Math.min(2, near.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
       }).join('');
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
       const fresh = resultsEl.querySelectorAll('.badge.fresh').length;
       statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fb.active.size ? ' matching your filters' : ''}${fresh ? `, ${fresh} confirmed working recently` : ''}.`;
-      if (window.innerWidth < 860 && !refilter) document.getElementById('locator').scrollIntoView({ behavior: 'smooth' });
+      if (isPhone() && !refilter) { setView('list'); document.getElementById('locator').scrollIntoView({ behavior: 'smooth' }); }
     }
 
     resultsEl.addEventListener('mouseover', (e) => {
@@ -223,8 +231,20 @@ const faq = [
     resultsEl.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
       const li = e.target.closest('li[data-i]'); if (!li) return;
-      const m = markers[+li.dataset.i]; if (m) { map.setView(m.getLatLng(), Math.max(map.getZoom(), 14)); m.openPopup(); }
+      const m = markers[+li.dataset.i]; if (!m) return;
+      if (isPhone()) setView('map');
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 14)); m.openPopup();
     });
+
+    // Phones: list first, with a List / Map toggle.
+    const locator = document.getElementById('locator');
+    const isPhone = () => window.matchMedia('(max-width: 860px)').matches;
+    function setView(v) {
+      locator.dataset.view = v;
+      locator.querySelectorAll('.view-toggle button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+      if (v === 'map') setTimeout(() => { map.invalidateSize(); locator.scrollIntoView({ behavior: 'smooth' }); }, 0);
+    }
+    locator.querySelectorAll('.view-toggle button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 
     async function run(q) {
       await load();
@@ -240,7 +260,7 @@ const faq = [
 
     document.getElementById('search').addEventListener('submit', (e) => { e.preventDefault(); run(document.getElementById('q').value); });
     document.querySelectorAll('.quick-chip').forEach(b => b.addEventListener('click', () => { document.getElementById('q').value = b.dataset.q; run(b.dataset.q); }));
-    document.getElementById('locate').addEventListener('click', async () => {
+    const locate = async () => {
       await load();
       if (!navigator.geolocation) { statusEl.textContent = 'Your browser doesn\'t share location. Search by city or ZIP instead.'; return; }
       statusEl.textContent = 'Finding your location…';
@@ -249,7 +269,9 @@ const faq = [
         () => { statusEl.textContent = 'Location was blocked. Search by city or ZIP instead.'; },
         { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
       );
-    });
+    };
+    document.getElementById('locate').addEventListener('click', locate);
+    document.getElementById('locate-big').addEventListener('click', locate);
   })();
   </script>
 </Base>
@@ -286,7 +308,10 @@ const faq = [
   .hero-stats dd { margin: 6px 0 0; font: 600 clamp(1.5rem, 3vw, 2.1rem) var(--mono); letter-spacing: -.04em; color: var(--on-ink); }
   .hero-stats div:first-child dd { color: var(--accent); }
 
-  .locator { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 18px; scroll-margin-top: 80px; }
+  .near-big, .or-line { display: none; }
+  .view-toggle { display: none; }
+  .price-li { list-style: none; }
+  .locator { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 18px; scroll-margin-top: calc(var(--header-h, 64px) + 8px); }
   .locator-map { height: 620px; }
   .results-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 620px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
   .results-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; position: sticky; top: -14px; background: var(--surface-2); padding: 4px 2px 10px; z-index: 2; border-bottom: 1px solid var(--border); }
@@ -332,8 +357,14 @@ const faq = [
   @media (prefers-color-scheme: dark) { .hero, .trip-card { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); } }
 
   @media (max-width: 860px) {
-    .locator { grid-template-columns: 1fr; }
-    .locator-map { height: 380px; }
+    .locator { grid-template-columns: 1fr; gap: 10px; }
+    .view-toggle { display: flex; position: sticky; top: var(--header-h, 64px); z-index: 5; justify-self: center; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px; gap: 2px; box-shadow: var(--shadow); }
+    .view-toggle button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--muted); font: 600 .88rem var(--font); padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+    .view-toggle button svg { width: 16px; height: 16px; }
+    .view-toggle button[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-ink); }
+    .locator[data-view="list"] .locator-map-frame { display: none; }
+    .locator[data-view="map"] .results-panel { display: none; }
+    .locator-map { height: calc(100svh - var(--header-h, 64px) - 80px); min-height: 360px; }
     .results-panel { max-height: none; }
     .how { grid-template-columns: 1fr; }
     .trip-card { grid-template-columns: 1fr; padding: 28px 24px; }
@@ -343,13 +374,18 @@ const faq = [
     .hero-stats div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
   }
   @media (max-width: 560px) {
+    .near-big { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 18px; padding: 18px; font: 650 1.08rem var(--font); cursor: pointer; box-shadow: 0 20px 40px -20px rgba(200,240,49,.6); }
+    .near-big svg { width: 20px; height: 20px; }
+    .or-line { display: flex; align-items: center; gap: 12px; margin: 16px 0 12px; font: 500 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-muted); }
+    .or-line::before, .or-line::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.14); }
+    .search .icon-btn { display: none; }
+    .search { padding: 6px 6px 6px 16px; }
+    .search input { font-size: 1rem; }
+    .search .btn { padding: 11px 16px; }
+    .lede { margin-bottom: 26px; }
     .eb-extra { display: none; }
     .hero-wrap { padding: 8px 8px 0; }
     .hero { padding: 48px 16px 0; border-radius: 22px; }
-    .search { flex-wrap: wrap; border-radius: 22px; padding: 8px; }
-    .search-icon { margin-left: 10px; }
-    .search input { flex-basis: calc(100% - 40px); }
-    .icon-btn, .search .btn { flex: 1; justify-content: center; }
     .hero-stats { margin: 44px -16px 0; }
     .hero-stats div { padding: 16px; }
   }

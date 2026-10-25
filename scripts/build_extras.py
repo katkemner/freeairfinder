@@ -7,6 +7,7 @@ Reads:
   data/hwy/access_cache.json    driving-distance checks from scripts/check_highway_access.py (optional)
   data/ev/*.geojson             EV charging networks (All the Places, CC0)
   data/prices/pswrgvwall.xls    EIA weekly retail gasoline prices (public domain)
+  data/geo/us_city_tz.tsv       US towns with time zones (GeoNames cities500, CC BY 4.0)
 Writes:
   src/data/extras.json          {key: {hwy?, ev?}}
   src/data/prices.json          weekly regular gas price by state
@@ -183,6 +184,30 @@ def gas_prices():
             "source": "U.S. Energy Information Administration, weekly retail regular gasoline (all formulations)"}
 
 
+def time_zones():
+    """Time zone of the nearest town in the same state (GeoNames cities500, CC BY 4.0)."""
+    grid = defaultdict(list)
+    for line in (ROOT / "data/geo/us_city_tz.tsv").read_text().splitlines():
+        lat, lon, st, tz = line.split("\t")
+        lat, lon = float(lat), float(lon)
+        grid[(st, math.floor(lat), math.floor(lon))].append((lat, lon, tz))
+    out = {}
+    for r in LOCS:
+        best, bd = None, 1e9
+        for ring in range(0, 4):
+            for gy in range(math.floor(r["lat"]) - ring, math.floor(r["lat"]) + ring + 1):
+                for gx in range(math.floor(r["lon"]) - ring, math.floor(r["lon"]) + ring + 1):
+                    for lat, lon, tz in grid.get((r["state"], gy, gx), ()):
+                        d = (lat - r["lat"]) ** 2 + ((lon - r["lon"]) * math.cos(r["lat"] * RAD)) ** 2
+                        if d < bd:
+                            best, bd = tz, d
+            if best:
+                break
+        if best:
+            out[r["key"]] = best
+    return out
+
+
 def main():
     hwy = nearest_freeways()
     (ROOT / "data/hwy/candidates.json").write_text(json.dumps(hwy))
@@ -200,12 +225,16 @@ def main():
             easy += 1
     for key, e in ev.items():
         extras[key]["ev"] = e
+    tzs = time_zones()
+    for key, tz in tzs.items():
+        extras[key]["tz"] = tz
     (ROOT / "src/data/extras.json").write_text(json.dumps(extras, separators=(",", ":")))
     prices = gas_prices()
     if prices:
         (ROOT / "src/data/prices.json").write_text(json.dumps(prices, indent=1))
     checked = sum(1 for k in hwy if k in cache)
     print(f"freeway candidates: {len(hwy)} (checked {checked}), easy highway access: {easy}")
+    print(f"time zones: {len(tzs)} of {len(LOCS)}")
     print(f"EV on site: {len(ev)} ({sum(1 for e in ev.values() if e['fast'])} fast)")
     if prices:
         print("gas prices week of", prices["week"], "US", prices["us"])

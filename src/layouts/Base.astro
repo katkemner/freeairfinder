@@ -84,7 +84,7 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
       Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0) · Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors · Directions: <a href="https://project-osrm.org/" rel="nofollow">OSRM</a> · Highways: <a href="https://geodata.bts.gov/" rel="nofollow">BTS NTAD</a> · Gas prices: <a href="https://www.eia.gov/petroleum/gasdiesel/" rel="nofollow">EIA</a> · ZIP search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0)
     </div>
   </footer>
-  <script is:inline>FAFCore.refreshBadges();</script>
+  <script is:inline>FAFCore.refreshBadges(); setInterval(() => FAFCore.refreshBadges(), 60000);</script>
 </body>
 </html>
 <style is:global>
@@ -127,6 +127,8 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
       color-scheme: dark;
     }
   }
+  :root { --header-h: 63px; }
+  @media (max-width: 600px) { :root { --header-h: 103px; } }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; font-feature-settings: 'ss01', 'cv11'; }
@@ -190,7 +192,8 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
   .amen-chip svg { width: 13px; height: 13px; flex: none; color: var(--muted); }
   .amen-chip.hwy, .amen-chip.ev { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent-text) 18%, transparent); }
   .amen-chip.hwy svg, .amen-chip.ev svg { color: var(--accent-text); }
-  .fbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0; width: 100%; }
+  .fbar { display: flex; flex-wrap: nowrap; gap: 6px; padding: 2px 24px 2px 0; width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .fbar::-webkit-scrollbar { display: none; }
   .fchip { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-2); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px 6px 10px; font: 500 .8rem var(--font); cursor: pointer; transition: background .15s, border-color .15s, opacity .15s, color .15s; }
   .fchip svg { width: 13px; height: 13px; color: var(--muted); }
   .fchip:hover { border-color: var(--text); }
@@ -250,6 +253,7 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
   .leaflet-popup-tip { background: var(--surface); }
   .leaflet-popup-content { margin: 12px 14px; line-height: 1.45; font-size: .88rem; }
   .leaflet-popup-content b { font-family: var(--mono); }
+  .leaflet-container a.pop-go { display: inline-block; margin-top: 8px; background: var(--btn-bg); color: var(--btn-ink); text-decoration: none; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
   .leaflet-bar { border: 1px solid var(--border) !important; border-radius: 12px !important; overflow: hidden; box-shadow: var(--shadow) !important; }
   .leaflet-bar a { background: var(--surface); color: var(--text); border-color: var(--border) !important; }
   .leaflet-control-attribution { background: color-mix(in srgb, var(--surface) 80%, transparent) !important; color: var(--faint); font-size: 10px; }
@@ -281,8 +285,24 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
   .loc-name { font-weight: 600; font-size: 1rem; letter-spacing: -.01em; }
   .loc-addr { color: var(--muted); font-size: .9rem; margin-top: 1px; }
   .loc-addr strong { color: var(--text); }
-  .loc-hours { color: var(--faint); font: 400 .74rem var(--mono); margin-top: 4px; }
-  .loc-actions { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  .loc-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 7px; }
+  .loc-hours { display: inline-flex; min-width: 0; }
+  .open-st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .82rem; }
+  .open-st i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+  .open-st.open { color: var(--ok); }
+  .open-st.open i { background: var(--pin-confirmed); box-shadow: 0 0 0 1.5px var(--ok); }
+  .open-st.soon { color: var(--warn); }
+  .open-st.closed { color: var(--bad); }
+  .hrs-raw { font: 400 .74rem var(--mono); color: var(--faint); }
+  .loc-actions { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+  .go-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: var(--btn-bg); color: var(--btn-ink); text-decoration: none; font: 600 .9rem var(--font); padding: 9px 18px 9px 14px; border-radius: 999px; transition: transform .15s, box-shadow .15s; }
+  .go-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgba(14,15,12,.6); }
+  .go-btn svg { width: 15px; height: 15px; transform: rotate(45deg); }
+  .report-link { margin-left: auto; font-size: .8rem !important; }
+  @media (max-width: 600px) {
+    .go-btn { flex: 1; padding: 12px 16px; font-size: .95rem; }
+    .report-link { margin-left: 0; }
+  }
   .loc-link { display: inline-flex; align-items: center; gap: 5px; font-size: .84rem; font-weight: 600; text-decoration: none; color: var(--text); }
   .loc-link svg { width: 14px; height: 14px; transform: rotate(45deg); }
   .loc-link.subtle { color: var(--muted); font-weight: 500; }

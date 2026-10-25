@@ -1,5 +1,5 @@
 ---
-import { type Loc, confidenceLabel, mapsLink, reportLink } from '../lib/data';
+import { type Loc, confidenceLabel, mapsLink, reportLink, prettyHours } from '../lib/data';
 import ConfBadge from './ConfBadge.astro';
 import Amenities from './Amenities.astro';
 interface Props { items: Loc[]; showCity?: boolean; limit?: number; }
@@ -16,17 +16,19 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
         <div class="loc-body">
           <div class="loc-top">
             <span class="loc-name">{l.brand}</span>
-            <a class={`badge ${b.cls}`} href={l.chain !== 'state-law' ? `/chains/${l.chain}/` : '/free-air-laws/'} title="Why we list this as free air">{b.text}</a>
+          </div>
+          <div class="loc-status">
+            <a class={`badge ${b.cls}`} href={l.chain !== 'state-law' ? `/chains/${l.chain}/` : '/free-air-laws/'} title={b.why}>{b.text}</a>
+            {l.hours && <div class="loc-hours" data-hours={l.hours} data-tz={l.tz ?? ''} title={prettyHours(l.hours)}><span class="hrs-raw">{prettyHours(l.hours)}</span></div>}
           </div>
           <ConfBadge loc={l} />
           <div class="loc-addr">{l.addr}{showCity && <>, {l.city}, {l.state}</>}{l.zip && ` ${l.zip}`}</div>
           <Amenities loc={l} />
-          {l.hours && <div class="loc-hours">{l.hours.replace(/;/g, ' ·')}</div>}
           <div class="loc-actions">
-            <a href={mapsLink(l)} rel="nofollow noopener" target="_blank" class="loc-link">
+            <a href={mapsLink(l)} rel="nofollow noopener" target="_blank" class="go-btn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>Directions
             </a>
-            <a href={reportLink(l)} class="loc-link subtle">Is it working?</a>
+            <a href={reportLink(l)} class="loc-link subtle report-link">Is it working?</a>
           </div>
         </div>
       </li>

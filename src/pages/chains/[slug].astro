@@ -45,7 +45,7 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
     <div class={`answer ${chain.confidence}`}>
       <div class="answer-mark" aria-hidden="true">{yes ? '✓' : '?'}</div>
       <div>
-        <span class={`badge ${chain.confidence}`}>{yes ? 'Free air policy' : 'Reported, not confirmed'}</span>
+        <span class={`badge ${chain.confidence}`}>{yes ? 'Free here' : 'Usually free · ask'}</span>
         <p class="answer-text"><strong>{yes ? 'Yes.' : 'Often.'}</strong> {chain.policy}</p>
         <p class="small muted">Last checked {chain.checked}.
           {chain.sources.length > 0 && <> Sources: {chain.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < chain.sources.length - 1 ? ', ' : ''}</>)}.</>}

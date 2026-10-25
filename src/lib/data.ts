@@ -10,6 +10,7 @@ export type Loc = {
   hours: string; url: string; citySlug: string; key: string;
   conf?: Confirmation;
   hwy?: { road: string; drive: number };
+  tz?: string;
   ev?: { nets: string[]; fast: boolean };
 };
 export type Confirmation = {
@@ -23,10 +24,10 @@ export type Chain = {
 };
 
 const confirmations = confirmationsRaw as Record<string, Confirmation>;
-const extras = extrasRaw as Record<string, { hwy?: Loc['hwy']; ev?: Loc['ev'] }>;
+const extras = extrasRaw as Record<string, { hwy?: Loc['hwy']; ev?: Loc['ev']; tz?: string }>;
 export const locations = (locationsRaw as Loc[]).map((l) => {
   const c = confirmations[l.key], x = extras[l.key];
-  return c || x ? { ...l, ...(c ? { conf: c } : {}), ...(x?.hwy ? { hwy: x.hwy } : {}), ...(x?.ev ? { ev: x.ev } : {}) } : l;
+  return c || x ? { ...l, ...(c ? { conf: c } : {}), ...(x?.hwy ? { hwy: x.hwy } : {}), ...(x?.ev ? { ev: x.ev } : {}), ...(x?.tz ? { tz: x.tz } : {}) } : l;
 });
 export const confirmedCount = Object.values(confirmations).filter((c) => c.date).length;
 
@@ -82,11 +83,12 @@ export const chainName = (slug: string) =>
   slug === 'state-law' ? 'Gas station (state law)' : chainBySlug[slug]?.name ?? slug;
 
 export const confidenceLabel = (l: Loc) => {
-  if (l.status === 'law') return { text: 'Required by state law', cls: 'law' };
+  // Plain-language labels (mirrored in public/js/core.js).
+  if (l.status === 'law') return { text: 'Free by state law', cls: 'law', why: 'State law requires free air here (with conditions)' };
   const c = chainBySlug[l.chain];
   return c?.confidence === 'confirmed'
-    ? { text: 'Chain policy: free air', cls: 'confirmed' }
-    : { text: 'Reported free air', cls: 'reported' };
+    ? { text: 'Free here', cls: 'confirmed', why: 'This chain offers free air at all or most stores, according to several sources' }
+    : { text: 'Usually free · ask', cls: 'reported', why: 'Listed as free on free-air lists, but not confirmed. Ask inside if the machine charges' };
 };
 
 export function groupBy<T>(arr: T[], key: (x: T) => string) {
@@ -119,4 +121,5 @@ export function distanceMi(a: { lat: number; lon: number }, b: { lat: number; lo
 export const mapsLink = (l: Loc) =>
   `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}`;
 
+export const prettyHours = (raw: string) => raw.replace(/;\s*/g, ' · ').replace(/Mo-Su 00:00-24:00|24\/7/, 'Open 24 hours');
 export const fmtNum = (n: number) => n.toLocaleString('en-US');

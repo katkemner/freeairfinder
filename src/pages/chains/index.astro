@@ -14,7 +14,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { label: 'Chains' }]}
     title="Chains with free air"
-    lede={`A chain gets a <span class="badge confirmed">Policy</span> when several independent sources report free air at all or most stores, and <span class="badge reported">Reported</span> when it shows up on free-air lists but we couldn't confirm it.`}
+    lede={`<span class="badge confirmed">Free here</span> means several independent sources report free air at all or most of the chain's stores. <span class="badge reported">Usually free · ask</span> means it shows up on free-air lists but we couldn't confirm it, so ask inside if the machine charges.`}
   />
   <div class="wrap">
     {groups.map((g) => (
@@ -25,7 +25,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
             <a class={`chain-row ${c.confidence}`} href={`/chains/${c.slug}/`}>
               <span class="mono" aria-hidden="true">{initials(c.name)}</span>
               <span class="info">
-                <span class="row-top"><strong>{c.name}</strong><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Policy' : 'Reported'}</span></span>
+                <span class="row-top"><strong>{c.name}</strong><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free here' : 'Usually free · ask'}</span></span>
                 <span class="muted">{c.policy}</span>
               </span>
               <span class="count"><strong>{fmtNum(byChain.get(c.slug)?.length ?? 0)}</strong><span class="small muted">locations</span></span>

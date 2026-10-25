@@ -66,8 +66,12 @@ const examples = [
     </div>
   </PageHero>
 
-  <section class="wrap planner">
-    <div class="map-frame"><div id="map" class="planner-map" aria-label="Route map"></div></div>
+  <section class="wrap planner" data-view="list">
+    <div class="view-toggle" role="tablist" aria-label="Show stops as">
+      <button type="button" role="tab" data-view="list" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>List</button>
+      <button type="button" role="tab" data-view="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Map</button>
+    </div>
+    <div class="map-frame planner-map-frame"><div id="map" class="planner-map" aria-label="Route map"></div></div>
     <div class="results-panel">
       <div class="results-head">
         <div>
@@ -84,7 +88,6 @@ const examples = [
           <label><input type="checkbox" id="f-policy" /> Policy &amp; state law only</label>
         </div>
       </div>
-      <div id="price" class="price-wrap"></div>
       <ul id="results" class="loc-list"></ul>
       <div id="results-empty" class="empty">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38c8 0 8-10 14-14s14-6 14-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="10" cy="38" r="4" fill="currentColor"/><circle cx="38" cy="10" r="4" fill="currentColor"/></svg>
@@ -109,6 +112,7 @@ const examples = [
     const map = L.map('map', { preferCanvas: true, scrollWheelZoom: false }).setView([38.5, -95], 4);
     FAF.tiles(map);
     const routeLayer = L.layerGroup().addTo(map), stopLayer = L.layerGroup().addTo(map);
+    let priceHTML = '';
     let trip = null, stops = [], shown = [], markers = [], sort = 'route', myPos = null;
 
     C.load().then(() => C.fillDatalist($('place-list')));
@@ -205,11 +209,11 @@ const examples = [
         const m = pinned
           ? L.marker([p[0], p[1]], { icon: FAF.pin(c, i + 1) })
           : L.circleMarker([p[0], p[1]], { radius: 6, color: '#0e0f0c', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
-        markers.push(m.bindPopup(pop).addTo(stopLayer));
         const dir = `https://www.google.com/maps/dir/?api=1&origin=${trip.a.lat},${trip.a.lon}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
+        markers.push(m.bindPopup(pop + `<br><a class="pop-go" href="${dir}" target="_blank" rel="nofollow noopener">Add to route →</a>`).addTo(stopLayer));
         const extra = `<div class="detour"><span class="mile">Mile ${fmtMi(s.at)}</span><span>${s.off < 0.15 ? 'Right on your route' : `${fmtMi(s.off)} mi off route`} · about ${s.detourMin} min detour</span></div>`;
-        return C.locHTML(p, i, { right: `<span class="dist">${s.off < 0.15 ? 'On route' : `+${s.detourMin} min`}</span>`, directions: dir, extra })
-          .replace('>Directions</a>', '>Add to route</a>');
+        return C.locHTML(p, i, { right: `<span class="dist">${s.off < 0.15 ? 'On route' : `+${s.detourMin} min`}</span>`, directions: dir, extra, goLabel: 'Add to route' })
+          + (i === Math.min(2, shown.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
       }).join('');
       emptyEl.style.display = shown.length ? 'none' : 'grid';
       if (!shown.length) emptyEl.querySelector('p').innerHTML = stops.length
@@ -241,7 +245,7 @@ const examples = [
       $('results-title').textContent = `${a.label.replace(/^\d{5} \((.*)\)$/, '$1')} → ${b.label.replace(/^\d{5} \((.*)\)$/, '$1')}`;
       $('trip').textContent = `${fmtMi(r.miles)} mi · about ${fmtDur(r.mins)} driving`;
       fb.counts(stops.map((s) => s.p));
-      $('price').innerHTML = tripPrice(a, b, r.miles);
+      priceHTML = tripPrice(a, b, r.miles);
       if (r.miles > 200 && sort === 'route' && !opts.keepSort) setSort('best', false);
       render();
       const fresh = stops.filter((s) => C.isFresh(s.p)).length;
@@ -252,7 +256,7 @@ const examples = [
         const qs = new URLSearchParams({ from: fromQ.trim(), to: toQ.trim(), off: String(maxOff) });
         history.replaceState(null, '', `?${qs}`);
       }
-      if (window.innerWidth < 860) document.querySelector('.planner').scrollIntoView({ behavior: 'smooth' });
+      if (isPhone()) { setView('list'); document.querySelector('.planner').scrollIntoView({ behavior: 'smooth' }); }
     }
 
     function setSort(s, rerender = true) {
@@ -267,8 +271,20 @@ const examples = [
     resultsEl.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
       const li = e.target.closest('li[data-i]'); if (!li) return;
-      const m = markers[+li.dataset.i]; if (m) { map.setView(m.getLatLng(), Math.max(map.getZoom(), 13)); m.openPopup(); }
+      const m = markers[+li.dataset.i]; if (!m) return;
+      if (isPhone()) setView('map');
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 13)); m.openPopup();
     });
+
+    // Phones: list first, with a List / Map toggle.
+    const planner = document.querySelector('.planner');
+    const isPhone = () => window.matchMedia('(max-width: 860px)').matches;
+    function setView(v) {
+      planner.dataset.view = v;
+      planner.querySelectorAll('.view-toggle button').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === v));
+      if (v === 'map') setTimeout(() => { map.invalidateSize(); if (trip) map.fitBounds(L.latLngBounds(trip.line), { padding: [30, 30] }); planner.scrollIntoView({ behavior: 'smooth' }); }, 0);
+    }
+    planner.querySelectorAll('.view-toggle button').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
     $('route-form').addEventListener('submit', (e) => { e.preventDefault(); plan($('from').value, $('to').value); });
     $('swap').addEventListener('click', () => { const f = $('from').value; $('from').value = $('to').value; $('to').value = f; if (trip) plan($('from').value, $('to').value, { keepSort: true }); });
@@ -316,7 +332,7 @@ const examples = [
   .quick-chip { background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 999px; padding: 6px 13px; font: 500 .84rem var(--font); cursor: pointer; }
   .quick-chip:hover { color: var(--text); border-color: var(--text); }
 
-  .planner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 8px; scroll-margin-top: 80px; }
+  .planner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 8px; scroll-margin-top: calc(var(--header-h, 64px) + 8px); }
   .planner-map { height: 640px; }
   .results-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 640px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
   .results-head { display: grid; gap: 10px; position: sticky; top: -14px; background: var(--surface-2); padding: 4px 2px 10px; z-index: 2; border-bottom: 1px solid var(--border); }
@@ -333,8 +349,8 @@ const examples = [
   .empty svg { width: 56px; height: 56px; color: var(--brand); opacity: .55; }
   .empty p { margin: 0; max-width: 320px; }
   .more { text-align: center; margin: 4px 0; }
-  .price-wrap { display: grid; gap: 6px; }
-  .price-wrap:empty { display: none; }
+  .price-li { list-style: none; display: grid; gap: 6px; }
+  .view-toggle { display: none; }
   :global(#results .loc) { cursor: pointer; }
   :global(.detour) { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .84rem; color: var(--muted); margin-top: 4px; }
   :global(.detour .mile) { font: 600 .74rem var(--mono); color: var(--ink); background: var(--accent); border-radius: 6px; padding: 1px 7px; }
@@ -342,8 +358,14 @@ const examples = [
   .narrow { max-width: 780px; margin-top: 40px; }
 
   @media (max-width: 860px) {
-    .planner { grid-template-columns: 1fr; }
-    .planner-map { height: 380px; }
+    .planner { grid-template-columns: 1fr; gap: 10px; }
+    .view-toggle { display: flex; position: sticky; top: var(--header-h, 64px); z-index: 5; justify-self: center; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px; gap: 2px; box-shadow: var(--shadow); }
+    .view-toggle button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--muted); font: 600 .88rem var(--font); padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+    .view-toggle button svg { width: 16px; height: 16px; }
+    .view-toggle button[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-ink); }
+    .planner[data-view="list"] .planner-map-frame { display: none; }
+    .planner[data-view="map"] .results-panel { display: none; }
+    .planner-map { height: calc(100svh - var(--header-h, 64px) - 80px); min-height: 360px; }
     .results-panel { max-height: none; }
     .ends { grid-template-columns: 1fr; }
     .swap { justify-self: end; margin: -6px 8px; transform: none; width: 32px; height: 32px; }
