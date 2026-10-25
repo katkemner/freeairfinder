@@ -204,7 +204,7 @@ const examples = [
         const pop = `<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>Mile ${fmtMi(s.at)}</b> · ${s.off < 0.15 ? 'on your route' : `${fmtMi(s.off)} mi off route`}`;
         const m = pinned
           ? L.marker([p[0], p[1]], { icon: FAF.pin(c, i + 1) })
-          : L.circleMarker([p[0], p[1]], { radius: 6, color: '#fff', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
+          : L.circleMarker([p[0], p[1]], { radius: 6, color: '#0e0f0c', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
         markers.push(m.bindPopup(pop).addTo(stopLayer));
         const dir = `https://www.google.com/maps/dir/?api=1&origin=${trip.a.lat},${trip.a.lon}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
         const extra = `<div class="detour"><span class="mile">Mile ${fmtMi(s.at)}</span><span>${s.off < 0.15 ? 'Right on your route' : `${fmtMi(s.off)} mi off route`} · about ${s.detourMin} min detour</span></div>`;
@@ -233,8 +233,8 @@ const examples = [
       trip = { a, b, ...r };
       stops = stopsAlong(r.line, maxOff);
       routeLayer.clearLayers();
-      L.polyline(r.line, { color: '#fff', weight: 9, opacity: .9 }).addTo(routeLayer);
-      L.polyline(r.line, { color: '#2563eb', weight: 5, opacity: .9 }).addTo(routeLayer);
+      L.polyline(r.line, { color: '#0e0f0c', weight: 9, opacity: .95 }).addTo(routeLayer);
+      L.polyline(r.line, { color: '#c8f031', weight: 4.5, opacity: 1 }).addTo(routeLayer);
       L.marker([a.lat, a.lon], { icon: endIcon('A'), zIndexOffset: 1000 }).bindPopup(esc(a.label)).addTo(routeLayer);
       L.marker([b.lat, b.lon], { icon: endIcon('B'), zIndexOffset: 1000 }).bindPopup(esc(b.label)).addTo(routeLayer);
       map.fitBounds(L.latLngBounds(r.line), { padding: [30, 30] });
@@ -296,13 +296,13 @@ const examples = [
   .route-form { margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 14px; box-shadow: var(--shadow-lg); display: grid; gap: 12px; max-width: 860px; }
   .ends { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
   .end { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px; padding: 6px 6px 6px 10px; transition: border-color .15s; }
-  .end:focus-within { border-color: var(--brand); }
+  .end:focus-within { border-color: var(--text); }
   .end input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: 500 1rem var(--font); padding: 8px 2px; }
   .end input::placeholder { color: var(--faint); }
-  :global(.end-dot) { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 800 .78rem var(--font); color: #fff; box-shadow: 0 0 0 3px var(--surface); }
-  :global(.end-dot.a) { background: #2563eb; }
-  :global(.end-dot.b) { background: #0f172a; }
-  @media (prefers-color-scheme: dark) { :global(.end-dot.b) { background: #e2e8f0; color: #0f172a; } }
+  :global(.end-dot) { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 600 .76rem var(--mono); color: #f4f4ee; box-shadow: 0 0 0 3px var(--surface); }
+  :global(.end-dot.a) { background: #0e0f0c; color: #c8f031; }
+  :global(.end-dot.b) { background: #c8f031; color: #0e0f0c; }
+  @media (prefers-color-scheme: dark) { :global(.end-dot.a) { background: #f4f4ee; color: #0e0f0c; } }
   .mini, .swap { display: grid; place-items: center; border: 1px solid var(--border); background: var(--surface); color: var(--brand); border-radius: 10px; width: 36px; height: 36px; cursor: pointer; }
   .mini:hover, .swap:hover { background: var(--brand-soft); }
   .mini svg, .swap svg { width: 18px; height: 18px; }
@@ -311,20 +311,21 @@ const examples = [
   .sel { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; color: var(--muted); }
   .sel select { font: 600 .92rem var(--font); color: var(--text); background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .status { min-height: 1.4em; margin: 14px 0 6px; color: var(--muted); font-size: .92rem; }
+  .status { min-height: 1.4em; margin: 14px 0 6px; color: var(--muted); font: 400 .8rem var(--mono); }
   .quick { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .quick-chip { background: transparent; border: 1px dashed var(--border-2); color: var(--muted); border-radius: 999px; padding: 5px 12px; font: 500 .85rem var(--font); cursor: pointer; }
-  .quick-chip:hover { border-style: solid; color: var(--text); border-color: var(--brand); }
+  .quick-chip { background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 999px; padding: 6px 13px; font: 500 .84rem var(--font); cursor: pointer; }
+  .quick-chip:hover { color: var(--text); border-color: var(--text); }
 
   .planner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 8px; scroll-margin-top: 80px; }
   .planner-map { height: 640px; }
   .results-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 640px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
   .results-head { display: grid; gap: 10px; position: sticky; top: -14px; background: var(--surface-2); padding: 4px 2px 10px; z-index: 2; border-bottom: 1px solid var(--border); }
-  .results-head strong { font-family: var(--display); font-size: 1.1rem; }
+  .results-head strong { font-family: var(--display); font-size: 1.08rem; font-weight: 650; letter-spacing: -.02em; }
+  .trip { font-family: var(--mono); font-size: .76rem; }
   .trip { margin-top: 2px; }
   .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
   .seg button { flex: 1; border: 0; background: transparent; color: var(--muted); font: 600 .8rem var(--font); padding: 7px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-  .seg button.on { background: var(--brand); color: #fff; box-shadow: var(--shadow-sm); }
+  .seg button.on { background: var(--btn-bg); color: var(--btn-ink); }
   .filters { display: flex; gap: 14px; flex-wrap: wrap; font-size: .84rem; color: var(--muted); }
   .filters label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
   .filters input { accent-color: var(--brand); }
@@ -334,11 +335,9 @@ const examples = [
   .more { text-align: center; margin: 4px 0; }
   .price-wrap { display: grid; gap: 6px; }
   .price-wrap:empty { display: none; }
-  :global(.loc-avatar.num) { border-radius: 50%; font-size: .9rem; }
-  :global(.dist) { font-weight: 700; font-size: .85rem; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   :global(#results .loc) { cursor: pointer; }
   :global(.detour) { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .84rem; color: var(--muted); margin-top: 4px; }
-  :global(.detour .mile) { font-weight: 700; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 0 7px; font-variant-numeric: tabular-nums; }
+  :global(.detour .mile) { font: 600 .74rem var(--mono); color: var(--ink); background: var(--accent); border-radius: 6px; padding: 1px 7px; }
   :global(.faf-end) { background: none; border: 0; }
   .narrow { max-width: 780px; margin-top: 40px; }
 

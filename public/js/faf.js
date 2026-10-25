@@ -1,7 +1,7 @@
 // Shared map helpers: map style (light/dark) and custom pins.
 window.FAF = (function () {
   const dark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const COLORS = { confirmed: '#10b981', reported: '#f59e0b', law: '#8b5cf6' };
+  const COLORS = { confirmed: '#c8f031', reported: '#ffb020', law: '#8ea6ff' };
 
   function tiles(map) {
     return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -11,7 +11,7 @@ window.FAF = (function () {
   }
 
   function pin(kind, label) {
-    const c = COLORS[kind] || '#2563eb';
+    const c = COLORS[kind] || '#c8f031';
     return L.divIcon({
       className: 'faf-pin',
       html: `<span class="faf-pin-inner" style="--c:${c}">${label ? `<b>${label}</b>` : ''}</span>`,

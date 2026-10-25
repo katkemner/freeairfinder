@@ -91,8 +91,8 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
 </Base>
 <style>
   .answer { display: flex; gap: 18px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-top: 8px; }
-  .answer-mark { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; font: 800 1.5rem var(--display); background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 10px 20px -10px rgba(5,150,105,.7); }
-  .answer.reported .answer-mark { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 10px 20px -10px rgba(217,119,6,.7); }
+  .answer-mark { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: var(--ink); font: 700 1.4rem var(--display); background: var(--pin-confirmed); border: 2px solid var(--ink); }
+  .answer.reported .answer-mark { background: var(--pin-reported); }
   .answer-text { font-size: 1.12rem; margin: .5em 0; }
   .two-col { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; }
   @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } .answer { flex-direction: column; } }

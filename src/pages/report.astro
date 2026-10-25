@@ -120,11 +120,11 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
   .opt-box { display: grid; gap: 2px; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px 12px 44px; position: relative; background: var(--surface); transition: border-color .15s, background .15s; }
   .opt-box::before { content: ''; position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--border-2); background: var(--surface); }
   .opt-box small { color: var(--muted); }
-  .opt input:checked + .opt-box.ok { border-color: #10b981; background: var(--ok-soft); }
-  .opt input:checked + .opt-box.warn { border-color: #f59e0b; background: var(--warn-soft); }
-  .opt input:checked + .opt-box.bad { border-color: #ef4444; background: color-mix(in srgb, #ef4444 10%, transparent); }
+  .opt input:checked + .opt-box.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .opt input:checked + .opt-box.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .opt input:checked + .opt-box.bad { border-color: var(--bad); background: var(--bad-soft); }
   .opt input:checked + .opt-box::before { border: 6px solid currentColor; }
-  .opt-box.ok { color: #10b981; } .opt-box.warn { color: #f59e0b; } .opt-box.bad { color: #ef4444; }
+  .opt-box.ok { color: var(--ok); } .opt-box.warn { color: var(--warn); } .opt-box.bad { color: var(--bad); }
   .opt-box b { color: var(--text); }
   .opt input:focus-visible + .opt-box { outline: 3px solid color-mix(in srgb, var(--brand) 40%, transparent); }
   .field { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
