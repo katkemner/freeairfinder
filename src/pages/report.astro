@@ -67,6 +67,8 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
       form.hidden = false;
       document.getElementById('general').hidden = true;
       document.getElementById('place').textContent = place || key;
+      const pre = qs.get('result');
+      if (['working', 'charges', 'not_working'].includes(pre)) form.querySelector(`input[name="result"][value="${pre}"]`).checked = true;
       const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
       const today = d.toISOString().slice(0, 10);
       const dateEl = document.getElementById('date');

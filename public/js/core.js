@@ -90,7 +90,11 @@ window.FAFCore = (function () {
       b.querySelector('.fcount').textContent = n ? n : '';
       b.classList.toggle('none', !n && !active.has(b.dataset.f));
     });
-    return { active, counts };
+    const set = (ids) => {
+      active.clear(); ids.forEach((id) => FILTERS.some((f) => f.id === id) && active.add(id));
+      el.querySelectorAll('.fchip').forEach((b) => b.setAttribute('aria-pressed', active.has(b.dataset.f)));
+    };
+    return { active, counts, set };
   }
 
   // Weekly regional regular gas price (EIA) for a state.
@@ -208,9 +212,160 @@ window.FAFCore = (function () {
         ${amenityHTML(p)}
         <div class="loc-actions">
           <a class="go-btn" href="${dir}" target="_blank" rel="nofollow noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>${go}</a>
-          <a class="loc-link subtle report-link" href="${reportURL(p)}">Is it working?</a>
+          ${voteHTML(p[10], `${p[4]}, ${p[5]}, ${p[6]}, ${p[7]}`)}
         </div>
       </div></li>`;
+  }
+
+  // ── One-tap "Was the air free?" votes ─────────────────────────
+  // With SITE.confirmEndpoint set, a vote is sent silently. Without it, the vote opens the
+  // report form with the answer already picked. Votes are remembered on this device.
+  const CFG = window.FAF_CONFIG || {};
+  const VOTES_KEY = 'faf-votes';
+  const readVotes = () => { try { return JSON.parse(localStorage.getItem(VOTES_KEY) || '{}'); } catch { return {}; } };
+  const saveVote = (key, v) => { try { const all = readVotes(); all[key] = { v, d: Date.now() }; localStorage.setItem(VOTES_KEY, JSON.stringify(all)); } catch {} };
+  const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const VOTE_WORDS = { working: 'free and working', charges: 'they charge for air', not_working: 'not working' };
+  function voteThanks(v) {
+    return `<span class="vote-done">${v === 'working' ? '👍' : '👎'} Thanks! You said ${VOTE_WORDS[v] || 'it'}.</span>`;
+  }
+  function voteHTML(key, place) {
+    const mine = readVotes()[key];
+    const recent = mine && Date.now() - mine.d < 30 * 864e5;
+    return `<div class="vote" data-key="${esc(key)}" data-place="${esc(place)}">${recent ? voteThanks(mine.v) : `<span class="vote-q">Was the air free?</span><button type="button" class="vote-btn" data-v="up" aria-label="Yes, the air was free">👍</button><button type="button" class="vote-btn" data-v="down" aria-label="No, the air was not free">👎</button>`}</div>`;
+  }
+  async function sendVote(box, result) {
+    const key = box.dataset.key, place = box.dataset.place;
+    if (!CFG.confirmEndpoint) {
+      location.href = `/report/?key=${encodeURIComponent(key)}&place=${encodeURIComponent(place)}&result=${result}`;
+      return;
+    }
+    box.innerHTML = '<span class="vote-q">Sending…</span>';
+    try {
+      const r = await fetch(CFG.confirmEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ key, place, result, date: today(), source: 'vote' }) });
+      if (!r.ok) throw new Error();
+      saveVote(key, result);
+      box.innerHTML = voteThanks(result) + ` <a class="vote-more" href="/report/?key=${encodeURIComponent(key)}&place=${encodeURIComponent(place)}&result=${result}">Add details</a>`;
+    } catch {
+      box.innerHTML = `<span class="vote-q">That didn't send.</span> <a class="vote-more" href="/report/?key=${encodeURIComponent(key)}&place=${encodeURIComponent(place)}&result=${result}">Use the form</a>`;
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.vote-btn, .vote-why');
+    if (!b) return;
+    e.stopPropagation();
+    const box = b.closest('.vote');
+    if (b.classList.contains('vote-why')) return sendVote(box, b.dataset.r);
+    if (b.dataset.v === 'up') return sendVote(box, 'working');
+    box.innerHTML = '<span class="vote-q">What happened?</span><button type="button" class="vote-why" data-r="charges">They charge</button><button type="button" class="vote-why" data-r="not_working">Broken / off</button>';
+  }, true);
+
+  // ── Driving times (OSRM table) from one point to many ─────────
+  // Returns [{ min, mi }] in the same order as pts, or null if the router isn't reachable.
+  async function driveTimes(from, pts) {
+    if (!CFG.routerUrl || !pts.length) return null;
+    const coords = [`${from.lon.toFixed(5)},${from.lat.toFixed(5)}`, ...pts.map((p) => `${(+p[1]).toFixed(5)},${(+p[0]).toFixed(5)}`)].join(';');
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(`${CFG.routerUrl.replace(/\/$/, '')}/table/v1/driving/${coords}?sources=0&annotations=duration,distance`, { signal: ctl.signal });
+      clearTimeout(t);
+      const j = await r.json();
+      if (j.code !== 'Ok') return null;
+      return pts.map((_, i) => { const sec = j.durations[0][i + 1], m = j.distances[0][i + 1]; return sec == null ? null : { min: Math.max(1, Math.round(sec / 60)), mi: m / 1609.34 }; });
+    } catch { return null; }
+  }
+
+  // ── Search dropdown (replaces the browser's datalist) ─────────
+  async function suggest(raw) {
+    const q = String(raw || '').trim().toLowerCase();
+    if (q.length < 2 || !places) return [];
+    if (/^\d{3,5}$/.test(q)) {
+      const shard = (await getJSON(`/data/zips/${q.slice(0, 3)}.json`)) || {};
+      return Object.entries(shard).filter(([z]) => z.startsWith(q)).slice(0, 7).map(([z, v]) => ({ value: z, label: z, sub: v[2] }));
+    }
+    const [cityPart, stPart = ''] = q.split(',').map((x) => x.trim());
+    if (!cityPart) return [];
+    const stOk = (label) => !stPart || label.toLowerCase().endsWith(', ' + stPart.slice(0, 2));
+    const out = places.filter((p) => p[0] === 'c' && p[1].toLowerCase().startsWith(cityPart) && stOk(p[1]))
+      .sort((a, b) => b[4] - a[4]).slice(0, 7)
+      .map((p) => ({ value: p[1], label: p[1], sub: `${p[4]} free air spot${p[4] === 1 ? '' : 's'}`, hot: true }));
+    if (out.length < 7) {
+      const letter = /[a-z]/.test(cityPart[0]) ? cityPart[0] : '_';
+      const towns = (await getJSON(`/data/towns/${letter}.json`)) || [];
+      const seen = new Set(out.map((o) => o.value.toLowerCase()));
+      for (const t of towns) {
+        if (out.length >= 7) break;
+        const l = t[0].toLowerCase();
+        if (l.startsWith(cityPart) && stOk(t[0]) && !seen.has(l)) { out.push({ value: t[0], label: t[0], sub: 'Town' }); seen.add(l); }
+      }
+    }
+    return out;
+  }
+  function autocomplete(input, onPick) {
+    const host = input.parentElement;
+    host.classList.add('ac-host');
+    const box = document.createElement('ul');
+    box.className = 'ac'; box.setAttribute('role', 'listbox'); box.id = `${input.id}-ac`; box.hidden = true;
+    host.appendChild(box);
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', box.id); input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('list');
+    let items = [], active = -1, seq = 0, timer = null;
+    const close = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; };
+    const paint = () => {
+      box.innerHTML = items.map((it, i) => `<li role="option" id="${box.id}-${i}" class="${i === active ? 'on' : ''}" data-i="${i}"><span class="ac-label">${esc(it.label)}</span><span class="ac-sub ${it.hot ? 'hot' : ''}">${esc(it.sub)}</span></li>`).join('');
+      box.hidden = !items.length; input.setAttribute('aria-expanded', String(!!items.length));
+      if (active >= 0) input.setAttribute('aria-activedescendant', `${box.id}-${active}`); else input.removeAttribute('aria-activedescendant');
+    };
+    const pick = (it) => { input.value = it.value; close(); onPick && onPick(it.value); };
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => { const my = ++seq; await load(); const r = await suggest(input.value); if (my !== seq) return; items = r; active = -1; paint(); }, 90);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (box.hidden || !items.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % items.length; paint(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + items.length) % items.length; paint(); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(items[active]); }
+      else if (e.key === 'Escape') close();
+    });
+    box.addEventListener('mousedown', (e) => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(items[+li.dataset.i]); } });
+    input.addEventListener('blur', () => setTimeout(close, 120));
+    return { close };
+  }
+
+  // ── Filters on static city / state pages ──────────────────────
+  // Cards carry data-amen / data-fresh; open status comes from the hours element.
+  function staticFilters(bar, root) {
+    const cards = [...root.querySelectorAll('li.loc')];
+    const groups = [...root.querySelectorAll('[data-group]')];
+    const has = (li, id) => {
+      if (id === 'open') { const h = li.querySelector('.loc-hours'); const st = h && openStatus(h.dataset.hours, h.dataset.tz); return !!(st && st.open); }
+      if (id === 'fresh') { const c = li.querySelector('.loc-conf'); return !!(c && c.dataset.result === 'working' && ageDays(c.dataset.conf) <= FRESH_DAYS); }
+      return (li.dataset.amen || '').split(' ').includes(id);
+    };
+    const active = new Set();
+    bar.innerHTML = FILTERS.map((f) => `<button type="button" class="fchip" data-f="${f.id}" aria-pressed="false">${f.label}<span class="fcount"></span></button>`).join('');
+    const empty = document.createElement('p'); empty.className = 'muted filter-empty'; empty.hidden = true;
+    empty.textContent = 'No locations here match those filters. Try turning one off.';
+    bar.after(empty);
+    const apply = () => {
+      let shown = 0;
+      cards.forEach((li) => { const ok = [...active].every((id) => has(li, id)); li.hidden = !ok; if (ok) shown++; });
+      empty.hidden = shown > 0;
+      groups.forEach((g) => { g.hidden = !!active.size && !g.querySelector('li.loc:not([hidden])'); });
+      bar.querySelectorAll('.fchip').forEach((b) => {
+        const n = cards.filter((li) => has(li, b.dataset.f)).length;
+        b.querySelector('.fcount').textContent = n || '';
+        b.classList.toggle('none', !n && !active.has(b.dataset.f));
+      });
+    };
+    bar.addEventListener('click', (e) => {
+      const b = e.target.closest('.fchip'); if (!b) return;
+      const on = !active.has(b.dataset.f); on ? active.add(b.dataset.f) : active.delete(b.dataset.f);
+      b.setAttribute('aria-pressed', on); apply();
+    });
+    apply();
+    setInterval(apply, 60000);
   }
 
   // Turn "City, ST", "City" or a ZIP into a point. Needs load() first.
@@ -253,10 +408,12 @@ window.FAFCore = (function () {
   function refreshBadges(root = document) {
     root.querySelectorAll('.loc-conf[data-conf]').forEach((el) => { el.innerHTML = confInner(el.dataset.conf, el.dataset.result); });
     root.querySelectorAll('.loc-hours[data-hours]').forEach((el) => { el.innerHTML = hoursInner(el.dataset.hours, el.dataset.tz); });
+    const votes = readVotes();
+    root.querySelectorAll('.vote[data-key]').forEach((el) => { const v = votes[el.dataset.key]; if (v && Date.now() - v.d < 30 * 864e5 && !el.querySelector('.vote-done')) el.innerHTML = voteThanks(v.v); });
   }
 
   return {
     load, get data() { return data; }, get places() { return places; },
-    esc, dist, cls, label, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
+    esc, dist, cls, label, voteHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
   };
 })();

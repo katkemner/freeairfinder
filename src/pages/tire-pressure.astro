@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config';
+import { PSI_GUIDE } from '../lib/psi';
+
+const faq = [
+  { q: 'What PSI should my tires be?', a: "Use the pressure on the sticker inside the driver's door jamb (sometimes in the glove box or fuel door). Most cars are 30 to 35 PSI. Don't use the number on the tire sidewall: that's the maximum the tire can hold, not the right pressure for your car." },
+  { q: 'Should I check tire pressure hot or cold?', a: "Cold, before driving or after the car has sat for a few hours. Driving warms the tires and raises the reading by a few PSI. If you check right after driving, don't let air out to match the sticker." },
+  { q: 'Why does my tire light come on when it gets cold?', a: 'Air pressure drops about 1 PSI for every 10°F drop in temperature. On the first cold morning of fall, tires that were fine can fall low enough to trigger the warning light. The light comes on when a tire is about 25% below the recommended pressure, so top them up.' },
+  { q: 'How often should I check my tire pressure?', a: 'Once a month and before long road trips. Tires lose a little air over time even without a leak.' },
+  { q: 'Is it bad to overinflate tires?', a: 'Yes. Overinflated tires have less grip, a harsher ride and wear faster in the middle. Underinflated tires are worse: they hurt fuel economy, wear the edges and can overheat. Stick to the sticker.' },
+  { q: 'Where can I fill my tires for free?', a: 'Many gas stations and tire shops have free air. Search your city or ZIP on Free Air Finder to see the closest ones and why each is free.' },
+];
+---
+<Base
+  title={`What PSI Should My Tires Be? Tire Pressure Guide | ${SITE.name}`}
+  description="Find the right tire pressure for your car: where to find your PSI, typical pressures for cars, SUVs, trucks and bikes, and why your tire light comes on when it's cold."
+  schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}
+>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Tire pressure' }]} title="What PSI should my tires be?"
+    lede="The short answer: whatever the sticker inside your driver's door says. Here's how to find it, typical numbers, and how to fill up right." />
+  <div class="wrap narrow">
+    <div class="answer card">
+      <div class="step"><span>1</span><p><strong>Find your number.</strong> Open the driver's door and look for the sticker on the door jamb. It lists the front and rear PSI (they can differ). No sticker? Check the owner's manual, glove box or fuel door.</p></div>
+      <div class="step"><span>2</span><p><strong>Check cold.</strong> Measure before driving, or after the car has sat for 3+ hours. Warm tires read a few PSI high.</p></div>
+      <div class="step"><span>3</span><p><strong>Fill to the sticker, not the tire.</strong> The number molded on the tire is the maximum it can hold, not the right pressure for your car.</p></div>
+    </div>
+
+    <h2>Typical tire pressures</h2>
+    <div class="card table-card">
+      <table>
+        <thead><tr><th>Vehicle</th><th>Typical cold pressure</th></tr></thead>
+        <tbody>{PSI_GUIDE.map((r) => <tr><td>{r.kind}</td><td>{r.psi}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="muted small">Ranges are typical, not a substitute for your vehicle's placard. Loaded trucks, trailers and performance cars often need different pressures.</p>
+
+    <h2>Cold weather and the tire light</h2>
+    <p>Tires lose about <strong>1 PSI for every 10°F</strong> the temperature drops. A tire set to 35 PSI on an 80°F afternoon can read around 31 PSI on a 40°F morning. The tire pressure light comes on when a tire is about 25% below the recommended pressure, so the first cold snap of the year sets off a lot of warning lights.</p>
+
+    <h2>Using a gas station air machine</h2>
+    <ul class="tips">
+      <li>Park so the hose reaches all four tires, and take the valve caps off first (keep them in your pocket).</li>
+      <li>Many machines let you set the PSI and beep when they're done. If yours doesn't, add air in short bursts and check with a gauge.</li>
+      <li>Check the gauge reading against your own if you have one. Station gauges can be off by a few PSI.</li>
+      <li>Don't forget the spare. A compact spare usually needs about 60 PSI.</li>
+    </ul>
+
+    <a class="cta" href="/?near=1">
+      <span><strong>Need air now?</strong> Find free air near you.</span>
+      <span class="btn accent">Find air near me <span aria-hidden="true">→</span></span>
+    </a>
+
+    <h2>Tire pressure questions</h2>
+    <Faq items={faq} />
+  </div>
+</Base>
+<style>
+  .narrow { max-width: 780px; }
+  .answer { display: grid; gap: 14px; margin-top: 10px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step span { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font: 600 .85rem var(--mono); }
+  .step p { margin: 2px 0 0; }
+  .tips li { margin: .45em 0; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 32px 0 8px; padding: 22px 24px; border-radius: 20px; background: var(--ink); color: var(--on-ink); text-decoration: none; }
+  .cta strong { color: var(--accent); }
+</style>

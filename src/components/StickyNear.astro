@@ -1,0 +1,13 @@
+---
+// Floating "Find air near me" button for city / state / chain pages. Opens the locator with location on.
+---
+<a class="sticky-near" href="/?near=1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor" transform="rotate(45 12 12)"/></svg>
+  Find air near me
+</a>
+<style>
+  .sticky-near { position: fixed; z-index: 900; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 9px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font: 650 .98rem var(--font); padding: 14px 20px; border-radius: 999px; box-shadow: 0 0 0 1.5px var(--ink), 0 18px 36px -14px rgba(14,15,12,.55); transition: transform .15s; }
+  .sticky-near:hover { transform: translateY(-2px); }
+  .sticky-near svg { width: 18px; height: 18px; }
+  @media (max-width: 600px) { .sticky-near { left: 12px; right: 12px; bottom: 12px; justify-content: center; padding: 15px; } :global(body) { padding-bottom: 76px; } }
+</style>

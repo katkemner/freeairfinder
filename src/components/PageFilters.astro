@@ -1,0 +1,22 @@
+---
+// "Open now" + amenity filters for the location lists on a static page.
+// Wrap the lists in an element with id={target}; mark sub-sections with data-group to hide them when empty.
+interface Props { target: string; label?: string; }
+const { target, label = 'Filter' } = Astro.props;
+---
+<div class="page-filters">
+  <span class="eyebrow-mono">{label}</span>
+  <div class="fbar" data-filter-target={target}></div>
+</div>
+<script is:inline define:vars={{ target }}>
+  // Run once the lists below this bar have been parsed.
+  document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.querySelector(`[data-filter-target="${target}"]`);
+    const root = document.getElementById(target);
+    if (bar && root) FAFCore.staticFilters(bar, root);
+  });
+</script>
+<style>
+  .page-filters { display: grid; gap: 8px; margin: 6px 0 16px; position: sticky; top: var(--header-h, 63px); z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 10px 0; border-bottom: 1px solid var(--border); }
+  :global(.filter-empty) { margin: 0; }
+</style>

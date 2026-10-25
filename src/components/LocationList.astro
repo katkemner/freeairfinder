@@ -1,5 +1,6 @@
 ---
-import { type Loc, confidenceLabel, mapsLink, reportLink, prettyHours } from '../lib/data';
+import { type Loc, confidenceLabel, mapsLink, prettyHours, amenities } from '../lib/data';
+import Vote from './Vote.astro';
 import ConfBadge from './ConfBadge.astro';
 import Amenities from './Amenities.astro';
 interface Props { items: Loc[]; showCity?: boolean; limit?: number; }
@@ -11,7 +12,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
   {list.map((l) => {
     const b = confidenceLabel(l);
     return (
-      <li class={`loc ${b.cls}`}>
+      <li class={`loc ${b.cls}`} data-amen={amenities(l).map((x) => x.id).join(' ')}>
         <span class="loc-avatar" aria-hidden="true">{initials(l.brand)}</span>
         <div class="loc-body">
           <div class="loc-top">
@@ -28,7 +29,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
             <a href={mapsLink(l)} rel="nofollow noopener" target="_blank" class="go-btn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>Directions
             </a>
-            <a href={reportLink(l)} class="loc-link subtle report-link">Is it working?</a>
+            <Vote loc={l} />
           </div>
         </div>
       </li>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import InflatorBox from '../components/InflatorBox.astro';
+import PsiTip from '../components/PsiTip.astro';
 import { SITE } from '../config';
 import { chains, locations, byChain, byState, states, stateSlug, fmtNum, cityPages } from '../lib/data';
 
@@ -46,8 +47,7 @@ const faq = [
         <form id="search" class="search" autocomplete="off" role="search">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <label for="q" class="sr">City, state or ZIP</label>
-          <input id="q" list="place-list" placeholder="City, state or ZIP" inputmode="search" enterkeyhint="search" />
-          <datalist id="place-list"></datalist>
+          <input id="q" placeholder="City, state or ZIP" inputmode="search" enterkeyhint="search" />
           <button class="icon-btn" type="button" id="locate" title="Use my location" aria-label="Use my location">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor" transform="rotate(45 12 12)"/></svg>
             <span class="icon-btn-label">Near me</span>
@@ -89,6 +89,7 @@ const faq = [
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>
         <p>Search a city or ZIP, or tap <strong>Near me</strong>, to see the closest free air.</p>
       </div>
+      <PsiTip />
     </div>
   </section>
 
@@ -165,39 +166,63 @@ const faq = [
   <script is:inline>
   (function () {
     const C = FAFCore;
-    const statusEl = document.getElementById('status');
-    const resultsEl = document.getElementById('results');
-    const emptyEl = document.getElementById('results-empty');
-    const titleEl = document.getElementById('results-title');
+    const $ = (id) => document.getElementById(id);
+    const statusEl = $('status'), resultsEl = $('results'), emptyEl = $('results-empty'), titleEl = $('results-title');
+    const panel = document.querySelector('.results-panel');
     const map = L.map('map', { preferCanvas: true, scrollWheelZoom: false, zoomControl: true }).setView([38.5, -95], 4);
     FAF.tiles(map);
 
     let overview = null, layer = L.layerGroup().addTo(map), you = null, markers = [];
     const esc = C.esc;
+    const LAST_KEY = 'faf-last';
+    const remember = (v) => { try { localStorage.setItem(LAST_KEY, JSON.stringify(v)); } catch {} };
+    const recall = () => { try { return JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch { return null; } };
 
     async function load() {
       await C.load();
       if (overview) return;
-      C.fillDatalist(document.getElementById('place-list'));
       overview = L.layerGroup();
       C.data.points.forEach(p => L.circleMarker([p[0], p[1]], { radius: 2.6, color: '#0e0f0c', weight: .6, opacity: .55, fillColor: FAF.COLORS[C.cls(p)], fillOpacity: .95 }).addTo(overview));
-      overview.addTo(map);
+      if (!cur) overview.addTo(map);
     }
     load();
 
-    let last = null;
-    const fb = C.filterBar(document.getElementById('filters'), () => last && show(...last, true));
+    // cur = { lat, lon, where }, drive = Map(point key -> { min, mi }) for that origin
+    let cur = null, drive = new Map(), driveFor = '', driveState = 'none';
+    const fb = C.filterBar($('filters'), () => { if (cur) { show(cur, { refilter: true }); syncURL(false); } });
     function nearestState(lat, lon) {
       let best = null, bd = 1e9;
       for (const p of C.data.points) { const d = Math.abs(p[0] - lat) + Math.abs(p[1] - lon); if (d < bd) { bd = d; best = p; } }
       return best && best[7];
     }
+    const originKey = (o) => `${o.lat.toFixed(4)},${o.lon.toFixed(4)}`;
 
-    function show(lat, lon, where, refilter) {
-      last = [lat, lon, where];
+    async function fetchDrive(o, pts) {
+      const key = originKey(o);
+      driveState = 'loading';
+      const res = await C.driveTimes(o, pts);
+      if (driveFor !== key) return;
+      if (!res) { driveState = 'failed'; show(o, { refilter: true }); return; }
+      pts.forEach((p, i) => res[i] && drive.set(p[10], res[i]));
+      driveState = 'done';
+      show(o, { refilter: true });
+    }
+
+    function show(o, opts = {}) {
+      const { lat, lon, where } = o;
+      const firstShow = !cur || originKey(cur) !== originKey(o);
+      cur = o;
+      if (driveFor !== originKey(o)) { driveFor = originKey(o); drive = new Map(); driveState = 'none'; }
       const all = C.data.points.map(p => [C.dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]);
       fb.counts(all.slice(0, 200).map(x => x[1]));
-      const near = all.filter(x => C.passes(x[1], fb.active)).slice(0, 25);
+      let near = all.filter(x => C.passes(x[1], fb.active)).slice(0, 40);
+      // Ask for driving times for the closest stops (once per origin, plus any new ones a filter brings in).
+      const need = near.map(x => x[1]).filter(p => !drive.has(p[10]));
+      if (need.length && driveState !== 'loading' && driveState !== 'failed') fetchDrive(o, need.slice(0, 60));
+      const hasDrive = near.length && near.every(([, p]) => drive.has(p[10]));
+      if (hasDrive) near.sort((a, b) => drive.get(a[1][10]).min - drive.get(b[1][10]).min || a[0] - b[0]);
+      near = near.slice(0, 25);
+
       const priceHTML = C.priceLine(nearestState(lat, lon));
       layer.clearLayers(); markers = [];
       if (you) map.removeLayer(you);
@@ -213,15 +238,36 @@ const faq = [
       emptyEl.style.display = 'none';
       const bounds = [[lat, lon]];
       resultsEl.innerHTML = near.map(([d, p], i) => {
+        const dr = drive.get(p[10]);
+        const distTxt = dr ? `${dr.mi < 10 ? dr.mi.toFixed(1) : Math.round(dr.mi)} mi · ${dr.min} min drive` : `${d.toFixed(1)} mi`;
+        const pill = dr
+          ? `<span class="dist-wrap"><span class="drive">${dr.min} min</span><span class="dist">${dr.mi < 10 ? dr.mi.toFixed(1) : Math.round(dr.mi)} mi</span></span>`
+          : `<span class="dist" title="Straight-line distance">${d.toFixed(1)} mi</span>`;
         const m = L.marker([p[0], p[1]], { icon: FAF.pin(C.cls(p), i + 1) })
-          .bindPopup(`<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>${d.toFixed(1)} mi</b><br><a class="pop-go" href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions →</a>`).addTo(layer);
+          .bindPopup(`<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>${distTxt}</b><br><a class="pop-go" href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions →</a>`).addTo(layer);
+        m.on('click', () => focusCard(i, true));
         markers.push(m); bounds.push([p[0], p[1]]);
-        return C.locHTML(p, i, { right: `<span class="dist">${d.toFixed(1)} mi</span>` }) + (i === Math.min(2, near.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
+        return C.locHTML(p, i, { right: pill }) + (i === Math.min(2, near.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
       }).join('');
-      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+      if (firstShow || !opts.refilter) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
       const fresh = resultsEl.querySelectorAll('.badge.fresh').length;
-      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fb.active.size ? ' matching your filters' : ''}${fresh ? `, ${fresh} confirmed working recently` : ''}.`;
-      if (isPhone() && !refilter) { setView('list'); document.getElementById('locator').scrollIntoView({ behavior: 'smooth' }); }
+      const how = hasDrive ? ', closest by driving time' : driveState === 'failed' ? ' (straight-line distance)' : '';
+      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fb.active.size ? ' matching your filters' : ''}${how}${fresh ? `, ${fresh} confirmed working recently` : ''}.`;
+      if (isPhone() && !opts.refilter && !opts.quiet) { setView('list'); $('locator').scrollIntoView({ behavior: 'smooth' }); }
+      else if (!isPhone() && !opts.refilter && !opts.quiet) $('locator').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Pin -> card: highlight the card and scroll it into view in the list.
+    function focusCard(i, fromMap) {
+      resultsEl.querySelectorAll('.loc.active').forEach(el => el.classList.remove('active'));
+      const li = resultsEl.querySelector(`li[data-i="${i}"]`);
+      if (!li) return;
+      li.classList.add('active');
+      if (fromMap && !(isPhone() && locator.dataset.view === 'map')) {
+        const head = panel.querySelector('.results-head');
+        if (isPhone()) li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else panel.scrollTo({ top: li.offsetTop - (head ? head.offsetHeight : 0) - 10, behavior: 'smooth' });
+      }
     }
 
     resultsEl.addEventListener('mouseover', (e) => {
@@ -229,15 +275,16 @@ const faq = [
       const m = markers[+li.dataset.i]; if (m) m.setZIndexOffset(900);
     });
     resultsEl.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       const li = e.target.closest('li[data-i]'); if (!li) return;
-      const m = markers[+li.dataset.i]; if (!m) return;
+      const i = +li.dataset.i, m = markers[i]; if (!m) return;
+      focusCard(i, false);
       if (isPhone()) setView('map');
       map.setView(m.getLatLng(), Math.max(map.getZoom(), 14)); m.openPopup();
     });
 
     // Phones: list first, with a List / Map toggle.
-    const locator = document.getElementById('locator');
+    const locator = $('locator');
     const isPhone = () => window.matchMedia('(max-width: 860px)').matches;
     function setView(v) {
       locator.dataset.view = v;
@@ -246,32 +293,75 @@ const faq = [
     }
     locator.querySelectorAll('.view-toggle button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 
-    async function run(q) {
+    // The page address holds the search (?q=… or ?near=1, plus &f=filters) so Back and sharing work.
+    let lastQuery = null;
+    function syncURL(push) {
+      const qs = new URLSearchParams();
+      if (lastQuery && lastQuery.q) qs.set('q', lastQuery.q);
+      else if (lastQuery && lastQuery.near) qs.set('near', '1');
+      if (fb.active.size) qs.set('f', [...fb.active].join(','));
+      const url = qs.toString() ? `?${qs}` : location.pathname;
+      if (url === location.search) return;
+      history[push ? 'pushState' : 'replaceState'](null, '', url);
+    }
+
+    async function run(q, opts = {}) {
       await load();
       if (!q.trim()) return;
+      $('q').value = q;
       statusEl.textContent = 'Searching…';
       const hit = await C.geocode(q);
       if (!hit) {
         statusEl.textContent = 'We couldn\'t find that place. Try "City, ST" or a 5-digit ZIP, or use Near me.';
         resultsEl.innerHTML = ''; emptyEl.style.display = 'grid'; return;
       }
-      show(hit.lat, hit.lon, hit.label);
+      lastQuery = { q: q.trim() };
+      remember({ q: q.trim() });
+      if (opts.push !== false) syncURL(true);
+      show({ lat: hit.lat, lon: hit.lon, where: hit.label }, { quiet: opts.quiet });
     }
 
-    document.getElementById('search').addEventListener('submit', (e) => { e.preventDefault(); run(document.getElementById('q').value); });
-    document.querySelectorAll('.quick-chip').forEach(b => b.addEventListener('click', () => { document.getElementById('q').value = b.dataset.q; run(b.dataset.q); }));
-    const locate = async () => {
+    C.autocomplete($('q'), (v) => run(v));
+    $('search').addEventListener('submit', (e) => { e.preventDefault(); run($('q').value); });
+    document.querySelectorAll('.quick-chip').forEach(b => b.addEventListener('click', () => run(b.dataset.q)));
+    const locate = async (opts = {}) => {
       await load();
       if (!navigator.geolocation) { statusEl.textContent = 'Your browser doesn\'t share location. Search by city or ZIP instead.'; return; }
       statusEl.textContent = 'Finding your location…';
       navigator.geolocation.getCurrentPosition(
-        (pos) => show(pos.coords.latitude, pos.coords.longitude, 'you'),
+        (pos) => {
+          const o = { lat: pos.coords.latitude, lon: pos.coords.longitude, where: 'you' };
+          lastQuery = { near: true };
+          // Remember roughly where (about 1 km) so a return visit can show this area right away.
+          remember({ lat: +o.lat.toFixed(2), lon: +o.lon.toFixed(2) });
+          if (opts.push !== false) syncURL(true);
+          show(o, { quiet: opts.quiet });
+        },
         () => { statusEl.textContent = 'Location was blocked. Search by city or ZIP instead.'; },
         { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
       );
     };
-    document.getElementById('locate').addEventListener('click', locate);
-    document.getElementById('locate-big').addEventListener('click', locate);
+    $('locate').addEventListener('click', () => locate());
+    $('locate-big').addEventListener('click', () => locate());
+
+    // Start from the address, else from this visitor's last search.
+    async function fromURL() {
+      const qs = new URLSearchParams(location.search);
+      fb.set((qs.get('f') || '').split(',').filter(Boolean));
+      if (qs.get('q')) return run(qs.get('q'), { push: false, quiet: true });
+      if (qs.get('near')) return locate({ push: false, quiet: true });
+      const last = recall();
+      if (!last) return;
+      await load();
+      if (last.q) { $('q').value = last.q; return run(last.q, { push: false, quiet: true }); }
+      if (typeof last.lat === 'number') { lastQuery = null; show({ lat: last.lat, lon: last.lon, where: 'your last location' }, { quiet: true }); }
+    }
+    window.addEventListener('popstate', () => {
+      const qs = new URLSearchParams(location.search);
+      if (!qs.get('q') && !qs.get('near')) { fb.set([]); return; }
+      fromURL();
+    });
+    fromURL();
   })();
   </script>
 </Base>
@@ -313,7 +403,7 @@ const faq = [
   .price-li { list-style: none; }
   .locator { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 18px; scroll-margin-top: calc(var(--header-h, 64px) + 8px); }
   .locator-map { height: 620px; }
-  .results-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 620px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+  .results-panel { position: relative; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 620px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
   .results-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; position: sticky; top: -14px; background: var(--surface-2); padding: 4px 2px 10px; z-index: 2; border-bottom: 1px solid var(--border); }
   .results-head strong { font-family: var(--display); font-size: 1.08rem; font-weight: 650; letter-spacing: -.02em; }
   .legend { display: flex; gap: 12px; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }

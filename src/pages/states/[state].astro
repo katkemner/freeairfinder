@@ -4,6 +4,8 @@ import PageHero from '../../components/PageHero.astro';
 import Map from '../../components/Map.astro';
 import LocationList from '../../components/LocationList.astro';
 import InflatorBox from '../../components/InflatorBox.astro';
+import PageFilters from '../../components/PageFilters.astro';
+import StickyNear from '../../components/StickyNear.astro';
 import PriceNote from '../../components/PriceNote.astro';
 import AmenitySummary from '../../components/AmenitySummary.astro';
 import { SITE } from '../../config';
@@ -70,9 +72,10 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
     {smallCities.length > 0 && (
       <>
         <h2>Other towns in {name}</h2>
-        <div class="towns">
+        <PageFilters target="state-towns" label="Filter these towns" />
+        <div class="towns" id="state-towns">
           {smallCities.map(([city, v]) => (
-            <section>
+            <section data-group>
               <h3>{city}</h3>
               <LocationList items={v} showCity={false} />
             </section>
@@ -81,6 +84,7 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
       </>
     )}
   </div>
+  <StickyNear />
 </Base>
 <style>
   .law-box { display: flex; gap: 12px; align-items: flex-start; flex-direction: column; background: var(--law-soft); border: 1px solid color-mix(in srgb, var(--law) 25%, transparent); border-radius: var(--radius); padding: 18px 20px; margin: 8px 0 20px; }

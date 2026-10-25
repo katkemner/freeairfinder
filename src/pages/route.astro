@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
+import PsiTip from '../components/PsiTip.astro';
 import { SITE } from '../config';
 import { locations, fmtNum } from '../lib/data';
 
@@ -32,7 +33,7 @@ const examples = [
         <div class="end">
           <span class="end-dot a" aria-hidden="true">A</span>
           <label for="from" class="sr">Starting point</label>
-          <input id="from" list="place-list" placeholder="Start: city, state or ZIP" required />
+          <input id="from" placeholder="Start: city, state or ZIP" required />
           <button type="button" class="mini" id="locate" title="Start from my location" aria-label="Start from my location">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
@@ -43,10 +44,9 @@ const examples = [
         <div class="end">
           <span class="end-dot b" aria-hidden="true">B</span>
           <label for="to" class="sr">Destination</label>
-          <input id="to" list="place-list" placeholder="Destination: city, state or ZIP" required />
+          <input id="to" placeholder="Destination: city, state or ZIP" required />
         </div>
       </div>
-      <datalist id="place-list"></datalist>
       <div class="opts">
         <label class="sel">Max detour
           <select id="off">
@@ -94,6 +94,7 @@ const examples = [
         <p>Enter a start and destination to see free air stops along the way.</p>
       </div>
       <p id="more" class="muted small more" hidden></p>
+      <PsiTip />
     </div>
   </section>
 
@@ -115,7 +116,9 @@ const examples = [
     let priceHTML = '';
     let trip = null, stops = [], shown = [], markers = [], sort = 'route', myPos = null;
 
-    C.load().then(() => C.fillDatalist($('place-list')));
+    C.load();
+    C.autocomplete($('from'), () => $('to').value.trim() ? plan($('from').value, $('to').value) : $('to').focus());
+    C.autocomplete($('to'), () => $('from').value.trim() && plan($('from').value, $('to').value));
     const fb = C.filterBar($('fbar'), () => trip && render());
 
     // Closest location's state stands in for the state of a point.
@@ -210,6 +213,7 @@ const examples = [
           ? L.marker([p[0], p[1]], { icon: FAF.pin(c, i + 1) })
           : L.circleMarker([p[0], p[1]], { radius: 6, color: '#0e0f0c', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
         const dir = `https://www.google.com/maps/dir/?api=1&origin=${trip.a.lat},${trip.a.lon}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
+        m.on('click', () => focusCard(i, true));
         markers.push(m.bindPopup(pop + `<br><a class="pop-go" href="${dir}" target="_blank" rel="nofollow noopener">Add to route →</a>`).addTo(stopLayer));
         const extra = `<div class="detour"><span class="mile">Mile ${fmtMi(s.at)}</span><span>${s.off < 0.15 ? 'Right on your route' : `${fmtMi(s.off)} mi off route`} · about ${s.detourMin} min detour</span></div>`;
         return C.locHTML(p, i, { right: `<span class="dist">${s.off < 0.15 ? 'On route' : `+${s.detourMin} min`}</span>`, directions: dir, extra, goLabel: 'Add to route' })
@@ -269,15 +273,28 @@ const examples = [
     $('off').addEventListener('change', () => { if (trip) plan($('from').value, $('to').value, { keepSort: true }); });
 
     resultsEl.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       const li = e.target.closest('li[data-i]'); if (!li) return;
       const m = markers[+li.dataset.i]; if (!m) return;
+      focusCard(+li.dataset.i, false);
       if (isPhone()) setView('map');
       map.setView(m.getLatLng(), Math.max(map.getZoom(), 13)); m.openPopup();
     });
 
     // Phones: list first, with a List / Map toggle.
     const planner = document.querySelector('.planner');
+    const panel = planner.querySelector('.results-panel');
+    function focusCard(i, fromMap) {
+      resultsEl.querySelectorAll('.loc.active').forEach((el) => el.classList.remove('active'));
+      const li = resultsEl.querySelector(`li[data-i="${i}"]`);
+      if (!li) return;
+      li.classList.add('active');
+      if (fromMap && !(isPhone() && planner.dataset.view === 'map')) {
+        const head = panel.querySelector('.results-head');
+        if (isPhone()) li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else panel.scrollTo({ top: li.offsetTop - (head ? head.offsetHeight : 0) - 10, behavior: 'smooth' });
+      }
+    }
     const isPhone = () => window.matchMedia('(max-width: 860px)').matches;
     function setView(v) {
       planner.dataset.view = v;
@@ -334,7 +351,7 @@ const examples = [
 
   .planner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 8px; scroll-margin-top: calc(var(--header-h, 64px) + 8px); }
   .planner-map { height: 640px; }
-  .results-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 640px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+  .results-panel { position: relative; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 640px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
   .results-head { display: grid; gap: 10px; position: sticky; top: -14px; background: var(--surface-2); padding: 4px 2px 10px; z-index: 2; border-bottom: 1px solid var(--border); }
   .results-head strong { font-family: var(--display); font-size: 1.08rem; font-weight: 650; letter-spacing: -.02em; }
   .trip { font-family: var(--mono); font-size: .76rem; }
