@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { SITE } from '../config';
 import { chains, locations, dataDate, fmtNum } from '../lib/data';
 ---
 <Base title={`About ${SITE.name} and Our Data`} description={`How ${SITE.name} finds free air for tires: where the locations come from and how we decide what counts as free.`}>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'About' }]} title={`About ${SITE.name}`} />
   <div class="wrap narrow">
-    <div class="crumbs"><a href="/">Home</a> › About</div>
-    <h1>About {SITE.name}</h1>
     <p>{SITE.name} helps drivers and cyclists find free air for their tires. Paying $2 to fill a tire is annoying, and Google Maps can show you gas stations but not which ones have free air.</p>
 
     <h2>Where the locations come from</h2>

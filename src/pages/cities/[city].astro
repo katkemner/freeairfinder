@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
 import Map from '../../components/Map.astro';
 import LocationList from '../../components/LocationList.astro';
 import InflatorBox from '../../components/InflatorBox.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../config';
-import { byCity, cityPages, locations, states, stateSlug, stateLaws, chainName, distanceMi, fmtNum, groupBy, citySet } from '../../lib/data';
+import { byCity, cityPages, locations, states, stateSlug, stateLaws, chainName, distanceMi, groupBy, citySet } from '../../lib/data';
 
 export function getStaticPaths() {
   return cityPages.map((c) => ({ params: { city: c.slug }, props: { slug: c.slug } }));
@@ -29,7 +30,7 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
 const chainNames = perChain.filter(([s]) => s !== 'state-law').map(([s]) => chainName(s));
 const law = stateLaws[state];
 const faq = [
-  { q: `Where can I get free air for my tires in ${city}?`, a: `We list ${locs.length} places in ${city}, ${state} with free air${chainNames.length ? `, including ${chainNames.slice(0, 3).join(', ')}` : ''}. See the list and map above for addresses and directions.` },
+  { q: `Where can I get free air for my tires in ${city}?`, a: `We list ${locs.length} places in ${city}, ${state} with free air${chainNames.length ? `, including ${chainNames.slice(0, 3).join(', ')}` : ''}. See the list and map for addresses and directions.` },
   { q: `Is free air required by law in ${states[state]}?`, a: law ? law.summary : `No. ${states[state]} doesn't require gas stations to offer free air, so it depends on the station. Chains on this page offer it by policy.` },
 ];
 ---
@@ -41,29 +42,42 @@ const faq = [
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   }}
 >
+  <PageHero
+    crumbs={[{ href: '/', label: 'Home' }, { href: `/states/${stateSlug(state)}/`, label: states[state] }, { label: city }]}
+    title={`Free air in ${city}, ${state}`}
+    stats={[{ value: String(locs.length), label: `in ${city}` }, ...(nearby.length ? [{ value: String(nearby.length), label: 'more within 15 mi' }] : []), ...(chainNames.length ? [{ value: chainNames.slice(0, 2).join(' · '), label: '' }] : [])]}
+  />
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> › <a href={`/states/${stateSlug(state)}/`}>{states[state]}</a> › {city}</div>
-    <h1>Free air in {city}, {state}</h1>
-    <p class="muted">{locs.length} places in {city} that offer free air for tires{nearby.length ? `, plus ${nearby.length} more within 15 miles` : ''}.</p>
     {law && <p class="note"><strong>{states[state]} law:</strong> {law.summary}</p>}
-    <Map items={[...locs, ...nearby]} height="380px" />
-    <h2>Free air locations in {city}</h2>
-    <LocationList items={locs} showCity={false} />
+    <div class="city-layout">
+      <div class="city-map"><Map items={[...locs, ...nearby]} height="520px" /></div>
+      <div>
+        <h2 class="first">In {city}</h2>
+        <LocationList items={locs} showCity={false} />
+      </div>
+    </div>
     <InflatorBox />
     <div class="ad-slot" data-slot="city-mid"></div>
     {nearby.length > 0 && (
       <>
-        <h2>Nearby free air (within 15 miles)</h2>
-        <LocationList items={nearby} />
+        <h2>Nearby (within 15 miles)</h2>
+        <div class="nearby"><LocationList items={nearby} /></div>
       </>
     )}
     {nearbyCities.length > 0 && (
-      <p class="muted">Nearby cities: {nearbyCities.map((s, i) => {
-        const c = byCity.get(s)![0];
-        return <><a href={`/cities/${s}/`}>{c.city}</a>{i < nearbyCities.length - 1 ? ', ' : ''}</>;
-      })}</p>
+      <>
+        <h3>Nearby cities</h3>
+        <div class="chips">{nearbyCities.map((s) => <a class="chip" href={`/cities/${s}/`}>{byCity.get(s)![0].city}</a>)}</div>
+      </>
     )}
-    <h2>Free air in {city}: FAQ</h2>
+    <h2>Questions</h2>
     <Faq items={faq} />
   </div>
 </Base>
+<style>
+  .city-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; margin-top: 8px; }
+  .city-map { position: sticky; top: 84px; }
+  h2.first { margin-top: 0; }
+  .nearby :global(.loc-list) { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  @media (max-width: 860px) { .city-layout { grid-template-columns: 1fr; } .city-map { position: static; } .city-map :global(.static-map) { height: 340px !important; } }
+</style>

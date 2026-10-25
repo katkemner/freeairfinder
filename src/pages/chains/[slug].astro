@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
 import Map from '../../components/Map.astro';
 import Faq from '../../components/Faq.astro';
 import InflatorBox from '../../components/InflatorBox.astro';
@@ -14,9 +15,8 @@ const locs = byChain.get(chain.slug) ?? [];
 const perState = [...groupBy(locs, (l) => l.state).entries()].sort((a, b) => b[1].length - a[1].length);
 const short = chain.name.split(' / ')[0].replace(' Tire Center', '');
 const isTire = chain.kind === 'tire';
-const answer = chain.confidence === 'confirmed'
-  ? `Yes. ${chain.policy}`
-  : `Often, but it isn't guaranteed. ${chain.policy}`;
+const yes = chain.confidence === 'confirmed';
+const answer = yes ? `Yes. ${chain.policy}` : `Often, but it isn't guaranteed. ${chain.policy}`;
 const faq = [
   { q: `Does ${short} have free air?`, a: answer },
   { q: `Do I have to buy something to use the air at ${short}?`, a: isTire
@@ -25,48 +25,72 @@ const faq = [
   { q: `How many ${short} locations are there?`, a: `We list ${fmtNum(locs.length)} ${short} locations in ${perState.length} state${perState.length === 1 ? '' : 's'}, from the chain's own store list.` },
   { q: `What if the air machine at ${short} charges or is broken?`, a: `Ask an employee. Some stations need staff to switch the machine on. If a location no longer offers free air, <a href="/report/">let us know</a> and we'll update the listing.` },
 ];
-const title = `Does ${short} Have Free Air? ${fmtNum(locs.length)} Locations | ${SITE.name}`;
+const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.kind).slice(0, 6);
 ---
 <Base
-  title={title}
+  title={`Does ${short} Have Free Air? ${fmtNum(locs.length)} Locations | ${SITE.name}`}
   description={`${answer.slice(0, 140)} See all ${fmtNum(locs.length)} ${short} locations on a map.`}
   schema={{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
   }}
 >
+  <PageHero
+    crumbs={[{ href: '/', label: 'Home' }, { href: '/chains/', label: 'Chains' }, { label: short }]}
+    title={`Does ${short} have free air?`}
+    stats={[{ value: fmtNum(locs.length), label: 'locations' }, { value: String(perState.length), label: perState.length === 1 ? 'state' : 'states' }, { value: isTire ? 'Tire shop' : 'Gas station', label: '' }]}
+  />
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> › <a href="/chains/">Chains</a> › {short}</div>
-    <h1>Does {short} have free air?</h1>
-    <div class="card answer">
-      <span class={`badge ${chain.confidence}`}>{chain.confidence === 'confirmed' ? 'Free air policy' : 'Reported, not confirmed'}</span>
-      <p><strong>{chain.confidence === 'confirmed' ? 'Yes.' : 'Often.'}</strong> {chain.policy}</p>
-      <p class="small muted">Last checked {chain.checked}.
-        {chain.sources.length > 0 && <>Sources: {chain.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < chain.sources.length - 1 ? ', ' : ''}</>)}.</>}
-      </p>
+    <div class={`answer ${chain.confidence}`}>
+      <div class="answer-mark" aria-hidden="true">{yes ? '✓' : '?'}</div>
+      <div>
+        <span class={`badge ${chain.confidence}`}>{yes ? 'Free air policy' : 'Reported, not confirmed'}</span>
+        <p class="answer-text"><strong>{yes ? 'Yes.' : 'Often.'}</strong> {chain.policy}</p>
+        <p class="small muted">Last checked {chain.checked}.
+          {chain.sources.length > 0 && <> Sources: {chain.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < chain.sources.length - 1 ? ', ' : ''}</>)}.</>}
+        </p>
+      </div>
     </div>
 
-    <h2>{short} locations with free air ({fmtNum(locs.length)})</h2>
-    <Map items={locs} height="420px" />
+    <h2>{short} locations with free air</h2>
+    <Map items={locs} height="460px" />
 
-    <h2>{short} free air by state</h2>
-    <table class="card">
-      <thead><tr><th>State</th><th>Locations</th></tr></thead>
-      <tbody>
-        {perState.map(([s, v]) => (
-          <tr><td><a href={`/states/${stateSlug(s)}/`}>{states[s]}</a></td><td>{fmtNum(v.length)}</td></tr>
-        ))}
-      </tbody>
-    </table>
+    <div class="two-col">
+      <div>
+        <h2>By state</h2>
+        <div class="card table-card">
+          <table>
+            <thead><tr><th>State</th><th>Locations</th></tr></thead>
+            <tbody>
+              {perState.map(([s, v]) => (
+                <tr><td><a href={`/states/${stateSlug(s)}/`}>{states[s]}</a></td><td>{fmtNum(v.length)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>Questions</h2>
+        <Faq items={faq} />
+      </div>
+    </div>
 
     <InflatorBox />
     <div class="ad-slot" data-slot="chain-bottom"></div>
 
-    <h2>{short} free air FAQ</h2>
-    <Faq items={faq} />
+    {others.length > 0 && (
+      <>
+        <h2>Other {isTire ? 'tire shops' : 'gas stations'} with free air</h2>
+        <div class="chips">{others.map((c) => <a class="chip" href={`/chains/${c.slug}/`}>{c.name}</a>)}</div>
+      </>
+    )}
   </div>
 </Base>
 <style>
-  .answer p { margin: .5em 0; font-size: 1.05rem; }
-  table.card { padding: 0; overflow: hidden; }
+  .answer { display: flex; gap: 18px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-top: 8px; }
+  .answer-mark { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; font: 800 1.5rem var(--display); background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 10px 20px -10px rgba(5,150,105,.7); }
+  .answer.reported .answer-mark { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 10px 20px -10px rgba(217,119,6,.7); }
+  .answer-text { font-size: 1.12rem; margin: .5em 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } .answer { flex-direction: column; } }
 </style>

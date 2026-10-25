@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
 import Map from '../../components/Map.astro';
 import LocationList from '../../components/LocationList.astro';
 import InflatorBox from '../../components/InflatorBox.astro';
@@ -23,38 +24,42 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
   title={`Free Air for Tires in ${name}: ${fmtNum(locs.length)} Locations | ${SITE.name}`}
   description={`Find free air for tires in ${name}. ${fmtNum(locs.length)} gas stations and tire shops${law ? ', plus what state law requires' : ''}, with addresses, hours and directions.`}
 >
+  <PageHero
+    crumbs={[{ href: '/', label: 'Home' }, { href: '/states/', label: 'States' }, { label: name }]}
+    title={`Free air in ${name}`}
+    lede={`Gas stations and tire shops in ${name} that fill your tires for free${law ? ', plus every station covered by state law' : ''}.`}
+    stats={[{ value: fmtNum(locs.length), label: 'locations' }, { value: String(cities.length || new Set(locs.map((l) => l.city)).size), label: 'cities' }, { value: String(perChain.length), label: perChain.length === 1 ? 'chain' : 'chains' }]}
+  />
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> › <a href="/states/">States</a> › {name}</div>
-    <h1>Free air for tires in {name}</h1>
-    <p class="muted">{fmtNum(locs.length)} places in {name} that offer free air, from {perChain.length} chain{perChain.length === 1 ? '' : 's'}{law ? ' and state law' : ''}.</p>
-
     {law && (
-      <div class="card law-box">
+      <div class="law-box">
         <span class="badge law">State law</span>
-        <p><strong>{name} requires free air.</strong> {law.summary} <a href="/free-air-laws/">Read more about free air laws</a>.</p>
+        <p><strong>{name} requires free air.</strong> {law.summary} <a href="/free-air-laws/">Read the rules</a>.</p>
       </div>
     )}
 
-    <Map items={locs} height="420px" />
+    <Map items={locs} height="460px" />
 
     {cities.length > 0 && (
       <>
         <h2>Cities in {name}</h2>
-        <div class="pill-list">
-          {cities.map((c) => <a class="pill" href={`/cities/${c.slug}/`}>{c.city} <span class="muted">({c.count})</span></a>)}
+        <div class="chips">
+          {cities.map((c) => <a class="chip" href={`/cities/${c.slug}/`}>{c.city} <span class="count">{c.count}</span></a>)}
         </div>
       </>
     )}
 
-    <h2>Free air in {name} by chain</h2>
-    <table class="card">
-      <thead><tr><th>Chain</th><th>Locations</th></tr></thead>
-      <tbody>
-        {perChain.map(([slug, v]) => (
-          <tr><td>{slug === 'state-law' ? <a href="/free-air-laws/">Other gas stations (state law)</a> : <a href={`/chains/${slug}/`}>{chainName(slug)}</a>}</td><td>{fmtNum(v.length)}</td></tr>
-        ))}
-      </tbody>
-    </table>
+    <h2>By chain</h2>
+    <div class="card table-card">
+      <table>
+        <thead><tr><th>Chain</th><th>Locations</th></tr></thead>
+        <tbody>
+          {perChain.map(([slug, v]) => (
+            <tr><td>{slug === 'state-law' ? <a href="/free-air-laws/">Other gas stations (state law)</a> : <a href={`/chains/${slug}/`}>{chainName(slug)}</a>}</td><td>{fmtNum(v.length)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
 
     <InflatorBox />
     <div class="ad-slot" data-slot="state-mid"></div>
@@ -62,20 +67,21 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
     {smallCities.length > 0 && (
       <>
         <h2>Other towns in {name}</h2>
-        {smallCities.map(([city, v]) => (
-          <section>
-            <h3>{city}</h3>
-            <LocationList items={v} showCity={false} />
-          </section>
-        ))}
+        <div class="towns">
+          {smallCities.map(([city, v]) => (
+            <section>
+              <h3>{city}</h3>
+              <LocationList items={v} showCity={false} />
+            </section>
+          ))}
+        </div>
       </>
     )}
   </div>
 </Base>
 <style>
-  .law-box { margin: 12px 0 16px; }
-  .law-box p { margin: .5em 0 0; }
-  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; text-decoration: none; color: var(--text); font-size: .92rem; }
-  table.card { padding: 0; overflow: hidden; }
+  .law-box { display: flex; gap: 12px; align-items: flex-start; flex-direction: column; background: var(--law-soft); border: 1px solid color-mix(in srgb, var(--law) 25%, transparent); border-radius: var(--radius); padding: 18px 20px; margin: 8px 0 20px; }
+  .law-box p { margin: 0; }
+  .towns { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 20px; }
+  .towns h3 { margin-top: 1.2em; }
 </style>

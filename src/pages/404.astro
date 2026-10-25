@@ -3,10 +3,16 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 ---
 <Base title={`Page not found | ${SITE.name}`} description="That page doesn't exist. Search for free air near you instead.">
-  <div class="wrap" style="max-width:720px">
-    <h1>We couldn't find that page</h1>
+  <section class="nf wrap">
+    <div class="nf-mark" aria-hidden="true">404</div>
+    <h1>This page went flat.</h1>
     <p class="muted">It may have moved, or we don't have a page for that city yet.</p>
-    <p><a class="btn" href="/">Search for free air near you</a></p>
-    <p><a href="/states/">Browse by state</a> · <a href="/chains/">Browse by chain</a></p>
-  </div>
+    <p><a class="btn" href="/">Find free air near you</a></p>
+    <p class="links"><a href="/states/">Browse by state</a> · <a href="/chains/">Browse by chain</a></p>
+  </section>
 </Base>
+<style>
+  .nf { text-align: center; padding: 80px 16px 40px; max-width: 640px; }
+  .nf-mark { font: 800 clamp(4rem, 14vw, 7rem)/1 var(--display); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -.04em; }
+  .links { margin-top: 18px; }
+</style>

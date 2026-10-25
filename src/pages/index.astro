@@ -8,11 +8,12 @@ import { chains, locations, byChain, byState, states, stateSlug, fmtNum, cityPag
 const total = locations.length;
 const topCities = [...cityPages].sort((a, b) => b.count - a.count).slice(0, 24);
 const stateList = Object.keys(states).filter((s) => byState.has(s)).sort((a, b) => states[a].localeCompare(states[b]));
+const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
 const faq = [
   { q: 'Which gas stations have free air?', a: 'Chains widely reported to offer free air include <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a>, <a href="/chains/kwik-trip/">Kwik Trip / Kwik Star</a> and <a href="/chains/stewarts-shops/">Stewart\'s Shops</a>. Tire shops like <a href="/chains/discount-tire/">Discount Tire</a> and <a href="/chains/les-schwab/">Les Schwab</a> also top off tires for free during store hours.' },
   { q: 'Is free air required by law?', a: 'Only in two states. <a href="/free-air-laws/">California</a> requires free air and water for fuel customers, and <a href="/free-air-laws/">Connecticut</a> requires it during business hours at larger stations. Everywhere else it\'s up to the station.' },
-  { q: 'How accurate is this map?', a: `Locations come from each chain's own store list (refreshed regularly), and every listing shows why we think it has free air: a chain policy, a reported policy, or a state law. Individual machines can be broken or switched off, so check before you rely on it, and <a href="/report/">tell us</a> if something's wrong.` },
+  { q: 'How accurate is this map?', a: `Locations come from each chain's own store list, and every listing shows why we think it has free air: a chain policy, a reported policy, or a state law. Individual machines can be broken or switched off, so check before you rely on it, and <a href="/report/">tell us</a> if something's wrong.` },
   { q: 'How much air should I put in my tires?', a: 'Use the pressure on the sticker inside the driver\'s door jamb, not the number on the tire sidewall (that\'s the maximum). Check when tires are cold, before driving.' },
 ];
 ---
@@ -25,127 +26,185 @@ const faq = [
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
   }}
 >
-  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
-  <section class="wrap hero">
-    <h1>Free air near me</h1>
-    <p class="lead">Find gas stations and tire shops that fill your tires for free. We track <strong>{fmtNum(total)}</strong> locations, and every listing says <em>why</em> it's free.</p>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+    </div>
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><span class="pulse"></span>{fmtNum(total)} free air spots across the US</span>
+      <h1>Free air for your tires, <span class="grad-text">near you.</span></h1>
+      <p class="lede">Skip the $2 air machine. Find gas stations and tire shops that fill your tires for free, and see exactly why each one is free.</p>
 
-    <form id="search" class="search card" autocomplete="off">
-      <label for="q" class="sr">City, state or ZIP</label>
-      <input id="q" list="place-list" placeholder="City, state or ZIP" inputmode="search" />
-      <datalist id="place-list"></datalist>
-      <button class="btn" type="submit">Search</button>
-      <button class="btn secondary" type="button" id="locate">Use my location</button>
-    </form>
-    <p id="status" class="muted small" role="status" aria-live="polite"></p>
+      <form id="search" class="search" autocomplete="off" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <label for="q" class="sr">City, state or ZIP</label>
+        <input id="q" list="place-list" placeholder="City, state or ZIP" inputmode="search" enterkeyhint="search" />
+        <datalist id="place-list"></datalist>
+        <button class="icon-btn" type="button" id="locate" title="Use my location" aria-label="Use my location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="icon-btn-label">Near me</span>
+        </button>
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="quick">
+        <span class="muted small">Try:</span>
+        {['Columbus, OH', 'Phoenix, AZ', 'Philadelphia, PA', 'Milwaukee, WI'].map((c) => <button type="button" class="quick-chip" data-q={c}>{c}</button>)}
+      </div>
+    </div>
   </section>
 
-  <section class="wrap locator">
-    <div id="map" class="locator-map" aria-label="Map of free air locations"></div>
-    <div class="results">
-      <div class="legend small">
-        <span><span class="dot confirmed"></span>Chain policy</span>
-        <span><span class="dot reported"></span>Reported</span>
-        <span><span class="dot law"></span>State law</span>
+  <section class="wrap locator" id="locator">
+    <div class="map-frame locator-map-frame"><div id="map" class="locator-map" aria-label="Map of free air locations"></div></div>
+    <div class="results-panel">
+      <div class="results-head">
+        <strong id="results-title">Closest free air</strong>
+        <div class="legend">
+          <span><i class="dot confirmed"></i>Policy</span>
+          <span><i class="dot reported"></i>Reported</span>
+          <span><i class="dot law"></i>Law</span>
+        </div>
       </div>
       <ul id="results" class="loc-list"></ul>
-      <p id="results-empty" class="muted">Search a city or ZIP, or tap <strong>Use my location</strong>, to see the closest free air.</p>
+      <div id="results-empty" class="empty">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>
+        <p>Search a city or ZIP, or tap <strong>Near me</strong>, to see the closest free air.</p>
+      </div>
     </div>
   </section>
 
   <section class="wrap">
+    <div class="how">
+      <div class="how-card">
+        <span class="how-icon confirmed">✓</span>
+        <h3>Chain policy</h3>
+        <p>Several independent sources report the chain offers free air at all or most stores, like Wawa, Sheetz and QuikTrip.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-icon reported">?</span>
+        <h3>Reported</h3>
+        <p>The chain shows up on free-air lists, but we couldn't confirm a policy. Worth a try, but ask first.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-icon law">§</span>
+        <h3>State law</h3>
+        <p>California and Connecticut require gas stations to give free air, with conditions. <a href="/free-air-laws/">See the rules</a>.</p>
+      </div>
+    </div>
+
     <div class="ad-slot" data-slot="home-mid"></div>
-    <h2>Chains with free air</h2>
+
+    <div class="section-head">
+      <h2>Chains with free air</h2>
+      <a href="/chains/" class="see-all">All chains →</a>
+    </div>
     <div class="grid">
       {chains.map((c) => (
-        <a class="card chain-card" href={`/chains/${c.slug}/`}>
-          <strong>{c.name}</strong>
-          <span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free air policy' : 'Reported'}</span>
-          <span class="muted small">{fmtNum(byChain.get(c.slug)?.length ?? 0)} locations</span>
+        <a class={`chain-card ${c.confidence}`} href={`/chains/${c.slug}/`}>
+          <span class="chain-mono" aria-hidden="true">{initials(c.name)}</span>
+          <span class="chain-info">
+            <strong>{c.name}</strong>
+            <span class="muted small">{fmtNum(byChain.get(c.slug)?.length ?? 0)} locations · {c.kind === 'gas' ? 'Gas station' : 'Tire shop'}</span>
+          </span>
+          <span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Policy' : 'Reported'}</span>
         </a>
       ))}
     </div>
 
-    <h2>Popular cities</h2>
-    <div class="pill-list">
-      {topCities.map((c) => <a class="pill" href={`/cities/${c.slug}/`}>{c.city}, {c.state} <span class="muted">({c.count})</span></a>)}
+    <div class="section-head"><h2>Popular cities</h2></div>
+    <div class="chips">
+      {topCities.map((c) => <a class="chip" href={`/cities/${c.slug}/`}>{c.city}, {c.state} <span class="count">{c.count}</span></a>)}
     </div>
 
-    <h2>Free air by state</h2>
-    <div class="pill-list">
-      {stateList.map((s) => <a class="pill" href={`/states/${stateSlug(s)}/`}>{states[s]} <span class="muted">({fmtNum(byState.get(s)!.length)})</span></a>)}
+    <div class="section-head">
+      <h2>Free air by state</h2>
+      <a href="/states/" class="see-all">All states →</a>
+    </div>
+    <div class="chips">
+      {stateList.map((s) => <a class="chip" href={`/states/${stateSlug(s)}/`}>{states[s]} <span class="count">{fmtNum(byState.get(s)!.length)}</span></a>)}
     </div>
 
     <InflatorBox />
 
-    <h2>Free air questions</h2>
+    <div class="section-head"><h2>Free air questions</h2></div>
     <Faq items={faq} />
   </section>
 
-  <script is:inline src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script is:inline>
   (function () {
-    const COLORS = { confirmed: '#0f8a4b', reported: '#c58400', law: '#6b3fd6' };
     const statusEl = document.getElementById('status');
     const resultsEl = document.getElementById('results');
     const emptyEl = document.getElementById('results-empty');
-    const map = L.map('map', { preferCanvas: true, scrollWheelZoom: false }).setView([39.5, -96], 4);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+    const titleEl = document.getElementById('results-title');
+    const map = L.map('map', { preferCanvas: true, scrollWheelZoom: false, zoomControl: true }).setView([38.5, -95], 4);
+    FAF.tiles(map);
 
-    let data = null, places = null, chainMeta = {}, layer = L.layerGroup().addTo(map), you = null;
-    let confirmed = new Set();
+    let data = null, places = null, confirmed = new Set(), overview = null, layer = L.layerGroup().addTo(map), you = null, markers = [];
     const cls = (p) => p[3] === 1 ? 'law' : (confirmed.has(data.chains[p[2]]) ? 'confirmed' : 'reported');
-    const label = { confirmed: 'Chain policy: free air', reported: 'Reported free air', law: 'Required by state law' };
+    const label = { confirmed: 'Chain policy', reported: 'Reported', law: 'State law' };
+    const initials = (s) => String(s).replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const esc = (s) => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     async function load() {
       if (data) return;
-      statusEl.textContent = 'Loading locations…';
       const [a, b] = await Promise.all([fetch('/data/points.json').then(r => r.json()), fetch('/data/places.json').then(r => r.json())]);
-      data = a; places = b; confirmed = new Set(a.confirmed || []); statusEl.textContent = '';
-      const dl = document.getElementById('place-list');
-      dl.innerHTML = places.filter(p => p[0] === 'c' && p[4] >= 2).sort((x, y) => y[4] - x[4]).slice(0, 1500)
-        .map(p => `<option value="${p[1]}"></option>`).join('');
-      // Overview: every location as a small dot.
-      const all = L.layerGroup();
-      data.points.forEach(p => L.circleMarker([p[0], p[1]], { radius: 2, stroke: false, fillColor: COLORS[cls(p)], fillOpacity: .7 }).addTo(all));
-      all.addTo(map);
+      data = a; places = b; confirmed = new Set(a.confirmed || []);
+      document.getElementById('place-list').innerHTML = places.filter(p => p[0] === 'c' && p[4] >= 2).sort((x, y) => y[4] - x[4]).slice(0, 1500)
+        .map(p => `<option value="${esc(p[1])}"></option>`).join('');
+      overview = L.layerGroup();
+      data.points.forEach(p => L.circleMarker([p[0], p[1]], { radius: 2.4, stroke: false, fillColor: FAF.COLORS[cls(p)], fillOpacity: .75 }).addTo(overview));
+      overview.addTo(map);
     }
     load();
 
     const R = 3958.8, rad = Math.PI / 180;
     const dist = (a, b, c, d) => { const x = Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
-    const esc = (s) => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     function show(lat, lon, where) {
       const near = data.points.map(p => [dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]).slice(0, 25);
-      layer.clearLayers();
+      layer.clearLayers(); markers = [];
       if (you) map.removeLayer(you);
-      you = L.circleMarker([lat, lon], { radius: 8, color: '#0a6cff', weight: 3, fillColor: '#fff', fillOpacity: 1 }).addTo(map).bindPopup(where);
+      you = L.marker([lat, lon], { icon: FAF.youPin(), zIndexOffset: 1000 }).addTo(map).bindPopup(esc(where));
+      if (overview && map.hasLayer(overview)) map.removeLayer(overview);
+      titleEl.textContent = near.length ? `Closest to ${where}` : 'Closest free air';
       if (!near.length) {
-        resultsEl.innerHTML = ''; emptyEl.style.display = 'block';
-        statusEl.textContent = '';
-        emptyEl.innerHTML = `We don't know of free air within 30 miles of <strong>${esc(where)}</strong> yet. Tire shops and car repair shops will often top off tires for free, so it's worth asking. <a href="/report/">Know a spot? Tell us.</a>`;
+        resultsEl.innerHTML = ''; emptyEl.style.display = 'grid'; statusEl.textContent = '';
+        emptyEl.querySelector('p').innerHTML = `We don't know of free air within 30 miles of <strong>${esc(where)}</strong> yet. Tire shops will often top off tires for free, so it's worth asking. <a href="/report/">Know a spot? Tell us.</a>`;
         map.setView([lat, lon], 10); return;
       }
       emptyEl.style.display = 'none';
       const bounds = [[lat, lon]];
-      resultsEl.innerHTML = near.map(([d, p]) => {
+      resultsEl.innerHTML = near.map(([d, p], i) => {
         const c = cls(p), slug = data.chains[p[2]];
-        L.circleMarker([p[0], p[1]], { radius: 8, color: '#fff', weight: 2, fillColor: COLORS[c], fillOpacity: 1 })
-          .bindPopup(`<strong>${esc(p[4])}</strong><br>${esc(p[5])}, ${esc(p[6])}<br>${d.toFixed(1)} mi`).addTo(layer);
-        bounds.push([p[0], p[1]]);
-        const policy = slug !== 'state-law' ? ` · <a href="/chains/${slug}/">Free air policy</a>` : ` · <a href="/free-air-laws/">State law</a>`;
-        return `<li class="loc"><div class="loc-top"><span class="loc-name">${esc(p[4])}</span><span class="badge ${c}">${label[c]}</span></div>
-          <div class="loc-meta">${esc(p[5])}, ${esc(p[6])}, ${esc(p[7])} ${esc(p[8])} · <strong>${d.toFixed(1)} mi</strong></div>
-          ${p[9] ? `<div class="loc-meta small">Hours: ${esc(p[9]).replace(/;/g, ' ·')}</div>` : ''}
-          <div class="loc-meta small"><a href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions</a>${policy}</div></li>`;
+        const m = L.marker([p[0], p[1]], { icon: FAF.pin(c, i + 1) })
+          .bindPopup(`<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>${d.toFixed(1)} mi</b>`).addTo(layer);
+        markers.push(m); bounds.push([p[0], p[1]]);
+        const policy = slug !== 'state-law' ? `<a class="loc-link subtle" href="/chains/${slug}/">Free air policy</a>` : `<a class="loc-link subtle" href="/free-air-laws/">State law</a>`;
+        return `<li class="loc ${c}" data-i="${i}">
+          <span class="loc-avatar num">${i + 1}</span>
+          <div class="loc-body">
+            <div class="loc-top"><span class="loc-name">${esc(p[4])}</span><span class="dist">${d.toFixed(1)} mi</span></div>
+            <div class="loc-addr">${esc(p[5])}, ${esc(p[6])}, ${esc(p[7])} ${esc(p[8])}</div>
+            ${p[9] ? `<div class="loc-hours">${esc(p[9]).replace(/;/g, ' ·')}</div>` : ''}
+            <div class="loc-actions"><span class="badge ${c}">${label[c]}</span>
+              <a class="loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions</a>${policy}</div>
+          </div></li>`;
       }).join('');
-      map.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 });
-      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles of ${where}.`;
+      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles.`;
+      if (window.innerWidth < 860) document.getElementById('locator').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Turn "City, ST", "City" or a ZIP into a point, using our own data first,
-    // then the full US ZIP/town list (loaded in small pieces on demand).
+    resultsEl.addEventListener('mouseover', (e) => {
+      const li = e.target.closest('li[data-i]'); if (!li) return;
+      const m = markers[+li.dataset.i]; if (m) m.setZIndexOffset(900);
+    });
+    resultsEl.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const li = e.target.closest('li[data-i]'); if (!li) return;
+      const m = markers[+li.dataset.i]; if (m) { map.setView(m.getLatLng(), Math.max(map.getZoom(), 14)); m.openPopup(); }
+    });
+
     const cache = {};
     const getJSON = async (u) => (cache[u] ??= fetch(u).then(r => r.ok ? r.json() : null).catch(() => null));
     async function geocode(q) {
@@ -168,30 +227,31 @@ const faq = [
         const ours = places.filter(p => p[0] === 'c' && p[1].toLowerCase().startsWith(cityPart)).sort((a, b) => b[4] - a[4])[0];
         return ours ? { lat: ours[2], lon: ours[3], label: ours[1] } : null;
       }
-      // Several towns share a name (Springfield): prefer the one with the most free air nearby.
       const score = (t) => data.points.reduce((n, p) => n + (Math.abs(p[0] - t[1]) < .4 && Math.abs(p[1] - t[2]) < .5 ? 1 : 0), 0);
       const best = matches.length === 1 ? matches[0] : matches.map(t => [score(t), t]).sort((a, b) => b[0] - a[0])[0][1];
       return { lat: best[1], lon: best[2], label: best[0] };
     }
 
-    document.getElementById('search').addEventListener('submit', async (e) => {
-      e.preventDefault(); await load();
-      const q = document.getElementById('q').value.trim().toLowerCase();
-      if (!q) return;
+    async function run(q) {
+      await load();
+      q = q.trim().toLowerCase(); if (!q) return;
+      statusEl.textContent = 'Searching…';
       const hit = await geocode(q);
       if (!hit) {
-        statusEl.textContent = 'We couldn\'t find that place. Try "City, ST" or a 5-digit ZIP, or use your location.';
-        resultsEl.innerHTML = ''; emptyEl.style.display = 'none'; return;
+        statusEl.textContent = 'We couldn\'t find that place. Try "City, ST" or a 5-digit ZIP, or use Near me.';
+        resultsEl.innerHTML = ''; emptyEl.style.display = 'grid'; return;
       }
       show(hit.lat, hit.lon, hit.label);
-    });
+    }
 
+    document.getElementById('search').addEventListener('submit', (e) => { e.preventDefault(); run(document.getElementById('q').value); });
+    document.querySelectorAll('.quick-chip').forEach(b => b.addEventListener('click', () => { document.getElementById('q').value = b.dataset.q; run(b.dataset.q); }));
     document.getElementById('locate').addEventListener('click', async () => {
       await load();
       if (!navigator.geolocation) { statusEl.textContent = 'Your browser doesn\'t share location. Search by city or ZIP instead.'; return; }
       statusEl.textContent = 'Finding your location…';
       navigator.geolocation.getCurrentPosition(
-        (pos) => show(pos.coords.latitude, pos.coords.longitude, 'your location'),
+        (pos) => show(pos.coords.latitude, pos.coords.longitude, 'you'),
         () => { statusEl.textContent = 'Location was blocked. Search by city or ZIP instead.'; },
         { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
       );
@@ -200,24 +260,77 @@ const faq = [
   </script>
 </Base>
 <style>
-  .hero { padding-top: 8px; }
-  .lead { font-size: 1.1rem; color: var(--muted); max-width: 720px; }
-  .search { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px; }
-  .search input { flex: 1 1 260px; min-width: 0; padding: 11px 12px; font-size: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
+  .hero { position: relative; overflow: hidden; padding: 64px 0 40px; background:
+    radial-gradient(900px 420px at 15% -10%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%),
+    radial-gradient(700px 380px at 95% 10%, color-mix(in srgb, var(--brand-2) 18%, transparent), transparent 70%); }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .ring { position: absolute; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent); right: -120px; top: -140px; }
+  .r1 { width: 420px; height: 420px; } .r2 { width: 620px; height: 620px; right: -220px; top: -240px; } .r3 { width: 820px; height: 820px; right: -320px; top: -340px; opacity: .6; }
+  .hero-inner { position: relative; max-width: 860px; text-align: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: .86rem; font-weight: 600; color: var(--muted); box-shadow: var(--shadow-sm); }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 0 rgba(16,185,129,.5); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+  .hero h1 { margin: 18px 0 14px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: clamp(1.02rem, 2vw, 1.2rem); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .search { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 8px 8px 8px 18px; box-shadow: var(--shadow-lg); max-width: 680px; margin: 0 auto; transition: border-color .15s, box-shadow .15s; }
+  .search:focus-within { border-color: var(--brand); box-shadow: var(--shadow-lg), 0 0 0 4px color-mix(in srgb, var(--brand) 15%, transparent); }
+  .search-icon { width: 20px; height: 20px; color: var(--faint); flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: 500 1.05rem var(--font); padding: 10px 4px; }
+  .search input::placeholder { color: var(--faint); }
+  .icon-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px; font: 600 .92rem var(--font); cursor: pointer; transition: background .15s; }
+  .icon-btn:hover { background: var(--brand-soft); }
+  .icon-btn svg { width: 18px; height: 18px; color: var(--brand); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .locator { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 8px; }
-  .locator-map { height: 520px; border-radius: var(--radius); border: 1px solid var(--border); z-index: 0; }
-  .results { max-height: 520px; overflow: auto; }
-  .legend { display: flex; gap: 14px; margin-bottom: 8px; color: var(--muted); flex-wrap: wrap; }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
-  .dot.confirmed { background: #0f8a4b; } .dot.reported { background: #c58400; } .dot.law { background: #6b3fd6; }
-  .chain-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); }
-  .chain-card .badge { align-self: flex-start; }
-  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; text-decoration: none; color: var(--text); font-size: .92rem; }
-  @media (max-width: 820px) {
+  .status { min-height: 1.4em; margin: 14px 0 6px; color: var(--muted); font-size: .92rem; }
+  .quick { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; }
+  .quick-chip { background: transparent; border: 1px dashed var(--border-2); color: var(--muted); border-radius: 999px; padding: 5px 12px; font: 500 .85rem var(--font); cursor: pointer; }
+  .quick-chip:hover { border-style: solid; color: var(--text); border-color: var(--brand); }
+
+  .locator { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 10px; scroll-margin-top: 80px; }
+  .locator-map { height: 600px; }
+  .results-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 600px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+  .results-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; position: sticky; top: -14px; background: var(--surface-2); padding: 4px 2px 8px; z-index: 2; }
+  .results-head strong { font-family: var(--display); font-size: 1.1rem; }
+  .legend { display: flex; gap: 12px; font-size: .78rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot.confirmed { background: #10b981; } .dot.reported { background: #f59e0b; } .dot.law { background: #8b5cf6; }
+  .empty { display: grid; place-items: center; text-align: center; gap: 10px; padding: 40px 18px; color: var(--muted); }
+  .empty svg { width: 52px; height: 52px; color: var(--brand); opacity: .55; }
+  .empty p { margin: 0; max-width: 320px; }
+  :global(.loc-avatar.num) { border-radius: 50%; font-size: .9rem; }
+  :global(.dist) { font-weight: 700; font-size: .85rem; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; }
+  :global(#results .loc) { cursor: pointer; }
+
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+  .how-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }
+  .how-card h3 { margin: 14px 0 6px; }
+  .how-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .how-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font: 800 1.1rem var(--display); color: #fff; }
+  .how-icon.confirmed { background: linear-gradient(135deg, #10b981, #059669); }
+  .how-icon.reported { background: linear-gradient(135deg, #fbbf24, #d97706); }
+  .how-icon.law { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .see-all { font-weight: 600; text-decoration: none; font-size: .95rem; white-space: nowrap; }
+  .chain-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; text-decoration: none; color: var(--text); box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .chain-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-2); }
+  .chain-mono { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 800 .9rem var(--font); color: #fff; background: var(--grad); }
+  .chain-card.reported .chain-mono { background: linear-gradient(135deg, #fbbf24, #d97706); }
+  .chain-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .chain-info strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  @media (max-width: 860px) {
     .locator { grid-template-columns: 1fr; }
-    .locator-map { height: 340px; }
-    .results { max-height: none; }
+    .locator-map { height: 380px; }
+    .results-panel { max-height: none; }
+    .how { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 40px 0 28px; }
+    .search { flex-wrap: wrap; border-radius: 22px; padding: 10px; }
+    .search input { flex-basis: calc(100% - 40px); }
+    .icon-btn, .search .btn { flex: 1; }
   }
 </style>

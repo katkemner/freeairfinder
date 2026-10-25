@@ -3,23 +3,29 @@ import { type Loc, confidenceLabel, mapsLink, chainName } from '../lib/data';
 interface Props { items: Loc[]; showCity?: boolean; limit?: number; }
 const { items, showCity = true, limit } = Astro.props;
 const list = limit ? items.slice(0, limit) : items;
+const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 ---
 <ul class="loc-list">
   {list.map((l) => {
     const b = confidenceLabel(l);
     return (
-      <li class="loc">
-        <div class="loc-top">
-          <span class="loc-name">{l.brand}</span>
-          <span class={`badge ${b.cls}`}>{b.text}</span>
-        </div>
-        <div class="loc-meta">
-          {l.addr}{showCity && <>, {l.city}, {l.state}</>}{l.zip && ` ${l.zip}`}
-        </div>
-        {l.hours && <div class="loc-meta small">Hours: {l.hours.replace(/;/g, ' ·')}</div>}
-        <div class="loc-meta small">
-          <a href={mapsLink(l)} rel="nofollow noopener" target="_blank">Directions</a>
-          {l.chain !== 'state-law' && <> · <a href={`/chains/${l.chain}/`}>{chainName(l.chain)} free air policy</a></>}
+      <li class={`loc ${b.cls}`}>
+        <span class="loc-avatar" aria-hidden="true">{initials(l.brand)}</span>
+        <div class="loc-body">
+          <div class="loc-top">
+            <span class="loc-name">{l.brand}</span>
+            <span class={`badge ${b.cls}`}>{b.text}</span>
+          </div>
+          <div class="loc-addr">{l.addr}{showCity && <>, {l.city}, {l.state}</>}{l.zip && ` ${l.zip}`}</div>
+          {l.hours && <div class="loc-hours">{l.hours.replace(/;/g, ' ·')}</div>}
+          <div class="loc-actions">
+            <a href={mapsLink(l)} rel="nofollow noopener" target="_blank" class="loc-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>Directions
+            </a>
+            {l.chain !== 'state-law'
+              ? <a href={`/chains/${l.chain}/`} class="loc-link subtle">{chainName(l.chain)} policy</a>
+              : <a href="/free-air-laws/" class="loc-link subtle">State law</a>}
+          </div>
         </div>
       </li>
     );

@@ -1,26 +1,37 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
 import { SITE } from '../../config';
 import { byState, states, stateSlug, stateLaws, fmtNum } from '../../lib/data';
 const list = [...byState.keys()].sort((a, b) => states[a].localeCompare(states[b]));
+const max = Math.max(...list.map((s) => byState.get(s)!.length));
 ---
 <Base title={`Free Air for Tires by State | ${SITE.name}`} description="Find gas stations and tire shops with free air in every state. See which states require free air by law.">
+  <PageHero
+    crumbs={[{ href: '/', label: 'Home' }, { label: 'States' }]}
+    title="Free air by state"
+    lede={`Only California and Connecticut require gas stations to provide free air (<a href="/free-air-laws/">details</a>). Everywhere else, chains offer it by choice.`}
+  />
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> › States</div>
-    <h1>Free air for tires by state</h1>
-    <p class="muted">Only California and Connecticut require gas stations to provide free air (<a href="/free-air-laws/">details</a>). Everywhere else, these chains offer it by choice.</p>
-    <table class="card">
-      <thead><tr><th>State</th><th>Free air locations</th><th></th></tr></thead>
-      <tbody>
-        {list.map((s) => (
-          <tr>
-            <td><a href={`/states/${stateSlug(s)}/`}>{states[s]}</a></td>
-            <td>{fmtNum(byState.get(s)!.length)}</td>
-            <td>{stateLaws[s] && <span class="badge law">Required by law</span>}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div class="state-grid">
+      {list.map((s) => {
+        const n = byState.get(s)!.length;
+        return (
+          <a class="state-card" href={`/states/${stateSlug(s)}/`}>
+            <span class="state-top"><strong>{states[s]}</strong>{stateLaws[s] && <span class="badge law">Law</span>}</span>
+            <span class="bar" aria-hidden="true"><span style={`width:${Math.max(4, (n / max) * 100)}%`}></span></span>
+            <span class="muted small">{fmtNum(n)} {n === 1 ? "location" : "locations"}</span>
+          </a>
+        );
+      })}
+    </div>
   </div>
 </Base>
-<style> table.card { padding: 0; overflow: hidden; } </style>
+<style>
+  .state-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+  .state-card { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; text-decoration: none; color: var(--text); box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .state-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--brand); }
+  .state-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .bar { height: 6px; border-radius: 99px; background: var(--brand-soft); overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 99px; background: var(--grad); }
+</style>

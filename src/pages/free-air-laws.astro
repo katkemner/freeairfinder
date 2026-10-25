@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../config';
 import { stateLaws, byState, fmtNum, stateSlug } from '../lib/data';
@@ -13,9 +14,8 @@ const faq = [
 <Base title={`Free Air Laws: Which States Require Free Air at Gas Stations? | ${SITE.name}`}
   description="California and Connecticut are the only states that require gas stations to provide free air. Here's what each law covers and what to do if a station charges you."
   schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Free air laws' }]} title="Which states require free air?" />
   <div class="wrap narrow">
-    <div class="crumbs"><a href="/">Home</a> › Free air laws</div>
-    <h1>Which states require free air at gas stations?</h1>
     <p class="lead">Only <strong>California</strong> and <strong>Connecticut</strong> have statewide laws requiring gas stations to provide free air. In every other state, free air is up to the station, which is why it helps to know <a href="/chains/">which chains offer it</a>.</p>
 
     {Object.entries(stateLaws).map(([code, law]) => (

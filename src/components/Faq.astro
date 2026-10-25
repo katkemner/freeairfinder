@@ -4,14 +4,19 @@ const { items } = Astro.props;
 ---
 <div class="faq">
   {items.map((f) => (
-    <details class="card">
-      <summary>{f.q}</summary>
+    <details>
+      <summary><span>{f.q}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
       <p set:html={f.a} />
     </details>
   ))}
 </div>
 <style>
   .faq { display: grid; gap: 10px; }
-  details summary { font-weight: 700; cursor: pointer; }
-  details p { margin: .6em 0 0; color: var(--muted); }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 20px; box-shadow: var(--shadow-sm); transition: border-color .15s; }
+  details[open] { border-color: var(--border-2); box-shadow: var(--shadow); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; cursor: pointer; padding: 16px 0; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 20px; height: 20px; flex: none; color: var(--faint); transition: transform .2s; }
+  details[open] summary svg { transform: rotate(180deg); }
+  details p { margin: 0 0 18px; color: var(--muted); }
 </style>

@@ -1,32 +1,54 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
 import { SITE } from '../../config';
 import { chains, byChain, fmtNum } from '../../lib/data';
-const gas = chains.filter((c) => c.kind === 'gas');
-const tire = chains.filter((c) => c.kind !== 'gas');
-const row = (c: (typeof chains)[number]) => ({ c, n: byChain.get(c.slug)?.length ?? 0 });
+const groups = [
+  { title: 'Gas stations', items: chains.filter((c) => c.kind === 'gas') },
+  { title: 'Tire shops & warehouse clubs', items: chains.filter((c) => c.kind !== 'gas') },
+];
+const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 ---
 <Base title={`Gas Stations and Tire Shops With Free Air (Chain List) | ${SITE.name}`}
   description="Which gas station chains and tire shops offer free air? See each chain's free air policy, how sure we are, and every location on a map.">
+  <PageHero
+    crumbs={[{ href: '/', label: 'Home' }, { label: 'Chains' }]}
+    title="Chains with free air"
+    lede={`A chain gets a <span class="badge confirmed">Policy</span> when several independent sources report free air at all or most stores, and <span class="badge reported">Reported</span> when it shows up on free-air lists but we couldn't confirm it.`}
+  />
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> › Chains</div>
-    <h1>Gas stations and tire shops with free air</h1>
-    <p class="muted">Each chain is marked <span class="badge confirmed">Free air policy</span> when several independent sources report free air at all or most locations, or <span class="badge reported">Reported</span> when it shows up on free-air lists but we couldn't confirm it.</p>
-    <h2>Gas stations</h2>
-    <ul class="loc-list">
-      {gas.map(row).map(({ c, n }) => (
-        <li class="loc"><div class="loc-top"><a class="loc-name" href={`/chains/${c.slug}/`}>{c.name}</a><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free air policy' : 'Reported'}</span></div>
-        <div class="loc-meta">{c.policy}</div><div class="loc-meta small">{fmtNum(n)} locations</div></li>
-      ))}
-    </ul>
-    <h2>Tire shops and warehouse clubs</h2>
-    <ul class="loc-list">
-      {tire.map(row).map(({ c, n }) => (
-        <li class="loc"><div class="loc-top"><a class="loc-name" href={`/chains/${c.slug}/`}>{c.name}</a><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free air policy' : 'Reported'}</span></div>
-        <div class="loc-meta">{c.policy}</div><div class="loc-meta small">{fmtNum(n)} locations</div></li>
-      ))}
-    </ul>
-    <h2>A note on Kum &amp; Go</h2>
-    <p>Older free-air lists still include Kum &amp; Go. Maverik bought Kum &amp; Go in 2023 and has been converting stores to the Maverik name market by market (<a href="https://www.convenience.org/stay-current/news/2024/november/7/3-maverik-to-rebrand-all-kum-go-stores_ops" rel="nofollow noopener" target="_blank">NACS</a>). We haven't confirmed that converted stores keep free air, so we don't list them outside the <a href="/free-air-laws/">states that require free air by law</a>.</p>
+    {groups.map((g) => (
+      <>
+        <h2>{g.title}</h2>
+        <div class="chain-list">
+          {g.items.map((c) => (
+            <a class={`chain-row ${c.confidence}`} href={`/chains/${c.slug}/`}>
+              <span class="mono" aria-hidden="true">{initials(c.name)}</span>
+              <span class="info">
+                <span class="row-top"><strong>{c.name}</strong><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Policy' : 'Reported'}</span></span>
+                <span class="muted">{c.policy}</span>
+              </span>
+              <span class="count"><strong>{fmtNum(byChain.get(c.slug)?.length ?? 0)}</strong><span class="small muted">locations</span></span>
+            </a>
+          ))}
+        </div>
+      </>
+    ))}
+    <div class="note kumgo">
+      <strong>What about Kum &amp; Go?</strong> Older free-air lists still include it. Maverik bought Kum &amp; Go in 2023 and has been converting stores to the Maverik name market by market (<a href="https://www.convenience.org/stay-current/news/2024/november/7/3-maverik-to-rebrand-all-kum-go-stores_ops" rel="nofollow noopener" target="_blank">NACS</a>). We haven't confirmed that converted stores keep free air, so we only list them in the <a href="/free-air-laws/">states that require free air by law</a>.
+    </div>
   </div>
 </Base>
+<style>
+  .chain-list { display: grid; gap: 10px; }
+  .chain-row { display: flex; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; text-decoration: none; color: var(--text); box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .chain-row:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-2); }
+  .mono { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font: 800 .95rem var(--font); color: #fff; background: var(--grad); }
+  .chain-row.reported .mono { background: linear-gradient(135deg, #fbbf24, #d97706); }
+  .info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; font-size: .94rem; }
+  .row-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 1.02rem; }
+  .count { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
+  .count strong { font: 800 1.3rem var(--display); }
+  .kumgo { margin-top: 32px; }
+  @media (max-width: 600px) { .count { display: none; } }
+</style>
