@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Map from '../../components/Map.astro';
 import Faq from '../../components/Faq.astro';
 import InflatorBox from '../../components/InflatorBox.astro';
+import AmenitySummary from '../../components/AmenitySummary.astro';
 import { SITE } from '../../config';
 import { chains, byChain, states, stateSlug, fmtNum, groupBy, type Chain } from '../../lib/data';
 
@@ -51,6 +52,8 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
         </p>
       </div>
     </div>
+
+    <AmenitySummary items={locs} chain={chain} />
 
     <h2>{short} locations with free air</h2>
     <Map items={locs} height="460px" />

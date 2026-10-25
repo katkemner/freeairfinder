@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Map from '../../components/Map.astro';
 import LocationList from '../../components/LocationList.astro';
 import InflatorBox from '../../components/InflatorBox.astro';
+import PriceNote from '../../components/PriceNote.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../config';
 import { byCity, cityPages, locations, states, stateSlug, stateLaws, chainName, distanceMi, groupBy, citySet } from '../../lib/data';
@@ -46,7 +47,7 @@ const faq = [
     crumbs={[{ href: '/', label: 'Home' }, { href: `/states/${stateSlug(state)}/`, label: states[state] }, { label: city }]}
     title={`Free air in ${city}, ${state}`}
     stats={[{ value: String(locs.length), label: `in ${city}` }, ...(nearby.length ? [{ value: String(nearby.length), label: 'more within 15 mi' }] : []), ...(chainNames.length ? [{ value: chainNames.slice(0, 2).join(' · '), label: '' }] : [])]}
-  />
+  ><PriceNote state={state} /></PageHero>
   <div class="wrap">
     {law && <p class="note"><strong>{states[state]} law:</strong> {law.summary}</p>}
     <div class="city-layout">

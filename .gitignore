@@ -2,3 +2,7 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# Big raw downloads (re-fetch with scripts/download_amenity_data.sh)
+data/ev/*.geojson
+data/prices/*.xls

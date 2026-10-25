@@ -68,7 +68,9 @@ const faq = [
           <span><i class="dot reported"></i>Reported</span>
           <span><i class="dot law"></i>Law</span>
         </div>
+        <div id="filters" class="fbar" aria-label="Filter results"></div>
       </div>
+      <div id="price" class="price-wrap"></div>
       <ul id="results" class="loc-list"></ul>
       <div id="results-empty" class="empty">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>
@@ -157,8 +159,20 @@ const faq = [
     }
     load();
 
-    function show(lat, lon, where) {
-      const near = C.data.points.map(p => [C.dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]).slice(0, 25);
+    let last = null;
+    const fb = C.filterBar(document.getElementById('filters'), () => last && show(...last, true));
+    function nearestState(lat, lon) {
+      let best = null, bd = 1e9;
+      for (const p of C.data.points) { const d = Math.abs(p[0] - lat) + Math.abs(p[1] - lon); if (d < bd) { bd = d; best = p; } }
+      return best && best[7];
+    }
+
+    function show(lat, lon, where, refilter) {
+      last = [lat, lon, where];
+      const all = C.data.points.map(p => [C.dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]);
+      fb.counts(all.slice(0, 200).map(x => x[1]));
+      const near = all.filter(x => C.passes(x[1], fb.active)).slice(0, 25);
+      document.getElementById('price').innerHTML = C.priceLine(nearestState(lat, lon));
       layer.clearLayers(); markers = [];
       if (you) map.removeLayer(you);
       you = L.marker([lat, lon], { icon: FAF.youPin(), zIndexOffset: 1000 }).addTo(map).bindPopup(esc(where));
@@ -166,6 +180,7 @@ const faq = [
       titleEl.textContent = near.length ? `Closest to ${where}` : 'Closest free air';
       if (!near.length) {
         resultsEl.innerHTML = ''; emptyEl.style.display = 'grid'; statusEl.textContent = '';
+        if (all.length) { emptyEl.querySelector('p').innerHTML = 'No nearby spots match those filters yet. Try turning one off.'; return; }
         emptyEl.querySelector('p').innerHTML = `We don't know of free air within 30 miles of <strong>${esc(where)}</strong> yet. Tire shops will often top off tires for free, so it's worth asking. <a href="/report/">Know a spot? Tell us.</a>`;
         map.setView([lat, lon], 10); return;
       }
@@ -179,8 +194,8 @@ const faq = [
       }).join('');
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
       const fresh = resultsEl.querySelectorAll('.badge.fresh').length;
-      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fresh ? `, ${fresh} confirmed working recently` : ''}.`;
-      if (window.innerWidth < 860) document.getElementById('locator').scrollIntoView({ behavior: 'smooth' });
+      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fb.active.size ? ' matching your filters' : ''}${fresh ? `, ${fresh} confirmed working recently` : ''}.`;
+      if (window.innerWidth < 860 && !refilter) document.getElementById('locator').scrollIntoView({ behavior: 'smooth' });
     }
 
     resultsEl.addEventListener('mouseover', (e) => {
@@ -267,6 +282,7 @@ const faq = [
   :global(.loc-avatar.num) { border-radius: 50%; font-size: .9rem; }
   :global(.dist) { font-weight: 700; font-size: .85rem; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; }
   :global(#results .loc) { cursor: pointer; }
+  .fbar:empty, .price-wrap:empty { display: none; }
 
   .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
   .how-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }

@@ -140,7 +140,14 @@
    "sources": [
     "https://www.supermoney.com/free-air-for-tires-where-to-find-free-tire-air-services",
     "https://clark.com/cars/free-air-for-tires/"
-   ]
+   ],
+   "restrooms": {
+    "note": "Tied for 2nd in GasBuddy's 2019 national restroom ratings (top-rated in 6 states).",
+    "sources": [
+     "https://cstoredecisions.com/2019/05/15/gasbuddy-report-reveals-highest-rated-restrooms/",
+     "https://www.convenience.org/Media/Daily/ND0521186_GasBuddy-Reveals-Top-Rated-Gas-Station-R"
+    ]
+   }
   },
   {
    "slug": "sheetz",
@@ -158,7 +165,14 @@
    "sources": [
     "https://www.supermoney.com/free-air-for-tires-where-to-find-free-tire-air-services",
     "https://clark.com/cars/free-air-for-tires/"
-   ]
+   ],
+   "restrooms": {
+    "note": "Top-rated restrooms in 3 states in GasBuddy's 2019 report.",
+    "sources": [
+     "https://cstoredecisions.com/2019/05/15/gasbuddy-report-reveals-highest-rated-restrooms/",
+     "https://www.convenience.org/Media/Daily/ND0521186_GasBuddy-Reveals-Top-Rated-Gas-Station-R"
+    ]
+   }
   },
   {
    "slug": "quiktrip",
@@ -176,7 +190,14 @@
    "sources": [
     "https://clark.com/cars/free-air-for-tires/",
     "https://firstquarterfinance.com/gas-stations-with-free-air/"
-   ]
+   ],
+   "restrooms": {
+    "note": "Top-rated restrooms in the most states in GasBuddy's 2018 report, and tied for 2nd in 2019.",
+    "sources": [
+     "https://cstoredecisions.com/2019/05/15/gasbuddy-report-reveals-highest-rated-restrooms/",
+     "https://www.convenience.org/Media/Daily/ND0521186_GasBuddy-Reveals-Top-Rated-Gas-Station-R"
+    ]
+   }
   },
   {
    "slug": "kwik-trip",
@@ -194,7 +215,14 @@
    "sources": [
     "https://clark.com/cars/free-air-for-tires/",
     "https://hip2save.com/tips/free-air-for-tires/"
-   ]
+   ],
+   "restrooms": {
+    "note": "Among the highest-rated restroom chains nationally in GasBuddy's 2018\u20132019 ratings.",
+    "sources": [
+     "https://cstoredecisions.com/2019/05/15/gasbuddy-report-reveals-highest-rated-restrooms/",
+     "https://www.convenience.org/Media/Daily/ND0521186_GasBuddy-Reveals-Top-Rated-Gas-Station-R"
+    ]
+   }
   },
   {
    "slug": "stewarts-shops",

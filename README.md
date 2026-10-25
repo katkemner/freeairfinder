@@ -71,18 +71,38 @@ Every listing has an **Is it working?** link that opens `/report/` for that exac
 Reports go to `confirmEndpoint` if set, otherwise to your email (the email includes a ready-made CSV line). Review them, then add rows to `data/confirmations.csv`:
 
 ```
-key,date,result,source,note
-wawa-3fa91c,2026-10-21,working,email,
-sheetz-0b12aa,2026-10-19,charges,email,Card reader on the machine now
+key,date,result,restroom_clean,auto_psi,price_regular,source,note
+wawa-3fa91c,2026-10-21,working,yes,yes,3.29,email,
+sheetz-0b12aa,2026-10-19,charges,,,,email,Card reader on the machine now
 ```
 
-`result` is `working`, `charges` or `not_working`. The newest row per store wins. Then rebuild (`npm run build`).
+`result` is `working`, `charges` or `not_working`. `restroom_clean` and `auto_psi` are `yes`/`no`/blank, `price_regular` is the regular price the driver saw. Columns are matched by name, and for each column the newest report that answered it wins. The email version of a report includes this line ready to paste. Then rebuild (`npm run build`).
 
 - Newest report is **working** and less than 90 days old: blue **Working recently** badge with the date.
 - Newest report is **charges** / **not working** and less than 90 days old: red warning badge with the date.
 - Older than 90 days: a plain "Last checked" date.
 
 Badges also expire in the visitor's browser, so a stale "Working recently" never shows even if you haven't rebuilt in a while.
+
+## Amenities and filters
+
+Listings show amenity chips, and the locator and route planner have filter chips for them:
+
+| Chip | Where it comes from | Refresh |
+|---|---|---|
+| **Easy highway access · I-xx** | Store is within 0.75 mi (straight line) of a signed Interstate (FHWA National Highway System via [BTS NTAD](https://geodata.bts.gov/), public domain) **and** the driving distance store ↔ Interstate is 1.5 mi or less (checked with OSRM). 871 stores today. | `npm run highway` (only re-checks stores whose nearest Interstate changed; results cached in `data/hwy/access_cache.json`) |
+| **EV charging / EV fast charging** | A charger within ~160 m from All the Places EV networks: Tesla, Electrify America, IONNA, Rivian, ChargePoint, Blink, Shell Recharge, FLO (`data/ev/`). "Fast" = fast-only network or a 50 kW+ plug. EVgo's file was empty in this run and Tesla's looks partial, so coverage isn't complete. | `bash scripts/download_amenity_data.sh`, then `npm run data` |
+| **Top-rated restrooms** | Chain reputation from GasBuddy's restroom reports (2018–2019) for Wawa, QuikTrip, Kwik Trip and Sheetz (`restrooms` in `scripts/chains.json`). | edit `chains.json` |
+| **Clean restrooms** | A driver report in the last 180 days (overrides the chain reputation, both ways). | `confirmations.csv` |
+| **Auto-stop air (set your PSI)** | Driver reports only (last 365 days). No public data says which machines auto-stop. | `confirmations.csv` |
+| **Regular $x.xx** on a listing | A driver report in the last 7 days. | `confirmations.csv` |
+
+**Gas prices:** state and city pages, search results and the route planner show the EIA weekly average for regular gas (the state's own average for CA, CO, FL, MA, MN, NY, OH, TX, WA; the regional average elsewhere). Station-by-station live prices need a licensed feed (e.g. OPIS or GasBuddy's business API). To refresh weekly (EIA publishes Mondays):
+
+```
+bash scripts/download_amenity_data.sh
+npm run data && npm run build
+```
 
 ## Route planner (`/route/`)
 

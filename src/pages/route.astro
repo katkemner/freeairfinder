@@ -9,6 +9,8 @@ const faq = [
   { q: 'How do you find free air along my route?', a: 'We get driving directions between your start and end, then check every free air location we know of to see how far it is off the road you will be on. You choose how far off route you are willing to go.' },
   { q: 'How is the detour time estimated?', a: 'We assume you leave the route, drive to the stop and come back, on roads that wind a bit more than a straight line, at around 35 mph. It\'s a rough guide: an exit right off the highway is usually quicker, and a stop in town can take longer.' },
   { q: 'What does "Best every 50 mi" do?', a: 'It splits your trip into 50-mile stretches and keeps only the stop with the smallest detour in each one. It\'s the quickest way to plan a couple of tire checks on a long drive.' },
+  { q: 'What does "Easy highway access" mean?', a: 'The stop is within about 1.5 miles of driving to or from an Interstate, based on real road distances. It\'s the quickest kind of stop on a highway trip.' },
+  { q: 'Where do the gas prices come from?', a: 'They are weekly averages for regular gas from the U.S. Energy Information Administration, for your state or region. Prices at a single station can be higher or lower. When a driver reports a price at a stop in the last week, we show it on that listing.' },
   { q: 'Can I add a stop to Google Maps?', a: 'Yes. Tap "Add to route" on any stop to open Google Maps with your start, that stop and your destination already filled in.' },
 ];
 const examples = [
@@ -77,11 +79,12 @@ const examples = [
           <button type="button" data-sort="detour" role="radio" aria-checked="false">Smallest detour</button>
           <button type="button" data-sort="best" role="radio" aria-checked="false">Best every 50 mi</button>
         </div>
+        <div id="fbar" class="fbar" aria-label="Filter stops"></div>
         <div class="filters">
           <label><input type="checkbox" id="f-policy" /> Policy &amp; state law only</label>
-          <label id="f-fresh-wrap" hidden><input type="checkbox" id="f-fresh" /> Working recently only</label>
         </div>
       </div>
+      <div id="price" class="price-wrap"></div>
       <ul id="results" class="loc-list"></ul>
       <div id="results-empty" class="empty">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38c8 0 8-10 14-14s14-6 14-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="10" cy="38" r="4" fill="currentColor"/><circle cx="38" cy="10" r="4" fill="currentColor"/></svg>
@@ -109,6 +112,19 @@ const examples = [
     let trip = null, stops = [], shown = [], markers = [], sort = 'route', myPos = null;
 
     C.load().then(() => C.fillDatalist($('place-list')));
+    const fb = C.filterBar($('fbar'), () => trip && render());
+
+    // Closest location's state stands in for the state of a point.
+    const stateAt = (pt) => { let best = null, bd = 1e9; for (const p of C.data.points) { const d = Math.abs(p[0] - pt.lat) + Math.abs(p[1] - pt.lon); if (d < bd) { bd = d; best = p; } } return best && best[7]; };
+    function tripPrice(a, b, miles) {
+      const pr = C.data.prices; if (!pr) return '';
+      const sa = stateAt(a), sb = stateAt(b);
+      const ps = [pr.byState[sa], pr.byState[sb]].filter(Boolean);
+      if (!ps.length) return '';
+      const avg = ps.reduce((n, x) => n + x.price, 0) / ps.length;
+      const cost = (miles / 25) * avg;
+      return C.priceLine(sa) + `<span class="price-line fuel"><span>Fuel for this trip: <strong>about $${Math.round(cost)}</strong> at 25 mpg and $${avg.toFixed(2)}/gal (regional averages)</span></span>`;
+    }
 
     const endIcon = (t) => L.divIcon({ className: 'faf-end', html: `<span class="end-dot ${t.toLowerCase()}">${t}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] });
     const fmtMi = (m) => (m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString('en-US'));
@@ -170,8 +186,8 @@ const examples = [
     }
 
     function render() {
-      const policyOnly = $('f-policy').checked, freshOnly = $('f-fresh').checked;
-      let list = stops.filter((s) => (!policyOnly || C.cls(s.p) !== 'reported') && (!freshOnly || (s.p[11] && s.p[11][1] === 'working' && (Date.now() - Date.parse(s.p[11][0])) / 864e5 <= C.FRESH_DAYS)));
+      const policyOnly = $('f-policy').checked;
+      let list = stops.filter((s) => (!policyOnly || C.cls(s.p) !== 'reported') && C.passes(s.p, fb.active));
       if (sort === 'route') list.sort((a, b) => a.at - b.at);
       else if (sort === 'detour') list.sort((a, b) => a.off - b.off || a.at - b.at);
       else {
@@ -224,11 +240,11 @@ const examples = [
       map.fitBounds(L.latLngBounds(r.line), { padding: [30, 30] });
       $('results-title').textContent = `${a.label.replace(/^\d{5} \((.*)\)$/, '$1')} → ${b.label.replace(/^\d{5} \((.*)\)$/, '$1')}`;
       $('trip').textContent = `${fmtMi(r.miles)} mi · about ${fmtDur(r.mins)} driving`;
-      const hasFresh = stops.some((s) => s.p[11] && s.p[11][1] === 'working');
-      $('f-fresh-wrap').hidden = !hasFresh; if (!hasFresh) $('f-fresh').checked = false;
+      fb.counts(stops.map((s) => s.p));
+      $('price').innerHTML = tripPrice(a, b, r.miles);
       if (r.miles > 200 && sort === 'route' && !opts.keepSort) setSort('best', false);
       render();
-      const fresh = stops.filter((s) => s.p[11] && s.p[11][1] === 'working').length;
+      const fresh = stops.filter((s) => C.isFresh(s.p)).length;
       statusEl.textContent = stops.length
         ? `${stops.length} free air stop${stops.length === 1 ? '' : 's'} within ${maxOff} mi of your route${fresh ? `, ${fresh} confirmed working recently` : ''}.`
         : `No free air found within ${maxOff} mi of this route.`;
@@ -246,7 +262,6 @@ const examples = [
     }
     document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setSort(b.dataset.sort)));
     $('f-policy').addEventListener('change', () => trip && render());
-    $('f-fresh').addEventListener('change', () => trip && render());
     $('off').addEventListener('change', () => { if (trip) plan($('from').value, $('to').value, { keepSort: true }); });
 
     resultsEl.addEventListener('click', (e) => {
@@ -317,6 +332,8 @@ const examples = [
   .empty svg { width: 56px; height: 56px; color: var(--brand); opacity: .55; }
   .empty p { margin: 0; max-width: 320px; }
   .more { text-align: center; margin: 4px 0; }
+  .price-wrap { display: grid; gap: 6px; }
+  .price-wrap:empty { display: none; }
   :global(.loc-avatar.num) { border-radius: 50%; font-size: .9rem; }
   :global(.dist) { font-weight: 700; font-size: .85rem; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   :global(#results .loc) { cursor: pointer; }

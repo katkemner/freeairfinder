@@ -19,6 +19,30 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
         <label class="opt"><input type="radio" name="result" value="not_working" /><span class="opt-box bad"><b>Not working</b><small>Broken, missing or switched off</small></span></label>
       </fieldset>
 
+      <div class="extra">
+        <p class="extra-title">A few quick extras <span class="muted small">(optional)</span></p>
+        <div class="q">
+          <span class="q-label">Could you set the PSI and the machine stopped on its own?</span>
+          <div class="seg-q" role="radiogroup">
+            <label><input type="radio" name="auto_psi" value="yes" /><span>Yes</span></label>
+            <label><input type="radio" name="auto_psi" value="no" /><span>No</span></label>
+            <label><input type="radio" name="auto_psi" value="" checked /><span>Not sure</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="q-label">Were the restrooms clean?</span>
+          <div class="seg-q" role="radiogroup">
+            <label><input type="radio" name="restroom_clean" value="yes" /><span>Yes</span></label>
+            <label><input type="radio" name="restroom_clean" value="no" /><span>No</span></label>
+            <label><input type="radio" name="restroom_clean" value="" checked /><span>Didn't check</span></label>
+          </div>
+        </div>
+        <label class="q">
+          <span class="q-label">Regular gas price you saw</span>
+          <span class="price-in">$<input type="number" name="price_regular" step="0.01" min="1" max="15" inputmode="decimal" placeholder="3.49" /></span>
+        </label>
+      </div>
+
       <div class="row">
         <label class="field"><span>When did you check?</span><input type="date" name="date" id="date" required /></label>
       </div>
@@ -50,7 +74,13 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const f = new FormData(form);
-        const report = { key, place, result: f.get('result'), date: f.get('date'), note: (f.get('note') || '').trim() };
+        const price = parseFloat(f.get('price_regular'));
+        const report = {
+          key, place, result: f.get('result'), date: f.get('date'),
+          auto_psi: f.get('auto_psi') || '', restroom_clean: f.get('restroom_clean') || '',
+          price_regular: price > 1 && price < 15 ? price.toFixed(2) : '',
+          note: (f.get('note') || '').replace(/[\r\n,]+/g, ' ').trim(),
+        };
         const done = document.getElementById('done');
         const btn = form.querySelector('button');
         if (endpoint) {
@@ -67,7 +97,9 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
           done.hidden = false;
         } else {
           const words = { working: 'Free and working', charges: 'They charge for air', not_working: 'Not working' };
-          const body = `Place: ${place}\nListing ID: ${key}\nResult: ${words[report.result]}\nDate checked: ${report.date}\nNote: ${report.note}\n\n(CSV: ${key},${report.date},${report.result},email,)`;
+          const yn = (v) => (v === 'yes' ? 'Yes' : v === 'no' ? 'No' : 'Not sure');
+          const csv = [key, report.date, report.result, report.restroom_clean, report.auto_psi, report.price_regular, 'email', report.note].join(',');
+          const body = `Place: ${place}\nListing ID: ${key}\nResult: ${words[report.result]}\nAuto-stop air: ${yn(report.auto_psi)}\nClean restrooms: ${yn(report.restroom_clean)}\nRegular price: ${report.price_regular ? '$' + report.price_regular : '-'}\nDate checked: ${report.date}\nNote: ${report.note}\n\n(CSV: ${csv})`;
           location.href = `mailto:${email}?subject=${encodeURIComponent('Free air report: ' + (place || key))}&body=${encodeURIComponent(body)}`;
           done.textContent = 'Your email app should open with the report filled in. Just hit send.';
           done.hidden = false;
@@ -99,4 +131,15 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
   .field input, .field textarea { font: 500 1rem var(--font); color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; }
   .field input:focus, .field textarea:focus { outline: 0; border-color: var(--brand); }
   .confirm .btn { justify-self: start; }
+  .extra { display: grid; gap: 12px; border: 1px dashed var(--border-2); border-radius: 14px; padding: 14px; }
+  .extra-title { margin: 0; font-weight: 700; }
+  .q { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-label { font-size: .93rem; flex: 1 1 220px; }
+  .seg-q { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+  .seg-q input { position: absolute; opacity: 0; }
+  .seg-q span { display: block; padding: 5px 12px; border-radius: 999px; font: 600 .82rem var(--font); color: var(--muted); cursor: pointer; }
+  .seg-q input:checked + span { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+  .seg-q input:focus-visible + span { outline: 2px solid var(--brand); }
+  .price-in { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--muted); }
+  .price-in input { width: 90px; font: 600 1rem var(--font); color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 7px 10px; }
 </style>

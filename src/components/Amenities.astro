@@ -1,0 +1,12 @@
+---
+// Amenity chips for a listing. Mirrors amenityHTML() in public/js/core.js.
+import { type Loc, amenities } from '../lib/data';
+import { AMENITY_ICONS } from '../lib/icons';
+interface Props { loc: Loc; }
+const list = amenities(Astro.props.loc);
+---
+{list.length > 0 && (
+  <div class="amen">
+    {list.map((a) => <span class={`amen-chip ${a.id}`} title={a.title}><Fragment set:html={AMENITY_ICONS[a.id]} />{a.text}</span>)}
+  </div>
+)}

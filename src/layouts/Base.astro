@@ -82,7 +82,7 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
       </div>
     </div>
     <div class="wrap credits small">
-      Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0) · Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors · Directions: <a href="https://project-osrm.org/" rel="nofollow">OSRM</a> · ZIP search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0)
+      Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0) · Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors · Directions: <a href="https://project-osrm.org/" rel="nofollow">OSRM</a> · Highways: <a href="https://geodata.bts.gov/" rel="nofollow">BTS NTAD</a> · Gas prices: <a href="https://www.eia.gov/petroleum/gasdiesel/" rel="nofollow">EIA</a> · ZIP search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0)
     </div>
   </footer>
   <script is:inline>FAFCore.refreshBadges();</script>
@@ -166,6 +166,31 @@ const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
   .badge.fresh svg { width: 13px; height: 13px; }
   .badge.problem { background: color-mix(in srgb, #ef4444 13%, transparent); color: #dc2626; }
   .loc-conf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 2px; }
+  .amen { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+  .amen-chip { display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 600; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 2px 8px 2px 6px; cursor: default; }
+  .amen-chip svg { width: 14px; height: 14px; flex: none; }
+  .amen-chip.hwy svg { color: #2563eb; } .amen-chip.ev svg { color: #0ea5e9; } .amen-chip.restroom svg { color: #8b5cf6; }
+  .amen-chip.autopsi svg { color: #10b981; } .amen-chip.price svg { color: #f59e0b; }
+  .fbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 2px; width: 100%; }
+  .fbar::-webkit-scrollbar { display: none; }
+  .fchip { flex: none; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 11px 6px 9px; font: 600 .8rem var(--font); cursor: pointer; transition: background .15s, border-color .15s, opacity .15s; }
+  .fchip svg { width: 14px; height: 14px; color: var(--brand); }
+  .fchip:hover { border-color: var(--brand); }
+  .fchip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .fchip[aria-pressed="true"] svg { color: #fff; }
+  .fchip.none { opacity: .5; }
+  .fcount { font-size: .72rem; font-weight: 700; color: var(--muted); }
+  .fcount:empty { display: none; }
+  .fchip[aria-pressed="true"] .fcount { color: rgba(255,255,255,.85); }
+  .price-line { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; line-height: 1.35; }
+  .price-line > svg { width: 20px; height: 20px; color: #f59e0b; flex: none; }
+  .price-line strong { font-size: 1rem; }
+  .pl-sub { font-size: .76rem; color: var(--muted); }
+  .pl-sub a { color: inherit; }
+  .price-line .down { color: var(--ok); font-weight: 600; } .price-line .up { color: #dc2626; font-weight: 600; }
+  .page-hero .price-line { display: inline-flex; margin: 16px 0 0; }
+  .price-src { color: var(--faint); font-size: .76rem; }
+  .price-src a { color: inherit; }
   .conf-date { font-size: .8rem; color: var(--muted); font-weight: 500; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--grad); color: #fff; border: 0; border-radius: 999px; padding: 12px 20px; font: 700 .98rem var(--font); cursor: pointer; text-decoration: none; box-shadow: 0 8px 20px -8px rgba(37, 99, 235, .6); transition: transform .15s, box-shadow .15s; }
   .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -10px rgba(37, 99, 235, .7); }

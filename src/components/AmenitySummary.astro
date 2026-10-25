@@ -1,0 +1,34 @@
+---
+// Counts of amenities across a set of locations (chain and state pages).
+import { type Loc, type Chain, amenities, fmtNum } from '../lib/data';
+import { AMENITY_ICONS } from '../lib/icons';
+interface Props { items: Loc[]; chain?: Chain; }
+const { items, chain } = Astro.props;
+const count = (id: string) => items.filter((l) => amenities(l).some((a) => a.id === id)).length;
+const rows = [
+  { id: 'hwy', n: count('hwy'), text: 'have easy highway access (about 1.5 mi of driving or less to an Interstate)' },
+  { id: 'ev', n: count('ev'), text: 'have EV charging on site' },
+  { id: 'autopsi', n: count('autopsi'), text: 'have auto-stop air machines, reported by drivers' },
+].filter((r) => r.n > 0);
+---
+{(rows.length > 0 || chain?.restrooms) && (
+  <div class="amen-sum card">
+    <h2>Amenities</h2>
+    <ul>
+      {rows.map((r) => <li><span class={`amen-ico ${r.id}`}><Fragment set:html={AMENITY_ICONS[r.id]} /></span><span><strong>{fmtNum(r.n)}</strong> of {fmtNum(items.length)} locations {r.text}</span></li>)}
+      {chain?.restrooms && (
+        <li><span class="amen-ico restroom"><Fragment set:html={AMENITY_ICONS.restroom} /></span>
+          <span><strong>Top-rated restrooms.</strong>{' '}{chain.restrooms.note}{' '}<span class="muted small">Sources: {chain.restrooms.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < chain.restrooms!.sources.length - 1 ? ', ' : ''}</>)}</span></span></li>
+      )}
+    </ul>
+  </div>
+)}
+<style>
+  .amen-sum { margin: 22px 0; padding: 20px 22px; }
+  .amen-sum h2 { margin: 0 0 10px; font-size: 1.2rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  li { display: flex; gap: 12px; align-items: flex-start; }
+  .amen-ico { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); }
+  .amen-ico :global(svg) { width: 17px; height: 17px; }
+  .amen-ico.hwy { color: #2563eb; } .amen-ico.ev { color: #0ea5e9; } .amen-ico.restroom { color: #8b5cf6; } .amen-ico.autopsi { color: #10b981; }
+</style>

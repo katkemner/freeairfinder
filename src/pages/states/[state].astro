@@ -4,6 +4,8 @@ import PageHero from '../../components/PageHero.astro';
 import Map from '../../components/Map.astro';
 import LocationList from '../../components/LocationList.astro';
 import InflatorBox from '../../components/InflatorBox.astro';
+import PriceNote from '../../components/PriceNote.astro';
+import AmenitySummary from '../../components/AmenitySummary.astro';
 import { SITE } from '../../config';
 import { byState, states, stateSlug, stateLaws, cityPages, chainName, fmtNum, groupBy } from '../../lib/data';
 
@@ -29,7 +31,7 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
     title={`Free air in ${name}`}
     lede={`Gas stations and tire shops in ${name} that fill your tires for free${law ? ', plus every station covered by state law' : ''}.`}
     stats={[{ value: fmtNum(locs.length), label: 'locations' }, { value: String(cities.length || new Set(locs.map((l) => l.city)).size), label: 'cities' }, { value: String(perChain.length), label: perChain.length === 1 ? 'chain' : 'chains' }]}
-  />
+  ><PriceNote state={code} /></PageHero>
   <div class="wrap">
     {law && (
       <div class="law-box">
@@ -37,6 +39,7 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
         <p><strong>{name} requires free air.</strong> {law.summary} <a href="/free-air-laws/">Read the rules</a>.</p>
       </div>
     )}
+    <AmenitySummary items={locs} />
 
     <Map items={locs} height="460px" />
 

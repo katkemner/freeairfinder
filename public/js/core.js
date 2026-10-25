@@ -31,7 +31,68 @@ window.FAFCore = (function () {
     if (result === 'working') return `<span class="badge fresh">${CHECK}Working recently</span><span class="conf-date">Confirmed ${fmtDate(date, !thisYear)}</span>`;
     return `<span class="badge problem">${result === 'charges' ? 'Reported charging for air' : 'Reported not working'}</span><span class="conf-date">${fmtDate(date, !thisYear)}</span>`;
   }
-  const confHTML = (p) => (p[11] ? `<div class="loc-conf" data-conf="${esc(p[11][0])}" data-result="${esc(p[11][1])}">${confInner(p[11][0], p[11][1])}</div>` : '');
+  const info = (p) => p[11] || {};
+  const confHTML = (p) => { const c = info(p).c; return c ? `<div class="loc-conf" data-conf="${esc(c[0])}" data-result="${esc(c[1])}">${confInner(c[0], c[1])}</div>` : ''; };
+  const isFresh = (p) => { const c = info(p).c; return !!c && c[1] === 'working' && ageDays(c[0]) <= FRESH_DAYS; };
+
+  // Amenity chips. Same rules as amenities() in src/lib/data.ts.
+  const DAYS = { restroom: 180, autoPsi: 365, price: 7 };
+  const ICONS = {
+    hwy: '<path d="M5 3h14l-1.5 9.5L12 21l-5.5-8.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7v3m0 3v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    ev: '<path d="M13 2 5 13h6l-1 9 8-11h-6z" fill="currentColor"/>',
+    restroom: '<path d="M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6.5" cy="5" r="2" fill="currentColor"/><circle cx="17.5" cy="5" r="2" fill="currentColor"/><path d="M4.5 9h4l1 6H8v6H5v-6H3.5zM15.5 9h4v6h-1v6h-2v-6h-1z" fill="currentColor"/>',
+    autopsi: '<path d="M4 16a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m12 16 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/>',
+    price: '<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M8 8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 10h1.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  };
+  function amenities(p) {
+    const x = info(p), out = [];
+    if (x.hw) out.push({ id: 'hwy', text: `Easy highway access · ${x.hw[0]}`, title: `About ${(+x.hw[1]).toFixed(1)} mi of driving to or from ${x.hw[0]}` });
+    if (x.ev) out.push({ id: 'ev', text: x.ev[0] ? 'EV fast charging' : 'EV charging', title: `On site: ${x.ev.slice(1).join(', ')}` });
+    const rc = x.rc && ageDays(x.rc[1]) <= DAYS.restroom ? x.rc : null;
+    if (rc && rc[0] === 1) out.push({ id: 'restroom', text: 'Clean restrooms', title: `Reported clean by a driver on ${fmtDate(rc[1])}` });
+    else if (!rc && (data.restroomChains || []).includes(data.chains[p[2]])) out.push({ id: 'restroom', text: 'Top-rated restrooms', title: 'Chain rated among the best for restrooms in GasBuddy reports' });
+    if (x.ap && x.ap[0] === 1 && ageDays(x.ap[1]) <= DAYS.autoPsi) out.push({ id: 'autopsi', text: 'Auto-stop air (set your PSI)', title: `Reported by a driver on ${fmtDate(x.ap[1])}` });
+    if (x.pr && ageDays(x.pr[1]) <= DAYS.price) out.push({ id: 'price', text: `Regular $${(+x.pr[0]).toFixed(2)}`, title: `Reported by a driver on ${fmtDate(x.pr[1])}` });
+    return out;
+  }
+  const has = (p, id) => amenities(p).some((a) => a.id === id);
+  const amenityHTML = (p) => { const a = amenities(p); return a.length ? `<div class="amen">${a.map((m) => `<span class="amen-chip ${m.id}" title="${esc(m.title)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[m.id]}</svg>${esc(m.text)}</span>`).join('')}</div>` : ''; };
+
+  // Filters shared by the locator and route planner: ids from amenities() plus 'fresh'.
+  const FILTERS = [
+    { id: 'hwy', label: 'Easy highway access' },
+    { id: 'ev', label: 'EV charging' },
+    { id: 'restroom', label: 'Good restrooms' },
+    { id: 'autopsi', label: 'Auto-stop air' },
+    { id: 'fresh', label: 'Working recently' },
+  ];
+  const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : has(p, id)));
+  function filterBar(el, onChange) {
+    const active = new Set();
+    el.innerHTML = FILTERS.map((f) => `<button type="button" class="fchip" data-f="${f.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[f.id] || '<path d="M3.5 12.5 9 18 20.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'}</svg>${f.label}<span class="fcount"></span></button>`).join('');
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('.fchip'); if (!b) return;
+      const on = !active.has(b.dataset.f);
+      on ? active.add(b.dataset.f) : active.delete(b.dataset.f);
+      b.setAttribute('aria-pressed', on);
+      onChange(active);
+    });
+    // Show how many of the current candidates have each amenity.
+    const counts = (list) => el.querySelectorAll('.fchip').forEach((b) => {
+      const n = list.filter((p) => passes(p, new Set([b.dataset.f]))).length;
+      b.querySelector('.fcount').textContent = n ? n : '';
+      b.classList.toggle('none', !n && !active.has(b.dataset.f));
+    });
+    return { active, counts };
+  }
+
+  // Weekly regional regular gas price (EIA) for a state.
+  function priceLine(st) {
+    const pr = data.prices; const s = pr && pr.byState[st];
+    if (!s) return '';
+    const ch = Math.abs(s.change) < 0.005 ? 'no change' : `${s.change < 0 ? '▼' : '▲'} ${Math.round(Math.abs(s.change) * 100)}¢ this week`;
+    return `<div class="price-line" title="${esc(pr.source)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.price}</svg><div><div class="pl-main">Regular gas <strong>$${s.price.toFixed(2)}</strong> <span class="${s.change < 0 ? 'down' : 'up'}">${ch}</span></div><div class="pl-sub">${esc(s.area)} · week of ${fmtDate(pr.week, false)} · EIA</div></div></div>`;
+  }
   const reportURL = (p) => `/report/?key=${encodeURIComponent(p[10])}&place=${encodeURIComponent(`${p[4]}, ${p[5]}, ${p[6]}, ${p[7]}`)}`;
 
   // One result card. opts: { num, right (html for the top-right pill), directions (url), extra (html) }
@@ -46,6 +107,7 @@ window.FAFCore = (function () {
         ${confHTML(p)}
         <div class="loc-addr">${esc(p[5])}, ${esc(p[6])}, ${esc(p[7])} ${esc(p[8])}</div>
         ${opts.extra || ''}
+        ${amenityHTML(p)}
         ${p[9] ? `<div class="loc-hours">${esc(p[9]).replace(/;/g, ' ·')}</div>` : ''}
         <div class="loc-actions"><a class="badge ${c}" href="${policyHref}" title="Why we list this as free air">${label[c]}</a>
           <a class="loc-link" href="${dir}" target="_blank" rel="nofollow noopener">Directions</a>
@@ -96,6 +158,6 @@ window.FAFCore = (function () {
 
   return {
     load, get data() { return data; }, get places() { return places; },
-    esc, dist, cls, label, fmtDate, confHTML, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
+    esc, dist, cls, label, fmtDate, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
   };
 })();

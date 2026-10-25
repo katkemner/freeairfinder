@@ -1,0 +1,16 @@
+---
+// Weekly regional regular gas price (EIA) for a state. Mirrors priceLine() in public/js/core.js.
+import { priceFor, gasPrices, fmtPrice, fmtChange, fmtDate } from '../lib/data';
+import { AMENITY_ICONS } from '../lib/icons';
+interface Props { state: string; }
+const p = priceFor(Astro.props.state);
+---
+{p && (
+  <div class="price-line" title={gasPrices.source}>
+    <Fragment set:html={AMENITY_ICONS.price} />
+    <div>
+      <div class="pl-main">Regular gas <strong>{fmtPrice(p.price)}</strong>{' '}<span class={p.change < 0 ? 'down' : 'up'}>{fmtChange(p.change)}{Math.abs(p.change) >= 0.005 && ' this week'}</span></div>
+      <div class="pl-sub">{p.area} · week of {fmtDate(gasPrices.week, false)} · <a href="https://www.eia.gov/petroleum/gasdiesel/" rel="nofollow noopener" target="_blank">EIA</a></div>
+    </div>
+  </div>
+)}

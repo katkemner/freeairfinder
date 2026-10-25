@@ -9,33 +9,60 @@ const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
 const chainSlugs = [...meta.chains.map((c) => c.slug), 'state-law'];
 const chainIdx = Object.fromEntries(chainSlugs.map((s, i) => [s, i]));
 
-// User confirmations: data/confirmations.csv (key,date,result,source,note).
-// result is one of: working, not_working, charges. The newest row per key wins.
+// Driver reports: data/confirmations.csv. Columns are matched by header name:
+//   key,date,result,restroom_clean,auto_psi,price_regular,source,note
+// result: working | not_working | charges (may be blank if the report is only about amenities)
+// restroom_clean / auto_psi: yes | no (blank = didn't say). price_regular: e.g. 3.09
+// For each field, the newest report that answered it wins.
 const RESULTS = new Set(['working', 'not_working', 'charges']);
 const keys = new Set(locs.map((r) => r.key));
 const conf = {};
 let confRows = 0, confUnknown = 0;
+const newer = (cur, date) => !cur || date >= cur[1];
 if (existsSync('data/confirmations.csv')) {
-  const lines = readFileSync('data/confirmations.csv', 'utf8').trim().split(/\r?\n/).slice(1);
+  const [head, ...lines] = readFileSync('data/confirmations.csv', 'utf8').trim().split(/\r?\n/);
+  const cols = head.split(',').map((h) => h.trim().toLowerCase());
   for (const line of lines) {
-    const [key, date, result] = line.split(',').map((x) => (x || '').trim());
-    if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !RESULTS.has(result)) continue;
+    const v = Object.fromEntries(line.split(',').map((x, i) => [cols[i], (x || '').trim()]));
+    const { key, date } = v;
+    if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
     if (!keys.has(key)) { confUnknown++; continue; }
     confRows++;
-    const prev = conf[key];
-    if (!prev || date >= prev.date) conf[key] = { date, result, count: (prev?.count || 0) + 1 };
-    else prev.count++;
+    const c = (conf[key] ||= { count: 0 });
+    c.count++;
+    if (RESULTS.has(v.result) && (!c.date || date >= c.date)) { c.date = date; c.result = v.result; }
+    for (const [col, field] of [['restroom_clean', 'rc'], ['auto_psi', 'ap']]) {
+      const yn = (v[col] || '').toLowerCase();
+      if ((yn === 'yes' || yn === 'no') && newer(c[field], date)) c[field] = [yn === 'yes' ? 1 : 0, date];
+    }
+    const price = parseFloat((v.price_regular || '').replace('$', ''));
+    if (price > 1 && price < 15 && newer(c.pr, date)) c.pr = [price, date];
   }
 }
 writeFileSync('src/data/confirmations.json', JSON.stringify(conf));
-console.log(`confirmations: ${confRows} rows, ${Object.keys(conf).length} places${confUnknown ? `, ${confUnknown} unknown keys skipped` : ''}`);
+console.log(`reports: ${confRows} rows, ${Object.keys(conf).length} places${confUnknown ? `, ${confUnknown} unknown keys skipped` : ''}`);
 
-// [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours, key, [confDate, confResult] | 0]
-const points = locs.map((r) => [
-  r.lat, r.lon, chainIdx[r.chain], r.status === 'law' ? 1 : 0,
-  r.brand, r.addr, r.city, r.state, r.zip, r.hours,
-  r.key, conf[r.key] ? [conf[r.key].date, conf[r.key].result] : 0,
-]);
+// Amenities from scripts/build_extras.py (freeway access, EV chargers) and weekly gas prices.
+const extras = existsSync('src/data/extras.json') ? JSON.parse(readFileSync('src/data/extras.json', 'utf8')) : {};
+const prices = existsSync('src/data/prices.json') ? JSON.parse(readFileSync('src/data/prices.json', 'utf8')) : null;
+const restroomChains = meta.chains.filter((c) => c.restrooms).map((c) => c.slug);
+
+// Point: [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours, key, info | 0]
+// info: { c:[date,result], rc:[1|0,date], ap:[1|0,date], pr:[price,date], hw:[road, driveMi], ev:[fast 1|0, ...networks] }
+const points = locs.map((r) => {
+  const c = conf[r.key], x = extras[r.key], info = {};
+  if (c?.date) info.c = [c.date, c.result];
+  if (c?.rc) info.rc = c.rc;
+  if (c?.ap) info.ap = c.ap;
+  if (c?.pr) info.pr = c.pr;
+  if (x?.hwy) info.hw = [x.hwy.road, x.hwy.drive];
+  if (x?.ev) info.ev = [x.ev.fast ? 1 : 0, ...x.ev.nets];
+  return [
+    r.lat, r.lon, chainIdx[r.chain], r.status === 'law' ? 1 : 0,
+    r.brand, r.addr, r.city, r.state, r.zip, r.hours,
+    r.key, Object.keys(info).length ? info : 0,
+  ];
+});
 
 const acc = new Map();
 const add = (key, label, lat, lon) => {
@@ -82,6 +109,6 @@ for (const [k, v] of Object.entries(townShards)) writeFileSync(`public/data/town
 console.log(`zips: ${geo.length} in ${Object.keys(zipShards).length} files, towns: ${townAcc.size}`);
 
 const confirmed = meta.chains.filter((c) => c.confidence === 'confirmed').map((c) => c.slug);
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, points }));
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, restroomChains, prices, points }));
 writeFileSync('public/data/places.json', JSON.stringify(places));
 console.log(`points: ${points.length}, places: ${places.length}`);

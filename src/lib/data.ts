@@ -1,33 +1,69 @@
 import locationsRaw from '../data/locations.json';
 import meta from '../data/meta.json';
 import confirmationsRaw from '../data/confirmations.json';
+import extrasRaw from '../data/extras.json';
+import pricesRaw from '../data/prices.json';
 
 export type Loc = {
   id: number; chain: string; brand: string; addr: string; city: string; state: string;
   zip: string; lat: number; lon: number; kind: string; status: 'chain' | 'law';
   hours: string; url: string; citySlug: string; key: string;
   conf?: Confirmation;
+  hwy?: { road: string; drive: number };
+  ev?: { nets: string[]; fast: boolean };
 };
-export type Confirmation = { date: string; result: 'working' | 'not_working' | 'charges'; count: number };
+export type Confirmation = {
+  count: number; date?: string; result?: 'working' | 'not_working' | 'charges';
+  rc?: [number, string]; ap?: [number, string]; pr?: [number, string];
+};
 export type Chain = {
   slug: string; name: string; kind: string; confidence: 'confirmed' | 'reported';
   checked: string; policy: string; sources: string[];
+  restrooms?: { note: string; sources: string[] };
 };
 
 const confirmations = confirmationsRaw as Record<string, Confirmation>;
-export const locations = (locationsRaw as Loc[]).map((l) => (confirmations[l.key] ? { ...l, conf: confirmations[l.key] } : l));
-export const confirmedCount = Object.keys(confirmations).length;
+const extras = extrasRaw as Record<string, { hwy?: Loc['hwy']; ev?: Loc['ev'] }>;
+export const locations = (locationsRaw as Loc[]).map((l) => {
+  const c = confirmations[l.key], x = extras[l.key];
+  return c || x ? { ...l, ...(c ? { conf: c } : {}), ...(x?.hwy ? { hwy: x.hwy } : {}), ...(x?.ev ? { ev: x.ev } : {}) } : l;
+});
+export const confirmedCount = Object.values(confirmations).filter((c) => c.date).length;
+
+export type GasPrices = { week: string; us: { price: number; change: number }; byState: Record<string, { price: number; change: number; area: string }>; source: string };
+export const gasPrices = pricesRaw as GasPrices;
+export const priceFor = (st: string) => gasPrices.byState[st];
+export const fmtPrice = (n: number) => `$${n.toFixed(2)}`;
+export const fmtChange = (c: number) => (Math.abs(c) < 0.005 ? 'no change' : `${c < 0 ? '▼' : '▲'} ${Math.round(Math.abs(c) * 100)}¢`);
 
 // "Working recently" = the newest report says it worked, within this many days.
 // The page also re-checks this in the browser, so badges expire even between rebuilds.
 export const FRESH_DAYS = 90;
 export const fmtDate = (iso: string, year = true) =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+const ageDays = (iso: string, now = Date.now()) => (now - Date.parse(iso + 'T12:00:00Z')) / 864e5;
 export function confState(l: Loc, now = Date.now()) {
-  if (!l.conf) return null;
-  const age = (now - Date.parse(l.conf.date + 'T12:00:00Z')) / 864e5;
-  if (age > FRESH_DAYS) return { kind: 'old' as const, ...l.conf };
-  return { kind: l.conf.result === 'working' ? ('fresh' as const) : ('problem' as const), ...l.conf };
+  if (!l.conf?.date || !l.conf.result) return null;
+  const base = { date: l.conf.date, result: l.conf.result };
+  if (ageDays(l.conf.date, now) > FRESH_DAYS) return { kind: 'old' as const, ...base };
+  return { kind: l.conf.result === 'working' ? ('fresh' as const) : ('problem' as const), ...base };
+}
+
+// Amenity chips. Same rules as amenities() in public/js/core.js.
+export const AMENITY_DAYS = { restroom: 180, autoPsi: 365, price: 7 };
+export type Amenity = { id: 'hwy' | 'ev' | 'restroom' | 'autopsi' | 'price'; text: string; title: string };
+export function amenities(l: Loc, now = Date.now()): Amenity[] {
+  const out: Amenity[] = [];
+  if (l.hwy) out.push({ id: 'hwy', text: `Easy highway access · ${l.hwy.road}`, title: `About ${l.hwy.drive.toFixed(1)} mi of driving to or from ${l.hwy.road}` });
+  if (l.ev) out.push({ id: 'ev', text: l.ev.fast ? 'EV fast charging' : 'EV charging', title: `On site: ${l.ev.nets.join(', ')}` });
+  const rc = l.conf?.rc && ageDays(l.conf.rc[1], now) <= AMENITY_DAYS.restroom ? l.conf.rc : null;
+  if (rc?.[0] === 1) out.push({ id: 'restroom', text: 'Clean restrooms', title: `Reported clean by a driver on ${fmtDate(rc[1])}` });
+  else if (!rc && chainBySlug[l.chain]?.restrooms) out.push({ id: 'restroom', text: 'Top-rated restrooms', title: chainBySlug[l.chain].restrooms!.note });
+  const ap = l.conf?.ap;
+  if (ap?.[0] === 1 && ageDays(ap[1], now) <= AMENITY_DAYS.autoPsi) out.push({ id: 'autopsi', text: 'Auto-stop air (set your PSI)', title: `Reported by a driver on ${fmtDate(ap[1])}` });
+  const pr = l.conf?.pr;
+  if (pr && ageDays(pr[1], now) <= AMENITY_DAYS.price) out.push({ id: 'price', text: `Regular ${fmtPrice(pr[0])}`, title: `Reported by a driver on ${fmtDate(pr[1])}` });
+  return out;
 }
 export const reportLink = (l: Loc) =>
   `/report/?key=${encodeURIComponent(l.key)}&place=${encodeURIComponent(`${l.brand}, ${l.addr}, ${l.city}, ${l.state}`)}`;
