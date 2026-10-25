@@ -1,0 +1,44 @@
+---
+import Post from '../../layouts/Post.astro';
+
+const faq = [
+  { q: 'How much air should I put in my tires?', a: "The amount on the sticker inside the driver's door jamb. Most cars are 30 to 35 PSI. The number on the tire itself is the maximum it can hold, so don't fill to that." },
+  { q: 'Can I put air in my tires right after driving?', a: "Yes, but warm tires read a few PSI higher than cold ones. Fill to the door sticker number and don't let air out to match it. Check again the next morning when the tires are cold." },
+  { q: 'How long does it take to fill tires at a gas station?', a: 'About five minutes for all four, or a minute or two to top off one tire.' },
+  { q: 'Why is air hissing out when I press the hose on?', a: 'The nozzle is not sitting straight on the valve. Push it on firmly and squarely in one motion. A short hiss when you press on and pull off is normal.' },
+  { q: 'Do I need to fill my tires with nitrogen?', a: "No. Regular air is about 78% nitrogen already. Nitrogen loses pressure a little more slowly, but regular air works fine if you check your tires once a month." },
+];
+---
+<Post slug="how-to-put-air-in-tires" faq={faq} readMins={5}>
+  <p>Filling your tires at a gas station takes about five minutes and one number: the pressure on the sticker inside your driver's door. Everything else is technique, and the air machines are not always friendly about it.</p>
+
+  <h2>Before you pull up</h2>
+  <p>Open the driver's door and find the tire sticker on the door jamb (some cars put it on the fuel door or in the glove box). It lists the cold pressure for the front and rear tires, which can be different. Snap a photo of it with your phone so you aren't walking back and forth.</p>
+  <p class="callout">Ignore the number molded into the tire sidewall. That's the maximum the tire can hold, often 44 or 51 PSI, and filling to it makes the ride harsh and the grip worse. Most cars want 30 to 35 PSI. Our <a href="/tire-pressure/">tire pressure guide</a> has typical numbers for SUVs, trucks, spares and bikes.</p>
+  <p>Tires are best checked cold, before you've driven more than a mile or two. If you have to drive to the air, that's fine: the reading will be a few PSI high, so fill to the sticker number and leave it.</p>
+
+  <h2>Filling up, step by step</h2>
+  <ol class="steps">
+    <li>Park with the hose in reach of all four tires. Most hoses are short. Pull in so the machine sits near the middle of the car, and turn off the engine.</li>
+    <li>Take off all four valve caps first and put them in your pocket. Caps left on the ground are how most of them get lost.</li>
+    <li>Start the machine. Pay, or ask inside if the station has free air. If the machine has a digital display, set it to your door-sticker PSI now. These machines fill or let air out until the tire hits that number, then beep.</li>
+    <li>Press the nozzle straight onto the valve stem, firmly and in one motion. A steady hiss means it isn't seated; push harder or straighten it. On a lever-style chuck, squeeze the lever to add air.</li>
+    <li>Fill in short bursts on a manual machine. Add air for a few seconds, then let go and read the gauge on the hose (or use your own gauge). Repeat until you hit the number. If you go over, press the little pin in the valve with the back of the nozzle or a fingernail to let some out.</li>
+    <li>Do all four tires, then the spare if you can reach it. A compact spare usually needs about 60 PSI, far more than a regular tire, and it's usually low when you finally need it.</li>
+    <li>Put the caps back on. They keep dirt out of the valve, which is what slowly leaks air over time.</li>
+  </ol>
+  <p>If your tire pressure light was on, it should go off after a few minutes of driving. Some cars need a reset button or a menu setting; the owner's manual will say. If it stays on, our post on <a href="/blog/tire-pressure-light-on/">what the tire light means</a> covers the next steps.</p>
+
+  <h2>Mistakes that waste the trip</h2>
+  <h3>Trusting the station gauge</h3>
+  <p>Gauges on gas station hoses take a beating, and some read a few PSI off. A pencil gauge costs a few dollars and lives happily in the glove box. Use it to check the machine's work on at least one tire.</p>
+  <h3>Running out the timer</h3>
+  <p>Paid machines give you a few minutes, and fumbling with caps eats into it. Take the caps off before you pay and you'll get all four tires done on one round of quarters.</p>
+  <h3>Letting air out of warm tires</h3>
+  <p>After highway driving, a tire set to 35 PSI can read 38 or more. That's normal. Let air out to 35 and the tire will be low the next cold morning.</p>
+  <h3>Filling one tire and leaving</h3>
+  <p>If one tire is low and the others are fine, check it again in a day or two. A tire that keeps losing air has a leak, often a nail. Tire shops patch those quickly, and some do it for free.</p>
+
+  <h2>Where to find free air</h2>
+  <p>Wawa, Sheetz, QuikTrip, Kwik Trip and Stewart's Shops are reported to have free air at most stores, and tire shops like Discount Tire and Les Schwab will top off your tires for free during store hours. The full list, with store counts, is in <a href="/blog/which-gas-stations-have-free-air/">which gas stations have free air</a>. Or search our <a href="/">free air map</a> and filter to places open right now.</p>
+</Post>

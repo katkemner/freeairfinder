@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import InflatorBox from '../components/InflatorBox.astro';
 import PsiTip from '../components/PsiTip.astro';
+import { POSTS } from '../lib/posts';
 import { SITE } from '../config';
 import { chains, locations, byChain, byState, states, stateSlug, fmtNum, cityPages } from '../lib/data';
 
@@ -158,6 +159,20 @@ const faq = [
     </div>
 
     <InflatorBox />
+
+    <div class="section-head">
+      <h2>From the blog</h2>
+      <a href="/blog/" class="see-all">All posts <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="blog-grid">
+      {POSTS.map((p) => (
+        <a class="blog-card" href={`/blog/${p.slug}/`}>
+          <span class="eyebrow-mono">{p.tag}</span>
+          <strong>{p.title}</strong>
+          <span class="muted small">{p.description}</span>
+        </a>
+      ))}
+    </div>
 
     <div class="section-head"><h2>Free air questions</h2></div>
     <Faq items={faq} />
@@ -435,6 +450,11 @@ const faq = [
   .on-ink { color: var(--on-ink-muted); }
   .trip-art { width: 100%; max-width: 300px; justify-self: end; }
 
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .blog-card { display: grid; gap: 8px; align-content: start; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-decoration: none; color: var(--text); transition: border-color .15s; }
+  .blog-card:hover { border-color: var(--text); }
+  .blog-card strong { font-size: 1.08rem; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
+  @media (max-width: 860px) { .blog-grid { grid-template-columns: 1fr; } }
   .chain-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; text-decoration: none; color: var(--text); transition: border-color .15s; }
   .chain-card:hover { border-color: var(--text); }
   .chain-mono { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font: 600 .82rem var(--mono); color: var(--ink); background: var(--pin-confirmed); }

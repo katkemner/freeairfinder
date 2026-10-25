@@ -1,0 +1,76 @@
+---
+import Base from './Base.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config';
+import { POSTS, postBySlug } from '../lib/posts';
+import { fmtDate } from '../lib/data';
+interface Props { slug: string; faq?: { q: string; a: string }[]; readMins: number; }
+const { slug, faq = [], readMins } = Astro.props;
+const post = postBySlug(slug);
+const url = `${SITE.url}/blog/${slug}/`;
+const schema: object[] = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description,
+  datePublished: post.date, dateModified: post.date, mainEntityOfPage: url,
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+}];
+if (faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) });
+const related = POSTS.filter((p) => p.slug !== slug);
+---
+<Base title={`${post.title} | ${SITE.name}`} description={post.description} schema={schema}>
+  <article class="post">
+    <header class="post-head wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>{post.tag}</span></nav>
+      <h1>{post.title}</h1>
+      <p class="post-lede">{post.description}</p>
+      <p class="post-meta"><span>{SITE.name}</span><span>·</span><time datetime={post.date}>{fmtDate(post.date)}</time><span>·</span><span>{readMins} min read</span></p>
+    </header>
+    <div class="wrap post-body">
+      <slot />
+      <a class="post-cta" href="/?near=1">
+        <span><strong>Low on air right now?</strong> See the closest free air, open now, with driving times.</span>
+        <span class="btn accent">Find free air near me <span aria-hidden="true">→</span></span>
+      </a>
+      {faq.length > 0 && (<><h2>Questions</h2><Faq items={faq} /></>)}
+    </div>
+    <aside class="wrap related">
+      <h2>Keep reading</h2>
+      <div class="related-grid">
+        {related.map((p) => (
+          <a class="related-card" href={`/blog/${p.slug}/`}>
+            <span class="eyebrow-mono">{p.tag}</span>
+            <strong>{p.title}</strong>
+            <span class="muted small">{p.description}</span>
+          </a>
+        ))}
+      </div>
+    </aside>
+  </article>
+</Base>
+<style>
+  .post-head { max-width: 780px; padding-top: 44px; }
+  .post-head h1 { margin: .45em 0 .3em; font-size: clamp(2.1rem, 5vw, 3.3rem); text-wrap: balance; }
+  .post-lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 14px; }
+  .post-meta { display: flex; gap: 8px; flex-wrap: wrap; font: 500 .74rem var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--faint); margin: 0; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+  .post-body { max-width: 780px; font-size: 1.06rem; line-height: 1.75; }
+  .post-body :global(h2) { margin: 1.9em 0 .5em; font-size: clamp(1.35rem, 2.6vw, 1.7rem); }
+  .post-body :global(h3) { margin: 1.5em 0 .35em; font-size: 1.15rem; }
+  .post-body :global(p) { margin: .75em 0; }
+  .post-body :global(li) { margin: .4em 0; }
+  .post-body :global(.chain-row) { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .post-body :global(.chain-row .sw) { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--ink); margin-top: 7px; grid-row: span 2; }
+  .post-body :global(.sw.confirmed) { background: var(--pin-confirmed); } .post-body :global(.sw.reported) { background: var(--pin-reported); } .post-body :global(.sw.law) { background: var(--pin-law); }
+  .post-body :global(.chain-row h3) { margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .post-body :global(.chain-row h3 .count) { font: 500 .78rem var(--mono); color: var(--muted); }
+  .post-body :global(.chain-row p) { margin: 0; font-size: 1rem; color: var(--muted); }
+  .post-body :global(.steps) { counter-reset: step; list-style: none; padding: 0; }
+  .post-body :global(.steps > li) { counter-increment: step; position: relative; padding-left: 46px; margin: 1.1em 0; }
+  .post-body :global(.steps > li::before) { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 600 .85rem var(--mono); display: grid; place-items: center; }
+  .post-body :global(.callout) { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--pin-confirmed); border-radius: 12px; padding: 14px 18px; margin: 1.2em 0; font-size: 1rem; }
+  .post-cta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 40px 0 8px; padding: 22px 24px; border-radius: 20px; background: var(--ink); color: var(--on-ink); text-decoration: none; font-size: 1rem; line-height: 1.5; }
+  .post-cta strong { color: var(--accent); }
+  .related { max-width: 780px; }
+  .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .related-card { display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; text-decoration: none; color: var(--text); }
+  .related-card:hover { border-color: var(--text); }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+</style>

@@ -60,6 +60,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
           <div class="more-pop">
             {nav.filter((n) => n.more).map((n) => <a href={n.href} class={active(n.href) ? 'on' : ''}>{n.label === 'Laws' ? 'Free air laws' : `Free air by ${n.label === 'Chains' ? 'chain' : 'state'}`}</a>)}
             <a href="/tire-pressure/">What PSI do I need?</a>
+            <a href="/blog/">Blog</a>
             <a href="/report/">Report a change</a>
             <a href="/about/">About</a>
           </div>
@@ -84,6 +85,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
         <a href="/states/">Free air by state</a>
         <a href="/free-air-laws/">Free air laws</a>
         <a href="/tire-pressure/">Tire pressure guide</a>
+        <a href="/blog/">Blog</a>
       </div>
       <div>
         <h4>About</h4>

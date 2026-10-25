@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { SITE } from '../../config';
+import { POSTS } from '../../lib/posts';
+import { fmtDate } from '../../lib/data';
+---
+<Base title={`Blog: Free Air, Tire Pressure and Road Trip Tips | ${SITE.name}`} description="Guides to finding free air, filling your tires right, and fixing a tire pressure light.">
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Blog' }]} title="Tire tips, free air and road trips" />
+  <div class="wrap posts">
+    {POSTS.map((p) => (
+      <a class="post-card" href={`/blog/${p.slug}/`}>
+        <span class="eyebrow-mono">{p.tag} · {fmtDate(p.date)}</span>
+        <h2>{p.title}</h2>
+        <p class="muted">{p.description}</p>
+        <span class="read">Read <span aria-hidden="true">→</span></span>
+      </a>
+    ))}
+  </div>
+</Base>
+<style>
+  .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .post-card { display: grid; gap: 8px; align-content: start; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; text-decoration: none; color: var(--text); transition: border-color .15s; }
+  .post-card:hover { border-color: var(--text); }
+  .post-card h2 { margin: 0; font-size: 1.35rem; }
+  .post-card p { margin: 0; }
+  .read { font-weight: 600; margin-top: 6px; }
+</style>
