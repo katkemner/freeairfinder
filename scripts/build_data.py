@@ -152,16 +152,40 @@ def main():
     # 2. Gas stations in states that require free air by law
     law_states = set(CFG["state_laws"])
     law_chain = {"slug": "state-law", "name": "Gas station", "kind": "gas"}
+    fuel_only = set(CFG.get("state_law_fuel_only", []))
     for s in CFG["state_law_spiders"]:
         for feat in load(s):
             p = feat["properties"]
-            if (p.get("amenity") or p.get("shop")) not in ("fuel", "convenience"):
+            kind = p.get("amenity") or p.get("shop")
+            if kind not in ("fuel", "convenience"):
+                continue
+            # Some brands run stores without pumps (7-Eleven, grocery chains): only count fuel stations.
+            # A Circle K convenience record needs fuel tags to count as a gas station.
+            if kind == "convenience" and (
+                s in fuel_only
+                or (s == "circle_k" and not any(k.startswith("fuel:") and v == "yes" for k, v in p.items()))
+            ):
                 continue
             if state_code(p) not in law_states:
                 continue
             r = record(feat, law_chain, "law")
+            if r and r["brand"].lower() == "ampm":
+                r["brand"] = "Arco"  # ampm shops sit at ARCO stations
             if r:
                 rows.append(r)
+
+    # 2b. Drop records whose coordinates fall outside their own state (bad geocodes in the source data).
+    bbox = {}
+    for line in (ROOT / "data/geo/us_city_tz.tsv").read_text().splitlines():
+        lat, lon, st, _ = line.split("\t")
+        lat, lon = float(lat), float(lon)
+        b = bbox.setdefault(st, [lat, lat, lon, lon])
+        b[0], b[1], b[2], b[3] = min(b[0], lat), max(b[1], lat), min(b[2], lon), max(b[3], lon)
+    before = len(rows)
+    bad = [r for r in rows if r["state"] in bbox and not (bbox[r["state"]][0] - 0.3 <= r["lat"] <= bbox[r["state"]][1] + 0.3 and bbox[r["state"]][2] - 0.3 <= r["lon"] <= bbox[r["state"]][3] + 0.3)]
+    bad_ids = {id(r) for r in bad}
+    rows = [r for r in rows if id(r) not in bad_ids]
+    print(f"dropped {before - len(rows)} records with coordinates outside their state:", [(r["brand"], r["city"], r["state"]) for r in bad][:10])
 
     # 3. De-duplicate: same chain within 60 m (e.g. store + fuel point), and
     #    law entries that duplicate a chain entry.
@@ -175,7 +199,11 @@ def main():
             for dx in (-0.01, 0, 0.01):
                 for o in grid[(round(key[0] + dy, 2), round(key[1] + dx, 2))]:
                     same = o["chain"] == r["chain"] or r["status"] == "law"
-                    if same and dist_m(o, r) < 60:
+                    d = dist_m(o, r)
+                    # The pumps and the shop of one station can be listed separately and further apart
+                    # (e.g. an Arco station and its ampm store).
+                    same_station = r["status"] == "law" and o["status"] == "law" and o["brand"] == r["brand"] and d < 120
+                    if (same and d < 60) or same_station:
                         dup = True
                         break
                 if dup:

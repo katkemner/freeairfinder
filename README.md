@@ -122,6 +122,6 @@ Enter a start and destination; the page gets driving directions from `routerUrl`
 ## Ideas for next versions
 
 1. **Collect reports in a database** (Supabase or a Zapier → Google Sheet) and generate `confirmations.csv` automatically on each deploy.
-2. **More chains**: research and add more chains with free air (Buc-ee's, Love's, Pilot / Flying J, GetGo has only 14 stores in the data so far).
+2. **More chains**: research and add more chains with free air (Casey's and Royal Farms are the strongest candidates per the Oct 2026 check; GetGo was removed after it started charging).
 3. **Bike repair stations** (fix-it stands with free pumps) from OpenStreetMap `amenity=bicycle_repair_station`.
 4. **Ads**: placeholders are marked with `class="ad-slot"`. Start with Google AdSense, then Mediavine or Raptive once you pass their traffic minimums.

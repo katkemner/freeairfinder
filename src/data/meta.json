@@ -1,11 +1,10 @@
 {
- "total": 9399,
+ "total": 14605,
  "byChain": {
   "belle-tire": 185,
   "costco": 655,
   "discount-tire": 1130,
   "family-express": 86,
-  "getgo": 14,
   "kwik-trip": 920,
   "les-schwab": 607,
   "mavis": 1633,
@@ -14,12 +13,12 @@
   "sheetz": 865,
   "stewarts-shops": 389,
   "wawa": 948,
-  "state-law": 702
+  "state-law": 5922
  },
  "byState": {
   "IN": 184,
   "IL": 149,
-  "OH": 269,
+  "OH": 259,
   "MI": 204,
   "HI": 8,
   "FL": 763,
@@ -29,7 +28,7 @@
   "GA": 397,
   "AZ": 244,
   "MS": 22,
-  "CA": 913,
+  "CA": 5726,
   "SC": 185,
   "NC": 375,
   "AR": 18,
@@ -47,10 +46,10 @@
   "DC": 5,
   "DE": 9,
   "NJ": 442,
-  "PA": 648,
+  "PA": 644,
   "NY": 607,
   "NE": 27,
-  "CT": 94,
+  "CT": 501,
   "IA": 193,
   "MA": 18,
   "OR": 138,
@@ -136,10 +135,11 @@
    "kind": "gas",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Wawa is widely reported to offer free air at its fuel locations. Most stores are on the East Coast (PA, NJ, DE, MD, VA, FL) with newer stores in the Southeast and Midwest.",
+   "policy": "Wawa is widely reported to offer free air at most of its fuel locations, with no purchase or app needed (reports from 2021 through 2026). Stores without gas pumps may not have air.",
    "sources": [
-    "https://www.supermoney.com/free-air-for-tires-where-to-find-free-tire-air-services",
-    "https://clark.com/cars/free-air-for-tires/"
+    "https://savingsgrove.com/blogs/guides/free-air-for-tires",
+    "https://hip2save.com/tips/free-air-for-tires/",
+    "https://nj1015.com/is-your-tire-pressure-light-on-too-get-free-air-at-wawa-quickchek/"
    ],
    "restrooms": {
     "note": "Tied for 2nd in GasBuddy's 2019 national restroom ratings (top-rated in 6 states).",
@@ -161,10 +161,10 @@
    "kind": "gas",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Sheetz is widely reported to offer free air at most of its locations in Pennsylvania, Ohio, West Virginia, Virginia, Maryland and North Carolina.",
+   "policy": "Sheetz offers free air at its locations: a company spokesperson confirmed it to KDKA in October 2026. Stores are in Pennsylvania, Ohio, West Virginia, Virginia, Maryland and North Carolina.",
    "sources": [
-    "https://www.supermoney.com/free-air-for-tires-where-to-find-free-tire-air-services",
-    "https://clark.com/cars/free-air-for-tires/"
+    "https://www.audacy.com/kdkaradio/news/local/getgo-air",
+    "https://savingsgrove.com/blogs/guides/free-air-for-tires"
    ],
    "restrooms": {
     "note": "Top-rated restrooms in 3 states in GasBuddy's 2019 report.",
@@ -186,10 +186,10 @@
    "kind": "gas",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "QuikTrip is widely reported to offer free air at most of its locations across the Midwest and South.",
+   "policy": "QuikTrip is widely reported to offer free air at most of its locations across the Midwest and South (reports through 2026). QuikTrip doesn't publish an official policy.",
    "sources": [
-    "https://clark.com/cars/free-air-for-tires/",
-    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+    "https://savingsgrove.com/blogs/guides/free-air-for-tires",
+    "https://hip2save.com/tips/free-air-for-tires/"
    ],
    "restrooms": {
     "note": "Top-rated restrooms in the most states in GasBuddy's 2018 report, and tied for 2nd in 2019.",
@@ -211,9 +211,9 @@
    "kind": "gas",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Kwik Trip (called Kwik Star in Iowa) is widely reported to offer free air at its locations in Wisconsin, Minnesota, Iowa and nearby states.",
+   "policy": "Kwik Trip (called Kwik Star in Iowa) is widely reported to offer free air at its locations in Wisconsin, Minnesota, Iowa and nearby states (reports through 2026). Pumps can be busy or out of service in very cold weather.",
    "sources": [
-    "https://clark.com/cars/free-air-for-tires/",
+    "https://savingsgrove.com/blogs/guides/free-air-for-tires",
     "https://hip2save.com/tips/free-air-for-tires/"
    ],
    "restrooms": {
@@ -237,30 +237,10 @@
    "kind": "gas",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Stewart's Shops is reported to offer free air at its stores in upstate New York and Vermont.",
+   "policy": "Stewart's says on its store pages that it offers free air at its locations in New York and Vermont, no purchase needed.",
    "sources": [
-    "https://firstquarterfinance.com/gas-stations-with-free-air/"
-   ]
-  },
-  {
-   "slug": "getgo",
-   "name": "GetGo",
-   "spiders": [
-    "giant_eagle_us"
-   ],
-   "types": [
-    "convenience",
-    "fuel"
-   ],
-   "brand_filter": [
-    "GetGo"
-   ],
-   "kind": "gas",
-   "confidence": "reported",
-   "checked": "2026-10",
-   "policy": "GetGo (owned by Giant Eagle) is reported to offer free air at many locations in Pennsylvania, Ohio and nearby states. Coverage may not be uniform.",
-   "sources": [
-    "https://clark.com/cars/free-air-for-tires/"
+    "https://locations.stewartsshops.com/ny/rome/377",
+    "https://www.stewartsshops.com/news/we-dont-like-to-brag-but/"
    ]
   },
   {
@@ -274,11 +254,12 @@
     "convenience"
    ],
    "kind": "gas",
-   "confidence": "reported",
+   "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "QuickChek appears on several free-air lists for its New Jersey and New York stores. Confirm at the pump.",
+   "policy": "QuickChek lists free air as a service on its own website, at its stores in New Jersey and New York.",
    "sources": [
-    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+    "https://quickchek.com/locations-services-fuel/",
+    "https://moneypantry.com/free-air-for-tires/"
    ]
   },
   {
@@ -292,11 +273,11 @@
     "convenience"
    ],
    "kind": "gas",
-   "confidence": "reported",
+   "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Family Express (Indiana) appears on free-air lists. Confirm at the store.",
+   "policy": "Family Express says on its help center that it provides free air at all of its Indiana locations.",
    "sources": [
-    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+    "https://familyexpress.zendesk.com/hc/en-us/articles/360021037031"
    ]
   },
   {
@@ -311,7 +292,7 @@
    "kind": "tire",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Discount Tire says it offers free air pressure checks during store hours: staff adjust your tires to the proper PSI. You don't need to be a customer.",
+   "policy": "Discount Tire offers a free drive-up air pressure check and fill during store hours, no appointment needed, and its site lists no purchase requirement. It also repairs flats for free when the tire can be safely fixed.",
    "sources": [
     "https://www.discounttire.com/blog/tire-services"
    ]
@@ -328,9 +309,9 @@
    "kind": "tire",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Les Schwab is reported to offer free air at all of its stores during business hours, even if you didn't buy your tires there.",
+   "policy": "Les Schwab offers free tire pressure checks at every location and says it will top off your air for free. Free flat repairs are for tires bought at Les Schwab.",
    "sources": [
-    "https://www.slashgear.com/1938317/places-to-get-free-air-for-tires/"
+    "https://www.lesschwab.com/more/free-services"
    ]
   },
   {
@@ -343,10 +324,12 @@
     "tyres"
    ],
    "kind": "tire",
-   "confidence": "reported",
+   "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Belle Tire (Michigan, Ohio, Indiana) appears on free-air lists. Ask at the service desk during store hours.",
-   "sources": []
+   "policy": "Belle Tire says free self-service air is available at every location, 24/7 (Michigan, Ohio and Indiana).",
+   "sources": [
+    "https://www.belletire.com/free-lifetime-maintenance"
+   ]
   },
   {
    "slug": "mavis",
@@ -361,7 +344,7 @@
    "kind": "tire",
    "confidence": "reported",
    "checked": "2026-10",
-   "policy": "Mavis Discount Tire and its sister brands (NTB, Tire Kingdom) appear on free-air lists. Tire shops generally top off air during business hours. Ask at the service desk.",
+   "policy": "Mavis, NTB and Tire Kingdom don't advertise free air. Some stores will check or top off your tires at no charge if you ask at the service desk during business hours.",
    "sources": []
   },
   {
@@ -377,25 +360,26 @@
    "kind": "tire",
    "confidence": "reported",
    "checked": "2026-10",
-   "policy": "Many Costco warehouses with a Tire Center have a nitrogen or air station that members (and often non-members) can use during Tire Center hours. Not every warehouse has one.",
+   "policy": "Many Costco Tire Centers have a self-serve nitrogen station intended for Costco members, and free inflation checks come with tires bought at Costco. Not every warehouse has a station, and it's usually available during Tire Center hours.",
    "sources": [
-    "https://clark.com/cars/free-air-for-tires/"
+    "https://tires.costco.com/Home?whs=1101"
    ]
   }
  ],
  "stateLaws": {
   "CA": {
    "name": "California",
-   "summary": "California law requires gas stations to provide free air and water to customers who buy fuel. You may need to ask the attendant to switch on the machine or give you a token.",
+   "summary": "California law (Business and Professions Code \u00a713651) requires gas stations to provide free air, water and a tire gauge during operating hours to customers who buy fuel, and to post a sign with a toll-free complaint number. You may need to ask the attendant to switch on the machine or give you a token.",
    "sources": [
-    "https://morganhilltimes.com/pay-to-peddle-applies-to-california-service-stations"
+    "https://california.public.law/codes/business_and_professions_code_section_13651"
    ]
   },
   "CT": {
    "name": "Connecticut",
-   "summary": "Connecticut law requires gas stations that sell more than 10,000 gallons a month to provide free air during business hours and post a sign. After hours, coin-operated machines may charge.",
+   "summary": "Connecticut law (C.G.S. \u00a714-325a) requires every licensed gas station to provide a free air compressor for tires whenever it's open, no purchase needed. Coin-operated machines may charge only after hours; a station with only coin machines must give you coins or a token. Larger stations (10,000+ gallons a month) must post a sign.",
    "sources": [
-    "https://www.theday.com/?p=66433"
+    "https://www.fenderbender.com/running-a-shop/operations/article/33024450/coin-operated-air-dispensers-drawing-wrath-of-connecticut-authorities",
+    "https://law.justia.com/codes/connecticut/title-14/chapter-250/"
    ]
   }
  },
