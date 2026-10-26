@@ -5,16 +5,15 @@
    "slug": "wawa",
    "name": "Wawa",
    "spiders": [
-    "wawa"
+    "wawa_full"
    ],
    "types": [
-    "fuel",
-    "convenience"
+    "fuel"
    ],
    "kind": "gas",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Wawa is widely reported to offer free air at most of its fuel locations, with no purchase or app needed (reports from 2021 through 2026). Stores without gas pumps may not have air.",
+   "policy": "Wawa is widely reported to offer free air at its stores with gas pumps, with no purchase or app needed (reports from 2021 through 2026). We only list Wawas that sell fuel; shop-only Wawas usually don't have an air pump.",
    "sources": [
     "https://savingsgrove.com/blogs/guides/free-air-for-tires",
     "https://hip2save.com/tips/free-air-for-tires/",

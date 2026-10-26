@@ -371,14 +371,33 @@ window.FAFCore = (function () {
   // Turn "City, ST", "City" or a ZIP into a point. Needs load() first.
   const cache = {};
   const getJSON = (u) => (cache[u] ??= fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  // Street addresses and landmarks go to /api/geocode (US Census geocoder, OpenStreetMap fallback).
+  const looksLikeAddress = (q) => /^\s*\d+[a-z]?\s+[a-z0-9]/i.test(q) || /\b(st|street|ave|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|way|ct|court|hwy|highway|pkwy|parkway|pl|place|ter|terrace|cir|circle|pike|tpke)\b\.?/i.test(q);
+  async function addressLookup(raw) {
+    try {
+      const r = await fetch(`/api/geocode?q=${encodeURIComponent(raw)}`);
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && typeof j.lat === 'number' ? { lat: j.lat, lon: j.lon, label: j.label, exact: true } : null;
+    } catch { return null; }
+  }
   async function geocode(raw) {
     const q = String(raw || '').trim().toLowerCase();
     if (!q) return null;
+    if (looksLikeAddress(raw)) {
+      const hit = await addressLookup(String(raw).trim());
+      if (hit) return hit;
+    }
+    const local = await geocodeLocal(q);
+    // Nothing matched a city or ZIP: try it as a place name (e.g. "Lincoln Financial Field").
+    return local || (q.length >= 4 ? addressLookup(String(raw).trim()) : null);
+  }
+  async function geocodeLocal(q) {
     const zip = q.match(/\b(\d{5})\b/);
     if (zip) {
       const shard = await getJSON(`/data/zips/${zip[1].slice(0, 3)}.json`);
       const z = shard && shard[zip[1]];
-      if (z) return { lat: z[0], lon: z[1], label: `${zip[1]} (${z[2]})` };
+      if (z) return { lat: z[0], lon: z[1], label: `${zip[1]} (${z[2]})`, zipCenter: zip[1] };
     }
     const [cityPart, stPart] = q.split(',').map((s) => s.trim());
     if (!cityPart) return null;

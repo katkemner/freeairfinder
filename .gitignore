@@ -7,3 +7,4 @@ dist/
 data/ev/*.geojson
 data/prices/*.xls
 freeairfinder-site.zip
+prev.log

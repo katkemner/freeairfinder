@@ -44,11 +44,11 @@ const faq = [
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor" transform="rotate(45 12 12)"/></svg>
           Find free air near me
         </button>
-        <p class="or-line"><span>or search a city or ZIP</span></p>
+        <p class="or-line"><span>or type an address, city or ZIP</span></p>
         <form id="search" class="search" autocomplete="off" role="search">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <label for="q" class="sr">City, state or ZIP</label>
-          <input id="q" placeholder="City, state or ZIP" inputmode="search" enterkeyhint="search" />
+          <label for="q" class="sr">Address, city or ZIP</label>
+          <input id="q" placeholder="Address, city or ZIP" inputmode="search" enterkeyhint="search" />
           <button class="icon-btn" type="button" id="locate" title="Use my location" aria-label="Use my location">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor" transform="rotate(45 12 12)"/></svg>
             <span class="icon-btn-label">Near me</span>
@@ -267,7 +267,7 @@ const faq = [
       if (firstShow || !opts.refilter) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
       const fresh = resultsEl.querySelectorAll('.badge.fresh').length;
       const how = hasDrive ? ', closest by driving time' : driveState === 'failed' ? ' (straight-line distance)' : '';
-      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fb.active.size ? ' matching your filters' : ''}${how}${fresh ? `, ${fresh} confirmed working recently` : ''}.`;
+      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fb.active.size ? ' matching your filters' : ''}${how}${fresh ? `, ${fresh} confirmed working recently` : ''}.${o.zipCenter ? ` Measured from the middle of ZIP ${o.zipCenter}; type your street address for exact distances.` : ''}`;
       if (isPhone() && !opts.refilter && !opts.quiet) { setView('list'); $('locator').scrollIntoView({ behavior: 'smooth' }); }
       else if (!isPhone() && !opts.refilter && !opts.quiet) $('locator').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -327,13 +327,13 @@ const faq = [
       statusEl.textContent = 'Searching…';
       const hit = await C.geocode(q);
       if (!hit) {
-        statusEl.textContent = 'We couldn\'t find that place. Try "City, ST" or a 5-digit ZIP, or use Near me.';
+        statusEl.textContent = 'We couldn\'t find that place. Try a street address with the city, "City, ST", a 5-digit ZIP, or Near me.';
         resultsEl.innerHTML = ''; emptyEl.style.display = 'grid'; return;
       }
       lastQuery = { q: q.trim() };
       remember({ q: q.trim() });
       if (opts.push !== false) syncURL(true);
-      show({ lat: hit.lat, lon: hit.lon, where: hit.label }, { quiet: opts.quiet });
+      show({ lat: hit.lat, lon: hit.lon, where: hit.label, zipCenter: hit.zipCenter }, { quiet: opts.quiet });
     }
 
     C.autocomplete($('q'), (v) => run(v));
