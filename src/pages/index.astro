@@ -60,7 +60,7 @@ const faq = [
       <div class="hero-inner">
         <span class="eyebrow"><span class="pulse"></span>{fmtNum(total)} free air stations<span class="eb-extra"> · Updated Oct 2026</span></span>
         <h1 class="hero-title">Free air<br /><span class="accent-text">for tires</span></h1>
-        <p class="hero-h1">Fill your tires. Pay nothing.</p>
+        <p class="hero-h1">If you find yourself asking “where can I find free air for tires near me,” look no further.</p>
         <p class="lede">Free tire air near you: gas stations and tire shops with a free air pump, how sure we are it's free, and how far away it is. No $2 air machines.</p>
 
         <button type="button" class="near-big" id="locate-big">
@@ -448,7 +448,7 @@ const faq = [
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); border-radius: 8px; padding: 6px 14px; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-muted); }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(227,36,27,.6); animation: pulse 2.2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(227,36,27,0); } 100% { box-shadow: 0 0 0 0 rgba(227,36,27,0); } }
-  .hero-h1 { margin: 0 0 10px; font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 600; color: var(--on-ink); }
+  .hero-h1 { margin: 0 auto 12px; max-width: 640px; text-wrap: balance; font-size: clamp(1.1rem, 2.2vw, 1.4rem); line-height: 1.3; letter-spacing: -.02em; font-weight: 600; color: var(--on-ink); }
   .hero .hero-title { font-family: var(--display); font-stretch: 125%; text-transform: uppercase; margin: 28px 0 20px; font-size: clamp(2.3rem, 7.2vw, 5rem); line-height: .92; letter-spacing: -.035em; font-weight: 900; color: var(--on-ink); text-shadow: 0 2px 30px rgba(0,0,0,.6); }
   .accent-text { color: var(--accent); text-shadow: 0 0 40px rgba(255,196,23,.25); }
   .lede { font-size: clamp(1.02rem, 2vw, 1.18rem); color: var(--on-ink-muted); max-width: 560px; margin: 0 auto 34px; }
