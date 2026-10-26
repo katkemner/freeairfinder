@@ -9,10 +9,20 @@ import { SITE } from '../../config';
 import { chains, byChain, states, stateSlug, fmtNum, groupBy, type Chain } from '../../lib/data';
 import { breadcrumbs } from '../../lib/schema';
 
+import PaidChainPage from '../../components/PaidChainPage.astro';
+import paidChains from '../../data/paid_chains.json';
+
 export function getStaticPaths() {
-  return chains.map((c) => ({ params: { slug: c.slug }, props: { chain: c } }));
+  const taken = new Set(chains.map((c) => c.slug));
+  return [
+    ...chains.map((c) => ({ params: { slug: c.slug }, props: { chain: c } })),
+    // Big chains without a free-air policy get an honest "Does X have free air?" page.
+    ...paidChains.filter((p) => !taken.has(p.slug)).map((p) => ({ params: { slug: p.slug }, props: { paid: p } })),
+  ];
 }
-const { chain } = Astro.props as { chain: Chain };
+const { chain: chainProp, paid } = Astro.props as { chain?: Chain; paid?: (typeof paidChains)[number] };
+const chain = (chainProp ?? chains[0]) as Chain;
+const paidOthers = paid ? paidChains.filter((p) => p.slug !== paid.slug).map((p) => ({ slug: p.slug, name: p.name })) : [];
 const locs = byChain.get(chain.slug) ?? [];
 const perState = [...groupBy(locs, (l) => l.state).entries()].sort((a, b) => b[1].length - a[1].length);
 const short = chain.name.split(' / ')[0].replace(' Tire Center', '');
@@ -30,6 +40,7 @@ const faq = [
 ];
 const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.kind).slice(0, 6);
 ---
+{paid ? <PaidChainPage chain={paid} others={paidOthers} /> : (
 <Base
   title={`Does ${short} Have Free Air? ${fmtNum(locs.length)} Locations | ${SITE.name}`}
   description={`${answer.slice(0, 140)} See all ${fmtNum(locs.length)} ${short} locations on a map.`}
@@ -91,6 +102,7 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
     )}
   </div>
 </Base>
+)}
 <style>
   .answer { display: flex; gap: 18px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-top: 8px; }
   .answer-mark { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: var(--ink); font: 700 1.4rem var(--display); background: var(--pin-confirmed); border: 2px solid var(--ink); }

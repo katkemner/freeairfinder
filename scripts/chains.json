@@ -95,7 +95,7 @@
     "https://hip2save.com/tips/free-air-for-tires/"
    ],
    "restrooms": {
-    "note": "Among the highest-rated restroom chains nationally in GasBuddy's 2018\u20132019 ratings.",
+    "note": "Among the highest-rated restroom chains nationally in GasBuddy's 2018–2019 ratings.",
     "sources": [
      "https://cstoredecisions.com/2019/05/15/gasbuddy-report-reveals-highest-rated-restrooms/",
      "https://www.convenience.org/Media/Daily/ND0521186_GasBuddy-Reveals-Top-Rated-Gas-Station-R"
@@ -261,13 +261,85 @@
     "CT"
    ],
    "checked": "2026-10",
-   "policy": "Kroger fuel centers (including Smith's, Fry's, Fred Meyer, King Soopers, Dillons and other Kroger stores) set air store by store. Many have a free machine, sometimes switched on by the attendant; others charge $1\u20132 or have no machine. No purchase or loyalty card needed where it's free.",
+   "policy": "Kroger fuel centers (including Smith's, Fry's, Fred Meyer, King Soopers, Dillons and other Kroger stores) set air store by store. Many have a free machine, sometimes switched on by the attendant; others charge $1–2 or have no machine. No purchase or loyalty card needed where it's free.",
    "sources": [
     "https://www.freeairpumps.com/chains/kroger/",
     "https://moneypantry.com/free-air-for-tires/",
     "https://freeairpump.org/kentucky/prospect/kroger-fuel-center-1833/"
    ],
-   "paid_note": "otherwise about $1\u20132"
+   "paid_note": "otherwise about $1–2"
+  },
+  {
+   "slug": "sullivan-tire",
+   "name": "Sullivan Tire",
+   "spiders": [
+    "sullivan_tire_and_auto_service_us"
+   ],
+   "types": [
+    "car_repair",
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Sullivan Tire says you can stop by any location for a free air pressure check and adjustment, as often as you like, with no appointment, during business hours.",
+   "sources": [
+    "https://www.sullivantire.com/learn/tire-classroom/proper-tire-care"
+   ]
+  },
+  {
+   "slug": "royal-farms",
+   "name": "Royal Farms",
+   "spiders": [
+    "royal_farms"
+   ],
+   "types": [
+    "fuel"
+   ],
+   "kind": "gas",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Free-air guides and customers report free air at most Royal Farms stores, but the chain doesn't publish a policy. Ask inside if the machine asks for payment.",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://hip2save.com/tips/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "big-o-tires",
+   "name": "Big O Tires",
+   "spiders": [
+    "big_o_tires_us"
+   ],
+   "types": [
+    "tyres",
+    "car_repair"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Big O Tires says to drive in and they'll check and adjust your tire pressure for free. Stores are independently owned franchises, so it can vary; available during business hours.",
+   "sources": [
+    "https://www.bigotires.com/services/tire-services-and-repair/tire-pressure-check"
+   ]
+  },
+  {
+   "slug": "sams-club",
+   "name": "Sam's Club Tire & Battery",
+   "spiders": [
+    "sams_club"
+   ],
+   "types": [
+    "wholesale"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Sam's Club says its Tire & Battery Centers check and adjust tire pressure at no charge for members, even on tires bought elsewhere, during tire-center hours.",
+   "sources": [
+    "https://help.samsclub.com/app/answers/detail/a_id/2659/~/sams-club-tire-&-battery-center-services"
+   ],
+   "paid_note": "for Sam's Club members"
   }
  ],
  "state_law_spiders": [
@@ -300,14 +372,14 @@
  "state_laws": {
   "CA": {
    "name": "California",
-   "summary": "California law (Business and Professions Code \u00a713651) requires gas stations to provide free air, water and a tire gauge during operating hours to customers who buy fuel, and to post a sign with a toll-free complaint number. You may need to ask the attendant to switch on the machine or give you a token.",
+   "summary": "California law (Business and Professions Code §13651) requires gas stations to provide free air, water and a tire gauge during operating hours to customers who buy fuel, and to post a sign with a toll-free complaint number. You may need to ask the attendant to switch on the machine or give you a token.",
    "sources": [
     "https://california.public.law/codes/business_and_professions_code_section_13651"
    ]
   },
   "CT": {
    "name": "Connecticut",
-   "summary": "Connecticut law (C.G.S. \u00a714-325a) requires every licensed gas station to provide a free air compressor for tires whenever it's open, no purchase needed. Coin-operated machines may charge only after hours; a station with only coin machines must give you coins or a token. Larger stations (10,000+ gallons a month) must post a sign.",
+   "summary": "Connecticut law (C.G.S. §14-325a) requires every licensed gas station to provide a free air compressor for tires whenever it's open, no purchase needed. Coin-operated machines may charge only after hours; a station with only coin machines must give you coins or a token. Larger stations (10,000+ gallons a month) must post a sign.",
    "sources": [
     "https://www.fenderbender.com/running-a-shop/operations/article/33024450/coin-operated-air-dispensers-drawing-wrath-of-connecticut-authorities",
     "https://law.justia.com/codes/connecticut/title-14/chapter-250/"
@@ -330,6 +402,215 @@
     "https://www.audacy.com/kdkaradio/news/local/getgo-air"
    ],
    "checked": "2026-10"
+  }
+ ],
+ "paid_chains_note": "Big chains without a free-air policy. Each gets a 'Does X have free air?' page that answers honestly and points to free air nearby. Counts come from these All the Places spiders (US only, matching brands).",
+ "paid_chains": [
+  {
+   "slug": "circle-k",
+   "name": "Circle K",
+   "spiders": [
+    "circle_k"
+   ],
+   "brands": [
+    "Circle K"
+   ],
+   "verdict": "Usually not",
+   "answer": "Most Circle K stores use coin or card air machines. A few offer free air, so check the machine or ask inside.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "shell",
+   "name": "Shell",
+   "spiders": [
+    "shell"
+   ],
+   "brands": [
+    "Shell",
+    "Shell Select"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Most Shell stations are independently owned, so each owner decides. Some have free air, many use paid machines.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "speedway",
+   "name": "Speedway",
+   "spiders": [
+    "speedway_us"
+   ],
+   "brands": [
+    "Speedway"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Speedway (owned by 7-Eleven) leaves air up to each store. Some are free, many charge.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "7-eleven",
+   "name": "7-Eleven",
+   "spiders": [
+    "seven_eleven_ca_us"
+   ],
+   "brands": [
+    "7-Eleven"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Many 7-Eleven stores with gas have free air, but there's no chain-wide policy, so it isn't guaranteed.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "chevron",
+   "name": "Chevron",
+   "spiders": [
+    "chevron_us"
+   ],
+   "brands": [
+    "Chevron",
+    "Texaco"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Chevron and Texaco stations are run by independent dealers who set their own air policy. Some are free, others charge.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "exxon",
+   "name": "Exxon",
+   "spiders": [],
+   "brands": [
+    "Exxon",
+    "Mobil",
+    "ExxonMobil"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Exxon and Mobil stations are dealer-run. Some offer free air, but many charge.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "bp",
+   "name": "BP",
+   "spiders": [
+    "bp"
+   ],
+   "brands": [
+    "BP",
+    "Amoco"
+   ],
+   "verdict": "Sometimes",
+   "answer": "BP and Amoco stations are dealer-run, so air is hit or miss: some free, some paid.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "marathon",
+   "name": "Marathon",
+   "spiders": [
+    "marathon_petroleum_us"
+   ],
+   "brands": [
+    "Marathon"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Marathon stations are independently run. Some offer free air, but many charge.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "sunoco",
+   "name": "Sunoco",
+   "spiders": [
+    "sunoco_us"
+   ],
+   "brands": [
+    "Sunoco"
+   ],
+   "verdict": "Sometimes",
+   "answer": "It depends on the station owner. Some Sunoco stations have free air, others charge.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "valero",
+   "name": "Valero",
+   "spiders": [
+    "valero"
+   ],
+   "brands": [
+    "Valero"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Valero stations are dealer-run and set their own air policy. Some are free, others charge.",
+   "checked": "2026-10",
+   "sources": [
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "phillips-66",
+   "name": "Phillips 66",
+   "spiders": [
+    "phillips_66_conoco_76"
+   ],
+   "brands": [
+    "Phillips 66",
+    "76",
+    "Conoco"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Phillips 66, 76 and Conoco stations are independently owned, so it depends on the owner. Some have free air, others charge.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://firstquarterfinance.com/gas-stations-with-free-air/"
+   ]
+  },
+  {
+   "slug": "loves",
+   "name": "Love's",
+   "spiders": [
+    "loves_us"
+   ],
+   "brands": [
+    "Love's"
+   ],
+   "verdict": "Usually not",
+   "answer": "Love's Travel Stops almost always charge for car tire air. Their TirePass lanes are a paid service for trucks.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://www.fleetequipmentmag.com/loves-travel-stops-launches-full-service-tire-inflation-system/"
+   ]
   }
  ]
 }

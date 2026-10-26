@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { SITE } from '../config';
 import { chains, byChain, locations, cityPages, stateLaws, fmtNum, fmtDate, dataDate, byState, states, stateSlug } from '../lib/data';
 import { POSTS } from '../lib/posts';
+import paidChains from '../data/paid_chains.json';
 
 export const GET: APIRoute = () => {
   const LEVEL: Record<string, string> = { confirmed: '5/5 free air (chain policy)', reported: '4/5 usually free', mixed: '2/5 sometimes free' };
@@ -18,6 +19,7 @@ export const GET: APIRoute = () => {
 - Gas station chains with free air at most or all stores: ${chains.filter((c) => c.kind === 'gas' && c.confidence === 'confirmed').map((c) => `${c.name} (${fmtNum(byChain.get(c.slug)?.length ?? 0)} stores)`).join(', ')}.
 - Tire shops that fill tires for free during store hours: ${chains.filter((c) => c.kind === 'tire' && c.confidence === 'confirmed').map((c) => `${c.name} (${fmtNum(byChain.get(c.slug)?.length ?? 0)})`).join(', ')}.
 - Sometimes free (store by store): ${chains.filter((c) => c.confidence === 'mixed').map((c) => `${c.name}${c.paid_note ? ` (${c.paid_note})` : ''}`).join(', ')}.
+- No chain-wide free-air policy (varies by station, often paid at $1.50 to $2.50): ${paidChains.map((p) => `[${p.name}](${u(`/chains/${p.slug}/`)})`).join(', ')}. California and Connecticut stations of these brands are free by state law.
 - State law: ${Object.entries(stateLaws).map(([code, l]) => `${l.name}: ${l.summary}`).join(' ')} (${fmtNum(law)} stations mapped in CA and CT.)
 - GetGo began charging $3 for air in fall 2026 and is not listed as free.
 - Paid air machines usually cost $1.50 to $2.50.

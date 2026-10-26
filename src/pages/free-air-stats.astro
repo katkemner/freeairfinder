@@ -46,14 +46,14 @@ const facts = [
   `${stateRows[0] && states[stateRows[0].s]} has the most places with free air (${fmtNum(stateRows[0].n)}), followed by ${stateRows.slice(1, 3).map((r) => `${states[r.s]} (${fmtNum(r.n)})`).join(' and ')}.`,
   `${fmtNum(open24)} free air locations (${pct(open24)}) are open 24 hours.`,
   `${fmtNum(hwy)} free air stops are a short drive from an Interstate exit, and ${fmtNum(ev)} have EV charging.`,
-  `Where air isn't free, machines usually cost about $1 to $2.50 per use.`,
+  `Where air isn't free, machines usually cost about $1.50 to $2.50 per use.`,
   ...removed.map((r) => r.reason),
 ];
 
 const faq = [
   { q: 'How many gas stations have free air in the US?', a: `We map ${fmtNum(gas)} gas stations and ${fmtNum(tire)} tire shops with free air for tires, ${fmtNum(total)} places in total, as of ${asOf}. Thousands of independent stations also have free air but aren't on any chain list.` },
   { q: 'What percentage of gas stations have free air?', a: `There's no official count. Of the ${fmtNum(total)} places on our map, ${pct(n5)} are near-certain to be free (chain policy or state law), ${pct(n4)} are usually free, and ${pct(n2)} are free at some stores only.` },
-  { q: 'How much does air cost at a gas station?', a: 'Where it isn\'t free, air machines usually cost about $1 to $2.50 per use, paid by coin or card. GetGo began charging $3 for 5 minutes in fall 2026.' },
+  { q: 'How much does air cost at a gas station?', a: 'Where it isn\'t free, air machines usually cost about $1.50 to $2.50 per use, paid by coin or card. GetGo began charging $3 for 5 minutes in fall 2026.' },
   { q: 'Which states require free air at gas stations?', a: `Only California and Connecticut. California requires free air for customers who buy fuel; Connecticut requires it at every licensed station while it's open.` },
 ];
 ---

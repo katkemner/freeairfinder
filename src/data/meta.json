@@ -1,7 +1,8 @@
 {
- "total": 16362,
+ "total": 17801,
  "byChain": {
   "belle-tire": 185,
+  "big-o-tires": 476,
   "costco": 655,
   "discount-tire": 1130,
   "family-express": 86,
@@ -11,63 +12,66 @@
   "mavis": 1633,
   "quickchek": 145,
   "quiktrip": 1120,
+  "royal-farms": 319,
+  "sams-club": 595,
   "sheetz": 865,
   "stewarts-shops": 389,
+  "sullivan-tire": 78,
   "wawa": 1093,
-  "state-law": 5960
+  "state-law": 5931
  },
  "byState": {
-  "IN": 288,
-  "IL": 185,
-  "OH": 426,
-  "MI": 284,
-  "HI": 8,
-  "FL": 761,
-  "TX": 908,
-  "LA": 57,
-  "AL": 107,
-  "GA": 540,
-  "AZ": 359,
-  "MS": 48,
-  "CA": 5764,
-  "SC": 196,
-  "NC": 375,
-  "AR": 37,
-  "TN": 167,
-  "NM": 42,
-  "OK": 96,
-  "NV": 77,
-  "VA": 429,
-  "UT": 126,
-  "MO": 162,
-  "KS": 132,
-  "KY": 122,
-  "MD": 171,
-  "CO": 256,
+  "IN": 322,
+  "IL": 211,
+  "OH": 454,
+  "MI": 307,
+  "TX": 1003,
+  "AZ": 445,
+  "NM": 71,
+  "CA": 5856,
+  "AR": 52,
+  "OK": 114,
+  "TN": 189,
+  "NV": 101,
+  "MO": 211,
+  "KY": 156,
+  "UT": 187,
+  "CO": 344,
+  "VA": 485,
+  "KS": 150,
+  "NE": 43,
+  "WY": 31,
+  "IA": 207,
+  "OR": 177,
+  "ID": 97,
+  "MT": 46,
+  "ND": 23,
+  "WA": 277,
+  "HI": 10,
+  "FL": 806,
+  "LA": 71,
+  "AL": 120,
+  "GA": 564,
+  "MS": 55,
+  "SC": 209,
+  "NC": 413,
+  "MD": 365,
   "DC": 1,
-  "DE": 50,
-  "NJ": 502,
-  "PA": 676,
-  "NY": 607,
-  "NE": 36,
+  "DE": 88,
+  "NJ": 526,
+  "PA": 726,
+  "NY": 619,
   "CT": 501,
-  "IA": 193,
-  "MA": 18,
-  "OR": 176,
-  "WI": 538,
-  "ID": 89,
-  "NH": 7,
-  "SD": 29,
-  "ME": 1,
-  "MN": 296,
+  "MA": 67,
+  "WI": 548,
+  "NH": 22,
+  "SD": 31,
+  "ME": 18,
+  "MN": 308,
   "VT": 33,
-  "WA": 270,
-  "MT": 42,
-  "ND": 18,
   "AK": 18,
-  "WV": 110,
-  "WY": 24,
-  "RI": 4
+  "WV": 117,
+  "RI": 6
  },
  "states": {
   "AL": "Alabama",
@@ -390,6 +394,78 @@
     "https://freeairpump.org/kentucky/prospect/kroger-fuel-center-1833/"
    ],
    "paid_note": "otherwise about $1\u20132"
+  },
+  {
+   "slug": "sullivan-tire",
+   "name": "Sullivan Tire",
+   "spiders": [
+    "sullivan_tire_and_auto_service_us"
+   ],
+   "types": [
+    "car_repair",
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Sullivan Tire says you can stop by any location for a free air pressure check and adjustment, as often as you like, with no appointment, during business hours.",
+   "sources": [
+    "https://www.sullivantire.com/learn/tire-classroom/proper-tire-care"
+   ]
+  },
+  {
+   "slug": "royal-farms",
+   "name": "Royal Farms",
+   "spiders": [
+    "royal_farms"
+   ],
+   "types": [
+    "fuel"
+   ],
+   "kind": "gas",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Free-air guides and customers report free air at most Royal Farms stores, but the chain doesn't publish a policy. Ask inside if the machine asks for payment.",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/",
+    "https://hip2save.com/tips/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "big-o-tires",
+   "name": "Big O Tires",
+   "spiders": [
+    "big_o_tires_us"
+   ],
+   "types": [
+    "tyres",
+    "car_repair"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Big O Tires says to drive in and they'll check and adjust your tire pressure for free. Stores are independently owned franchises, so it can vary; available during business hours.",
+   "sources": [
+    "https://www.bigotires.com/services/tire-services-and-repair/tire-pressure-check"
+   ]
+  },
+  {
+   "slug": "sams-club",
+   "name": "Sam's Club Tire & Battery",
+   "spiders": [
+    "sams_club"
+   ],
+   "types": [
+    "wholesale"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Sam's Club says its Tire & Battery Centers check and adjust tire pressure at no charge for members, even on tires bought elsewhere, during tire-center hours.",
+   "sources": [
+    "https://help.samsclub.com/app/answers/detail/a_id/2659/~/sams-club-tire-&-battery-center-services"
+   ],
+   "paid_note": "for Sam's Club members"
   }
  ],
  "stateLaws": {

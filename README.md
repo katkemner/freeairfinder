@@ -41,18 +41,16 @@ npm run build      # outputs dist/
 | Map tiles | OpenStreetMap | Free for light use. **Before you get real traffic, switch to a tile provider** (MapTiler, Stadia, Protomaps) in `src/components/Map.astro` and `src/pages/index.astro`. OSM's servers don't allow heavy commercial use. |
 | Chain free-air policies and state laws | Researched by hand, see `scripts/chains.json` (each has sources and a "checked" date) | |
 
-## Refresh the data
+## Refresh the data (monthly)
 
 ```bash
-# 1. Find the latest All the Places run:
-curl -s https://data.alltheplaces.xyz/runs/latest.json
-# 2. Download each spider listed in scripts/chains.json (and state_law_spiders) into data/raw/:
-#    https://alltheplaces-data.openaddresses.io/runs/<run_id>/output/<spider>.geojson
-# 3. Rebuild:
-npm run data && npm run build
+npm run refresh            # newest All the Places run, EV chargers, gas prices, Wawa locator, rebuild, highway check
+npm run refresh -- --skip-wawa   # faster: keep the current Wawa file
 ```
 
-Update `dataDate` in `scripts/build_data.py` when you refresh.
+The script keeps the old file for any chain whose new download looks broken (30%+ fewer stores), then lists the
+chain policies that are due for a re-check. Update `policy`, `sources` and `checked` in `scripts/chains.json`,
+then `npm run build`, commit and push. Once the deploy is live, run `npm run indexnow` so Bing picks up the changes.
 
 ## Add or change a chain
 

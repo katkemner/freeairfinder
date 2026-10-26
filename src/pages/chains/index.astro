@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { SITE } from '../../config';
 import { chains, byChain, fmtNum } from '../../lib/data';
+import paidChains from '../../data/paid_chains.json';
 const groups = [
   { title: 'Gas stations', items: chains.filter((c) => c.kind === 'gas') },
   { title: 'Tire shops & warehouse clubs', items: chains.filter((c) => c.kind !== 'gas') },
@@ -34,6 +35,11 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
         </div>
       </>
     ))}
+    <h2>Big chains without a free-air policy</h2>
+    <p class="muted">These chains leave air up to each station, and many charge. Each page explains what to expect and where to find free air nearby.</p>
+    <div class="chips paid-chips">
+      {paidChains.map((p) => <a class="chip" href={`/chains/${p.slug}/`}>Does {p.name} have free air? <span class="count">{p.verdict === 'Usually not' ? 'usually paid' : 'varies'}</span></a>)}
+    </div>
     <div class="note kumgo">
       <strong>What about Kum &amp; Go?</strong> Older free-air lists still include it. Maverik bought Kum &amp; Go in 2023 and has finished converting the stores to the Maverik name (<a href="https://www.cspdailynews.com/company-news/maverik-starts-rebranding-kum-go-locations-iowa-nebraska" rel="nofollow noopener" target="_blank">CSP</a>). We couldn't find a company-wide free-air policy at Maverik, so we only list its stores in the <a href="/free-air-laws/">states that require free air by law</a>. <strong>GetGo</strong> started charging $3 for air in fall 2026, so it's no longer listed.
     </div>

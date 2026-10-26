@@ -4,11 +4,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "data": "python3 scripts/build_data.py && python3 scripts/build_extras.py && node scripts/build_client_data.mjs",
+    "data": "python3 scripts/build_data.py && python3 scripts/build_paid_chains.py && python3 scripts/build_extras.py && node scripts/build_client_data.mjs",
     "dev": "astro dev",
     "build": "node scripts/build_client_data.mjs && astro build",
     "preview": "astro preview",
-    "highway": "python3 scripts/build_extras.py && python3 scripts/check_highway_access.py && python3 scripts/build_extras.py"
+    "highway": "python3 scripts/build_extras.py && python3 scripts/check_highway_access.py && python3 scripts/build_extras.py",
+    "indexnow": "node scripts/indexnow.mjs",
+    "refresh": "python3 scripts/refresh_data.py"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

@@ -1,0 +1,88 @@
+"""Monthly data refresh: newest store lists, EV chargers and gas prices, then rebuild.
+
+Usage:
+  python3 scripts/refresh_data.py              # everything (Wawa's own locator takes ~30-40 min)
+  python3 scripts/refresh_data.py --skip-wawa  # keep the current Wawa file
+
+Afterwards:
+  1. Re-check the chain policies this script lists as due (edit scripts/chains.json: policy, sources, checked).
+  2. npm run build, look over the site, commit and push.
+  3. Once the deploy is live: npm run indexnow
+"""
+import json
+import subprocess
+import sys
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CFG = json.loads((ROOT / "scripts/chains.json").read_text())
+RAW = ROOT / "data/raw"
+
+
+def run(cmd):
+    print("$", cmd, flush=True)
+    subprocess.run(cmd, shell=True, check=True, cwd=ROOT)
+
+
+def main():
+    latest = json.load(urllib.request.urlopen("https://data.alltheplaces.xyz/runs/latest.json", timeout=60))
+    run_id = latest["run_id"]
+    print(f"All the Places run {run_id} (finished {latest.get('end_time', '?')})")
+
+    spiders = set(CFG["state_law_spiders"])
+    for group in ("chains", "paid_chains"):
+        for c in CFG.get(group, []):
+            spiders.update(s for s in c.get("spiders", []) if s != "wawa_full")  # wawa_full comes from fetch_wawa.py
+
+    failed = []
+    for s in sorted(spiders):
+        url = f"https://alltheplaces-data.openaddresses.io/runs/{run_id}/output/{s}.geojson"
+        tmp = RAW / f"{s}.geojson.new"
+        try:
+            urllib.request.urlretrieve(url, tmp)
+            n = len(json.loads(tmp.read_text())["features"])
+            old = RAW / f"{s}.geojson"
+            prev = len(json.loads(old.read_text())["features"]) if old.exists() else 0
+            # Guard against a broken spider run wiping out a chain.
+            if prev and n < prev * 0.7:
+                print(f"  ! {s}: {n} features vs {prev} before; keeping the old file")
+                tmp.unlink()
+                failed.append(s)
+                continue
+            tmp.replace(old)
+            print(f"  {s}: {n} (was {prev})")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! {s}: {e}; keeping the old file")
+            tmp.unlink(missing_ok=True)
+            failed.append(s)
+
+    run(f"bash scripts/download_amenity_data.sh {run_id}")
+    if "--skip-wawa" not in sys.argv:
+        run("python3 scripts/fetch_wawa.py")
+    run("npm run data")
+    run("npm run highway")
+
+    today = date.today()
+    due = []
+    for c in CFG["chains"]:
+        y, m = map(int, c["checked"].split("-")[:2])
+        if (today.year - y) * 12 + today.month - m >= 1:
+            due.append(f'{c["name"]} (checked {c["checked"]})')
+    for c in CFG.get("paid_chains", []):
+        y, m = map(int, c["checked"].split("-")[:2])
+        if (today.year - y) * 12 + today.month - m >= 3:
+            due.append(f'{c["name"]} [no-policy page] (checked {c["checked"]})')
+
+    print("\nDone.")
+    if failed:
+        print("Kept old data for:", ", ".join(failed))
+    print("Policies due for a re-check:" if due else "No policies due for a re-check.")
+    for d in due:
+        print("  -", d)
+    print("Next: npm run build, review, commit, push; after the deploy is live: npm run indexnow")
+
+
+if __name__ == "__main__":
+    main()

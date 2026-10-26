@@ -46,9 +46,12 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Fonts and map styles load in the background so text shows right away (fallback fonts until then). -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" /></noscript>
   <!-- Deferred so the page draws first; page scripts wait for DOMContentLoaded. -->
   <script is:inline defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script is:inline defer src="/js/faf.js"></script>
@@ -96,7 +99,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
         <p class="muted small">Policies can vary by location. Check at the pump before you rely on it.</p>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h2 class="footer-h">Explore</h2>
         <a href="/">Free air for tires near me</a>
         <a href="/chains/">Chains with free air</a>
         <a href="/states/">Free air by state</a>
@@ -108,7 +111,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
         <a href="/blog/">Blog</a>
       </div>
       <div>
-        <h4>About</h4>
+        <h2 class="footer-h">About</h2>
         <a href="/about/">About &amp; data</a>
         <a href="/report/">Report a change</a>
         <a href="/privacy/">Privacy</a>
@@ -203,7 +206,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   .site-footer { background: var(--ink); color: var(--on-ink); padding: 56px 0 24px; font-size: .94rem; }
   .site-footer .muted { color: var(--on-ink-muted); }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; }
-  .footer-grid h4 { font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--on-ink-muted); margin: 0 0 12px; }
+  .footer-grid .footer-h { font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--on-ink-muted); margin: 0 0 12px; }
   .footer-grid a:not(.logo) { display: block; color: var(--on-ink); text-decoration: none; padding: 3px 0; opacity: .8; }
   .footer-grid a:not(.logo):hover { opacity: 1; color: var(--accent); }
   .footer-logo { margin-bottom: 8px; color: var(--on-ink); font-size: 1.4rem; gap: 0; }
@@ -270,11 +273,11 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; text-decoration: none; color: var(--text); font-size: .9rem; font-weight: 500; transition: border-color .15s, background .15s; }
   .chip:hover { border-color: var(--text); }
-  .chip .count { color: var(--faint); font: 500 .76rem var(--mono); }
+  .chip .count { color: var(--muted); font: 500 .76rem var(--mono); }
   .ad-slot:empty { display: none; }
   .table-card { padding: 0; overflow: hidden; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-  th { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); background: var(--surface-2); }
+  th { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--surface-2); }
   th, td { text-align: left; padding: 12px 18px; border-bottom: 1px solid var(--border); }
   td:last-child { font-family: var(--mono); }
   tr:last-child td { border-bottom: 0; }
