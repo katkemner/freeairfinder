@@ -1,5 +1,5 @@
 {
- "total": 14605,
+ "total": 14750,
  "byChain": {
   "belle-tire": 185,
   "costco": 655,
@@ -12,7 +12,7 @@
   "quiktrip": 1120,
   "sheetz": 865,
   "stewarts-shops": 389,
-  "wawa": 948,
+  "wawa": 1093,
   "state-law": 5922
  },
  "byState": {
@@ -21,7 +21,7 @@
   "OH": 259,
   "MI": 204,
   "HI": 8,
-  "FL": 763,
+  "FL": 761,
   "TX": 749,
   "LA": 51,
   "AL": 97,
@@ -36,17 +36,17 @@
   "NM": 24,
   "OK": 96,
   "NV": 45,
-  "VA": 364,
+  "VA": 372,
   "UT": 77,
   "MO": 156,
   "KS": 83,
   "KY": 23,
-  "MD": 161,
+  "MD": 171,
   "CO": 150,
-  "DC": 5,
-  "DE": 9,
-  "NJ": 442,
-  "PA": 644,
+  "DC": 1,
+  "DE": 50,
+  "NJ": 502,
+  "PA": 676,
   "NY": 607,
   "NE": 27,
   "CT": 501,
@@ -126,16 +126,15 @@
    "slug": "wawa",
    "name": "Wawa",
    "spiders": [
-    "wawa"
+    "wawa_full"
    ],
    "types": [
-    "fuel",
-    "convenience"
+    "fuel"
    ],
    "kind": "gas",
    "confidence": "confirmed",
    "checked": "2026-10",
-   "policy": "Wawa is widely reported to offer free air at most of its fuel locations, with no purchase or app needed (reports from 2021 through 2026). Stores without gas pumps may not have air.",
+   "policy": "Wawa is widely reported to offer free air at its stores with gas pumps, with no purchase or app needed (reports from 2021 through 2026). We only list Wawas that sell fuel; shop-only Wawas usually don't have an air pump.",
    "sources": [
     "https://savingsgrove.com/blogs/guides/free-air-for-tires",
     "https://hip2save.com/tips/free-air-for-tires/",
