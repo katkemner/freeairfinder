@@ -3,7 +3,7 @@ export const POSTS = [
   {
     slug: 'how-to-check-tire-pressure',
     title: 'How to check tire pressure (and how often you should)',
-    description: "Check your tires cold, once a month, against the number on your door sticker. Step by step, with or without a gauge, and where to get it checked for free.",
+    description: "Check your tires cold, once a month, against the number on your driver's door label. Step by step, with or without a gauge, and where to get it checked for free.",
     date: '2026-10-26',
     tag: 'How-to',
   },

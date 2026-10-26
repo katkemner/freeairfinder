@@ -4,39 +4,39 @@ import Post from '../../layouts/Post.astro';
 const faq = [
   { q: 'How often should you check tire pressure?', a: "At least once a month, plus before a long trip and when the weather turns cold. That's NHTSA's advice, and it includes the spare. Tires slowly lose air on their own, so a monthly check catches it before it matters." },
   { q: 'Should I check tire pressure hot or cold?', a: "Cold. NHTSA counts tires as cold when the car hasn't been driven for at least three hours, so first thing in the morning is ideal. Driving warms the tires and raises the reading by a few PSI, which hides how low they really are." },
-  { q: 'What should my tire pressure be?', a: "Use the number on the sticker inside the driver's door (or in the owner's manual). Don't use the number on the tire's sidewall; that's the maximum the tire can safely hold, not what your car needs. Most cars call for 30 to 35 PSI." },
-  { q: 'Can I check tire pressure without a gauge?', a: "Yes. Many newer cars show each tire's pressure on the dashboard. Many gas station air machines have a built-in gauge, and tire shops like Discount Tire, Les Schwab and Belle Tire will check your tires for free during store hours. Squeezing or looking at a tire isn't reliable." },
+  { q: 'What should my tire pressure be?', a: "Use the number on the label on the driver's door frame (or in the owner's manual). Don't use the number on the tire's sidewall; that's the maximum the tire can safely hold, not what your car needs. Most cars call for 30 to 35 PSI." },
+  { q: 'Can I check tire pressure without a gauge?', a: "Yes. Some cars show each tire's pressure on the dashboard. Many gas station air machines have a built-in gauge, and tire shops like Discount Tire and Les Schwab will check your tires for free during store hours. Squeezing or looking at a tire isn't reliable." },
   { q: 'Is it bad to check tire pressure too often?', a: "No. Each check lets out a tiny puff of air when you press the gauge on, but that's far too little to matter. Just make sure you screw the valve caps back on." },
 ];
 ---
 <Post slug="how-to-check-tire-pressure" faq={faq} readMins={6}>
   <p>Checking tire pressure takes about five minutes and a gauge that costs a few dollars. You don't need to be a car person. Here's how to do it, how often, and how to get it checked for free if you don't own a gauge.</p>
-  <p>The short version: check your tires cold, once a month, against the number on your driver's door sticker, not the number on the tire.</p>
+  <p>The short version: check your tires cold, once a month, against the number on your driver's door label, not the number on the tire.</p>
 
   <h2>What you need</h2>
   <ul>
     <li><strong>A tire pressure gauge.</strong> Any of the three common kinds works: a pencil gauge (a stick that slides out), a dial gauge, or a digital one. Digital and dial gauges are easier to read.</li>
-    <li><strong>Your car's recommended pressure.</strong> It's on a sticker inside the driver's door jamb, and in the owner's manual. Front and rear can be different.</li>
+    <li><strong>Your car's recommended pressure.</strong> It's on a label on the driver's door frame (on some cars, the glove box or fuel door) and in the owner's manual. Front and rear can be different.</li>
   </ul>
   <p>No gauge? Skip to <a href="#no-gauge">checking without one</a>.</p>
 
   <h2>How to check tire pressure, step by step</h2>
   <ol class="steps">
     <li><strong>Check when the tires are cold.</strong> NHTSA counts tires as cold when the car hasn't been driven for at least three hours. First thing in the morning is easiest. After driving, tires read a few PSI higher than they really are.</li>
-    <li><strong>Find your number.</strong> Read the recommended pressure (in PSI) on the sticker inside the driver's door. Don't use the number molded into the tire's sidewall. That's the most the tire can hold, not what your car needs.</li>
+    <li><strong>Find your number.</strong> Read the recommended pressure (in PSI) on the label on the driver's door frame. Don't use the number molded into the tire's sidewall. That's the most the tire can hold, not what your car needs.</li>
     <li><strong>Take the cap off the valve stem.</strong> It's the small rubber or metal stem near the edge of the wheel. Put the cap in your pocket so it doesn't roll away.</li>
     <li><strong>Press the gauge straight onto the valve, firmly and quickly.</strong> A short hiss is normal. If it keeps hissing, the gauge isn't seated; press again more squarely.</li>
-    <li><strong>Read it.</strong> Compare the reading with your door sticker. If it seems off, take a second reading; the first one is sometimes wrong if the gauge went on at an angle.</li>
-    <li><strong>Repeat on all four tires,</strong> even ones that look fine. A tire can be well below its recommended pressure and still look normal. Check the spare every few months too; it's often the one that's flat when you need it.</li>
+    <li><strong>Read it.</strong> Compare the reading with your door label. If it seems off, take a second reading; the first one is sometimes wrong if the gauge went on at an angle.</li>
+    <li><strong>Repeat on all four tires,</strong> even ones that look fine. A tire can be well below its recommended pressure and still look normal. Check the spare too; NHTSA says to include it in the monthly check, and it's often the one that's flat when you need it.</li>
     <li><strong>Add air if any tire is low,</strong> then check it again. Our guide to <a href="/blog/how-to-put-air-in-tires/">putting air in your tires at a gas station</a> walks through the air machine.</li>
     <li><strong>Put the valve caps back on.</strong> They keep dirt and moisture out of the valve.</li>
   </ol>
 
   <h3>If a tire reads too high</h3>
-  <p>Press the small pin in the center of the valve with the back of the gauge (or a fingernail) to let air out in short bursts, then check again. If you just drove, wait: a warm tire reading 2 to 4 PSI over the sticker is normal and will settle as it cools.</p>
+  <p>Press the small pin in the center of the valve with the back of the gauge (or a fingernail) to let air out in short bursts, then check again. If you just drove, wait before letting any out: a warm tire reading a few PSI over the label is normal and will settle as it cools.</p>
 
   <h2>How often should you check tire pressure?</h2>
-  <p>At least <strong>once a month</strong>, which is what <a href="https://www.nhtsa.gov/press-releases/june-tire-safety-month" rel="nofollow noopener" target="_blank">NHTSA recommends</a>. Also check:</p>
+  <p>At least <strong>once a month</strong>, spare included, which is what <a href="https://www.nhtsa.gov/vehicle-safety/tires" rel="nofollow noopener" target="_blank">NHTSA recommends</a>. Also check:</p>
   <ul>
     <li><strong>Before a long road trip,</strong> especially with a full car or a trailer.</li>
     <li><strong>When the weather turns cold.</strong> Pressure drops about 1 PSI for every 10°F the temperature falls, so the first cold mornings of fall often leave tires low overnight.</li>
@@ -46,15 +46,15 @@ const faq = [
 
   <h2 id="no-gauge">How to check tire pressure without a gauge</h2>
   <ul>
-    <li><strong>Your dashboard.</strong> Many newer cars show each tire's pressure on the dash or in the infotainment screen. Look for a "tire pressure" page in the vehicle menu.</li>
+    <li><strong>Your dashboard.</strong> Some cars, usually ones with a sensor in each wheel, show each tire's pressure on the dash or in the vehicle menu. Many others only have the warning light, which doesn't show a number. Your owner's manual says which kind you have.</li>
     <li><strong>The air machine's gauge.</strong> Many gas station air machines have a gauge built into the hose, and newer ones let you set the PSI and stop automatically when the tire is full.</li>
-    <li><strong>A tire shop, for free.</strong> <a href="/chains/discount-tire/">Discount Tire</a>, <a href="/chains/les-schwab/">Les Schwab</a>, <a href="/chains/belle-tire/">Belle Tire</a> and <a href="/chains/sullivan-tire/">Sullivan Tire</a> check or fill tires at no charge during store hours.</li>
+    <li><strong>A tire shop, for free.</strong> <a href="/chains/discount-tire/">Discount Tire</a>, <a href="/chains/les-schwab/">Les Schwab</a> and <a href="/chains/sullivan-tire/">Sullivan Tire</a> check and fill tires at no charge during store hours, and <a href="/chains/belle-tire/">Belle Tire</a> has free self-service air at every location, around the clock.</li>
   </ul>
   <p>Don't trust the squeeze test or eyeballing the bulge. A tire that's several PSI low usually looks exactly like one that's full.</p>
 
   <h2>Where to check and fill your tires for free</h2>
-  <p>You can check pressure anywhere, but if a tire is low you'll need air. Gas stations like <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a> and <a href="/chains/kwik-trip/">Kwik Trip</a> have free air at most stores, and in California and Connecticut every gas station has to provide it by law. Search our map of <a href="/">free air for tires near me</a> to find the closest spot, with hours and driving time.</p>
+  <p>You can check pressure anywhere, but if a tire is low you'll need air. Gas stations known for free air at most stores include <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a> and <a href="/chains/kwik-trip/">Kwik Trip</a>. By law, every gas station in California has to give free air to customers who buy fuel, and every station in Connecticut has to provide it while it's open. Search our map of <a href="/">free air for tires near me</a> to find the closest spot, with hours and driving time.</p>
 
   <h2>What the numbers mean</h2>
-  <p>Most cars and minivans call for 30 to 35 PSI, SUVs and crossovers 32 to 35, and pickups 32 to 40 on regular tires, but always go by your door sticker. Our <a href="/tire-pressure/">tire pressure guide</a> has typical numbers for cars, SUVs, trucks and spare tires.</p>
+  <p>Most cars and minivans call for 30 to 35 PSI, SUVs and crossovers 32 to 35, and pickups 32 to 40 on regular tires, but always go by your door label. Our <a href="/tire-pressure/">tire pressure guide</a> has typical numbers for cars, SUVs, trucks and spare tires.</p>
 </Post>
