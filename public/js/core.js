@@ -112,6 +112,12 @@ window.FAFCore = (function () {
     const ch = Math.abs(s.change) < 0.005 ? 'no change' : `${s.change < 0 ? '▼' : '▲'} ${Math.round(Math.abs(s.change) * 100)}¢ this week`;
     return `<div class="price-line" title="${esc(pr.source)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.price}</svg><div><div class="pl-main">Regular gas <strong>$${s.price.toFixed(2)}</strong> <span class="${s.change < 0 ? 'down' : 'up'}">${ch}</span></div><div class="pl-sub">${esc(s.area)} · week of ${fmtDate(pr.week, false)} · EIA</div></div></div>`;
   }
+  // "Oct 2026" from "2026-10"
+  const monthLabel = (ym) => (ym ? new Date(`${ym.slice(0, 7)}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
+  function freshHTML(p) {
+    const ym = (data.checked || {})[data.chains[p[2]]];
+    return `<span class="loc-fresh">${ym ? `Free air checked ${monthLabel(ym)} · ` : ''}<a href="${reportURL(p)}" rel="nofollow">Report a problem</a></span>`;
+  }
   const reportURL = (p) => `/report/?key=${encodeURIComponent(p[10])}&place=${encodeURIComponent(`${p[4]}, ${p[5]}, ${p[6]}, ${p[7]}`)}`;
 
   // ── Opening hours ────────────────────────────────────────────
@@ -239,6 +245,7 @@ window.FAFCore = (function () {
         ${amenityHTML(p)}
         <div class="loc-actions">
           <a class="go-btn" href="${dir}" target="_blank" rel="nofollow noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>${go}</a>
+          ${freshHTML(p)}
         </div>
       </div></li>`;
   }

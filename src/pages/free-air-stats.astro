@@ -1,0 +1,141 @@
+---
+// Free air by the numbers: quotable statistics computed from the map's own data.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config';
+import { locations, chains, byChain, byState, states, stateSlug, stateLaws, chainName, cityPages, meter, fmtNum, fmtDate, dataDate } from '../lib/data';
+import { breadcrumbs, dataset } from '../lib/schema';
+import chainsFile from '../../scripts/chains.json';
+
+const total = locations.length;
+const pct = (n: number, of = total) => `${Math.round((n / of) * 100)}%`;
+const levels = locations.map((l) => meter(l).level);
+const n5 = levels.filter((x) => x === 5).length;
+const n4 = levels.filter((x) => x === 4).length;
+const n2 = levels.filter((x) => x <= 2).length;
+const law = locations.filter((l) => l.status === 'law');
+const lawCA = law.filter((l) => l.state === 'CA').length;
+const lawCT = law.filter((l) => l.state === 'CT').length;
+const tire = locations.filter((l) => l.kind === 'tire').length;
+const gas = total - tire;
+const open24 = locations.filter((l) => /24\/7|00:00-24:00/.test(l.hours || '')).length;
+const hwy = locations.filter((l) => l.hwy).length;
+const ev = locations.filter((l) => l.ev).length;
+const policyChains = chains.filter((c) => (byChain.get(c.slug)?.length ?? 0) > 0);
+const confirmedChains = policyChains.filter((c) => c.confidence === 'confirmed');
+const chainRows = policyChains
+  .map((c) => ({ c, n: byChain.get(c.slug)!.length }))
+  .sort((a, b) => b.n - a.n);
+const stateRows = [...byState.entries()].map(([s, v]) => ({ s, n: v.length })).sort((a, b) => b.n - a.n);
+const topCities = [...cityPages].sort((a, b) => b.count - a.count).slice(0, 10);
+const removed = ((chainsFile as any).removed ?? []) as { name: string; reason: string; sources: string[]; checked: string }[];
+const asOf = fmtDate(dataDate);
+const list = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const short = (n: string) => n.split(' / ')[0];
+const policyRows = chainRows.filter((r) => r.c.confidence === 'confirmed');
+const cite = `Source: ${SITE.name} (${SITE.url.replace('https://', '')}), data as of ${asOf}.`;
+const LEVEL: Record<string, string> = { confirmed: '5 of 5 (chain policy)', reported: '4 of 5 (usually free)', mixed: '2 of 5 (some stores)' };
+
+const facts = [
+  `There are ${fmtNum(total)} places with free air for tires in the US on our map: ${fmtNum(gas)} gas stations and ${fmtNum(tire)} tire shops.`,
+  `${pct(n5)} of them (${fmtNum(n5)}) are near-certain to have free air, either by chain policy or by state law.`,
+  `Only two states require free air by law: California (with a fuel purchase) and Connecticut (while the station is open). That covers ${fmtNum(lawCA + lawCT)} gas stations on our map (${fmtNum(lawCA)} in California, ${fmtNum(lawCT)} in Connecticut).`,
+  `${confirmedChains.length} chains offer free air as a policy: ${list(confirmedChains.map((c) => short(c.name)))}.`,
+  `Among chains with a free air policy, ${short(policyRows[0].c.name)} has the most locations (${fmtNum(policyRows[0].n)}), followed by ${list(policyRows.slice(1, 3).map((r) => `${short(r.c.name)} (${fmtNum(r.n)})`))}.`,
+  `${stateRows[0] && states[stateRows[0].s]} has the most places with free air (${fmtNum(stateRows[0].n)}), followed by ${stateRows.slice(1, 3).map((r) => `${states[r.s]} (${fmtNum(r.n)})`).join(' and ')}.`,
+  `${fmtNum(open24)} free air locations (${pct(open24)}) are open 24 hours.`,
+  `${fmtNum(hwy)} free air stops are a short drive from an Interstate exit, and ${fmtNum(ev)} have EV charging.`,
+  `Where air isn't free, machines usually cost about $1 to $2.50 per use.`,
+  ...removed.map((r) => r.reason),
+];
+
+const faq = [
+  { q: 'How many gas stations have free air in the US?', a: `We map ${fmtNum(gas)} gas stations and ${fmtNum(tire)} tire shops with free air for tires, ${fmtNum(total)} places in total, as of ${asOf}. Thousands of independent stations also have free air but aren't on any chain list.` },
+  { q: 'What percentage of gas stations have free air?', a: `There's no official count. Of the ${fmtNum(total)} places on our map, ${pct(n5)} are near-certain to be free (chain policy or state law), ${pct(n4)} are usually free, and ${pct(n2)} are free at some stores only.` },
+  { q: 'How much does air cost at a gas station?', a: 'Where it isn\'t free, air machines usually cost about $1 to $2.50 per use, paid by coin or card. GetGo began charging $3 for 5 minutes in fall 2026.' },
+  { q: 'Which states require free air at gas stations?', a: `Only California and Connecticut. California requires free air for customers who buy fuel; Connecticut requires it at every licensed station while it's open.` },
+];
+---
+<Base
+  title={`Free Air Statistics ${new Date(dataDate).getFullYear()}: How Many Gas Stations Have Free Air? | ${SITE.name}`}
+  description={`Free air by the numbers: ${fmtNum(total)} US places with free air for tires, the chains and states with the most, what state law requires and what paid air costs. Data as of ${asOf}.`}
+  schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Free air statistics', path: '/free-air-stats/' }]), dataset(total), {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }]}
+>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Home' }, { label: 'Free air statistics' }]}
+    title="Free air by the numbers"
+    lede={`Facts about free air for tires in the US, counted from our map of ${fmtNum(total)} places. Updated ${asOf}. Free to quote with a link.`}
+    stats={[{ value: fmtNum(total), label: 'places with free air' }, { value: pct(n5), label: 'near-certain free' }, { value: String(policyChains.length), label: 'chains' }]}
+  />
+  <div class="wrap narrow-ish">
+    <h2>Key facts</h2>
+    <ol class="facts">{facts.map((f) => <li>{f}</li>)}</ol>
+    <p class="cite"><strong>How to cite:</strong> {cite}</p>
+
+    <h2>How sure we are the air is free</h2>
+    <div class="card table-card">
+      <table>
+        <thead><tr><th>Confidence</th><th>Places</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td>5 of 5: chain policy or state law</td><td>{fmtNum(n5)}</td><td>{pct(n5)}</td></tr>
+          <tr><td>4 of 5: usually free, ask first</td><td>{fmtNum(n4)}</td><td>{pct(n4)}</td></tr>
+          <tr><td>2 of 5: free at some stores</td><td>{fmtNum(n2)}</td><td>{pct(n2)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Free air locations by chain</h2>
+    <div class="card table-card">
+      <table>
+        <thead><tr><th>Chain</th><th>Locations</th><th>Confidence</th><th>Checked</th></tr></thead>
+        <tbody>
+          {chainRows.map(({ c, n }) => <tr><td><a href={`/chains/${c.slug}/`}>{c.name}</a></td><td>{fmtNum(n)}</td><td>{LEVEL[c.confidence]}</td><td>{c.checked}</td></tr>)}
+          <tr><td><a href="/free-air-laws/">Other gas stations (CA and CT law)</a></td><td>{fmtNum(law.length)}</td><td>5 of 5 (state law)</td><td>{dataDate.slice(0, 7)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Free air locations by state</h2>
+    <div class="card table-card">
+      <table>
+        <thead><tr><th>State</th><th>Places</th><th>Law?</th></tr></thead>
+        <tbody>
+          {stateRows.map(({ s, n }) => <tr><td><a href={`/states/${stateSlug(s)}/`}>{states[s]}</a></td><td>{fmtNum(n)}</td><td>{stateLaws[s] ? 'Yes' : 'No'}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Cities with the most free air</h2>
+    <div class="card table-card">
+      <table>
+        <thead><tr><th>City</th><th>Places</th></tr></thead>
+        <tbody>{topCities.map((c) => <tr><td><a href={`/cities/${c.slug}/`}>{c.city}, {c.state}</a></td><td>{fmtNum(c.count)}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    {removed.length > 0 && (
+      <>
+        <h2>Chains that stopped offering free air</h2>
+        <ul>
+          {removed.map((r) => <li><strong>{r.name}</strong>: {r.reason} Sources: {r.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < r.sources.length - 1 ? ', ' : ''}</>)}.</li>)}
+        </ul>
+      </>
+    )}
+
+    <h2>Questions</h2>
+    <Faq items={faq} />
+
+    <h2>Method</h2>
+    <p>Store locations and hours come from each chain's own store list, collected by the open-data project All the Places, plus Wawa's store locator. Free air policies come from each chain's website and news reports, checked {dataDate.slice(0, 7)}. California and Connecticut stations come from the same store lists. See <a href="/about/">about our data</a>. Independent stations with free air aren't counted, so the real number is higher.</p>
+  </div>
+</Base>
+<style>
+  .narrow-ish { max-width: 920px; }
+  .facts { padding-left: 1.3em; line-height: 1.7; font-size: 1.04rem; }
+  .facts li { margin: 0 0 .5em; }
+  .cite { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; font-size: .95rem; }
+</style>

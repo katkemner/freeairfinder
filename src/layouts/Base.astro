@@ -92,7 +92,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
     <div class="wrap footer-grid">
       <div>
         <a href="/" class="logo footer-logo">{SITE.name}</a>
-        <p class="muted">Free air for your tires, without the guesswork. Every listing says how sure we are: free here, usually free, sometimes free, or free by state law.</p>
+        <p class="muted">{SITE.about} Every listing says how sure we are: free here, usually free, sometimes free, or free by state law.</p>
         <p class="muted small">Policies can vary by location. Check at the pump before you rely on it.</p>
       </div>
       <div>
@@ -102,6 +102,8 @@ const moreActive = nav.some((n) => n.more && active(n.href));
         <a href="/states/">Free air by state</a>
         <a href="/cities/">Free air by city</a>
         <a href="/free-air-laws/">Free air laws</a>
+        <a href="/free-air-stats/">Free air statistics</a>
+        <a href="/report/#suggest">Suggest a free air spot</a>
         <a href="/tire-pressure/">Tire pressure guide</a>
         <a href="/blog/">Blog</a>
       </div>
@@ -344,6 +346,8 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   .open-st.closed { color: var(--bad); }
   .hrs-raw { font: 400 .74rem var(--mono); color: var(--faint); }
   .loc-actions { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+  .loc-fresh { font-size: .78rem; color: var(--muted, #6b6d63); }
+  .loc-fresh a { color: inherit; }
   .go-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: var(--btn-bg); color: var(--btn-ink); text-decoration: none; font: 600 .9rem var(--font); padding: 9px 18px 9px 14px; border-radius: 999px; transition: transform .15s, box-shadow .15s; }
   .go-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgba(14,15,12,.6); }
   .go-btn svg { width: 15px; height: 15px; transform: rotate(45deg); }

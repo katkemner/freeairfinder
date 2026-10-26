@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
   const u = (p: string) => `${SITE.url}${p}`;
   const body = `# ${SITE.name}
 
-> ${SITE.name} (${SITE.url}) is a free map of ${fmtNum(locations.length)} US gas stations and tire shops with free air for tires. Every listing shows how sure we are the air is free on a 5-tire scale, plus opening hours (in the store's local time zone), driving time and directions. Updated ${fmtDate(dataDate)}.
+> ${SITE.about} Website: ${SITE.url}. It currently lists ${fmtNum(locations.length)} places. Every listing shows how sure we are the air is free on a 5-tire scale, plus opening hours (in the store's local time zone), driving time and directions. Updated ${fmtDate(dataDate)}.
 
 ## Quick answer: where to get free air for tires near me
 - Gas station chains with free air at most or all stores: ${chains.filter((c) => c.kind === 'gas' && c.confidence === 'confirmed').map((c) => `${c.name} (${fmtNum(byChain.get(c.slug)?.length ?? 0)} stores)`).join(', ')}.
@@ -31,7 +31,7 @@ ${chains.map((c) => `- [${c.name}](${u(`/chains/${c.slug}/`)}): ${fmtNum(byChain
 - [Free air along a route](${u('/route/')}): stops with free air on a road trip, ranked by detour.
 - [Free air laws](${u('/free-air-laws/')}): California and Connecticut rules.
 - [What PSI do I need?](${u('/tire-pressure/')}): tire pressure guide.
-- [All chains](${u('/chains/')}) · [All states](${u('/states/')}) · [All cities](${u('/cities/')}) · [About the data](${u('/about/')})
+- [All chains](${u('/chains/')}) · [All states](${u('/states/')}) · [All cities](${u('/cities/')}) · [Free air statistics](${u('/free-air-stats/')}) · [About the data](${u('/about/')})
 
 ## States with the most free air
 ${topStates.map(([st, v]) => `- [${states[st]}](${u(`/states/${stateSlug(st)}/`)}): ${fmtNum(v.length)} locations`).join('\n')}

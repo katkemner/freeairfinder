@@ -58,7 +58,56 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
         ? <a class="btn" href={SITE.reportFormUrl} target="_blank" rel="noopener">Open the report form</a>
         : <a class="btn" href={`mailto:${SITE.contactEmail}?subject=${subject}&body=${body}`}>Email a report</a>}
     </div>
+
+    <form id="suggest" class="card confirm suggest">
+      <h2 class="suggest-title">Suggest a free air spot</h2>
+      <p class="muted small">Know a gas station or shop with free air that isn't on the map? Tell us and we'll add it.</p>
+      <label class="field"><span>Business name</span><input name="name" required maxlength="120" placeholder="e.g. Joe's Gas" /></label>
+      <label class="field"><span>Street address</span><input name="addr" required maxlength="160" placeholder="123 Main St" /></label>
+      <div class="row two">
+        <label class="field"><span>City</span><input name="city" required maxlength="80" /></label>
+        <label class="field"><span>State</span><input name="state" required maxlength="2" placeholder="PA" style="text-transform:uppercase" /></label>
+      </div>
+      <fieldset>
+        <legend>Is the air free?</legend>
+        <label class="opt"><input type="radio" name="free" value="always" checked /><span class="opt-box ok"><b>Free for everyone</b></span></label>
+        <label class="opt"><input type="radio" name="free" value="purchase" /><span class="opt-box warn"><b>Free with a purchase</b></span></label>
+        <label class="opt"><input type="radio" name="free" value="ask" /><span class="opt-box warn"><b>Free if you ask inside</b></span></label>
+      </fieldset>
+      <label class="field"><span>When did you last use it?</span><input type="date" name="date" id="sdate" /></label>
+      <label class="field"><span>Anything else? <span class="muted small">(optional)</span></span><textarea name="note" rows="2" maxlength="400" placeholder="e.g. Machine is by the car wash"></textarea></label>
+      <button class="btn" type="submit">Send suggestion</button>
+      <p id="sdone" class="note" hidden></p>
+    </form>
   </div>
+  <script is:inline define:vars={{ endpoint: SITE.confirmEndpoint, email: SITE.contactEmail }}>
+    (() => {
+      const form = document.getElementById('suggest');
+      const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      const el = document.getElementById('sdate'); el.max = d.toISOString().slice(0, 10);
+      if (new URLSearchParams(location.search).get('key')) form.hidden = true;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = new FormData(form);
+        const words = { always: 'Free for everyone', purchase: 'Free with a purchase', ask: 'Free if you ask inside' };
+        const s = { type: 'new_place', name: f.get('name').trim(), addr: f.get('addr').trim(), city: f.get('city').trim(), state: String(f.get('state')).trim().toUpperCase(), free: f.get('free'), date: f.get('date') || '', note: (f.get('note') || '').trim() };
+        const done = document.getElementById('sdone'); const btn = form.querySelector('button');
+        if (endpoint) {
+          btn.disabled = true; btn.textContent = 'Sending…';
+          try {
+            const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(s) });
+            if (!r.ok) throw new Error();
+            done.textContent = 'Thanks! We\'ll check it and add it to the map.'; btn.hidden = true;
+          } catch { done.textContent = 'That didn\'t send. Please try again in a minute.'; btn.disabled = false; btn.textContent = 'Send suggestion'; }
+        } else {
+          const body = `New free air spot\nName: ${s.name}\nAddress: ${s.addr}, ${s.city}, ${s.state}\nAir: ${words[s.free]}\nLast used: ${s.date || '-'}\nNote: ${s.note}`;
+          location.href = `mailto:${email}?subject=${encodeURIComponent('New free air spot: ' + s.name + ', ' + s.city + ' ' + s.state)}&body=${encodeURIComponent(body)}`;
+          done.textContent = 'Your email app should open with the details filled in. Just hit send.';
+        }
+        done.hidden = false;
+      });
+    })();
+  </script>
   <script is:inline define:vars={{ endpoint: SITE.confirmEndpoint, email: SITE.contactEmail }}>
     const qs = new URLSearchParams(location.search);
     const key = qs.get('key'), place = qs.get('place');
@@ -112,6 +161,9 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
 </Base>
 <style>
   .narrow { max-width: 680px; }
+  .suggest { margin-top: 28px; }
+  .suggest-title { margin: 0; }
+  .row.two { display: grid; grid-template-columns: 1fr 90px; gap: 12px; }
   .confirm { padding: 24px; display: grid; gap: 16px; }
   .place-label { margin: 0; }
   .place { margin: -12px 0 0; font: 700 1.15rem var(--display); }

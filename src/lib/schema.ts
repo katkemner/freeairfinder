@@ -8,7 +8,7 @@ export const SITE_ID = `${SITE.url}/#website`;
 export const organization = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID,
   name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/icon-512.png`,
-  description: 'A free map of gas stations and tire shops with free air for tires in the United States, with how sure we are the air is free.',
+  description: SITE.about,
   email: SITE.contactEmail,
 };
 

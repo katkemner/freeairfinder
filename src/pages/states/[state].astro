@@ -8,8 +8,9 @@ import PageFilters from '../../components/PageFilters.astro';
 import StickyNear from '../../components/StickyNear.astro';
 import PriceNote from '../../components/PriceNote.astro';
 import AmenitySummary from '../../components/AmenitySummary.astro';
+import Faq from '../../components/Faq.astro';
 import { SITE } from '../../config';
-import { byState, states, stateSlug, stateLaws, cityPages, chainName, fmtNum, groupBy, meter, fmtDate, dataDate } from '../../lib/data';
+import { byState, states, stateSlug, stateLaws, cityPages, chainName, chainBySlug, fmtNum, groupBy, meter, fmtDate, dataDate } from '../../lib/data';
 import { breadcrumbs } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -27,11 +28,26 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
 const sureN = locs.filter((l) => meter(l).level === 5).length;
 const topChains = perChain.filter(([s]) => s !== 'state-law').slice(0, 4).map(([s, v]) => `${chainName(s)} (${fmtNum(v.length)})`);
 const summary = `As of ${fmtDate(dataDate)}, we map ${fmtNum(locs.length)} places with free air for tires in ${name}, ${fmtNum(sureN)} of them near-certain${law ? ` (every gas station in ${name} must offer free air by law)` : ''}.${topChains.length ? ` The biggest chains here: ${topChains.join(', ')}.` : ''}${cities.length ? ` Cities with the most: ${cities.slice(0, 5).map((c) => c.city).join(', ')}.` : ''}`;
+const gasChains = perChain.filter(([s]) => s !== 'state-law' && chainBySlug[s]?.kind !== 'tire').slice(0, 5).map(([s, v]) => `${chainName(s)} (${fmtNum(v.length)} stations${chainBySlug[s]?.confidence === 'mixed' ? ', at some stores' : ''})`);
+const tireChains = perChain.filter(([s]) => chainBySlug[s]?.kind === 'tire').slice(0, 3).map(([s]) => chainName(s).split(' / ')[0]);
+const biggest = cities[0];
+const list = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const faq = [
+  { q: `What gas stations have free air in ${name}?`, a: law
+      ? `Every gas station in ${name} must offer free air by state law${code === 'CA' ? ' to customers who buy fuel' : ' while it is open'}.${gasChains.length ? ` Chains that offer it by policy here include ${list(gasChains)}.` : ''} We map ${fmtNum(locs.length)} places in ${name}.`
+      : gasChains.length ? `In ${name}, free air is offered at ${list(gasChains)}.${tireChains.length ? ` Tire shops like ${list(tireChains)} also often fill tires for free during store hours.` : ''} We map ${fmtNum(locs.length)} places with free air in ${name}.`
+      : `In ${name}, tire shops like ${list(tireChains) || 'local tire stores'} often fill tires for free during store hours. We map ${fmtNum(locs.length)} places with free air in ${name}.` },
+  { q: `Is free air required by law in ${name}?`, a: law ? law.summary : `No. ${name} doesn't require gas stations to offer free air, so it's up to each station. The chains on this page offer it by policy. Only California and Connecticut have statewide free-air laws.` },
+  ...(biggest ? [{ q: `Where can I get free air for tires near me in ${name}?`, a: `Search your address on our map to see the closest free air pumps with driving time and hours. ${biggest.city} has the most in ${name} (${biggest.count}), followed by ${cities.slice(1, 4).map((c) => c.city).join(', ') || 'smaller towns'}.` }] : []),
+];
 ---
 <Base
   title={`Free Air for Tires in ${name}: ${fmtNum(locs.length)} Free Air Pumps | ${SITE.name}`}
   description={`Find free air for tires in ${name}. ${fmtNum(locs.length)} gas stations and tire shops${law ? ', plus what state law requires' : ''}, with addresses, hours and directions.`}
-  schema={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'States', path: '/states/' }, { name, path: `/states/${stateSlug(code)}/` }])}
+  schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'States', path: '/states/' }, { name, path: `/states/${stateSlug(code)}/` }]), {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }]}
 >
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { href: '/states/', label: 'States' }, { label: name }]}
@@ -89,6 +105,9 @@ const summary = `As of ${fmtDate(dataDate)}, we map ${fmtNum(locs.length)} place
         </div>
       </>
     )}
+
+    <h2>Questions</h2>
+    <Faq items={faq} />
   </div>
   <StickyNear />
 </Base>

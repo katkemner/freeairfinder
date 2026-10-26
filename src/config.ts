@@ -3,6 +3,9 @@ export const SITE = {
   name: 'Free Air for Tires',
   url: 'https://www.freeairfortires.com',
   tagline: 'Find free air for your tires near you',
+  // One identical description used everywhere (site, structured data, llms.txt, social profiles).
+  // AI assistants trust a source more when every place describes it the same way.
+  about: 'Free Air for Tires is a free map of 16,000+ gas stations and tire shops in the US with free air for tires.',
   // Where "report a change" messages go. Swap for a form URL (Tally, Google Forms, Supabase) later.
   contactEmail: 'hello@freeairfortires.com',
   reportFormUrl: '',

@@ -113,6 +113,8 @@ console.log(`zips: ${geo.length} in ${Object.keys(zipShards).length} files, town
 const confirmed = meta.chains.filter((c) => c.confidence === 'confirmed').map((c) => c.slug);
 const mixed = meta.chains.filter((c) => c.confidence === 'mixed').map((c) => c.slug);
 const paidNotes = Object.fromEntries(meta.chains.filter((c) => c.paid_note).map((c) => [c.slug, c.paid_note]));
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, mixed, paidNotes, restroomChains, prices, tzs, points }));
+const checked = Object.fromEntries(meta.chains.map((c) => [c.slug, c.checked]));
+checked['state-law'] = meta.dataDate.slice(0, 7);
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, mixed, paidNotes, checked, restroomChains, prices, tzs, points }));
 writeFileSync('public/data/places.json', JSON.stringify(places));
 console.log(`points: ${points.length}, places: ${places.length}`);
