@@ -9,7 +9,7 @@ import { locations, fmtNum } from '../lib/data';
 const faq = [
   { q: 'How do you find free air along my route?', a: 'We get driving directions between your start and end, then check every free air location we know of to see how far it is off the road you will be on. You choose how far off route you are willing to go.' },
   { q: 'How is the detour time estimated?', a: 'We assume you leave the route, drive to the stop and come back, on roads that wind a bit more than a straight line, at around 35 mph. It\'s a rough guide: an exit right off the highway is usually quicker, and a stop in town can take longer.' },
-  { q: 'What does "Best every 50 mi" do?', a: 'It splits your trip into 50-mile stretches and keeps only the stop with the smallest detour in each one. It\'s the quickest way to plan a couple of tire checks on a long drive.' },
+  { q: 'What does "Best every 50 miles" do?', a: 'It splits your trip into 50-mile stretches and keeps only the stop with the smallest detour in each one. It\'s the quickest way to plan a couple of tire checks on a long drive.' },
   { q: 'What does "Easy highway access" mean?', a: 'The stop is within about 1.5 miles of driving to or from an Interstate, based on real road distances. It\'s the quickest kind of stop on a highway trip.' },
   { q: 'Where do the gas prices come from?', a: 'They are weekly averages for regular gas from the U.S. Energy Information Administration, for your state or region. Prices at a single station can be higher or lower. When a driver reports a price at a stop in the last week, we show it on that listing.' },
   { q: 'Can I add a stop to Google Maps?', a: 'Yes. Tap "Add to route" on any stop to open Google Maps with your start, that stop and your destination already filled in.' },
@@ -50,10 +50,10 @@ const examples = [
       <div class="opts">
         <label class="sel">Max detour
           <select id="off">
-            <option value="0.5">0.5 mi off route</option>
-            <option value="1">1 mi off route</option>
-            <option value="2" selected>2 mi off route</option>
-            <option value="5">5 mi off route</option>
+            <option value="0.5">0.5 miles off route</option>
+            <option value="1">1 mile off route</option>
+            <option value="2" selected>2 miles off route</option>
+            <option value="5">5 miles off route</option>
           </select>
         </label>
         <button class="btn" type="submit">Find free air</button>
@@ -81,7 +81,7 @@ const examples = [
         <div class="seg" role="radiogroup" aria-label="Sort stops">
           <button type="button" data-sort="route" class="on" role="radio" aria-checked="true">Along route</button>
           <button type="button" data-sort="detour" role="radio" aria-checked="false">Smallest detour</button>
-          <button type="button" data-sort="best" role="radio" aria-checked="false">Best every 50 mi</button>
+          <button type="button" data-sort="best" role="radio" aria-checked="false">Best every 50 miles</button>
         </div>
         <div id="fbar" class="fbar" aria-label="Filter stops"></div>
         <div class="filters">
@@ -135,7 +135,7 @@ const examples = [
 
     const endIcon = (t) => L.divIcon({ className: 'faf-end', html: `<span class="end-dot ${t.toLowerCase()}">${t}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] });
     const fmtMi = (m) => (m < 10 ? m.toFixed(1) : Math.round(m).toLocaleString('en-US'));
-    const fmtDur = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return h ? `${h} hr ${m} min` : `${m} min`; };
+    const fmtDur = (min) => C.duration(min);
 
     async function getRoute(a, b) {
       const url = `${ROUTER.replace(/\/$/, '')}/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`;
@@ -208,23 +208,23 @@ const examples = [
       const pinned = shown.length <= 60;
       resultsEl.innerHTML = shown.map((s, i) => {
         const p = s.p, c = C.cls(p);
-        const pop = `<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>Mile ${fmtMi(s.at)}</b> · ${s.off < 0.15 ? 'on your route' : `${fmtMi(s.off)} mi off route`}`;
+        const pop = `<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>Mile ${fmtMi(s.at)}</b> · ${s.off < 0.15 ? 'on your route' : `${C.miles(s.off)} off route`}`;
         const m = pinned
           ? L.marker([p[0], p[1]], { icon: FAF.pin(c, i + 1) })
           : L.circleMarker([p[0], p[1]], { radius: 6, color: '#0e0f0c', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
         const dir = `https://www.google.com/maps/dir/?api=1&origin=${trip.a.lat},${trip.a.lon}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
         m.on('click', () => focusCard(i, true));
         markers.push(m.bindPopup(pop + `<br><a class="pop-go" href="${dir}" target="_blank" rel="nofollow noopener">Add to route →</a>`).addTo(stopLayer));
-        const extra = `<div class="detour"><span class="mile">Mile ${fmtMi(s.at)}</span><span>${s.off < 0.15 ? 'Right on your route' : `${fmtMi(s.off)} mi off route`} · about ${s.detourMin} min detour</span></div>`;
-        return C.locHTML(p, i, { right: `<span class="dist">${s.off < 0.15 ? 'On route' : `+${s.detourMin} min`}</span>`, directions: dir, extra, goLabel: 'Add to route' })
+        const extra = `<div class="detour"><span class="mile">Mile ${fmtMi(s.at)}</span><span>${s.off < 0.15 ? 'Right on your route' : `${C.miles(s.off)} off route`} · about ${C.minutes(s.detourMin)} extra</span></div>`;
+        return C.locHTML(p, i, { right: `<span class="dist">${s.off < 0.15 ? 'On route' : `+${C.minutes(s.detourMin)}`}</span>`, directions: dir, extra, goLabel: 'Add to route' })
           + (i === Math.min(2, shown.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
       }).join('');
       emptyEl.style.display = shown.length ? 'none' : 'grid';
       if (!shown.length) emptyEl.querySelector('p').innerHTML = stops.length
         ? 'No stops match those filters. Try turning a filter off.'
-        : `We don't know of free air within ${$('off').value} mi of this route. Try a bigger detour, or <a href="/report/">tell us about a spot</a>.`;
+        : `We don't know of free air within ${C.miles(+$('off').value)} of this route. Try a bigger detour, or <a href="/report/">tell us about a spot</a>.`;
       moreEl.hidden = list.length <= MAX;
-      moreEl.textContent = `Showing the first ${MAX} of ${list.length} stops. Pick a smaller detour or "Best every 50 mi" to narrow it down.`;
+      moreEl.textContent = `Showing the first ${MAX} of ${list.length} stops. Pick a smaller detour or "Best every 50 miles" to narrow it down.`;
     }
 
     async function plan(fromQ, toQ, opts = {}) {
@@ -247,15 +247,15 @@ const examples = [
       L.marker([b.lat, b.lon], { icon: endIcon('B'), zIndexOffset: 1000 }).bindPopup(esc(b.label)).addTo(routeLayer);
       map.fitBounds(L.latLngBounds(r.line), { padding: [30, 30] });
       $('results-title').textContent = `${a.label.replace(/^\d{5} \((.*)\)$/, '$1')} → ${b.label.replace(/^\d{5} \((.*)\)$/, '$1')}`;
-      $('trip').textContent = `${fmtMi(r.miles)} mi · about ${fmtDur(r.mins)} driving`;
+      $('trip').textContent = `${C.miles(r.miles)} · about ${fmtDur(r.mins)} of driving`;
       fb.counts(stops.map((s) => s.p));
       priceHTML = tripPrice(a, b, r.miles);
       if (r.miles > 200 && sort === 'route' && !opts.keepSort) setSort('best', false);
       render();
       const fresh = stops.filter((s) => C.isFresh(s.p)).length;
       statusEl.textContent = stops.length
-        ? `${stops.length} free air stop${stops.length === 1 ? '' : 's'} within ${maxOff} mi of your route${fresh ? `, ${fresh} confirmed working recently` : ''}.`
-        : `No free air found within ${maxOff} mi of this route.`;
+        ? `${stops.length} free air stop${stops.length === 1 ? '' : 's'} within ${C.miles(maxOff)} of your route${fresh ? `, ${fresh} confirmed working recently` : ''}.`
+        : `No free air found within ${C.miles(maxOff)} of this route.`;
       if (fromQ.trim().toLowerCase() !== 'my location') {
         const qs = new URLSearchParams({ from: fromQ.trim(), to: toQ.trim(), off: String(maxOff) });
         history.replaceState(null, '', `?${qs}`);

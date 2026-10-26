@@ -254,10 +254,10 @@ const faq = [
       const bounds = [[lat, lon]];
       resultsEl.innerHTML = near.map(([d, p], i) => {
         const dr = drive.get(p[10]);
-        const distTxt = dr ? `${dr.mi < 10 ? dr.mi.toFixed(1) : Math.round(dr.mi)} mi · ${dr.min} min drive` : `${d.toFixed(1)} mi`;
+        const distTxt = dr ? `${C.miles(dr.mi)} · ${C.minutes(dr.min)} drive` : C.miles(d);
         const pill = dr
-          ? `<span class="dist-wrap"><span class="drive">${dr.min} min</span><span class="dist">${dr.mi < 10 ? dr.mi.toFixed(1) : Math.round(dr.mi)} mi</span></span>`
-          : `<span class="dist" title="Straight-line distance">${d.toFixed(1)} mi</span>`;
+          ? `<span class="dist-wrap"><span class="dist">${C.miles(dr.mi)}</span><span class="drive">${C.minutes(dr.min)}</span></span>`
+          : `<span class="dist" title="Straight-line distance">${C.miles(d)}</span>`;
         const m = L.marker([p[0], p[1]], { icon: FAF.pin(C.cls(p), i + 1) })
           .bindPopup(`<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>${distTxt}</b><br><a class="pop-go" href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions →</a>`).addTo(layer);
         m.on('click', () => focusCard(i, true));

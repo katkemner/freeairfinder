@@ -6,7 +6,7 @@ interface Props { items: Loc[]; chain?: Chain; }
 const { items, chain } = Astro.props;
 const count = (id: string) => items.filter((l) => amenities(l).some((a) => a.id === id)).length;
 const rows = [
-  { id: 'hwy', n: count('hwy'), text: 'have easy highway access (about 1.5 mi of driving or less to an Interstate)' },
+  { id: 'hwy', n: count('hwy'), text: 'have easy highway access (about 1.5 miles of driving or less to an Interstate)' },
   { id: 'ev', n: count('ev'), text: 'have EV charging on site' },
   { id: 'autopsi', n: count('autopsi'), text: 'have auto-stop air machines, reported by drivers' },
 ].filter((r) => r.n > 0);

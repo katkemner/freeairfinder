@@ -22,7 +22,7 @@ const related = POSTS.filter((p) => p.slug !== slug);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>{post.tag}</span></nav>
       <h1>{post.title}</h1>
       <p class="post-lede">{post.description}</p>
-      <p class="post-meta"><span>{SITE.name}</span><span>·</span><time datetime={post.date}>{fmtDate(post.date)}</time><span>·</span><span>{readMins} min read</span></p>
+      <p class="post-meta"><span>{SITE.name}</span><span>·</span><time datetime={post.date}>{fmtDate(post.date)}</time><span>·</span><span>{readMins} minute read</span></p>
     </header>
     <div class="wrap post-body">
       <slot />

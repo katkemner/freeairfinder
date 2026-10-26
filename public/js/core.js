@@ -5,6 +5,11 @@ window.FAFCore = (function () {
   let data = null, places = null, confirmed = new Set(), loading = null;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Spelled-out units: "2.8 miles", "1 mile", "7 minutes", "1 hour 5 minutes".
+  const num = (n) => (n < 10 ? (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '') : String(Math.round(n)));
+  const miles = (n) => { const t = num(n); return `${t} ${t === '1' ? 'mile' : 'miles'}`; };
+  const minutes = (n) => { const m = Math.max(1, Math.round(n)); return `${m} ${m === 1 ? 'minute' : 'minutes'}`; };
+  const duration = (n) => { const h = Math.floor(n / 60), m = Math.round(n % 60); return h ? `${h} ${h === 1 ? 'hour' : 'hours'}${m ? ` ${m} ${m === 1 ? 'minute' : 'minutes'}` : ''}` : minutes(m); };
   const R = 3958.8, rad = Math.PI / 180;
   const dist = (a, b, c, d) => { const x = Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 
@@ -52,7 +57,7 @@ window.FAFCore = (function () {
   };
   function amenities(p) {
     const x = info(p), out = [];
-    if (x.hw) out.push({ id: 'hwy', text: `Easy highway access · ${x.hw[0]}`, title: `About ${(+x.hw[1]).toFixed(1)} mi of driving to or from ${x.hw[0]}` });
+    if (x.hw) out.push({ id: 'hwy', text: `Easy highway access · ${x.hw[0]}`, title: `About ${miles(+x.hw[1])} of driving to or from ${x.hw[0]}` });
     if (x.ev) out.push({ id: 'ev', text: x.ev[0] ? 'EV fast charging' : 'EV charging', title: `On site: ${x.ev.slice(1).join(', ')}` });
     const rc = x.rc && ageDays(x.rc[1]) <= DAYS.restroom ? x.rc : null;
     if (rc && rc[0] === 1) out.push({ id: 'restroom', text: 'Clean restrooms', title: `Reported clean by a driver on ${fmtDate(rc[1])}` });
@@ -433,6 +438,6 @@ window.FAFCore = (function () {
 
   return {
     load, get data() { return data; }, get places() { return places; },
-    esc, dist, cls, label, voteHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
+    esc, dist, miles, minutes, duration, cls, label, voteHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
   };
 })();

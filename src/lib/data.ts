@@ -55,7 +55,7 @@ export const AMENITY_DAYS = { restroom: 180, autoPsi: 365, price: 7 };
 export type Amenity = { id: 'hwy' | 'ev' | 'restroom' | 'autopsi' | 'price'; text: string; title: string };
 export function amenities(l: Loc, now = Date.now()): Amenity[] {
   const out: Amenity[] = [];
-  if (l.hwy) out.push({ id: 'hwy', text: `Easy highway access · ${l.hwy.road}`, title: `About ${l.hwy.drive.toFixed(1)} mi of driving to or from ${l.hwy.road}` });
+  if (l.hwy) out.push({ id: 'hwy', text: `Easy highway access · ${l.hwy.road}`, title: `About ${l.hwy.drive.toFixed(1).replace(/\.0$/, '')} miles of driving to or from ${l.hwy.road}` });
   if (l.ev) out.push({ id: 'ev', text: l.ev.fast ? 'EV fast charging' : 'EV charging', title: `On site: ${l.ev.nets.join(', ')}` });
   const rc = l.conf?.rc && ageDays(l.conf.rc[1], now) <= AMENITY_DAYS.restroom ? l.conf.rc : null;
   if (rc?.[0] === 1) out.push({ id: 'restroom', text: 'Clean restrooms', title: `Reported clean by a driver on ${fmtDate(rc[1])}` });
