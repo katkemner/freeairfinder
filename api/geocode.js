@@ -3,7 +3,7 @@
 // 1. US Census Bureau geocoder (public domain, no key, exact for street addresses)
 // 2. OpenStreetMap Nominatim as a fallback (landmarks, partial addresses). Their policy asks for
 //    an identifying User-Agent and light use; results are cached at Vercel's edge for a day.
-const UA = 'FreeAirFinder/1.0 (https://github.com/katkemner/freeairfinder)';
+const UA = 'FreeAirForTires/1.0 (https://freeairfortires.com)';
 
 const titleCase = (s) => s.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase())
   .replace(/\b(Nw|Ne|Sw|Se|Us|Pa|Ny|Nj)\b/g, (m) => m.toUpperCase())

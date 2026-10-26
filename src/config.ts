@@ -1,10 +1,10 @@
 // Edit these before launch.
 export const SITE = {
-  name: 'Free Air Finder',
-  url: 'https://www.freeairfinder.com',
+  name: 'Free Air for Tires',
+  url: 'https://freeairfortires.com',
   tagline: 'Find free air for your tires near you',
   // Where "report a change" messages go. Swap for a form URL (Tally, Google Forms, Supabase) later.
-  contactEmail: 'hello@freeairfinder.com',
+  contactEmail: 'hello@freeairfortires.com',
   reportFormUrl: '',
   // Optional URL that accepts a JSON POST of {key, place, result, date, note} for
   // "is the air working?" reports (Formspree, a Supabase function, Zapier hook...).

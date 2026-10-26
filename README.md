@@ -1,4 +1,4 @@
-# Free Air Finder
+# Free Air for Tires (freeairfortires.com)
 
 A directory of places with free air for tires: gas stations and tire shops with a free-air policy, plus gas stations in states that require free air by law (California, Connecticut).
 
