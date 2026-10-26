@@ -65,7 +65,7 @@ const title = `Does ${c.name} Have Free Air? ${verdictWord.replace('.', '')}, Pl
       <div class="answer-mark" aria-hidden="true">{c.verdict === 'Usually not' ? '✕' : '?'}</div>
       <div>
         <span class="badge mixed">{c.verdict === 'Usually not' ? 'Usually paid' : 'Varies by station'}</span>
-        <p class="answer-text"><strong>{verdictWord}</strong> {c.answer} Paid machines usually cost {PRICE}.</p>
+        <p class="answer-text"><strong>{verdictWord}</strong>{' '}{c.answer} Paid machines usually cost {PRICE}.</p>
         <p>{lawLine}</p>
         <p class="small muted">Last checked {checked}. {c.name} doesn't publish a free-air policy. Sources: {c.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < c.sources.length - 1 ? ', ' : ''}</>)}.</p>
       </div>

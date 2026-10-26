@@ -19,7 +19,7 @@ const many = items.length > 60;
     pts.forEach(([lat, lon, name, addr, cls]) => {
       const pop = `<strong>${esc(name)}</strong><br><span style="color:var(--muted)">${esc(addr)}</span>`;
       if (el.dataset.many) {
-        L.circleMarker([lat, lon], { radius: 5, color: '#0e0f0c', weight: 1.5, fillColor: FAF.COLORS[cls], fillOpacity: .95 }).bindPopup(pop).addTo(map);
+        L.circleMarker([lat, lon], { radius: 5, color: '#050506', weight: 1.5, fillColor: FAF.COLORS[cls], fillOpacity: .95 }).bindPopup(pop).addTo(map);
       } else {
         L.marker([lat, lon], { icon: FAF.pin(cls) }).bindPopup(pop).addTo(map);
       }
