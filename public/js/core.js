@@ -203,6 +203,24 @@ window.FAFCore = (function () {
   const hoursHTML = (p) => (p[9] ? `<div class="loc-hours" data-hours="${esc(p[9])}" data-tz="${esc(tzOf(p) || '')}" title="${esc(prettyHours(p[9]))}">${hoursInner(p[9], tzOf(p))}</div>` : '');
   const isOpen = (p) => { const st = openStatus(p[9], tzOf(p)); return !!(st && st.open); };
 
+  // ── Confidence meter: how sure we are the air is free (4 = certain) ──
+  // Same rules as meter() in src/lib/data.ts.
+  const LAW_NOTE = { CA: 'Free with a fuel purchase · CA law', CT: 'Free while open · CT law' };
+  function meter(p) {
+    const c = cls(p), slug = data.chains[p[2]], x = info(p);
+    const recent = x.c && ageDays(x.c[0]) <= FRESH_DAYS ? x.c : null;
+    if (recent && recent[1] !== 'working') return { level: 1, text: 'May not be free right now' };
+    if (c === 'law') return { level: 4, text: LAW_NOTE[p[7]] || 'Free by state law' };
+    if (c === 'confirmed' || (recent && recent[1] === 'working')) return { level: 4, text: 'Free air' };
+    const paid = (data.paidNotes || {})[slug];
+    if (c === 'mixed') return { level: 2, text: `Sometimes free · ${paid || 'otherwise about $1.50–$2.50'}` };
+    return { level: 3, text: `Usually free · ${paid || 'ask first'}` };
+  }
+  function meterHTML(p, href) {
+    const m = meter(p), c = cls(p);
+    return `<a class="meter m${m.level} ${c}" href="${href}" title="${esc(labelWhy[c])}" aria-label="Free air confidence ${m.level} of 4: ${esc(m.text)}"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="meter-text">${esc(m.text)}</span></a>`;
+  }
+
   // One result card. opts: { num, right (html for the top-right pill), directions (url), extra (html) }
   function locHTML(p, i, opts = {}) {
     const c = cls(p), slug = data.chains[p[2]];
@@ -213,60 +231,18 @@ window.FAFCore = (function () {
       <span class="loc-avatar num">${opts.num ?? i + 1}</span>
       <div class="loc-body">
         <div class="loc-top"><span class="loc-name">${esc(p[4])}</span>${opts.right || ''}</div>
-        <div class="loc-status"><a class="badge ${c}" href="${policyHref}" title="${esc(labelWhy[c])}">${label[c]}</a>${hoursHTML(p)}</div>
+        <div class="loc-status">${meterHTML(p, policyHref)}${hoursHTML(p)}</div>
         ${confHTML(p)}
         <div class="loc-addr">${esc(p[5])}, ${esc(p[6])}, ${esc(p[7])} ${esc(p[8])}</div>
         ${opts.extra || ''}
         ${amenityHTML(p)}
         <div class="loc-actions">
           <a class="go-btn" href="${dir}" target="_blank" rel="nofollow noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>${go}</a>
-          ${voteHTML(p[10], `${p[4]}, ${p[5]}, ${p[6]}, ${p[7]}`)}
         </div>
       </div></li>`;
   }
 
-  // ── One-tap "Was the air free?" votes ─────────────────────────
-  // With SITE.confirmEndpoint set, a vote is sent silently. Without it, the vote opens the
-  // report form with the answer already picked. Votes are remembered on this device.
   const CFG = window.FAF_CONFIG || {};
-  const VOTES_KEY = 'faf-votes';
-  const readVotes = () => { try { return JSON.parse(localStorage.getItem(VOTES_KEY) || '{}'); } catch { return {}; } };
-  const saveVote = (key, v) => { try { const all = readVotes(); all[key] = { v, d: Date.now() }; localStorage.setItem(VOTES_KEY, JSON.stringify(all)); } catch {} };
-  const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-  const VOTE_WORDS = { working: 'free and working', charges: 'they charge for air', not_working: 'not working' };
-  function voteThanks(v) {
-    return `<span class="vote-done">${v === 'working' ? '👍' : '👎'} Thanks! You said ${VOTE_WORDS[v] || 'it'}.</span>`;
-  }
-  function voteHTML(key, place) {
-    const mine = readVotes()[key];
-    const recent = mine && Date.now() - mine.d < 30 * 864e5;
-    return `<div class="vote" data-key="${esc(key)}" data-place="${esc(place)}">${recent ? voteThanks(mine.v) : `<span class="vote-q">Was the air free?</span><button type="button" class="vote-btn" data-v="up" aria-label="Yes, the air was free">👍</button><button type="button" class="vote-btn" data-v="down" aria-label="No, the air was not free">👎</button>`}</div>`;
-  }
-  async function sendVote(box, result) {
-    const key = box.dataset.key, place = box.dataset.place;
-    if (!CFG.confirmEndpoint) {
-      location.href = `/report/?key=${encodeURIComponent(key)}&place=${encodeURIComponent(place)}&result=${result}`;
-      return;
-    }
-    box.innerHTML = '<span class="vote-q">Sending…</span>';
-    try {
-      const r = await fetch(CFG.confirmEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ key, place, result, date: today(), source: 'vote' }) });
-      if (!r.ok) throw new Error();
-      saveVote(key, result);
-      box.innerHTML = voteThanks(result) + ` <a class="vote-more" href="/report/?key=${encodeURIComponent(key)}&place=${encodeURIComponent(place)}&result=${result}">Add details</a>`;
-    } catch {
-      box.innerHTML = `<span class="vote-q">That didn't send.</span> <a class="vote-more" href="/report/?key=${encodeURIComponent(key)}&place=${encodeURIComponent(place)}&result=${result}">Use the form</a>`;
-    }
-  }
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('.vote-btn, .vote-why');
-    if (!b) return;
-    e.stopPropagation();
-    const box = b.closest('.vote');
-    if (b.classList.contains('vote-why')) return sendVote(box, b.dataset.r);
-    if (b.dataset.v === 'up') return sendVote(box, 'working');
-    box.innerHTML = '<span class="vote-q">What happened?</span><button type="button" class="vote-why" data-r="charges">They charge</button><button type="button" class="vote-why" data-r="not_working">Broken / off</button>';
-  }, true);
 
   // ── Driving times (OSRM table) from one point to many ─────────
   // Returns [{ min, mi }] in the same order as pts, or null if the router isn't reachable.
@@ -435,12 +411,10 @@ window.FAFCore = (function () {
   function refreshBadges(root = document) {
     root.querySelectorAll('.loc-conf[data-conf]').forEach((el) => { el.innerHTML = confInner(el.dataset.conf, el.dataset.result); });
     root.querySelectorAll('.loc-hours[data-hours]').forEach((el) => { el.innerHTML = hoursInner(el.dataset.hours, el.dataset.tz); });
-    const votes = readVotes();
-    root.querySelectorAll('.vote[data-key]').forEach((el) => { const v = votes[el.dataset.key]; if (v && Date.now() - v.d < 30 * 864e5 && !el.querySelector('.vote-done')) el.innerHTML = voteThanks(v.v); });
   }
 
   return {
     load, get data() { return data; }, get places() { return places; },
-    esc, dist, miles, minutes, duration, cls, sortPenalty, label, voteHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
+    esc, dist, miles, minutes, duration, cls, sortPenalty, label, meter, meterHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
   };
 })();

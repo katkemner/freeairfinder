@@ -112,6 +112,7 @@ console.log(`zips: ${geo.length} in ${Object.keys(zipShards).length} files, town
 
 const confirmed = meta.chains.filter((c) => c.confidence === 'confirmed').map((c) => c.slug);
 const mixed = meta.chains.filter((c) => c.confidence === 'mixed').map((c) => c.slug);
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, mixed, restroomChains, prices, tzs, points }));
+const paidNotes = Object.fromEntries(meta.chains.filter((c) => c.paid_note).map((c) => [c.slug, c.paid_note]));
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, mixed, paidNotes, restroomChains, prices, tzs, points }));
 writeFileSync('public/data/places.json', JSON.stringify(places));
 console.log(`points: ${points.length}, places: ${places.length}`);

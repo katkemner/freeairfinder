@@ -53,7 +53,7 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
 
     <div id="general">
       <p>Found free air we don't list? Or a listing that charges now, or a broken machine? Tell us. Reports with the date you checked are the most helpful.</p>
-      <p class="muted small">Tip: to confirm a specific location, tap <strong>Is it working?</strong> on its listing. Places confirmed in the last {90} days get a <span class="badge fresh">Working recently</span> badge.</p>
+      <p class="muted small">Places confirmed in the last 90 days get a <span class="badge fresh">Working recently</span> badge.</p>
       {SITE.reportFormUrl
         ? <a class="btn" href={SITE.reportFormUrl} target="_blank" rel="noopener">Open the report form</a>
         : <a class="btn" href={`mailto:${SITE.contactEmail}?subject=${subject}&body=${body}`}>Email a report</a>}

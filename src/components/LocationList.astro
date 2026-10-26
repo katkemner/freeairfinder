@@ -1,6 +1,5 @@
 ---
-import { type Loc, confidenceLabel, mapsLink, prettyHours, amenities } from '../lib/data';
-import Vote from './Vote.astro';
+import { type Loc, confidenceLabel, mapsLink, prettyHours, amenities, meter } from '../lib/data';
 import ConfBadge from './ConfBadge.astro';
 import Amenities from './Amenities.astro';
 interface Props { items: Loc[]; showCity?: boolean; limit?: number; }
@@ -19,7 +18,10 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
             <span class="loc-name">{l.brand}</span>
           </div>
           <div class="loc-status">
-            <a class={`badge ${b.cls}`} href={l.chain !== 'state-law' ? `/chains/${l.chain}/` : '/free-air-laws/'} title={b.why}>{b.text}</a>
+            {(() => { const m = meter(l); return (
+              <a class={`meter m${m.level} ${b.cls}`} href={l.chain !== 'state-law' ? `/chains/${l.chain}/` : '/free-air-laws/'} title={b.why} aria-label={`Free air confidence ${m.level} of 4: ${m.text}`}>
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="meter-text">{m.text}</span>
+              </a>); })()}
             {l.hours && <div class="loc-hours" data-hours={l.hours} data-tz={l.tz ?? ''} title={prettyHours(l.hours)}><span class="hrs-raw">{prettyHours(l.hours)}</span></div>}
           </div>
           <ConfBadge loc={l} />
@@ -29,7 +31,6 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
             <a href={mapsLink(l)} rel="nofollow noopener" target="_blank" class="go-btn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>Directions
             </a>
-            <Vote loc={l} />
           </div>
         </div>
       </li>

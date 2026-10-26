@@ -339,15 +339,16 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   .loc-link.subtle { color: var(--muted); font-weight: 500; }
   .loc-link:hover { text-decoration: underline; }
   .loc.active { border-color: var(--text); box-shadow: 0 0 0 1px var(--text), var(--shadow); }
-  .vote { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; flex-wrap: wrap; }
-  .vote-q { font-size: .8rem; color: var(--muted); margin-right: 2px; }
-  .vote-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; width: 36px; height: 36px; font-size: 1.05rem; line-height: 1; cursor: pointer; transition: transform .12s, border-color .12s, background .12s; }
-  .vote-btn:hover { border-color: var(--text); transform: scale(1.06); }
-  .vote-why { border: 1px solid var(--border-2); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 11px; font: 600 .8rem var(--font); cursor: pointer; }
-  .vote-why:hover { border-color: var(--text); }
-  .vote-done { font-size: .8rem; color: var(--ok); font-weight: 600; }
-  .vote-more { font-size: .8rem; color: var(--muted); }
-  @media (max-width: 600px) { .vote { margin-left: 0; width: 100%; justify-content: center; } }
+  /* Confidence meter: 4 segments, filled = how sure we are the air is free */
+  .meter { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-size: .82rem; font-weight: 600; padding: 3px 10px 3px 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+  .meter:hover { border-color: var(--text); }
+  .meter .bars { display: inline-flex; gap: 2px; }
+  .meter .bars i { width: 7px; height: 13px; border-radius: 2px; background: var(--border-2); }
+  .meter { --fill: var(--pin-confirmed); }
+  .meter.reported { --fill: var(--pin-reported); } .meter.mixed { --fill: #a8a69c; } .meter.law { --fill: var(--pin-law); } .meter.m1 { --fill: var(--bad); }
+  .meter.m1 .bars i:nth-child(-n+1), .meter.m2 .bars i:nth-child(-n+2), .meter.m3 .bars i:nth-child(-n+3), .meter.m4 .bars i { background: var(--fill); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); }
+  .meter.m1 .meter-text { color: var(--bad); }
+  @media (prefers-color-scheme: dark) { .meter .bars i { background: #3a3c35; } }
   .drive { font: 600 .78rem var(--mono); color: var(--btn-ink); background: var(--btn-bg); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
   .dist-wrap { display: inline-flex; gap: 4px; align-items: center; }
   .ac-host { position: relative; }

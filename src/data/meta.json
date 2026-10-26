@@ -345,7 +345,8 @@
    "confidence": "mixed",
    "checked": "2026-10",
    "policy": "Mavis, NTB and Tire Kingdom don't advertise free air. Some stores will check or top off your tires at no charge if you ask at the service desk during business hours.",
-   "sources": []
+   "sources": [],
+   "paid_note": "ask at the service desk"
   },
   {
    "slug": "costco",
@@ -363,7 +364,8 @@
    "policy": "Many Costco Tire Centers have a self-serve nitrogen station intended for Costco members, and free inflation checks come with tires bought at Costco. Not every warehouse has a station, and it's usually available during Tire Center hours.",
    "sources": [
     "https://tires.costco.com/Home?whs=1101"
-   ]
+   ],
+   "paid_note": "for Costco members"
   },
   {
    "slug": "kroger",
@@ -386,7 +388,8 @@
     "https://www.freeairpumps.com/chains/kroger/",
     "https://moneypantry.com/free-air-for-tires/",
     "https://freeairpump.org/kentucky/prospect/kroger-fuel-center-1833/"
-   ]
+   ],
+   "paid_note": "otherwise about $1\u20132"
   }
  ],
  "stateLaws": {
