@@ -9,7 +9,8 @@ import StickyNear from '../../components/StickyNear.astro';
 import PriceNote from '../../components/PriceNote.astro';
 import AmenitySummary from '../../components/AmenitySummary.astro';
 import { SITE } from '../../config';
-import { byState, states, stateSlug, stateLaws, cityPages, chainName, fmtNum, groupBy } from '../../lib/data';
+import { byState, states, stateSlug, stateLaws, cityPages, chainName, fmtNum, groupBy, meter, fmtDate, dataDate } from '../../lib/data';
+import { breadcrumbs } from '../../lib/schema';
 
 export function getStaticPaths() {
   return [...byState.keys()].map((code) => ({ params: { state: stateSlug(code) }, props: { code } }));
@@ -23,10 +24,14 @@ const smallCities = [...groupBy(locs, (l) => l.city).entries()]
   .filter(([city]) => !cities.some((c) => c.city === city))
   .sort((a, b) => a[0].localeCompare(b[0]));
 const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1].length - a[1].length);
+const sureN = locs.filter((l) => meter(l).level === 5).length;
+const topChains = perChain.filter(([s]) => s !== 'state-law').slice(0, 4).map(([s, v]) => `${chainName(s)} (${fmtNum(v.length)})`);
+const summary = `As of ${fmtDate(dataDate)}, we map ${fmtNum(locs.length)} places with free air for tires in ${name}, ${fmtNum(sureN)} of them near-certain${law ? ` (every gas station in ${name} must offer free air by law)` : ''}.${topChains.length ? ` The biggest chains here: ${topChains.join(', ')}.` : ''}${cities.length ? ` Cities with the most: ${cities.slice(0, 5).map((c) => c.city).join(', ')}.` : ''}`;
 ---
 <Base
   title={`Free Air for Tires in ${name}: ${fmtNum(locs.length)} Free Air Pumps | ${SITE.name}`}
   description={`Find free air for tires in ${name}. ${fmtNum(locs.length)} gas stations and tire shops${law ? ', plus what state law requires' : ''}, with addresses, hours and directions.`}
+  schema={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'States', path: '/states/' }, { name, path: `/states/${stateSlug(code)}/` }])}
 >
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { href: '/states/', label: 'States' }, { label: name }]}
@@ -35,6 +40,7 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
     stats={[{ value: fmtNum(locs.length), label: 'locations' }, { value: String(cities.length || new Set(locs.map((l) => l.city)).size), label: 'cities' }, { value: String(perChain.length), label: perChain.length === 1 ? 'chain' : 'chains' }]}
   ><PriceNote state={code} /></PageHero>
   <div class="wrap">
+    <p class="state-answer">{summary}</p>
     {law && (
       <div class="law-box">
         <span class="badge law">Free by state law</span>
@@ -87,6 +93,7 @@ const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1
   <StickyNear />
 </Base>
 <style>
+  .state-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 4px 0 18px; }
   .law-box { display: flex; gap: 12px; align-items: flex-start; flex-direction: column; background: var(--law-soft); border: 1px solid color-mix(in srgb, var(--law) 25%, transparent); border-radius: var(--radius); padding: 18px 20px; margin: 8px 0 20px; }
   .law-box p { margin: 0; }
   .towns { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 20px; }

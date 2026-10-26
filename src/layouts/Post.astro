@@ -4,6 +4,7 @@ import Faq from '../components/Faq.astro';
 import { SITE } from '../config';
 import { POSTS, postBySlug } from '../lib/posts';
 import { fmtDate } from '../lib/data';
+import { breadcrumbs, ORG_ID } from '../lib/schema';
 interface Props { slug: string; faq?: { q: string; a: string }[]; readMins: number; }
 const { slug, faq = [], readMins } = Astro.props;
 const post = postBySlug(slug);
@@ -11,12 +12,13 @@ const url = `${SITE.url}/blog/${slug}/`;
 const schema: object[] = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description,
   datePublished: post.date, dateModified: post.date, mainEntityOfPage: url,
-  author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, image: `${SITE.url}/og.png`,
 }];
+schema.push(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: post.title, path: `/blog/${slug}/` }]));
 if (faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) });
 const related = POSTS.filter((p) => p.slug !== slug);
 ---
-<Base title={`${post.title} | ${SITE.name}`} description={post.description} schema={schema}>
+<Base title={`${post.title} | ${SITE.name}`} description={post.description} schema={schema} ogType="article">
   <article class="post">
     <header class="post-head wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>{post.tag}</span></nav>

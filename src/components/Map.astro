@@ -7,7 +7,9 @@ const many = items.length > 60;
 ---
 <div class="map-frame"><div class="static-map" style={`height:${height}`} data-many={many ? '1' : ''} data-points={JSON.stringify(pts)}></div></div>
 <script is:inline>
-  document.querySelectorAll('.static-map').forEach((el) => {
+  // Build each map only when it scrolls near the screen (after the deferred map library loads).
+  document.addEventListener('DOMContentLoaded', () => {
+  const init = (el) => {
     if (el.dataset.ready) return; el.dataset.ready = '1';
     const pts = JSON.parse(el.dataset.points || '[]');
     const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, preferCanvas: !!el.dataset.many });
@@ -25,6 +27,11 @@ const many = items.length > 60;
     });
     if (bounds.length) map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
     else map.setView([39.5, -98.35], 4);
+  };
+  const maps = document.querySelectorAll('.static-map');
+  if (!('IntersectionObserver' in window)) return maps.forEach(init);
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); init(e.target); } }), { rootMargin: '300px' });
+  maps.forEach((el) => io.observe(el));
   });
 </script>
 <style>

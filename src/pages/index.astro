@@ -4,6 +4,8 @@ import Faq from '../components/Faq.astro';
 import InflatorBox from '../components/InflatorBox.astro';
 import PsiTip from '../components/PsiTip.astro';
 import { POSTS } from '../lib/posts';
+import { dataset } from '../lib/schema';
+import { dataDate, fmtDate, stateLaws } from '../lib/data';
 import { SITE } from '../config';
 import { chains, locations, byChain, byState, states, stateSlug, fmtNum, cityPages } from '../lib/data';
 
@@ -11,6 +13,11 @@ const total = locations.length;
 const hwyCount = locations.filter((l) => l.hwy).length;
 const evCount = locations.filter((l) => l.ev).length;
 const stateCount = byState.size;
+const asOf = new Date(dataDate + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const n = (slug: string) => fmtNum(byChain.get(slug)?.length ?? 0);
+const lawCount = fmtNum(locations.filter((l) => l.status === 'law').length);
+const LEVEL: Record<string, [number, string]> = { confirmed: [5, 'Free air'], reported: [4, 'Usually free'], mixed: [2, 'Sometimes free'] };
+const chainRows = [...chains].sort((a, b) => (LEVEL[b.confidence][0] - LEVEL[a.confidence][0]) || ((byChain.get(b.slug)?.length ?? 0) - (byChain.get(a.slug)?.length ?? 0)));
 const topCities = [...cityPages].sort((a, b) => b.count - a.count).slice(0, 24);
 const stateList = Object.keys(states).filter((s) => byState.has(s)).sort((a, b) => states[a].localeCompare(states[b]));
 const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -27,10 +34,10 @@ const faq = [
   title={`Free Air for Tires Near Me: ${fmtNum(total)} Free Air Pumps Mapped`}
   description={`Find free air for tires near you. Search any address for the closest free air pump: ${fmtNum(total)} gas stations and tire shops, including Wawa, Sheetz, QuikTrip and Discount Tire, with drive times and hours.`}
   canonicalPath="/"
-  schema={{
+  schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
-  }}
+  }, dataset(total)]}
 >
   <section class="hero-wrap">
     <div class="hero">
@@ -98,6 +105,29 @@ const faq = [
   </section>
 
   <section class="wrap">
+    <section class="short-answer" aria-labelledby="short-answer-h">
+      <h2 id="short-answer-h">Where to get free air for tires near you</h2>
+      <p class="answer-lead"><strong>Short answer:</strong> as of {asOf}, we map {fmtNum(total)} US gas stations and tire shops with free air for tires. Chains with free air at most or all stores include <a href="/chains/wawa/">Wawa</a> ({n('wawa')} stores with gas), <a href="/chains/quiktrip/">QuikTrip</a> ({n('quiktrip')}), <a href="/chains/kwik-trip/">Kwik Trip</a> ({n('kwik-trip')}), <a href="/chains/sheetz/">Sheetz</a> ({n('sheetz')}), <a href="/chains/stewarts-shops/">Stewart's Shops</a>, <a href="/chains/quickchek/">QuickChek</a> and <a href="/chains/family-express/">Family Express</a>. Tire shops <a href="/chains/discount-tire/">Discount Tire</a>, <a href="/chains/les-schwab/">Les Schwab</a> and <a href="/chains/belle-tire/">Belle Tire</a> fill tires for free during store hours. <a href="/free-air-laws/">California and Connecticut</a> require gas stations to provide free air by law ({lawCount} stations). <a href="/chains/kroger/">Kroger</a> fuel centers are free at some stores. Paid air machines usually cost $1.50 to $2.50.</p>
+      <div class="card table-card">
+        <table>
+          <caption class="sr">Chains with free air for tires, store counts and how sure we are</caption>
+          <thead><tr><th scope="col">Chain</th><th scope="col">Type</th><th scope="col">Locations</th><th scope="col">Free air</th></tr></thead>
+          <tbody>
+            {chainRows.map((c) => (
+              <tr>
+                <td><a href={`/chains/${c.slug}/`}>{c.name}</a></td>
+                <td>{c.kind === 'tire' ? 'Tire shop' : 'Gas station'}</td>
+                <td>{fmtNum(byChain.get(c.slug)?.length ?? 0)}</td>
+                <td><span class={`tire-score l${LEVEL[c.confidence][0]}`}>{LEVEL[c.confidence][0]}/5</span> {LEVEL[c.confidence][1]}{c.paid_note ? ` (${c.paid_note})` : ''}</td>
+              </tr>
+            ))}
+            <tr><td><a href="/free-air-laws/">Any gas station in CA or CT</a></td><td>Gas station</td><td>{lawCount}</td><td><span class="tire-score l5">5/5</span> Free by state law</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small updated">Updated {fmtDate(dataDate)}. Store lists come from each chain's own locator (via <a href="https://www.alltheplaces.xyz/" rel="nofollow noopener" target="_blank">All the Places</a> and Wawa's store finder); free-air policies are checked against chain websites and news reports. <a href="/about/">How we check</a>.</p>
+    </section>
+
     <div class="section-head"><h2>Every listing tells you why it's free</h2></div>
     <div class="how">
       <div class="how-card">
@@ -186,7 +216,7 @@ const faq = [
   </section>
 
   <script is:inline>
-  (function () {
+  document.addEventListener('DOMContentLoaded', function () {
     const C = FAFCore;
     const $ = (id) => document.getElementById(id);
     const statusEl = $('status'), resultsEl = $('results'), emptyEl = $('results-empty'), titleEl = $('results-title');
@@ -207,7 +237,8 @@ const faq = [
       C.data.points.forEach(p => L.circleMarker([p[0], p[1]], { radius: 2.6, color: '#0e0f0c', weight: .6, opacity: .55, fillColor: FAF.COLORS[C.cls(p)], fillOpacity: .95 }).addTo(overview));
       if (!cur) overview.addTo(map);
     }
-    load();
+    // Load the full store list once the page is idle (a search loads it right away).
+    (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => load(), { timeout: 4000 });
 
     // cur = { lat, lon, where }, drive = Map(point key -> { min, mi }) for that origin
     let cur = null, drive = new Map(), driveFor = '', driveState = 'none';
@@ -385,7 +416,7 @@ const faq = [
       fromURL();
     });
     fromURL();
-  })();
+  });
   </script>
 </Base>
 <style>
@@ -441,6 +472,14 @@ const faq = [
   :global(#results .loc) { cursor: pointer; }
   .fbar:empty, .price-wrap:empty { display: none; }
 
+  .short-answer { margin-top: 56px; }
+  .short-answer h2 { margin-top: 0; }
+  .answer-lead { font-size: 1.06rem; line-height: 1.7; max-width: 900px; }
+  .short-answer table td:nth-child(3) { font-family: var(--mono); }
+  .tire-score { display: inline-block; font: 600 .74rem var(--mono); padding: 1px 7px; border-radius: 6px; margin-right: 4px; background: var(--surface-2); border: 1px solid var(--border); }
+  .tire-score.l5 { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+  .tire-score.l4 { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .updated { margin-top: 10px; }
   .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .see-all { font-weight: 500; text-decoration: none; font-size: .92rem; white-space: nowrap; color: var(--muted); }
   .see-all:hover { color: var(--text); }

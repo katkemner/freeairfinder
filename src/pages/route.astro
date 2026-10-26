@@ -106,7 +106,7 @@ const examples = [
   </section>
 
   <script is:inline define:vars={{ ROUTER: SITE.routerUrl }}>
-  (function () {
+  document.addEventListener('DOMContentLoaded', function () {
     const C = FAFCore, esc = C.esc, rad = Math.PI / 180;
     const $ = (id) => document.getElementById(id);
     const statusEl = $('status'), resultsEl = $('results'), emptyEl = $('results-empty'), moreEl = $('more');
@@ -323,7 +323,7 @@ const examples = [
       if (['0.5', '1', '2', '5'].includes(qs.get('off'))) $('off').value = qs.get('off');
       plan(qs.get('from'), qs.get('to'));
     }
-  })();
+  });
   </script>
 </Base>
 <style>

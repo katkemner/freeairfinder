@@ -1,9 +1,11 @@
 ---
 import { SITE } from '../config';
-interface Props { title: string; description: string; canonicalPath?: string; schema?: object | object[]; }
-const { title, description, canonicalPath, schema } = Astro.props;
+import { organization, website } from '../lib/schema';
+interface Props { title: string; description: string; canonicalPath?: string; schema?: object | object[]; ogType?: string; }
+const { title, description, canonicalPath, schema, ogType = 'website' } = Astro.props;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
-const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const schemas = [organization, website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+const ogImage = `${SITE.url}/og.png`;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Find air' },
@@ -25,19 +27,33 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   <link rel="canonical" href={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Free Air for Tires: a map of free air pumps near you" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0b0c0a" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
-  <script is:inline src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script is:inline src="/js/faf.js"></script>
+  <!-- Deferred so the page draws first; page scripts wait for DOMContentLoaded. -->
+  <script is:inline defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script is:inline defer src="/js/faf.js"></script>
   <script is:inline set:html={`window.FAF_CONFIG=${JSON.stringify({ confirmEndpoint: SITE.confirmEndpoint, routerUrl: SITE.routerUrl })};`} />
-  <script is:inline src="/js/core.js"></script>
+  <script is:inline defer src="/js/core.js"></script>
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <slot name="head" />
 </head>
@@ -80,7 +96,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
       </div>
       <div>
         <h4>Explore</h4>
-        <a href="/">Find free air</a>
+        <a href="/">Free air for tires near me</a>
         <a href="/chains/">Chains with free air</a>
         <a href="/states/">Free air by state</a>
         <a href="/free-air-laws/">Free air laws</a>
@@ -98,7 +114,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
       Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0) · Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors · Directions: <a href="https://project-osrm.org/" rel="nofollow">OSRM</a> · Highways: <a href="https://geodata.bts.gov/" rel="nofollow">BTS NTAD</a> · Gas prices: <a href="https://www.eia.gov/petroleum/gasdiesel/" rel="nofollow">EIA</a> · ZIP search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0)
     </div>
   </footer>
-  <script is:inline>FAFCore.refreshBadges(); setInterval(() => FAFCore.refreshBadges(), 60000);</script>
+  <script is:inline>document.addEventListener('DOMContentLoaded', () => { FAFCore.refreshBadges(); setInterval(() => FAFCore.refreshBadges(), 60000); });</script>
 </body>
 </html>
 <style is:global>

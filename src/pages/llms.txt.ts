@@ -1,0 +1,52 @@
+// /llms.txt: a plain-text guide to this site for AI assistants and answer engines.
+import type { APIRoute } from 'astro';
+import { SITE } from '../config';
+import { chains, byChain, locations, cityPages, stateLaws, fmtNum, fmtDate, dataDate, byState, states, stateSlug } from '../lib/data';
+import { POSTS } from '../lib/posts';
+
+export const GET: APIRoute = () => {
+  const LEVEL: Record<string, string> = { confirmed: '5/5 free air (chain policy)', reported: '4/5 usually free', mixed: '2/5 sometimes free' };
+  const law = locations.filter((l) => l.status === 'law').length;
+  const topCities = [...cityPages].sort((a, b) => b.count - a.count).slice(0, 25);
+  const topStates = [...byState.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 15);
+  const u = (p: string) => `${SITE.url}${p}`;
+  const body = `# ${SITE.name}
+
+> ${SITE.name} (${SITE.url}) is a free map of ${fmtNum(locations.length)} US gas stations and tire shops with free air for tires. Every listing shows how sure we are the air is free on a 5-tire scale, plus opening hours (in the store's local time zone), driving time and directions. Updated ${fmtDate(dataDate)}.
+
+## Quick answer: where to get free air for tires near me
+- Gas station chains with free air at most or all stores: ${chains.filter((c) => c.kind === 'gas' && c.confidence === 'confirmed').map((c) => `${c.name} (${fmtNum(byChain.get(c.slug)?.length ?? 0)} stores)`).join(', ')}.
+- Tire shops that fill tires for free during store hours: ${chains.filter((c) => c.kind === 'tire' && c.confidence === 'confirmed').map((c) => `${c.name} (${fmtNum(byChain.get(c.slug)?.length ?? 0)})`).join(', ')}.
+- Sometimes free (store by store): ${chains.filter((c) => c.confidence === 'mixed').map((c) => `${c.name}${c.paid_note ? ` (${c.paid_note})` : ''}`).join(', ')}.
+- State law: ${Object.entries(stateLaws).map(([code, l]) => `${l.name}: ${l.summary}`).join(' ')} (${fmtNum(law)} stations mapped in CA and CT.)
+- GetGo began charging $3 for air in fall 2026 and is not listed as free.
+- Paid air machines usually cost $1.50 to $2.50.
+- Tire pressure: use the PSI on the sticker inside the driver's door (most cars 30-35 PSI), not the number on the tire.
+
+## Chains and confidence
+${chains.map((c) => `- [${c.name}](${u(`/chains/${c.slug}/`)}): ${fmtNum(byChain.get(c.slug)?.length ?? 0)} locations, ${LEVEL[c.confidence]}. ${c.policy}`).join('\n')}
+
+## Main pages
+- [Find free air near me](${u('/')}): search any address, city or ZIP; filters for open now, easy highway access, EV charging, good restrooms.
+- [Free air along a route](${u('/route/')}): stops with free air on a road trip, ranked by detour.
+- [Free air laws](${u('/free-air-laws/')}): California and Connecticut rules.
+- [What PSI do I need?](${u('/tire-pressure/')}): tire pressure guide.
+- [All chains](${u('/chains/')}) · [All states](${u('/states/')}) · [About the data](${u('/about/')})
+
+## States with the most free air
+${topStates.map(([st, v]) => `- [${states[st]}](${u(`/states/${stateSlug(st)}/`)}): ${fmtNum(v.length)} locations`).join('\n')}
+
+## Cities with the most free air
+${topCities.map((c) => `- [${c.city}, ${c.state}](${u(`/cities/${c.slug}/`)}): ${c.count} locations`).join('\n')}
+
+## Guides
+${POSTS.map((p) => `- [${p.title}](${u(`/blog/${p.slug}/`)}): ${p.description}`).join('\n')}
+
+## Data and methods
+- Store locations: each chain's own store locator, via All the Places (CC0) and Wawa's store finder. Only Wawa stores with gas pumps are listed.
+- Free-air policies: checked against chain websites, company statements and news reports (last full check ${fmtDate(dataDate)}).
+- Confidence scale: 5 tires = chain policy or state law; 4 = usually free; 2 = sometimes free; 1 = a recent driver report says it charges or is broken.
+- Contact: ${SITE.contactEmail}
+`;
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

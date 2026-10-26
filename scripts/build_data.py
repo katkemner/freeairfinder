@@ -250,7 +250,7 @@ def main():
         "states": US_STATES,
         "chains": CFG["chains"],
         "stateLaws": CFG["state_laws"],
-        "dataDate": "2026-10-17",
+        "dataDate": __import__("datetime").date.today().isoformat(),
     }
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1))
     print("locations:", len(kept))

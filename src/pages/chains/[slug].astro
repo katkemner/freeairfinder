@@ -7,6 +7,7 @@ import InflatorBox from '../../components/InflatorBox.astro';
 import AmenitySummary from '../../components/AmenitySummary.astro';
 import { SITE } from '../../config';
 import { chains, byChain, states, stateSlug, fmtNum, groupBy, type Chain } from '../../lib/data';
+import { breadcrumbs } from '../../lib/schema';
 
 export function getStaticPaths() {
   return chains.map((c) => ({ params: { slug: c.slug }, props: { chain: c } }));
@@ -32,10 +33,10 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
 <Base
   title={`Does ${short} Have Free Air? ${fmtNum(locs.length)} Locations | ${SITE.name}`}
   description={`${answer.slice(0, 140)} See all ${fmtNum(locs.length)} ${short} locations on a map.`}
-  schema={{
+  schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
-  }}
+  }, breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Chains', path: '/chains/' }, { name: short, path: `/chains/${chain.slug}/` }])]}
 >
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { href: '/chains/', label: 'Chains' }, { label: short }]}
