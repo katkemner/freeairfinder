@@ -92,17 +92,17 @@ export const confidenceLabel = (l: Loc) => {
     : { text: 'Usually free · ask', cls: 'reported', why: 'Listed as free on free-air lists, but not confirmed. Ask inside if the machine charges' };
 };
 
-// Confidence meter: how sure we are the air is free (4 = certain). Mirrors meter() in public/js/core.js.
+// Confidence meter: how sure we are the air is free, in tires (5 = certain). Mirrors meter() in public/js/core.js.
 const LAW_NOTE: Record<string, string> = { CA: 'Free with a fuel purchase · CA law', CT: 'Free while open · CT law' };
 export function meter(l: Loc, now = Date.now()) {
   const b = confidenceLabel(l);
   const s = confState(l, now);
   if (s && s.kind === 'problem') return { ...b, level: 1, text: 'May not be free right now' };
-  if (b.cls === 'law') return { ...b, level: 4, text: LAW_NOTE[l.state] ?? 'Free by state law' };
-  if (b.cls === 'confirmed' || (s && s.kind === 'fresh')) return { ...b, level: 4, text: 'Free air' };
+  if (b.cls === 'law') return { ...b, level: 5, text: LAW_NOTE[l.state] ?? 'Free by state law' };
+  if (b.cls === 'confirmed' || (s && s.kind === 'fresh')) return { ...b, level: 5, text: 'Free air' };
   const paid = chainBySlug[l.chain]?.paid_note;
   if (b.cls === 'mixed') return { ...b, level: 2, text: `Sometimes free · ${paid ?? 'otherwise about $1.50–$2.50'}` };
-  return { ...b, level: 3, text: `Usually free · ${paid ?? 'ask first'}` };
+  return { ...b, level: 4, text: `Usually free · ${paid ?? 'ask first'}` };
 }
 
 export function groupBy<T>(arr: T[], key: (x: T) => string) {

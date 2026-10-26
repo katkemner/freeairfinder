@@ -110,7 +110,7 @@ npm run data && npm run build
 
 - **Driving times:** after a search, the closest 40 stops are sent to the OSRM table service (`routerUrl`) and the list re-sorts by drive time, showing "7 min · 2.8 mi". If the router is unreachable it falls back to straight-line miles and says so.
 - **Address + memory:** searches live in the page address (`/?q=Columbus%2C+OH&f=open`, or `/?near=1` for "near me"), so Back/Forward and sharing work. The last search is remembered on the device (for "near me", only a rounded ~1 km position) and shown on the next visit.
-- **Confidence meter:** every listing shows a 4-segment meter instead of a label: full for chain policy or state law ("Free air", "Free with a fuel purchase · CA law"), 3 for usually free, 2 for sometimes free with the chain's `paid_note` (e.g. Kroger "otherwise about $1–2"), 1 when a recent driver report says it charges or is broken.
+- **Confidence meter:** every listing shows a 5-tire meter instead of a label: 5 tires for chain policy or state law ("Free air", "Free with a fuel purchase · CA law"), 4 for usually free, 2 for sometimes free with the chain's `paid_note` (e.g. Kroger "otherwise about $1–2"), 1 when a recent driver report says it charges or is broken.
 - **Map ↔ list:** tapping a card shows it on the map; tapping a pin highlights its card and scrolls the list to it.
 - **Search dropdown:** cities with free air (with counts), then other towns, then ZIP codes, with keyboard support.
 - **City and state pages** have the same Open now / amenity filters and a floating "Find air near me" button (links to `/?near=1`).

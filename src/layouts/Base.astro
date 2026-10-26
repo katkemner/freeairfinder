@@ -339,16 +339,17 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   .loc-link.subtle { color: var(--muted); font-weight: 500; }
   .loc-link:hover { text-decoration: underline; }
   .loc.active { border-color: var(--text); box-shadow: 0 0 0 1px var(--text), var(--shadow); }
-  /* Confidence meter: 4 segments, filled = how sure we are the air is free */
-  .meter { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-size: .82rem; font-weight: 600; padding: 3px 10px 3px 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+  /* Confidence meter: 5 tires, filled = how sure we are the air is free */
+  .meter { --fill: var(--pin-confirmed); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-size: .82rem; font-weight: 600; padding: 3px 11px 3px 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
   .meter:hover { border-color: var(--text); }
-  .meter .bars { display: inline-flex; gap: 2px; }
-  .meter .bars i { width: 7px; height: 13px; border-radius: 2px; background: var(--border-2); }
-  .meter { --fill: var(--pin-confirmed); }
-  .meter.reported { --fill: var(--pin-reported); } .meter.mixed { --fill: #a8a69c; } .meter.law { --fill: var(--pin-law); } .meter.m1 { --fill: var(--bad); }
-  .meter.m1 .bars i:nth-child(-n+1), .meter.m2 .bars i:nth-child(-n+2), .meter.m3 .bars i:nth-child(-n+3), .meter.m4 .bars i { background: var(--fill); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); }
+  .meter.reported { --fill: var(--pin-reported); } .meter.mixed { --fill: #b5b3a8; } .meter.law { --fill: var(--pin-law); } .meter.m1 { --fill: var(--bad); }
+  .meter .tires { display: inline-flex; gap: 1px; }
+  .tire { width: 16px; height: 16px; }
+  .tire .t { fill: var(--border-2); } .tire .r { fill: var(--surface-2); } .tire .h { fill: var(--border-2); } .tire .tr { stroke: var(--surface-2); opacity: .55; }
+  .meter.m1 .tire:nth-child(-n+1) .t, .meter.m2 .tire:nth-child(-n+2) .t, .meter.m3 .tire:nth-child(-n+3) .t, .meter.m4 .tire:nth-child(-n+4) .t, .meter.m5 .tire .t { fill: var(--text); }
+  .meter.m1 .tire:nth-child(-n+1) .h, .meter.m2 .tire:nth-child(-n+2) .h, .meter.m3 .tire:nth-child(-n+3) .h, .meter.m4 .tire:nth-child(-n+4) .h, .meter.m5 .tire .h { fill: var(--fill); }
   .meter.m1 .meter-text { color: var(--bad); }
-  @media (prefers-color-scheme: dark) { .meter .bars i { background: #3a3c35; } }
+  @media (prefers-color-scheme: dark) { .tire .t, .tire .h { fill: #3a3c35; } }
   .drive { font: 600 .78rem var(--mono); color: var(--btn-ink); background: var(--btn-bg); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
   .dist-wrap { display: inline-flex; gap: 4px; align-items: center; }
   .ac-host { position: relative; }

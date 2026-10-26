@@ -203,22 +203,23 @@ window.FAFCore = (function () {
   const hoursHTML = (p) => (p[9] ? `<div class="loc-hours" data-hours="${esc(p[9])}" data-tz="${esc(tzOf(p) || '')}" title="${esc(prettyHours(p[9]))}">${hoursInner(p[9], tzOf(p))}</div>` : '');
   const isOpen = (p) => { const st = openStatus(p[9], tzOf(p)); return !!(st && st.open); };
 
-  // ── Confidence meter: how sure we are the air is free (4 = certain) ──
+  // ── Confidence meter: how sure we are the air is free, in tires (5 = certain) ──
   // Same rules as meter() in src/lib/data.ts.
+  const TIRES = '<svg class="tire" viewBox="0 0 24 24"><circle class="t" cx="12" cy="12" r="11.5"/><circle class="tr" cx="12" cy="12" r="9.7" fill="none" stroke-width="1.3" stroke-dasharray="1.7 1.5"/><circle class="r" cx="12" cy="12" r="6.6"/><circle class="h" cx="12" cy="12" r="4.4"/></svg>'.repeat(5);
   const LAW_NOTE = { CA: 'Free with a fuel purchase · CA law', CT: 'Free while open · CT law' };
   function meter(p) {
     const c = cls(p), slug = data.chains[p[2]], x = info(p);
     const recent = x.c && ageDays(x.c[0]) <= FRESH_DAYS ? x.c : null;
     if (recent && recent[1] !== 'working') return { level: 1, text: 'May not be free right now' };
-    if (c === 'law') return { level: 4, text: LAW_NOTE[p[7]] || 'Free by state law' };
-    if (c === 'confirmed' || (recent && recent[1] === 'working')) return { level: 4, text: 'Free air' };
+    if (c === 'law') return { level: 5, text: LAW_NOTE[p[7]] || 'Free by state law' };
+    if (c === 'confirmed' || (recent && recent[1] === 'working')) return { level: 5, text: 'Free air' };
     const paid = (data.paidNotes || {})[slug];
     if (c === 'mixed') return { level: 2, text: `Sometimes free · ${paid || 'otherwise about $1.50–$2.50'}` };
-    return { level: 3, text: `Usually free · ${paid || 'ask first'}` };
+    return { level: 4, text: `Usually free · ${paid || 'ask first'}` };
   }
   function meterHTML(p, href) {
     const m = meter(p), c = cls(p);
-    return `<a class="meter m${m.level} ${c}" href="${href}" title="${esc(labelWhy[c])}" aria-label="Free air confidence ${m.level} of 4: ${esc(m.text)}"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="meter-text">${esc(m.text)}</span></a>`;
+    return `<a class="meter m${m.level} ${c}" href="${href}" title="${esc(labelWhy[c])}" aria-label="Free air confidence: ${m.level} of 5 tires. ${esc(m.text)}"><span class="tires" aria-hidden="true">${TIRES}</span><span class="meter-text">${esc(m.text)}</span></a>`;
   }
 
   // One result card. opts: { num, right (html for the top-right pill), directions (url), extra (html) }
