@@ -1,0 +1,46 @@
+---
+// DRAFT. POSTS entry to add when publishing:
+// { slug: 'nitrogen-vs-air-in-tires', title: 'Nitrogen vs. air in tires: is nitrogen worth it?',
+//   description: "Nitrogen keeps tires full a little longer, but not enough to matter for most drivers. What the tests show, what it costs, and whether you can top off with regular air.",
+//   date: '<publish date>', tag: 'Car care' },
+import Post from '../../layouts/Post.astro';
+
+const faq = [
+  { q: 'Is nitrogen better than air for car tires?', a: "Slightly. In Consumer Reports' year-long test, nitrogen-filled tires lost 2.2 PSI on average versus 3.5 PSI for air-filled tires. That 1.3 PSI difference is too small to matter for most drivers, and you still need to check pressure every month either way." },
+  { q: 'Can you put regular air in tires that have nitrogen?', a: "Yes. Les Schwab says it's perfectly fine to add air and get your next fill with nitrogen. Mixing is safe; it just dilutes the nitrogen a little. Driving on a low tire while you wait for nitrogen is the real risk." },
+  { q: 'How much does nitrogen for tires cost?', a: "Les Schwab puts nitrogen top-offs at about $5 to $7 per tire, and Edmunds found $7 to $10 per tire at the shops it called. Some dealers bundle it into new-car prices for much more. Costco fills tires with nitrogen for free." },
+  { q: 'Does nitrogen improve gas mileage?', a: "Not in a way you'd notice. What saves gas is keeping tires at the right pressure. Les Schwab notes the small difference in pressure loss isn't enough to make a real difference in gas mileage or tire wear for passenger vehicles." },
+  { q: 'How do I know if my tires have nitrogen?', a: "Shops that fill with nitrogen often put green valve caps on the tires. If you're not sure, it doesn't matter much: you can top off with regular air either way." },
+];
+---
+<Post slug="nitrogen-vs-air-in-tires" faq={faq} readMins={4}>
+  <p>Your dealer offers nitrogen for your tires. Is it worth paying for, and are you stuck with it once it's in there? Short answer: for most drivers it isn't worth paying extra for, and yes, you can top it off with regular air.</p>
+
+  <h2>What nitrogen does (and doesn't do)</h2>
+  <p>Regular air is already about 78% nitrogen, according to <a href="https://www.noaa.gov/jetstream/atmosphere" rel="nofollow noopener" target="_blank">NOAA</a>. A nitrogen fill raises that to nearly pure nitrogen. Nitrogen escapes through the tire's rubber a little more slowly than oxygen does, so the tire holds its pressure a bit longer.</p>
+  <p>"A bit" is the key part. Consumer Reports filled matching pairs of tires, one with air and one with nitrogen, to 30 PSI and left them outside for a full year. The air-filled tires lost <strong>3.5 PSI</strong> on average and the nitrogen-filled tires lost <strong>2.2 PSI</strong>. That's a 1.3 PSI difference over twelve months, and <strong>both</strong> kinds of tire still lost air.</p>
+  <div class="card table-card">
+    <table>
+      <thead><tr><th></th><th>Regular air</th><th>Nitrogen</th></tr></thead>
+      <tbody>
+        <tr><td>Pressure lost in 1 year (Consumer Reports)</td><td>3.5 PSI</td><td>2.2 PSI</td></tr>
+        <tr><td>Still needs a monthly check?</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Drops in cold weather?</td><td>About 1 PSI per 10°F</td><td>About 1 PSI per 10°F</td></tr>
+        <tr><td>Typical cost</td><td>Free at many stations</td><td>About $5–$10 per tire (free at Costco)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Temperature changes nitrogen pressure the same way it changes air pressure, so a nitrogen-filled tire still reads low on a cold morning. Here's <a href="/blog/tire-pressure-cold-weather/">why tire pressure drops in cold weather</a>.</p>
+
+  <h2>Is nitrogen worth it?</h2>
+  <p>For a normal car, no. <a href="https://www.lesschwab.com/article/tires/are-nitrogen-filled-tires-worth-the-cost.html" rel="nofollow noopener" target="_blank">Les Schwab</a> says the advantages aren't big enough to justify the price or the inconvenience, and that a 1.3 PSI difference over a year isn't enough to change gas mileage or tire wear on a passenger vehicle. Consumer Reports made the same point from its test: every tire lost pressure, nitrogen or not, so you still have to check your tires regularly either way.</p>
+  <p>It's fine to take it if it's free, like at Costco. Just don't pay $100 or more for a dealer's nitrogen package, which <a href="https://www.edmunds.com/car-buying/should-you-fill-your-cars-tires-with-nitrogen.html" rel="nofollow noopener" target="_blank">Edmunds</a> found some dealers charge.</p>
+  <p>What actually saves money and tire wear is the right pressure, checked once a month. Our guide on <a href="/blog/how-to-check-tire-pressure/">how to check tire pressure</a> takes five minutes.</p>
+
+  <h2>Can you mix regular air and nitrogen?</h2>
+  <p>Yes. Mixing is safe. Adding regular air just lowers the share of nitrogen, and since air is mostly nitrogen anyway, the change is small. Les Schwab says it's perfectly fine to add air and get your next fill with nitrogen, and that driving on an underinflated tire while you wait for a nitrogen fill is the real danger.</p>
+  <p>So if your tires came with nitrogen (often marked by green valve caps) and one is low, fill it with whatever's closest. Our map shows <a href="/">free air near you</a>, with hours and driving time. In California and Connecticut, gas stations are required by law to provide free air (in California, to customers who buy fuel).</p>
+
+  <h2>Where to get nitrogen for free</h2>
+  <p><a href="/chains/costco/">Costco Tire Centers</a> fill tires with nitrogen, and many have a self-serve nitrogen station for members. Not every warehouse has one, so check with your local Tire Center.</p>
+</Post>
