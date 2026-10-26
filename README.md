@@ -6,6 +6,8 @@ A directory of places with free air for tires: gas stations and tire shops with 
 - **1,014 pages**: locator homepage, 13 chain pages ("Does Sheetz have free air?"), 51 state pages, 943 city pages, free-air law page, about, report, privacy
 - Static site (Astro). No database or server needed to launch.
 
+> **SEO rules:** see `CLAUDE.md` (main keyword ownership, page titles, link wording). Follow them for every change.
+
 ## Run it
 
 ```bash
