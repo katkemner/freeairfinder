@@ -22,7 +22,7 @@ const faq = [
 
     {Object.entries(stateLaws).map(([code, law]) => (
       <section class="card law">
-        <h2>{law.name}</h2>
+        <h2>Is air free at gas stations in {law.name}?</h2>
         <p>{law.summary}</p>
         <p class="small muted">Source: {law.sources.map((s) => <a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>)}</p>
         <a class="btn secondary" href={`/states/${stateSlug(code)}/`}>See {fmtNum(byState.get(code)?.length ?? 0)} free air locations in {law.name}</a>

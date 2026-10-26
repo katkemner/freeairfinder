@@ -9,7 +9,7 @@ import { SITE } from '../config';
 import { locations, byState, states, stateSlug, chainBySlug, chainName, fmtNum, groupBy } from '../lib/data';
 import { breadcrumbs } from '../lib/schema';
 
-interface Paid { slug: string; name: string; brands: string[]; verdict: string; answer: string; checked: string; sources: string[]; total: number; byState: Record<string, number>; }
+interface Paid { slug: string; name: string; brands: string[]; verdict: string; kind?: string; answer: string; checked: string; sources: string[]; total: number; byState: Record<string, number>; }
 interface Props { chain: Paid; others: { slug: string; name: string }[]; }
 const { chain: c, others } = Astro.props;
 
@@ -29,23 +29,29 @@ const freeIn = (st: string) => {
   return { freeN: (byState.get(st) ?? []).length, top: top.map(([s, v]) => ({ slug: s, name: short(chainName(s)), n: v.length })) };
 };
 const stateRows = Object.entries(c.byState).slice(0, 12).map(([st, n]) => ({ st, n, ...freeIn(st) }));
-const verdictWord = c.verdict === 'Usually not' ? 'Usually not.' : 'Sometimes.';
-const lawLine = lawCA + lawCT > 0
+const isStore = c.kind === 'store'; // not a gas station (e.g. Home Depot): no state-law or paid-machine lines
+const verdictWord = c.verdict === 'No' ? 'No.' : c.verdict === 'Usually not' ? 'Usually not.' : 'Sometimes.';
+const ALIAS: Record<string, string> = { '7-eleven': '7-Eleven (711)' };
+const titleName = ALIAS[c.slug] ?? c.name;
+const lawLine = isStore ? '' : lawCA + lawCT > 0
   ? `In California and Connecticut, yes: state law requires free air at every gas station (in California, for customers who buy fuel). We list ${fmtNum(lawCA + lawCT)} ${c.name} stations there${lawCA && lawCT ? ` (${fmtNum(lawCA)} in California, ${fmtNum(lawCT)} in Connecticut)` : ''}.`
   : `In California and Connecticut, state law requires free air at every gas station, so any ${c.name} station there must provide it.`;
 const bestNational = ['wawa', 'sheetz', 'quiktrip', 'kwik-trip', 'discount-tire', 'les-schwab'].filter((s) => chainBySlug[s]).map((s) => short(chainBySlug[s].name));
 
-const faq = [
-  { q: `Does ${c.name} have free air?`, a: `${verdictWord} ${c.answer} ${lawLine}` },
+const faq = isStore ? [
+  { q: `Does ${c.name} have free air?`, a: `${verdictWord} ${c.answer}` },
+  { q: `Where can I get free air near ${c.name}?`, a: `Chains with free air at most or all stores include ${list(bestNational)}. Search your address on our map to see the closest free air pump, with driving time and hours.` },
+] : [
+  { q: `Does ${c.name} have free air?`, a: `${verdictWord} ${c.answer} ${lawLine}`.trim() },
   { q: `How much does air cost at ${c.name}?`, a: `Where ${c.name} charges, air machines usually cost ${PRICE}, for a few minutes of air. Some stations will switch the machine on for free if you ask inside, especially if you bought gas.` },
   { q: `Where can I get free air instead of ${c.name}?`, a: `Chains with free air at most or all stores include ${list(bestNational)}. Search your address on our map to see the closest free air pump, with driving time and hours.` },
   { q: `Is air free at ${c.name} in California?`, a: `Yes, if you buy fuel. California law requires every gas station, including ${c.name}, to give free air and water to fuel customers. In Connecticut it's free at every station while it's open.` },
 ];
-const title = `Does ${c.name} Have Free Air? ${verdictWord.replace('.', '')}, Plus Free Air Nearby | ${SITE.name}`;
+const title = `Does ${titleName} Have Free Air for Tires? ${verdictWord.replace('.', '')}, Plus Free Air Nearby | ${SITE.name}`;
 ---
 <Base
   title={title}
-  description={`${verdictWord} ${c.answer} Paid air usually costs ${PRICE}. Find free air near any ${c.name}.`.slice(0, 300)}
+  description={`${verdictWord} ${c.answer}${isStore ? '' : ` Paid air usually costs ${PRICE}.`} Find free air near any ${c.name}.`.slice(0, 300)}
   schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -56,23 +62,23 @@ const title = `Does ${c.name} Have Free Air? ${verdictWord.replace('.', '')}, Pl
     title={`Does ${c.name} have free air?`}
     stats={[
       ...(c.total ? [{ value: fmtNum(c.total), label: 'US stores' }] : []),
-      { value: c.verdict === 'Usually not' ? 'Usually paid' : 'Varies', label: '' },
+      { value: c.verdict === 'No' ? 'No air machines' : c.verdict === 'Usually not' ? 'Usually paid' : 'Varies', label: '' },
       ...(lawCA + lawCT ? [{ value: fmtNum(lawCA + lawCT), label: 'free by state law' }] : []),
     ]}
   />
   <div class="wrap">
     <div class="answer paid">
-      <div class="answer-mark" aria-hidden="true">{c.verdict === 'Usually not' ? '✕' : '?'}</div>
+      <div class="answer-mark" aria-hidden="true">{c.verdict === 'Sometimes' ? '?' : '✕'}</div>
       <div>
-        <span class="badge mixed">{c.verdict === 'Usually not' ? 'Usually paid' : 'Varies by station'}</span>
-        <p class="answer-text"><strong>{verdictWord}</strong>{' '}{c.answer} Paid machines usually cost {PRICE}.</p>
-        <p>{lawLine}</p>
-        <p class="small muted">Last checked {checked}. {c.name} doesn't publish a free-air policy. Sources: {c.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < c.sources.length - 1 ? ', ' : ''}</>)}.</p>
+        <span class="badge mixed">{c.verdict === 'No' ? 'No free air' : c.verdict === 'Usually not' ? 'Usually paid' : 'Varies by station'}</span>
+        <p class="answer-text"><strong>{verdictWord}</strong>{' '}{c.answer}{!isStore && ` Paid machines usually cost ${PRICE}.`}</p>
+        {lawLine && <p>{lawLine}</p>}
+        <p class="small muted">Last checked {checked}.{!isStore && ` ${c.name} doesn't publish a free-air policy.`}{c.sources.length > 0 && <> Sources: {c.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < c.sources.length - 1 ? ', ' : ''}</>)}.</>}</p>
       </div>
     </div>
 
     <form class="find card" action="/" method="get">
-      <label for="pq"><strong>Skip the paid machine.</strong> Find free air near you:</label>
+      <label for="pq">{isStore ? <strong>Need air now?</strong> : <strong>Skip the paid machine.</strong>} Find free air near you:</label>
       <div class="find-row">
         <input id="pq" name="q" type="search" placeholder="Address, city or ZIP" autocomplete="off" required />
         <button class="btn" type="submit">Find free air</button>

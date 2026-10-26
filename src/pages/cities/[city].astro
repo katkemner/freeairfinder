@@ -78,7 +78,7 @@ const faq = [
     <div class="city-layout">
       <div class="city-map"><Map items={[...locs, ...nearby]} height="520px" /><PsiTip /></div>
       <div data-group>
-        <h2 class="first">In {city}</h2>
+        <h2 class="first">Gas stations with free air in {city}{locs.some((l) => l.kind === 'tire') ? ', plus tire shops' : ''}</h2>
         <LocationList items={locs} showCity={false} />
       </div>
     </div>

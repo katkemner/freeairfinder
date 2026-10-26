@@ -27,12 +27,13 @@ const locs = byChain.get(chain.slug) ?? [];
 const perState = [...groupBy(locs, (l) => l.state).entries()].sort((a, b) => b[1].length - a[1].length);
 const short = chain.name.split(' / ')[0].replace(' Tire Center', '');
 const isTire = chain.kind === 'tire';
+const titleName = ({ quiktrip: 'QuikTrip (QT)' } as Record<string, string>)[chain.slug] ?? short;
 const yes = chain.confidence === 'confirmed';
 const mixed = chain.confidence === 'mixed';
 const answer = yes ? `Yes. ${chain.policy}` : mixed ? `Sometimes. It depends on the store. ${chain.policy}` : `Often, but it isn't guaranteed. ${chain.policy}`;
 const faq = [
   { q: `Does ${short} have free air?`, a: answer },
-  { q: `Do I have to buy something to use the air at ${short}?`, a: isTire
+  { q: chain.slug === 'discount-tire' ? `Does ${short} do free air?` : `Do I have to buy something to use the air at ${short}?`, a: isTire
       ? `Tire shops generally top off tires for anyone during store hours, but staff may be busy. Ask at the service desk.`
       : `Usually not, but policies can vary by store. In California, stations are only required to give free air to fuel customers.` },
   { q: `How many ${short} locations are there?`, a: `We list ${fmtNum(locs.length)} ${short} locations in ${perState.length} state${perState.length === 1 ? '' : 's'}, from the chain's own store list.` },
@@ -42,7 +43,7 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
 ---
 {paid ? <PaidChainPage chain={paid} others={paidOthers} /> : (
 <Base
-  title={`Does ${short} Have Free Air? ${fmtNum(locs.length)} Locations | ${SITE.name}`}
+  title={`Does ${titleName} Have Free Air for Tires? ${fmtNum(locs.length)} Locations | ${SITE.name}`}
   description={`${answer.slice(0, 140)} See all ${fmtNum(locs.length)} ${short} locations on a map.`}
   schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',

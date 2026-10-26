@@ -611,6 +611,37 @@
     "https://moneypantry.com/free-air-for-tires/",
     "https://www.fleetequipmentmag.com/loves-travel-stops-launches-full-service-tire-inflation-system/"
    ]
+  },
+  {
+   "slug": "racetrac",
+   "name": "RaceTrac",
+   "spiders": [
+    "race_trac_us"
+   ],
+   "brands": [
+    "RaceTrac"
+   ],
+   "verdict": "Sometimes",
+   "answer": "RaceTrac doesn't have a chain-wide free-air policy. Some stores have free air, others use paid machines, so check the machine or ask inside.",
+   "checked": "2026-10",
+   "sources": [
+    "https://moneypantry.com/free-air-for-tires/"
+   ]
+  },
+  {
+   "slug": "home-depot",
+   "name": "Home Depot",
+   "spiders": [
+    "home_depot"
+   ],
+   "brands": [
+    "The Home Depot"
+   ],
+   "verdict": "No",
+   "kind": "store",
+   "answer": "Home Depot isn't a gas station and doesn't have air machines for customers' tires. Stores sell portable tire inflators, but for free air you'll need a gas station or tire shop nearby.",
+   "checked": "2026-10",
+   "sources": []
   }
  ]
 }

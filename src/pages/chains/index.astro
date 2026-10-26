@@ -10,11 +10,11 @@ const groups = [
 ];
 const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 ---
-<Base title={`Gas Stations and Tire Shops With Free Air (Chain List) | ${SITE.name}`}
+<Base title={`What Gas Stations Have Free Air? Full Chain List | ${SITE.name}`}
   description="Which gas station chains and tire shops offer free air? See each chain's free air policy, how sure we are, and every location on a map.">
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { label: 'Chains' }]}
-    title="Chains with free air"
+    title="What gas stations have free air?"
     lede={`<span class="badge confirmed">Free here</span> means several independent sources report free air at all or most of the chain's stores. <span class="badge reported">Usually free · ask</span> means it shows up on free-air lists but we couldn't confirm it, so ask inside if the machine charges. <span class="badge mixed">Sometimes free · ask</span> means air is set store by store.`}
   />
   <div class="wrap">
@@ -38,7 +38,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
     <h2>Big chains without a free-air policy</h2>
     <p class="muted">These chains leave air up to each station, and many charge. Each page explains what to expect and where to find free air nearby.</p>
     <div class="chips paid-chips">
-      {paidChains.map((p) => <a class="chip" href={`/chains/${p.slug}/`}>Does {p.name} have free air? <span class="count">{p.verdict === 'Usually not' ? 'usually paid' : 'varies'}</span></a>)}
+      {paidChains.map((p) => <a class="chip" href={`/chains/${p.slug}/`}>Does {p.name} have free air? <span class="count">{p.verdict === 'No' ? 'no' : p.verdict === 'Usually not' ? 'usually paid' : 'varies'}</span></a>)}
     </div>
     <div class="note kumgo">
       <strong>What about Kum &amp; Go?</strong> Older free-air lists still include it. Maverik bought Kum &amp; Go in 2023 and has finished converting the stores to the Maverik name (<a href="https://www.cspdailynews.com/company-news/maverik-starts-rebranding-kum-go-locations-iowa-nebraska" rel="nofollow noopener" target="_blank">CSP</a>). We couldn't find a company-wide free-air policy at Maverik, so we only list its stores in the <a href="/free-air-laws/">states that require free air by law</a>. <strong>GetGo</strong> started charging $3 for air in fall 2026, so it's no longer listed.
