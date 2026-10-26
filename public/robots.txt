@@ -23,4 +23,4 @@ User-agent: meta-externalagent
 Allow: /
 Disallow: /api/
 
-Sitemap: https://freeairfortires.com/sitemap-index.xml
+Sitemap: https://www.freeairfortires.com/sitemap-index.xml
