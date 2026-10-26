@@ -111,6 +111,7 @@ for (const [k, v] of Object.entries(townShards)) writeFileSync(`public/data/town
 console.log(`zips: ${geo.length} in ${Object.keys(zipShards).length} files, towns: ${townAcc.size}`);
 
 const confirmed = meta.chains.filter((c) => c.confidence === 'confirmed').map((c) => c.slug);
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, restroomChains, prices, tzs, points }));
+const mixed = meta.chains.filter((c) => c.confidence === 'mixed').map((c) => c.slug);
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, mixed, restroomChains, prices, tzs, points }));
 writeFileSync('public/data/places.json', JSON.stringify(places));
 console.log(`points: ${points.length}, places: ${places.length}`);

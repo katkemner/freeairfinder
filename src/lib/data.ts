@@ -18,7 +18,7 @@ export type Confirmation = {
   rc?: [number, string]; ap?: [number, string]; pr?: [number, string];
 };
 export type Chain = {
-  slug: string; name: string; kind: string; confidence: 'confirmed' | 'reported';
+  slug: string; name: string; kind: string; confidence: 'confirmed' | 'reported' | 'mixed';
   checked: string; policy: string; sources: string[];
   restrooms?: { note: string; sources: string[] };
 };
@@ -86,6 +86,7 @@ export const confidenceLabel = (l: Loc) => {
   // Plain-language labels (mirrored in public/js/core.js).
   if (l.status === 'law') return { text: 'Free by state law', cls: 'law', why: 'State law requires free air here (with conditions)' };
   const c = chainBySlug[l.chain];
+  if (c?.confidence === 'mixed') return { text: 'Sometimes free · ask', cls: 'mixed', why: 'Air is set store by store: many have a free machine, some charge. Ask inside or check the machine' };
   return c?.confidence === 'confirmed'
     ? { text: 'Free here', cls: 'confirmed', why: 'This chain offers free air at all or most stores, according to several sources' }
     : { text: 'Usually free · ask', cls: 'reported', why: 'Listed as free on free-air lists, but not confirmed. Ask inside if the machine charges' };

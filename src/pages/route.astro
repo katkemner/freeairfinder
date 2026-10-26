@@ -194,12 +194,13 @@ const examples = [
 
     function render() {
       const policyOnly = $('f-policy').checked;
-      let list = stops.filter((s) => (!policyOnly || C.cls(s.p) !== 'reported') && C.passes(s.p, fb.active));
+      let list = stops.filter((s) => (!policyOnly || !['reported', 'mixed'].includes(C.cls(s.p))) && C.passes(s.p, fb.active));
       if (sort === 'route') list.sort((a, b) => a.at - b.at);
-      else if (sort === 'detour') list.sort((a, b) => a.off - b.off || a.at - b.at);
+      else if (sort === 'detour') list.sort((a, b) => (a.detourMin + 3 * C.sortPenalty(a.p)) - (b.detourMin + 3 * C.sortPenalty(b.p)) || a.off - b.off || a.at - b.at);
       else {
         const by = new Map();
-        for (const s of list) { const k = Math.floor(s.at / 50); const cur = by.get(k); if (!cur || s.off < cur.off) by.set(k, s); }
+        const cost = (s) => s.detourMin + 3 * C.sortPenalty(s.p);
+        for (const s of list) { const k = Math.floor(s.at / 50); const cur = by.get(k); if (!cur || cost(s) < cost(cur)) by.set(k, s); }
         list = [...by.values()].sort((a, b) => a.at - b.at);
       }
       const MAX = 150;

@@ -17,7 +17,8 @@ const perState = [...groupBy(locs, (l) => l.state).entries()].sort((a, b) => b[1
 const short = chain.name.split(' / ')[0].replace(' Tire Center', '');
 const isTire = chain.kind === 'tire';
 const yes = chain.confidence === 'confirmed';
-const answer = yes ? `Yes. ${chain.policy}` : `Often, but it isn't guaranteed. ${chain.policy}`;
+const mixed = chain.confidence === 'mixed';
+const answer = yes ? `Yes. ${chain.policy}` : mixed ? `Sometimes. It depends on the store. ${chain.policy}` : `Often, but it isn't guaranteed. ${chain.policy}`;
 const faq = [
   { q: `Does ${short} have free air?`, a: answer },
   { q: `Do I have to buy something to use the air at ${short}?`, a: isTire
@@ -45,8 +46,8 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
     <div class={`answer ${chain.confidence}`}>
       <div class="answer-mark" aria-hidden="true">{yes ? '✓' : '?'}</div>
       <div>
-        <span class={`badge ${chain.confidence}`}>{yes ? 'Free here' : 'Usually free · ask'}</span>
-        <p class="answer-text"><strong>{yes ? 'Yes.' : 'Often.'}</strong> {chain.policy}</p>
+        <span class={`badge ${chain.confidence}`}>{yes ? 'Free here' : mixed ? 'Sometimes free · ask' : 'Usually free · ask'}</span>
+        <p class="answer-text"><strong>{yes ? 'Yes.' : mixed ? 'Sometimes.' : 'Often.'}</strong> {chain.policy}</p>
         <p class="small muted">Last checked {chain.checked}.
           {chain.sources.length > 0 && <> Sources: {chain.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < chain.sources.length - 1 ? ', ' : ''}</>)}.</>}
         </p>
@@ -93,6 +94,7 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
   .answer { display: flex; gap: 18px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-top: 8px; }
   .answer-mark { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: var(--ink); font: 700 1.4rem var(--display); background: var(--pin-confirmed); border: 2px solid var(--ink); }
   .answer.reported .answer-mark { background: var(--pin-reported); }
+  .answer.mixed .answer-mark { background: var(--pin-mixed); }
   .answer-text { font-size: 1.12rem; margin: .5em 0; }
   .two-col { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; }
   @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } .answer { flex-direction: column; } }

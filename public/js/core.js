@@ -2,7 +2,7 @@
 // data loading, place search (geocoding), badges and result cards.
 window.FAFCore = (function () {
   const FRESH_DAYS = 90;
-  let data = null, places = null, confirmed = new Set(), loading = null;
+  let data = null, places = null, confirmed = new Set(), mixed = new Set(), loading = null;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Spelled-out units: "2.8 miles", "1 mile", "7 minutes", "1 hour 5 minutes".
@@ -17,16 +17,19 @@ window.FAFCore = (function () {
     return (loading ??= Promise.all([
       fetch('/data/points.json').then((r) => r.json()),
       fetch('/data/places.json').then((r) => r.json()),
-    ]).then(([a, b]) => { data = a; places = b; confirmed = new Set(a.confirmed || []); return { data, places }; }));
+    ]).then(([a, b]) => { data = a; places = b; confirmed = new Set(a.confirmed || []); mixed = new Set(a.mixed || []); return { data, places }; }));
   }
 
   // Point fields: [lat, lon, chainIdx, law, brand, addr, city, state, zip, hours, key, conf]
-  const cls = (p) => (p[3] === 1 ? 'law' : confirmed.has(data.chains[p[2]]) ? 'confirmed' : 'reported');
+  const cls = (p) => (p[3] === 1 ? 'law' : confirmed.has(data.chains[p[2]]) ? 'confirmed' : mixed.has(data.chains[p[2]]) ? 'mixed' : 'reported');
+  // 'Sometimes free' places sort behind sure options that are about as close.
+  const sortPenalty = (p) => (cls(p) === 'mixed' ? 1 : 0);
   // Plain-language status labels (mirrored in src/lib/data.ts).
-  const label = { confirmed: 'Free here', reported: 'Usually free · ask', law: 'Free by state law' };
+  const label = { confirmed: 'Free here', reported: 'Usually free · ask', mixed: 'Sometimes free · ask', law: 'Free by state law' };
   const labelWhy = {
     confirmed: 'This chain offers free air at all or most stores, according to several sources',
     reported: 'Listed as free on free-air lists, but not confirmed. Ask inside if the machine charges',
+    mixed: 'Air is set store by store: many have a free machine, some charge. Ask inside or check the machine',
     law: 'State law requires free air here (with conditions)',
   };
 
@@ -438,6 +441,6 @@ window.FAFCore = (function () {
 
   return {
     load, get data() { return data; }, get places() { return places; },
-    esc, dist, miles, minutes, duration, cls, label, voteHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
+    esc, dist, miles, minutes, duration, cls, sortPenalty, label, voteHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
   };
 })();

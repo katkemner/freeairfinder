@@ -14,7 +14,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { label: 'Chains' }]}
     title="Chains with free air"
-    lede={`<span class="badge confirmed">Free here</span> means several independent sources report free air at all or most of the chain's stores. <span class="badge reported">Usually free · ask</span> means it shows up on free-air lists but we couldn't confirm it, so ask inside if the machine charges.`}
+    lede={`<span class="badge confirmed">Free here</span> means several independent sources report free air at all or most of the chain's stores. <span class="badge reported">Usually free · ask</span> means it shows up on free-air lists but we couldn't confirm it, so ask inside if the machine charges. <span class="badge mixed">Sometimes free · ask</span> means air is set store by store.`}
   />
   <div class="wrap">
     {groups.map((g) => (
@@ -25,7 +25,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
             <a class={`chain-row ${c.confidence}`} href={`/chains/${c.slug}/`}>
               <span class="mono" aria-hidden="true">{initials(c.name)}</span>
               <span class="info">
-                <span class="row-top"><strong>{c.name}</strong><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free here' : 'Usually free · ask'}</span></span>
+                <span class="row-top"><strong>{c.name}</strong><span class={`badge ${c.confidence}`}>{c.confidence === 'confirmed' ? 'Free here' : c.confidence === 'mixed' ? 'Sometimes free · ask' : 'Usually free · ask'}</span></span>
                 <span class="muted">{c.policy}</span>
               </span>
               <span class="count"><strong>{fmtNum(byChain.get(c.slug)?.length ?? 0)}</strong><span class="small muted">locations</span></span>
@@ -45,6 +45,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
   .chain-row:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-2); }
   .mono { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font: 600 .9rem var(--mono); color: var(--ink); background: var(--pin-confirmed); }
   .chain-row.reported .mono { background: var(--pin-reported); }
+  .chain-row.mixed .mono { background: var(--pin-mixed); }
   .info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; font-size: .94rem; }
   .row-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 1.02rem; }
   .count { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }

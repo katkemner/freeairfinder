@@ -145,6 +145,8 @@ def main():
                     continue
                 if c.get("brand_filter") and p.get("brand") not in c["brand_filter"]:
                     continue
+                if c.get("exclude_states") and state_code(p) in c["exclude_states"]:
+                    continue  # covered as state-law stations instead
                 r = record(feat, c, "chain")
                 if r:
                     rows.append(r)
