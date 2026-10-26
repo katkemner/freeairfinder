@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { SITE } from '../../config';
+import { cityPages, states, stateSlug, fmtNum, groupBy } from '../../lib/data';
+import { breadcrumbs } from '../../lib/schema';
+
+const byStateCities = [...groupBy(cityPages, (c) => c.state).entries()]
+  .sort((a, b) => states[a[0]].localeCompare(states[b[0]]))
+  .map(([s, list]) => [s, [...list].sort((a, b) => b.count - a.count)] as const);
+const total = cityPages.length;
+---
+<Base
+  title={`Free Air for Tires by City: ${fmtNum(total)} Cities | ${SITE.name}`}
+  description={`Find free air for tires in ${fmtNum(total)} US cities. Pick your city to see every gas station and tire shop with a free air pump, with hours and directions.`}
+  schema={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Cities', path: '/cities/' }])}
+>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Home' }, { label: 'Cities' }]}
+    title="Free air for tires by city"
+    lede={`${fmtNum(total)} cities with 3 or more free air pumps, grouped by state and sorted by how many each has. Don't see your town? <a href="/states/">Browse by state</a> or <a href="/">search any address</a>.`}
+  />
+  <div class="wrap">
+    <nav class="jump" aria-label="Jump to state">
+      {byStateCities.map(([s]) => <a href={`#${stateSlug(s)}`}>{s}</a>)}
+    </nav>
+    {byStateCities.map(([s, list]) => (
+      <section class="state-block" id={stateSlug(s)}>
+        <h2><a href={`/states/${stateSlug(s)}/`}>{states[s]}</a></h2>
+        <div class="chips">
+          {list.map((c) => <a class="chip" href={`/cities/${c.slug}/`}>{c.city} <span class="count">{c.count}</span></a>)}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .jump a { font: 600 .8rem var(--mono); padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); }
+  .jump a:hover { border-color: var(--brand); }
+  .state-block { scroll-margin-top: calc(var(--header-h, 63px) + 12px); }
+  .state-block h2 a { color: inherit; text-decoration: none; }
+  .state-block h2 a:hover { text-decoration: underline; }
+</style>

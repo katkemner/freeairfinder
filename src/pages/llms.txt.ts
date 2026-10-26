@@ -31,7 +31,7 @@ ${chains.map((c) => `- [${c.name}](${u(`/chains/${c.slug}/`)}): ${fmtNum(byChain
 - [Free air along a route](${u('/route/')}): stops with free air on a road trip, ranked by detour.
 - [Free air laws](${u('/free-air-laws/')}): California and Connecticut rules.
 - [What PSI do I need?](${u('/tire-pressure/')}): tire pressure guide.
-- [All chains](${u('/chains/')}) · [All states](${u('/states/')}) · [About the data](${u('/about/')})
+- [All chains](${u('/chains/')}) · [All states](${u('/states/')}) · [All cities](${u('/cities/')}) · [About the data](${u('/about/')})
 
 ## States with the most free air
 ${topStates.map(([st, v]) => `- [${states[st]}](${u(`/states/${stateSlug(st)}/`)}): ${fmtNum(v.length)} locations`).join('\n')}

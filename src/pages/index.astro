@@ -18,7 +18,10 @@ const n = (slug: string) => fmtNum(byChain.get(slug)?.length ?? 0);
 const lawCount = fmtNum(locations.filter((l) => l.status === 'law').length);
 const LEVEL: Record<string, [number, string]> = { confirmed: [5, 'Free air'], reported: [4, 'Usually free'], mixed: [2, 'Sometimes free'] };
 const chainRows = [...chains].sort((a, b) => (LEVEL[b.confidence][0] - LEVEL[a.confidence][0]) || ((byChain.get(b.slug)?.length ?? 0) - (byChain.get(a.slug)?.length ?? 0)));
-const topCities = [...cityPages].sort((a, b) => b.count - a.count).slice(0, 24);
+// Biggest city in every state, then the next-largest overall, so every state is one click from home.
+const bigByState = [...new Map([...cityPages].sort((a, b) => b.count - a.count).reverse().map((c) => [c.state, c])).values()];
+const topCities = [...bigByState, ...[...cityPages].sort((a, b) => b.count - a.count).filter((c) => !bigByState.includes(c)).slice(0, 24)]
+  .sort((a, b) => b.count - a.count);
 const stateList = Object.keys(states).filter((s) => byState.has(s)).sort((a, b) => states[a].localeCompare(states[b]));
 const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
@@ -182,7 +185,10 @@ const faq = [
       ))}
     </div>
 
-    <div class="section-head"><h2>Popular cities</h2></div>
+    <div class="section-head">
+      <h2>Popular cities</h2>
+      <a href="/cities/" class="see-all">All cities <span aria-hidden="true">→</span></a>
+    </div>
     <div class="chips">
       {topCities.map((c) => <a class="chip" href={`/cities/${c.slug}/`}>{c.city}, {c.state} <span class="count">{c.count}</span></a>)}
     </div>
