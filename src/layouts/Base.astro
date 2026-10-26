@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../config';
 import { organization, website } from '../lib/schema';
+import { inject } from '@vercel/analytics';
 interface Props { title: string; description: string; canonicalPath?: string; schema?: object | object[]; ogType?: string; }
 const { title, description, canonicalPath, schema, ogType = 'website' } = Astro.props;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
@@ -16,6 +17,8 @@ const nav = [
 ];
 const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
 const moreActive = nav.some((n) => n.more && active(n.href));
+
+inject();
 ---
 <!doctype html>
 <html lang="en">
