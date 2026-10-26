@@ -1,6 +1,13 @@
 // Blog registry (newest first). Each post is a page in src/pages/blog/.
 export const POSTS = [
   {
+    slug: 'how-to-check-tire-pressure',
+    title: 'How to check tire pressure (and how often you should)',
+    description: "Check your tires cold, once a month, against the number on your door sticker. Step by step, with or without a gauge, and where to get it checked for free.",
+    date: '2026-10-26',
+    tag: 'How-to',
+  },
+  {
     slug: 'which-gas-stations-have-free-air',
     title: 'Which gas stations have free air? (2026 list)',
     description: 'The gas station chains and tire shops where air is free, how sure we are about each one, and the two states where free air is the law.',
