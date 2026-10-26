@@ -1,6 +1,13 @@
 // Blog registry (newest first). Each post is a page in src/pages/blog/.
 export const POSTS = [
   {
+    slug: 'tire-pressure-cold-weather',
+    title: 'Why does tire pressure drop in cold weather?',
+    description: "Tires lose about 1 PSI for every 10°F drop. Why it happens, why the light comes on in the morning, and what to do (without overinflating).",
+    date: '2026-10-26',
+    tag: 'Car care',
+  },
+  {
     slug: 'how-to-check-tire-pressure',
     title: 'How to check tire pressure (and how often you should)',
     description: "Check your tires cold, once a month, against the number on your driver's door label. Step by step, with or without a gauge, and where to get it checked for free.",

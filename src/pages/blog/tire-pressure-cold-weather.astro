@@ -1,0 +1,51 @@
+---
+import Post from '../../layouts/Post.astro';
+
+const faq = [
+  { q: 'Why does tire pressure drop in cold weather?', a: "Cold air takes up less space, so the air inside the tire presses outward less. Nothing is leaking. Tire makers put the drop at about 1 PSI for every 10°F the temperature falls (Goodyear says 1 to 2 PSI)." },
+  { q: 'How much does tire pressure drop in cold weather?', a: "About 1 PSI per 10°F. A tire set to 35 PSI on a 70°F afternoon will read around 31 PSI on a 30°F morning. Discount Tire notes that a warm afternoon followed by a cold night can leave tires 5 to 10 PSI lower by morning." },
+  { q: 'Should I put more air in my tires in winter?', a: "Fill to the same pressure as always: the number on the label on your driver's door frame, checked when the tires are cold. Don't go above it to make up for the cold. Les Schwab warns that overinflating in winter can reduce traction and speed up wear. The one exception: if you fill up in a heated garage, add about 1 PSI for every 10°F colder it is outside, so the pressure is right once the tires cool." },
+  { q: 'Why does my tire pressure light come on in the morning and go off later?', a: "The cold overnight air drops a slightly low tire below the warning point. As you drive and the day warms up, the pressure rises again and the light can go off. The tire is still low, so add air." },
+  { q: 'Is it safe to drive with low tire pressure in the cold?', a: "A short drive to get air is usually fine if no tire looks flat. Low pressure hurts grip and braking, which matters more on cold or snowy roads, so fill up soon." },
+];
+---
+<Post slug="tire-pressure-cold-weather" faq={faq} readMins={5}>
+  <p>The first cold morning of fall, the tire pressure light comes on. By afternoon it's off again. Nothing is broken and nothing is leaking: your tires really did lose pressure overnight, because the air inside them got cold.</p>
+  <p>The short version: tire pressure drops about <strong>1 PSI for every 10°F</strong> the temperature falls. Fill your tires to the number on your door label, checked on a cold morning, and keep checking through winter.</p>
+
+  <h2>Why tire pressure drops when it gets cold</h2>
+  <p>Air takes up less space when it's cold. Inside a sealed tire, that means the same air presses outward less, so the gauge reads lower. Les Schwab puts it simply: the drop isn't air escaping, it's the air inside the tire contracting.</p>
+  <p>How much? <a href="https://www.discounttire.com/learn/air-pressure-temperature-flux" rel="nofollow noopener" target="_blank">Discount Tire</a> and <a href="https://www.lesschwab.com/article/tires/what-should-tire-pressure-be-in-winter.html" rel="nofollow noopener" target="_blank">Les Schwab</a> both use about 1 PSI per 10°F. <a href="https://news.goodyear.com/as-temperature-drops-so-does-tire-inflation-1426100392863" rel="nofollow noopener" target="_blank">Goodyear</a> says 1 to 2 PSI. Here's what that looks like for a tire set to 35 PSI on a 70°F day:</p>
+  <div class="card table-card">
+    <table>
+      <thead><tr><th>Outside temperature</th><th>Approximate pressure</th></tr></thead>
+      <tbody>
+        <tr><td>70°F (when you filled it)</td><td>35 PSI</td></tr>
+        <tr><td>50°F</td><td>33 PSI</td></tr>
+        <tr><td>30°F</td><td>31 PSI</td></tr>
+        <tr><td>10°F</td><td>29 PSI</td></tr>
+        <tr><td>−10°F</td><td>27 PSI</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>That's with no leak at all. If a tire was already a couple of PSI low, a cold snap can push it past the point where the warning light comes on.</p>
+
+  <h2>Why the light comes on in the morning and goes off later</h2>
+  <p>The tire pressure light turns on when a tire is about 25% below the pressure on your door label. For a car that calls for 35 PSI, that's around 26 PSI. Overnight is the coldest part of the day, so that's when a low tire crosses the line.</p>
+  <p>Once you drive, the tires warm up and the pressure climbs back, and the light can go off by the afternoon. That doesn't mean the problem fixed itself. The tire is still low and the light will be back the next cold morning. More on <a href="/blog/tire-pressure-light-on/">what the tire pressure light means</a>.</p>
+
+  <h2>What to do about it</h2>
+  <ol class="steps">
+    <li><strong>Check in the morning, before driving.</strong> That's when tires are cold and readings are accurate. Our guide to <a href="/blog/how-to-check-tire-pressure/">checking tire pressure</a> walks through it.</li>
+    <li><strong>Fill to the number on your door label.</strong> It's the same in winter and summer. There isn't a separate winter number.</li>
+    <li><strong>Don't overinflate to make up for the cold.</strong> Les Schwab warns that going above the recommended pressure can reduce traction, hurt handling and wear tires faster, which is the opposite of what you want on icy roads.</li>
+    <li><strong>Filling in a heated garage?</strong> Tire Rack's rule of thumb is to add about 1 PSI for every 10°F colder it is outside than in the garage, so the pressure is right once the tires cool down outdoors.</li>
+    <li><strong>Check again after big temperature swings.</strong> Discount Tire recommends a check after any sharp rise or drop in temperature, and Les Schwab suggests once a month through the colder months.</li>
+  </ol>
+
+  <h2>Where to get air in cold weather</h2>
+  <p>Gas stations known for free air include <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a> and <a href="/chains/kwik-trip/">Kwik Trip</a>, and every gas station in Connecticut (and in California, for customers who buy fuel) has to provide free air by law. Outdoor machines can be busy or out of order in deep cold, so it helps to know a backup. Tire shops like <a href="/chains/discount-tire/">Discount Tire</a> and <a href="/chains/les-schwab/">Les Schwab</a> check and fill tires for free during store hours. To find the closest option with hours and driving time, search <a href="/">the free air map</a>.</p>
+
+  <h2>And in summer?</h2>
+  <p>The same thing happens in reverse. Tires gain pressure as it gets warmer and as they heat up on the highway. That's normal. Don't let air out of hot tires to get them back to the label number; check them again when they're cold.</p>
+</Post>
