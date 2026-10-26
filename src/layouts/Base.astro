@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../config';
 import { organization, website } from '../lib/schema';
+import Analytics from '@vercel/analytics/astro';
 interface Props { title: string; description: string; canonicalPath?: string; schema?: object | object[]; ogType?: string; }
 const { title, description, canonicalPath, schema, ogType = 'website' } = Astro.props;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
@@ -116,6 +117,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
     </div>
   </footer>
   <script is:inline>document.addEventListener('DOMContentLoaded', () => { FAFCore.refreshBadges(); setInterval(() => FAFCore.refreshBadges(), 60000); });</script>
+  <Analytics />
 </body>
 </html>
 <style is:global>
