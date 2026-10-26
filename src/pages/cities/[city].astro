@@ -39,8 +39,8 @@ const faq = [
 ];
 ---
 <Base
-  title={`Free Air Near ${city}, ${state}: ${locs.length} Places With Free Tire Air | ${SITE.name}`}
-  description={`${locs.length} gas stations and tire shops with free air in ${city}, ${state}${chainNames.length ? `, including ${chainNames.slice(0, 2).join(' and ')}` : ''}. Addresses, hours and directions.`}
+  title={`Free Air for Tires in ${city}, ${state}: ${locs.length} Free Air Pumps | ${SITE.name}`}
+  description={`Free air for tires near ${city}, ${state}: ${locs.length} gas stations and tire shops with a free air pump${chainNames.length ? `, including ${chainNames.slice(0, 2).join(' and ')}` : ''}. Addresses, hours and directions.`}
   schema={{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -48,7 +48,7 @@ const faq = [
 >
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { href: `/states/${stateSlug(state)}/`, label: states[state] }, { label: city }]}
-    title={`Free air in ${city}, ${state}`}
+    title={`Free air for tires in ${city}, ${state}`}
     stats={[{ value: String(locs.length), label: `in ${city}` }, ...(nearby.length ? [{ value: String(nearby.length), label: 'more within 15 miles' }] : []), ...(chainNames.length ? [{ value: chainNames.slice(0, 2).join(' · '), label: '' }] : [])]}
   ><PriceNote state={state} /></PageHero>
   <div class="wrap" id="city-lists">

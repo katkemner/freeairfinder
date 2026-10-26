@@ -17,14 +17,15 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
 
 const faq = [
   { q: 'Which gas stations have free air?', a: 'Chains widely reported to offer free air include <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a>, <a href="/chains/kwik-trip/">Kwik Trip / Kwik Star</a> and <a href="/chains/stewarts-shops/">Stewart\'s Shops</a>. Tire shops like <a href="/chains/discount-tire/">Discount Tire</a> and <a href="/chains/les-schwab/">Les Schwab</a> also top off tires for free during store hours.' },
+  { q: 'Where is the closest free air pump near me?', a: 'Tap <strong>Find free air near me</strong> at the top of this page, or type your address, city or ZIP. You will see the closest free air pumps with driving time, distance, opening hours and how sure we are that the air is free.' },
   { q: 'Is free air required by law?', a: 'Only in two states. <a href="/free-air-laws/">California</a> requires free air and water for fuel customers, and <a href="/free-air-laws/">Connecticut</a> requires it during business hours at larger stations. Everywhere else it\'s up to the station.' },
   { q: 'How accurate is this map?', a: `Locations come from each chain's own store list, and every listing shows how sure we are that the air is free: a chain policy, a reported policy, a store-by-store policy, or a state law. Individual machines can be broken or switched off, so check before you rely on it, and <a href="/report/">tell us</a> if something's wrong.` },
   { q: 'How much air should I put in my tires?', a: 'Use the pressure on the sticker inside the driver\'s door jamb, not the number on the tire sidewall (that\'s the maximum). Check when tires are cold, before driving.' },
 ];
 ---
 <Base
-  title={`Free Air Near Me: ${fmtNum(total)} Places With Free Tire Air | ${SITE.name}`}
-  description={`Find gas stations and tire shops with free air for tires near you. ${fmtNum(total)} locations, including Wawa, Sheetz, QuikTrip, Kwik Trip and Discount Tire, with the reason each one is free.`}
+  title={`Free Air for Tires Near Me: ${fmtNum(total)} Free Air Pumps Mapped`}
+  description={`Find free air for tires near you. Search any address for the closest free air pump: ${fmtNum(total)} gas stations and tire shops, including Wawa, Sheetz, QuikTrip and Discount Tire, with drive times and hours.`}
   canonicalPath="/"
   schema={{
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -37,8 +38,9 @@ const faq = [
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-inner">
         <span class="eyebrow"><span class="pulse"></span>{fmtNum(total)} free air stations<span class="eb-extra"> · Updated Oct 2026</span></span>
-        <h1>Fill your tires.<br /><span class="accent-text">Pay nothing.</span></h1>
-        <p class="lede">Gas stations and tire shops that fill your tires for free, with the reason each one is free. No $2 air machines.</p>
+        <p class="hero-title">Fill your tires.<br /><span class="accent-text">Pay nothing.</span></p>
+        <h1 class="hero-h1">Free air for tires near you</h1>
+        <p class="lede">Gas stations and tire shops with a free air pump, how sure we are it's free, and how far away it is. No $2 air machines.</p>
 
         <button type="button" class="near-big" id="locate-big">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor" transform="rotate(45 12 12)"/></svg>
@@ -395,7 +397,8 @@ const faq = [
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); border-radius: 999px; padding: 6px 14px; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-muted); }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(200,240,49,.6); animation: pulse 2.2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(200,240,49,0); } 100% { box-shadow: 0 0 0 0 rgba(200,240,49,0); } }
-  .hero h1 { margin: 26px 0 18px; font-size: clamp(2.7rem, 8vw, 5.4rem); line-height: .95; letter-spacing: -.05em; font-weight: 700; color: var(--on-ink); }
+  .hero-h1 { margin: 0 0 10px; font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 600; color: var(--on-ink); }
+  .hero .hero-title { font-family: var(--display); margin: 26px 0 18px; font-size: clamp(2.7rem, 8vw, 5.4rem); line-height: .95; letter-spacing: -.05em; font-weight: 700; color: var(--on-ink); }
   .accent-text { color: var(--accent); }
   .lede { font-size: clamp(1.02rem, 2vw, 1.18rem); color: var(--on-ink-muted); max-width: 560px; margin: 0 auto 34px; }
   .search { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 6px 6px 6px 20px; max-width: 640px; margin: 0 auto; box-shadow: 0 30px 60px -30px rgba(200,240,49,.35), 0 0 0 1px rgba(255,255,255,.1); transition: box-shadow .2s; }

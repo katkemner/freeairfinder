@@ -25,12 +25,12 @@ const smallCities = [...groupBy(locs, (l) => l.city).entries()]
 const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1].length - a[1].length);
 ---
 <Base
-  title={`Free Air for Tires in ${name}: ${fmtNum(locs.length)} Locations | ${SITE.name}`}
+  title={`Free Air for Tires in ${name}: ${fmtNum(locs.length)} Free Air Pumps | ${SITE.name}`}
   description={`Find free air for tires in ${name}. ${fmtNum(locs.length)} gas stations and tire shops${law ? ', plus what state law requires' : ''}, with addresses, hours and directions.`}
 >
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { href: '/states/', label: 'States' }, { label: name }]}
-    title={`Free air in ${name}`}
+    title={`Free air for tires in ${name}`}
     lede={`Gas stations and tire shops in ${name} that fill your tires for free${law ? ', plus every station covered by state law' : ''}.`}
     stats={[{ value: fmtNum(locs.length), label: 'locations' }, { value: String(cities.length || new Set(locs.map((l) => l.city)).size), label: 'cities' }, { value: String(perChain.length), label: perChain.length === 1 ? 'chain' : 'chains' }]}
   ><PriceNote state={code} /></PageHero>
