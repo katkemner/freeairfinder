@@ -102,6 +102,10 @@ const faq = [
           <span><i class="dot mixed"></i>Sometimes</span>
           <span><i class="dot law"></i>State law</span>
         </div>
+        <div class="sortbar" role="group" aria-label="Sort results">
+          <button type="button" class="sort-btn" data-sort="distance" aria-pressed="true">Sort: Distance</button>
+          <button type="button" class="sort-btn" data-sort="rating" aria-pressed="false">Sort: Free air rating</button>
+        </div>
         <div id="filters" class="fbar" aria-label="Filter results"></div>
       </div>
       <ul id="results" class="loc-list"></ul>
@@ -254,6 +258,19 @@ const faq = [
 
     // cur = { lat, lon, where }, drive = Map(point key -> { min, mi }) for that origin
     let cur = null, drive = new Map(), driveFor = '', driveState = 'none';
+    // Sort: 'distance' (closest first) or 'rating' (highest free air rating first, nearby spots only)
+    let sortMode = 'distance';
+    const RATING_RADIUS = 10; // miles
+    const sortBtns = [...document.querySelectorAll('.sort-btn')];
+    function setSort(m) {
+      sortMode = m === 'rating' ? 'rating' : 'distance';
+      sortBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sort === sortMode)));
+    }
+    sortBtns.forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.sort === sortMode) return;
+      setSort(b.dataset.sort);
+      if (cur) { show(cur, { refilter: true }); syncURL(false); }
+    }));
     const fb = C.filterBar($('filters'), () => { if (cur) { show(cur, { refilter: true }); syncURL(false); } });
     function nearestState(lat, lon) {
       let best = null, bd = 1e9;
@@ -287,6 +304,15 @@ const faq = [
       const hasDrive = near.length && near.every(([, p]) => drive.has(p[10]));
       if (hasDrive) near.sort((a, b) => (drive.get(a[1][10]).min + 3 * C.sortPenalty(a[1])) - (drive.get(b[1][10]).min + 3 * C.sortPenalty(b[1])) || a[0] - b[0]);
       else near.sort((a, b) => (a[0] + C.sortPenalty(a[1])) - (b[0] + C.sortPenalty(b[1])));
+      let ratingWide = false;
+      if (sortMode === 'rating') {
+        // Only rank spots that are close by, so a 5/5 station 40 miles away doesn't beat a 4/5 one around the corner.
+        const miOf = ([d, p]) => (drive.has(p[10]) ? drive.get(p[10]).mi : d);
+        const close = near.filter((x) => miOf(x) <= RATING_RADIUS);
+        if (close.length >= 3) near = close; else ratingWide = true;
+        // Stable sort: same rating keeps the closest-first order.
+        near.sort((a, b) => C.meter(b[1]).level - C.meter(a[1]).level);
+      }
       near = near.slice(0, 25);
 
       const priceHTML = C.priceLine(nearestState(lat, lon));
@@ -294,7 +320,7 @@ const faq = [
       if (you) map.removeLayer(you);
       you = L.marker([lat, lon], { icon: FAF.youPin(), zIndexOffset: 1000 }).addTo(map).bindPopup(esc(where));
       if (overview && map.hasLayer(overview)) map.removeLayer(overview);
-      titleEl.textContent = near.length ? `Closest to ${where}` : 'Closest free air';
+      titleEl.textContent = !near.length ? 'Closest free air' : sortMode === 'rating' ? `Surest free air near ${where}` : `Closest to ${where}`;
       if (!near.length) {
         resultsEl.innerHTML = ''; emptyEl.style.display = 'grid'; statusEl.textContent = '';
         if (all.length) { emptyEl.querySelector('p').innerHTML = 'No nearby spots match those filters yet. Try turning one off.'; return; }
@@ -317,8 +343,11 @@ const faq = [
       }).join('');
       if (firstShow || !opts.refilter) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
       const fresh = resultsEl.querySelectorAll('.badge.fresh').length;
-      const how = hasDrive ? ', closest by driving time' : driveState === 'failed' ? ' (straight-line distance)' : '';
-      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within 30 miles${fb.active.size ? ' matching your filters' : ''}${how}${fresh ? `, ${fresh} confirmed working recently` : ''}.${o.zipCenter ? ` Measured from the middle of ZIP ${o.zipCenter}; type your street address for exact distances.` : ''}`;
+      const how = sortMode === 'rating'
+        ? `, highest free air rating first: chain policy and state law, then "ask first" spots`
+        : hasDrive ? ', closest by driving time' : driveState === 'failed' ? ' (straight-line distance)' : '';
+      const radius = sortMode === 'rating' && !ratingWide ? RATING_RADIUS : 30;
+      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within ${radius} miles${fb.active.size ? ' matching your filters' : ''}${how}${fresh ? `, ${fresh} confirmed working recently` : ''}.${o.zipCenter ? ` Measured from the middle of ZIP ${o.zipCenter}; type your street address for exact distances.` : ''}`;
       if (isPhone() && !opts.refilter && !opts.quiet) { setView('list'); $('locator').scrollIntoView({ behavior: 'smooth' }); }
       else if (!isPhone() && !opts.refilter && !opts.quiet) $('locator').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -366,6 +395,7 @@ const faq = [
       if (lastQuery && lastQuery.q) qs.set('q', lastQuery.q);
       else if (lastQuery && lastQuery.near) qs.set('near', '1');
       if (fb.active.size) qs.set('f', [...fb.active].join(','));
+      if (sortMode === 'rating') qs.set('sort', 'rating');
       const url = qs.toString() ? `?${qs}` : location.pathname;
       if (url === location.search) return;
       history[push ? 'pushState' : 'replaceState'](null, '', url);
@@ -414,6 +444,7 @@ const faq = [
     async function fromURL() {
       const qs = new URLSearchParams(location.search);
       fb.set((qs.get('f') || '').split(',').filter(Boolean));
+      setSort(qs.get('sort'));
       if (qs.get('q')) return run(qs.get('q'), { push: false, quiet: true });
       if (qs.get('near')) return locate({ push: false, quiet: true });
       const last = recall();
@@ -478,6 +509,10 @@ const faq = [
   .results-head strong { font-family: var(--display); font-stretch: 125%; font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; }
   .legend { display: flex; gap: 12px; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sortbar { display: flex; gap: 4px; width: 100%; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  .sort-btn { flex: 1; border: 0; background: transparent; color: var(--muted); border-radius: 7px; padding: 8px 10px; font: 600 .82rem var(--font); cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+  .sort-btn:hover { color: var(--text); }
+  .sort-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px -1px currentColor; }
   .dot.confirmed { background: var(--pin-confirmed); } .dot.reported { background: var(--pin-reported); } .dot.law { background: var(--pin-law); } .dot.mixed { background: var(--pin-mixed); }
   .empty { display: grid; place-items: center; text-align: center; gap: 12px; padding: 48px 18px; color: var(--muted); }
