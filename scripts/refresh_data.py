@@ -34,7 +34,8 @@ def main():
     spiders = set(CFG["state_law_spiders"])
     for group in ("chains", "paid_chains"):
         for c in CFG.get(group, []):
-            spiders.update(s for s in c.get("spiders", []) if s != "wawa_full")  # wawa_full comes from fetch_wawa.py
+            # wawa_full comes from fetch_wawa.py; outscraper_* files are one-time paid pulls (scripts/import_outscraper.py)
+            spiders.update(s for s in c.get("spiders", []) if s != "wawa_full" and not s.startswith("outscraper_"))
 
     failed = []
     for s in sorted(spiders):

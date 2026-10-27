@@ -1,11 +1,13 @@
 {
- "total": 17801,
+ "total": 19351,
  "byChain": {
+  "americas-tire": 123,
   "belle-tire": 185,
   "big-o-tires": 476,
   "costco": 655,
   "discount-tire": 1130,
   "family-express": 86,
+  "firestone": 1439,
   "kroger": 1574,
   "kwik-trip": 920,
   "les-schwab": 607,
@@ -18,60 +20,60 @@
   "stewarts-shops": 389,
   "sullivan-tire": 78,
   "wawa": 1093,
-  "state-law": 5931
+  "state-law": 5919
  },
  "byState": {
-  "IN": 322,
-  "IL": 211,
-  "OH": 454,
-  "MI": 307,
-  "TX": 1003,
-  "AZ": 445,
-  "NM": 71,
-  "CA": 5856,
-  "AR": 52,
-  "OK": 114,
-  "TN": 189,
-  "NV": 101,
-  "MO": 211,
-  "KY": 156,
+  "CA": 6077,
+  "PA": 784,
+  "NJ": 571,
+  "NY": 643,
+  "IN": 349,
+  "IL": 280,
+  "OH": 524,
+  "MI": 338,
+  "TX": 1136,
+  "AZ": 502,
+  "NM": 85,
+  "AR": 69,
+  "OK": 129,
+  "TN": 255,
+  "NV": 118,
+  "MO": 254,
+  "KY": 169,
   "UT": 187,
-  "CO": 344,
-  "VA": 485,
-  "KS": 150,
-  "NE": 43,
-  "WY": 31,
-  "IA": 207,
-  "OR": 177,
-  "ID": 97,
-  "MT": 46,
-  "ND": 23,
-  "WA": 277,
-  "HI": 10,
-  "FL": 806,
-  "LA": 71,
-  "AL": 120,
-  "GA": 564,
-  "MS": 55,
-  "SC": 209,
-  "NC": 413,
-  "MD": 365,
-  "DC": 1,
-  "DE": 88,
-  "NJ": 526,
-  "PA": 726,
-  "NY": 619,
-  "CT": 501,
-  "MA": 67,
-  "WI": 548,
-  "NH": 22,
-  "SD": 31,
-  "ME": 18,
-  "MN": 308,
+  "CO": 382,
+  "VA": 533,
+  "KS": 175,
+  "NE": 55,
+  "WY": 34,
+  "IA": 224,
+  "OR": 187,
+  "ID": 99,
+  "MT": 49,
+  "ND": 25,
+  "WA": 279,
+  "HI": 21,
+  "FL": 925,
+  "LA": 100,
+  "AL": 150,
+  "GA": 569,
+  "MS": 77,
+  "SC": 249,
+  "NC": 471,
+  "MD": 391,
+  "DC": 2,
+  "DE": 95,
+  "CT": 530,
+  "MA": 96,
+  "WI": 570,
+  "NH": 27,
+  "SD": 32,
+  "ME": 19,
+  "MN": 330,
   "VT": 33,
   "AK": 18,
-  "WV": 117,
-  "RI": 6
+  "WV": 121,
+  "RI": 13
  },
  "states": {
   "AL": "Alabama",
@@ -466,6 +468,58 @@
     "https://help.samsclub.com/app/answers/detail/a_id/2659/~/sams-club-tire-&-battery-center-services"
    ],
    "paid_note": "for Sam's Club members"
+  },
+  {
+   "slug": "americas-tire",
+   "name": "America's Tire",
+   "spiders": [
+    "outscraper_americas-tire"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "America's Tire is Discount Tire's name in California. Every store offers a free tire air pressure check in the Air Check lane, with no appointment, during store hours.",
+   "sources": [
+    "https://www.americastire.com/services/tire-pressure-check"
+   ]
+  },
+  {
+   "slug": "goodyear",
+   "name": "Goodyear Auto Service",
+   "spiders": [
+    "outscraper_goodyear"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Goodyear offers a free tire air pressure check at Goodyear Auto Service stores, setting all four tires to your car maker's spec, during store hours. Independent Goodyear dealers may not take part, so only company-branded Goodyear Auto Service stores are on our map.",
+   "sources": [
+    "https://www.goodyear.com/en-us/services/free-tire-air-pressure-check_155295",
+    "https://www.goodyear.com/en-us/services/free-car-care-check_155223"
+   ]
+  },
+  {
+   "slug": "firestone",
+   "name": "Firestone Complete Auto Care",
+   "spiders": [
+    "outscraper_firestone"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Firestone says it will check and refill your tires free of charge, but some Firestone pages tie free checks to a coupon or tire purchase. Ask at the service desk during store hours.",
+   "sources": [
+    "https://www.firestonecompleteautocare.com/blog/tires/car-tire-inflation/"
+   ]
   }
  ],
  "stateLaws": {
@@ -485,5 +539,5 @@
    ]
   }
  },
- "dataDate": "2026-10-26"
+ "dataDate": "2026-10-27"
 }
