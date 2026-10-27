@@ -102,9 +102,12 @@ const faq = [
           <span><i class="dot mixed"></i>Sometimes</span>
           <span><i class="dot law"></i>State law</span>
         </div>
-        <div class="sortbar" role="group" aria-label="Sort results">
-          <button type="button" class="sort-btn" data-sort="distance" aria-pressed="true">Sort: Distance</button>
-          <button type="button" class="sort-btn" data-sort="rating" aria-pressed="false">Sort: Free air rating</button>
+        <div class="sortrow">
+          <span class="sort-label" id="sort-label">Sort by</span>
+          <div class="sortbar" role="group" aria-labelledby="sort-label">
+            <button type="button" class="sort-btn" data-sort="distance" aria-pressed="true">Distance</button>
+            <button type="button" class="sort-btn" data-sort="rating" aria-pressed="false">Free air rating</button>
+          </div>
         </div>
         <div id="filters" class="fbar" aria-label="Filter results"></div>
       </div>
@@ -503,7 +506,9 @@ const faq = [
   .results-head strong { font-family: var(--display); font-stretch: 125%; font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; }
   .legend { display: flex; gap: 12px; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .sortbar { display: flex; gap: 4px; width: 100%; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  .sortrow { display: flex; align-items: center; gap: 10px; width: 100%; }
+  .sort-label { flex: none; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .sortbar { display: flex; gap: 4px; flex: 1; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
   .sort-btn { flex: 1; border: 0; background: transparent; color: var(--muted); border-radius: 7px; padding: 8px 10px; font: 600 .82rem var(--font); cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
   .sort-btn:hover { color: var(--text); }
   .sort-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
