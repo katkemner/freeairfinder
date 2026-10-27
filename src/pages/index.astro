@@ -249,15 +249,37 @@ const faq = [
     const remember = (v) => { try { localStorage.setItem(LAST_KEY, JSON.stringify(v)); } catch {} };
     const recall = () => { try { return JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch { return null; } };
 
-    async function load() {
-      await C.load();
+    // Full store list: only fetched when someone searches (or comes back to a saved search).
+    const load = () => C.loadPoints();
+    // Country-wide dots from a small file, drawn straight onto canvas map tiles (no per-dot map objects).
+    async function drawOverview() {
       if (overview) return;
-      overview = L.layerGroup();
-      C.data.points.forEach(p => L.circleMarker([p[0], p[1]], { radius: 2.6, color: '#0e0f0c', weight: .6, opacity: .55, fillColor: FAF.COLORS[C.cls(p)], fillOpacity: .95 }).addTo(overview));
+      const [CLS, flat] = await C.loadOverview();
+      const n = flat.length / 3, xs = new Float64Array(n), ys = new Float64Array(n), cs = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const p = L.CRS.EPSG3857.latLngToPoint(L.latLng(flat[3 * i] / 100, flat[3 * i + 1] / 100), 0);
+        xs[i] = p.x; ys[i] = p.y; cs[i] = FAF.COLORS[CLS[flat[3 * i + 2]]];
+      }
+      const Dots = L.GridLayer.extend({
+        createTile(c) {
+          const size = this.getTileSize(), dpr = Math.min(2, window.devicePixelRatio || 1);
+          const t = document.createElement('canvas');
+          t.width = size.x * dpr; t.height = size.y * dpr;
+          const ctx = t.getContext('2d'); ctx.scale(dpr, dpr);
+          const k = 2 ** c.z, x0 = c.x * size.x, y0 = c.y * size.y, r = 2.6, pad = 4;
+          ctx.lineWidth = .6; ctx.strokeStyle = 'rgba(14,15,12,.55)';
+          for (let i = 0; i < n; i++) {
+            const x = xs[i] * k - x0, y = ys[i] * k - y0;
+            if (x < -pad || y < -pad || x > size.x + pad || y > size.y + pad) continue;
+            ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fillStyle = cs[i]; ctx.fill(); ctx.stroke();
+          }
+          return t;
+        },
+      });
+      overview = new Dots({ pane: 'overlayPane', updateWhenZooming: false });
       if (!cur) overview.addTo(map);
     }
-    // Load the full store list once the page is idle (a search loads it right away).
-    (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => load(), { timeout: 4000 });
+    (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => drawOverview(), { timeout: 4000 });
 
     // cur = { lat, lon, where }, drive = Map(point key -> { min, mi }) for that origin
     let cur = null, drive = new Map(), driveFor = '', driveState = 'none';

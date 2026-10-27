@@ -2,7 +2,10 @@
 // data loading, place search (geocoding), badges and result cards.
 window.FAFCore = (function () {
   const FRESH_DAYS = 90;
-  let data = null, places = null, confirmed = new Set(), mixed = new Set(), loading = null;
+  let data = null, places = null, confirmed = new Set(), mixed = new Set(), loadingPts = null, loadingPlaces = null;
+  // Content hashes from the page, so the big files can be cached long-term and still update after a deploy.
+  const V = (window.FAF_CONFIG && window.FAF_CONFIG.v) || {};
+  const dataURL = (name) => `/data/${name}.json${V[name] ? `?v=${V[name]}` : ''}`;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Spelled-out units: "2.8 miles", "1 mile", "7 minutes", "1 hour 5 minutes".
@@ -13,12 +16,18 @@ window.FAFCore = (function () {
   const R = 3958.8, rad = Math.PI / 180;
   const dist = (a, b, c, d) => { const x = Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 
-  function load() {
-    return (loading ??= Promise.all([
-      fetch('/data/points.json').then((r) => r.json()),
-      fetch('/data/places.json').then((r) => r.json()),
-    ]).then(([a, b]) => { data = a; places = b; confirmed = new Set(a.confirmed || []); mixed = new Set(a.mixed || []); return { data, places }; }));
+  // Full store list (big): only fetched when someone searches.
+  function loadPoints() {
+    return (loadingPts ??= fetch(dataURL('points')).then((r) => r.json())
+      .then((a) => { data = a; confirmed = new Set(a.confirmed || []); mixed = new Set(a.mixed || []); return data; }));
   }
+  // City list for the search box: fetched when someone starts typing or searches.
+  function loadPlaces() {
+    return (loadingPlaces ??= fetch(dataURL('places')).then((r) => r.json()).then((b) => { places = b; return places; }));
+  }
+  function load() { return Promise.all([loadPoints(), loadPlaces()]).then(() => ({ data, places })); }
+  // Small file for the country-wide dots: [classes, flat [lat*100, lon*100, classIndex, ...]]
+  const loadOverview = () => fetch(dataURL('overview')).then((r) => r.json());
 
   // Point fields: [lat, lon, chainIdx, law, brand, addr, city, state, zip, hours, key, conf]
   const cls = (p) => (p[3] === 1 ? 'law' : confirmed.has(data.chains[p[2]]) ? 'confirmed' : mixed.has(data.chains[p[2]]) ? 'mixed' : 'reported');
@@ -305,6 +314,7 @@ window.FAFCore = (function () {
     host.appendChild(box);
     input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', box.id); input.setAttribute('aria-expanded', 'false');
     input.removeAttribute('list');
+    input.addEventListener('focus', () => { loadPlaces(); }, { once: true });
     let items = [], active = -1, seq = 0, timer = null;
     const close = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; };
     const paint = () => {
@@ -315,7 +325,7 @@ window.FAFCore = (function () {
     const pick = (it) => { input.value = it.value; close(); onPick && onPick(it.value); };
     input.addEventListener('input', () => {
       clearTimeout(timer);
-      timer = setTimeout(async () => { const my = ++seq; await load(); const r = await suggest(input.value); if (my !== seq) return; items = r; active = -1; paint(); }, 90);
+      timer = setTimeout(async () => { const my = ++seq; await loadPlaces(); const r = await suggest(input.value); if (my !== seq) return; items = r; active = -1; paint(); }, 90);
     });
     input.addEventListener('keydown', (e) => {
       if (box.hidden || !items.length) return;
@@ -378,6 +388,7 @@ window.FAFCore = (function () {
     } catch { return null; }
   }
   async function geocode(raw) {
+    await load();
     const q = String(raw || '').trim().toLowerCase();
     if (!q) return null;
     if (looksLikeAddress(raw)) {
@@ -426,7 +437,7 @@ window.FAFCore = (function () {
   }
 
   return {
-    load, get data() { return data; }, get places() { return places; },
+    load, loadPoints, loadPlaces, loadOverview, get data() { return data; }, get places() { return places; },
     esc, dist, miles, minutes, duration, cls, sortPenalty, label, meter, meterHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
   };
 })();

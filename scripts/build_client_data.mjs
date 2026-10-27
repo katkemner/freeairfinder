@@ -119,5 +119,17 @@ const paidNotes = Object.fromEntries(meta.chains.filter((c) => c.paid_note).map(
 const checked = Object.fromEntries(meta.chains.map((c) => [c.slug, c.checked]));
 checked['state-law'] = meta.dataDate.slice(0, 7);
 writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, mixed, paidNotes, checked, restroomChains, prices, tzs, points }));
+// Tiny file for the homepage's country-wide dots (position + color class only).
+{
+  const CLS = ['confirmed', 'reported', 'mixed', 'law'];
+  const confSet = new Set(confirmed), mixedSet = new Set(mixed);
+  const flat = [];
+  for (const p of points) {
+    const slug = chainSlugs[p[2]];
+    const c = p[3] === 1 ? 3 : confSet.has(slug) ? 0 : mixedSet.has(slug) ? 2 : 1;
+    flat.push(Math.round(p[0] * 100), Math.round(p[1] * 100), c);
+  }
+  writeFileSync('public/data/overview.json', JSON.stringify([CLS, flat]));
+}
 writeFileSync('public/data/places.json', JSON.stringify(places));
 console.log(`points: ${points.length}, places: ${places.length}`);

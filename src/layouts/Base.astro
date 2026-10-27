@@ -1,6 +1,11 @@
 ---
 import { SITE } from '../config';
 import { organization, website } from '../lib/schema';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// Content hashes for files in public/, so they can be cached for a year and still update on each deploy.
+const ver = (f: string) => { try { return createHash('md5').update(readFileSync(`public/${f}`)).digest('hex').slice(0, 8); } catch { return '0'; } };
+const V = { core: ver('js/core.js'), faf: ver('js/faf.js'), points: ver('data/points.json'), places: ver('data/places.json'), overview: ver('data/overview.json') };
 interface Props { title: string; description: string; canonicalPath?: string; schema?: object | object[]; ogType?: string; }
 const { title, description, canonicalPath, schema, ogType = 'website' } = Astro.props;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
@@ -43,19 +48,22 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Fonts and map styles load in the background so text shows right away (fallback fonts until then). -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" /></noscript>
+  <!-- Self-hosted fonts (Latin only, just the widths and weights the site uses). -->
+  <link rel="preload" href="/fonts/archivo-125-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style is:inline>
+    @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 600 900; font-stretch: 125%; font-display: swap; src: url(/fonts/archivo-125-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'Geist'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/geist-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/geist-mono-latin.woff2) format('woff2'); }
+  </style>
+  <!-- Map styles load in the background so the page draws right away. -->
+  <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css" /></noscript>
   <!-- Deferred so the page draws first; page scripts wait for DOMContentLoaded. -->
-  <script is:inline defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script is:inline defer src="/js/faf.js"></script>
-  <script is:inline set:html={`window.FAF_CONFIG=${JSON.stringify({ confirmEndpoint: SITE.confirmEndpoint, routerUrl: SITE.routerUrl })};`} />
-  <script is:inline defer src="/js/core.js"></script>
+  <script is:inline defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+  <script is:inline defer src={`/js/faf.js?v=${V.faf}`}></script>
+  <script is:inline set:html={`window.FAF_CONFIG=${JSON.stringify({ confirmEndpoint: SITE.confirmEndpoint, routerUrl: SITE.routerUrl, v: { points: V.points, places: V.places, overview: V.overview } })};`} />
+  <script is:inline defer src={`/js/core.js?v=${V.core}`}></script>
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <slot name="head" />
   <script defer src="/_vercel/insights/script.js"></script>
