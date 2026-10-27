@@ -2,22 +2,35 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { SITE } from '../../config';
-import { chains, byChain, fmtNum } from '../../lib/data';
+import Faq from '../../components/Faq.astro';
+import { chains, byChain, byState, stateLaws, locations, fmtNum } from '../../lib/data';
 import paidChains from '../../data/paid_chains.json';
 const groups = [
   { title: 'Gas stations', items: chains.filter((c) => c.kind === 'gas') },
   { title: 'Tire shops & warehouse clubs', items: chains.filter((c) => c.kind !== 'gas') },
 ];
+const lawCount = (st: string) => fmtNum((byState.get(st) ?? []).filter((l) => l.status === 'law').length);
+const faq = [
+  { q: 'Which gas station chains have free air?', a: "Wawa, Sheetz, QuikTrip, Kwik Trip (Kwik Star in Iowa), Stewart's Shops, QuickChek and Family Express offer free air at most or all stores. GetGo started charging in fall 2026." },
+  { q: 'Do tire shops fill tires for free?', a: "Often, during store hours. Discount Tire (America's Tire in California), Les Schwab and Goodyear Auto Service check and fill tires for free, and Belle Tire has a free self-service air station at every store. Other tire shops may do it if you ask at the counter." },
+  { q: 'Is free air required by law?', a: 'Only in California (for customers who buy fuel) and Connecticut (at licensed stations while they are open). Everywhere else it is up to the station.' },
+  { q: 'How much does air cost at a gas station?', a: 'Paid machines usually cost $1.50 to $2.50 in quarters or by card, for a few minutes of air.' },
+];
 const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 ---
 <Base title={`What Gas Stations Have Free Air? Full Chain List | ${SITE.name}`}
-  description="Which gas station chains and tire shops offer free air? See each chain's free air policy, how sure we are, and every location on a map.">
+  description="Which gas station chains and tire shops offer free air? See each chain's free air policy, how sure we are, and every location on a map."
+  schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { label: 'Chains' }]}
     title="What gas stations have free air?"
     lede={`<span class="badge confirmed">Free here</span> means several independent sources report free air at all or most of the chain's stores. <span class="badge reported">Usually free · ask</span> means it shows up on free-air lists but we couldn't confirm it, so ask inside if the machine charges. <span class="badge mixed">Sometimes free · ask</span> means air is set store by store.`}
   />
   <div class="wrap">
+    <div class="intro">
+      <p>Whether the air is free comes down to the chain, and in two states, the law. A handful of convenience store chains treat free air as part of the deal, the way they treat clean restrooms. At a lot of other stations, the air machine belongs to a vending company that splits the quarters with the store.</p>
+      <p>Every chain we track is below, with how sure we are and the number of stores on our map ({fmtNum(locations.length)} places in total). Wawa and Sheetz are dense along the interstates in Pennsylvania, New Jersey, Maryland and Virginia; in the Midwest, QuikTrip and Kwik Trip cover most of the map between them. Policies can change store by store, so if a machine asks for money, tell the cashier. Plenty of stores will switch it on for free.</p>
+    </div>
     {groups.map((g) => (
       <>
         <h2>{g.title}</h2>
@@ -35,14 +48,38 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
         </div>
       </>
     ))}
+    <p class="muted tip">At a tire shop, pull up to the service bay or ask at the counter during store hours. Most will check all four tires and set them to the pressure on your door sticker.</p>
+
+    <h2>States where free air is the law</h2>
+    <p>Two states require gas stations to give away air. We map every gas station in both: {lawCount('CA')} in California and {lawCount('CT')} in Connecticut.</p>
+    <ul>
+      <li><a href="/states/california/"><strong>California</strong></a>: {stateLaws.CA.summary}</li>
+      <li><a href="/states/connecticut/"><strong>Connecticut</strong></a>: {stateLaws.CT.summary}</li>
+    </ul>
+    <p>The details are on our <a href="/free-air-laws/">free air laws</a> page, including what to say if a station in either state tries to charge you.</p>
+
     <h2>Big chains without a free-air policy</h2>
     <p class="muted">These chains leave air up to each station, and many charge. Each page explains what to expect and where to find free air nearby.</p>
     <div class="chips paid-chips">
       {paidChains.map((p) => <a class="chip" href={`/chains/${p.slug}/`}>Does {p.name} have free air? <span class="count">{p.verdict === 'No' ? 'no' : p.verdict === 'Usually not' ? 'usually paid' : 'varies'}</span></a>)}
     </div>
+    <p class="paid-note">Most of these use a paid machine: expect $1.50 to $2.50 for a few minutes of air.</p>
+
+    <h2>How to get free air at a paid machine</h2>
+    <ul>
+      <li>Ask the cashier. Plenty of stores can start the machine from the register for customers.</li>
+      <li>In California or Connecticut, mention the state law. Stations there have to provide it (with the conditions above).</li>
+      <li>Drive to a tire shop during business hours. It's free and someone else holds the hose.</li>
+      <li>Keep a 12-volt inflator in the trunk. They cost about as much as ten trips to a paid machine and plug into the car's power outlet.</li>
+    </ul>
+    <p>The fastest option is usually <a href="/">the free air map</a>: search your city or tap Near me, and turn on <em>Open now</em> so you don't drive to a tire shop that closed at six.</p>
+
     <div class="note kumgo">
       <strong>What about Kum &amp; Go?</strong> Older free-air lists still include it. Maverik bought Kum &amp; Go in 2023 and has finished converting the stores to the Maverik name (<a href="https://www.cspdailynews.com/company-news/maverik-starts-rebranding-kum-go-locations-iowa-nebraska" rel="nofollow noopener" target="_blank">CSP</a>). We couldn't find a company-wide free-air policy at Maverik, so we only list its stores in the <a href="/free-air-laws/">states that require free air by law</a>. <strong>GetGo</strong> started charging $3 for air in fall 2026, so it's no longer listed.
     </div>
+
+    <h2>Questions</h2>
+    <Faq items={faq} />
   </div>
 </Base>
 <style>
@@ -57,5 +94,8 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
   .count { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
   .count strong { font: 800 1.3rem var(--display); }
   .kumgo { margin-top: 32px; }
+  .intro { max-width: 760px; margin-top: 8px; }
+  .tip { margin-top: 14px; }
+  .paid-note { margin-top: 12px; }
   @media (max-width: 600px) { .count { display: none; } }
 </style>
