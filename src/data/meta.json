@@ -1,5 +1,5 @@
 {
- "total": 22544,
+ "total": 22546,
  "byChain": {
   "americas-tire": 123,
   "belle-tire": 185,
@@ -24,9 +24,8 @@
   "stewarts-shops": 389,
   "sullivan-tire": 78,
   "tires-plus": 290,
-  "wawa": 1093,
-  "state-law": 5917,
-  "community": 1
+  "wawa": 1096,
+  "state-law": 5917
  },
  "byState": {
   "CA": 6278,
@@ -35,7 +34,7 @@
   "NY": 747,
   "IN": 415,
   "IL": 362,
-  "OH": 643,
+  "OH": 642,
   "MI": 400,
   "TX": 1412,
   "AZ": 561,
@@ -48,7 +47,7 @@
   "KY": 234,
   "UT": 207,
   "CO": 433,
-  "VA": 639,
+  "VA": 640,
   "KS": 199,
   "NE": 66,
   "WY": 35,
@@ -59,14 +58,14 @@
   "ND": 33,
   "WA": 356,
   "HI": 40,
-  "FL": 1271,
+  "FL": 1272,
   "LA": 154,
   "AL": 229,
   "GA": 762,
   "MS": 110,
   "SC": 329,
   "NC": 627,
-  "MD": 456,
+  "MD": 457,
   "DC": 4,
   "DE": 113,
   "CT": 559,
@@ -596,7 +595,8 @@
     "https://www.reddit.com/r/Boise/comments/1gl9w9l/",
     "https://www.reddit.com/r/anchorage/comments/1akjate/",
     "https://www.reddit.com/r/athensohio/comments/1gcsjt0/"
-   ]
+   ],
+   "meter_note": "not every store has one"
   }
  ],
  "stateLaws": {
