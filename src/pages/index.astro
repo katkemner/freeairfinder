@@ -441,6 +441,14 @@ const faq = [
   .hero-machine { position: absolute; z-index: -1; width: 270px; height: auto; right: 34px; bottom: 114px; filter: drop-shadow(0 20px 50px rgba(0,0,0,.85)); pointer-events: none; }
   @media (max-width: 1180px) { .hero-machine { width: 190px; right: -14px; bottom: 108px; opacity: .8; } }
   @media (max-width: 860px) { .hero-machine { width: 175px; left: -34px; right: auto; top: 46px; bottom: auto; opacity: .5; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%); mask-image: linear-gradient(180deg, #000 55%, transparent 98%); } }
+  @media (max-width: 860px) {
+    .hero-inner { display: flex; flex-direction: column; }
+    .hero-inner > * { order: 2; }
+    .hero-inner > .hero-title, .hero-inner > .hero-h1 { order: 0; }
+    .hero-inner > .eyebrow { order: 1; align-self: center; margin: 4px 0 22px; }
+    .hero .hero-title { text-align: right; margin-top: 0; }
+    .hero-inner > .lede { display: none; }
+  }
   .hero-inner { position: relative; max-width: 820px; margin: 0 auto; text-align: center; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); border-radius: 8px; padding: 6px 14px; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-muted); }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(227,36,27,.6); animation: pulse 2.2s infinite; }
