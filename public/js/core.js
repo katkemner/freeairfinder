@@ -241,6 +241,10 @@ window.FAFCore = (function () {
     return `<a class="meter m${m.level} ${c}" href="${href}" title="${esc(labelWhy[c])}" aria-label="Free air confidence: ${m.level} of 5 tires. ${esc(m.text)}"><span class="tires" aria-hidden="true">${TIRES}</span><span class="meter-text">${esc(m.text)}</span></a>`;
   }
 
+  // Point field 13: store phone as 10 digits ('' if unknown).
+  const fmtPhone = (d) => (d && d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : '');
+  const callHTML = (p) => (p[13] ? `<a class="call-btn" href="tel:+1${p[13]}" aria-label="Call ${esc(p[4])} at ${fmtPhone(p[13])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span class="call-word">Call</span><span class="call-num">${fmtPhone(p[13])}</span></a>` : '');
+
   // One result card. opts: { num, right (html for the top-right pill), directions (url), extra (html) }
   function locHTML(p, i, opts = {}) {
     const c = cls(p), slug = data.chains[p[2]];
@@ -258,6 +262,7 @@ window.FAFCore = (function () {
         ${amenityHTML(p)}
         <div class="loc-actions">
           <a class="go-btn" href="${dir}" target="_blank" rel="nofollow noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>${go}</a>
+          ${callHTML(p)}
           ${freshHTML(p)}
         </div>
       </div></li>`;

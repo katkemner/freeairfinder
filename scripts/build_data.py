@@ -116,7 +116,16 @@ def record(feat, chain, status):
         "status": status,  # chain | law
         "hours": p.get("opening_hours") or "",
         "url": p.get("website") or "",
+        "phone": phone10(p),
     }
+
+
+def phone10(p):
+    """US phone as 10 digits, or ''."""
+    d = re.sub(r"\D", "", str(p.get("phone") or p.get("contact:phone") or "").split(";")[0])
+    if len(d) == 11 and d[0] == "1":
+        d = d[1:]
+    return d if len(d) == 10 and d[0] not in "01" else ""
 
 
 def dist_m(a, b):

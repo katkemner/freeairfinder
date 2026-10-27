@@ -8,7 +8,7 @@ import restroomsRaw from '../data/restrooms.json';
 export type Loc = {
   id: number; chain: string; brand: string; addr: string; city: string; state: string;
   zip: string; lat: number; lon: number; kind: string; status: 'chain' | 'law';
-  hours: string; url: string; citySlug: string; key: string;
+  hours: string; url: string; citySlug: string; key: string; phone?: string;
   conf?: Confirmation;
   hwy?: { road: string; drive: number };
   tz?: string;
@@ -72,6 +72,8 @@ export function amenities(l: Loc, now = Date.now()): Amenity[] {
   if (pr && ageDays(pr[1], now) <= AMENITY_DAYS.price) out.push({ id: 'price', text: `Regular ${fmtPrice(pr[0])}`, title: `Reported by a driver on ${fmtDate(pr[1])}` });
   return out;
 }
+// "2159231404" -> "(215) 923-1404"
+export const fmtPhone = (d?: string) => (d && d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : '');
 export const reportLink = (l: Loc) =>
   `/report/?key=${encodeURIComponent(l.key)}&place=${encodeURIComponent(`${l.brand}, ${l.addr}, ${l.city}, ${l.state}`)}`;
 export const chains = meta.chains as Chain[];

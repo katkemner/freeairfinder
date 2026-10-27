@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/raw/wawa_full.geojson"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 QUERY = ("query FindNearLocations($latitude: Latitude!, $longitude: Longitude!) { findNearLocations(latitude: $latitude, longitude: $longitude) "
-         "{ results { distance name storeNumber scheduleType coordinates { latitude longitude } address { address city state zip } "
+         "{ results { distance name storeNumber phoneNumber scheduleType coordinates { latitude longitude } address { address city state zip } "
          "amenities { fuel restrooms open24Hours diesel } } } }")
 DELAY = 1.2
 
@@ -77,7 +77,7 @@ def main():
             "@spider": "wawa_full", "ref": s["storeNumber"], "brand": "Wawa", "name": "Wawa",
             "addr:street_address": a.get("address"), "addr:city": a.get("city"), "addr:state": a.get("state"),
             "addr:postcode": a.get("zip"), "addr:country": "US",
-            "website": f"https://www.wawa.com/locations/{s['storeNumber']}",
+            "website": f"https://www.wawa.com/locations/{s['storeNumber']}", "phone": s.get("phoneNumber") or None,
             "fuel": bool(am.get("fuel")), "toilets": "yes" if am.get("restrooms") else None,
         }
         props["amenity" if am.get("fuel") else "shop"] = "fuel" if am.get("fuel") else "convenience"

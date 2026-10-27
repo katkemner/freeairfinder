@@ -42,6 +42,7 @@ export function place(l: Loc) {
     amenityFeature: [{ '@type': 'LocationFeatureSpecification', name: 'Free air for tires', value: m.level >= 4 }],
     description: `${m.text}. ${prettyHours(l.hours || '') || ''}`.trim(),
     ...(l.url ? { url: l.url } : {}),
+    ...(l.phone ? { telephone: `+1-${l.phone.slice(0, 3)}-${l.phone.slice(3, 6)}-${l.phone.slice(6)}` } : {}),
   };
 }
 
