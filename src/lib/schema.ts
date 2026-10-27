@@ -60,6 +60,7 @@ export function dataset(total: number) {
     description: `${total.toLocaleString('en-US')} US gas stations and tire shops with free air for tires, with a confidence level for each (chain policy, reported, store-by-store, or state law).`,
     url: `${SITE.url}/`, creator: { '@id': ORG_ID }, dateModified: dataDate, spatialCoverage: 'United States',
     isBasedOn: ['https://www.alltheplaces.xyz/', 'https://www.geonames.org/', 'https://www.eia.gov/petroleum/gasdiesel/'],
+    license: `${SITE.url}/about/#data-use`,
     keywords: ['free air for tires', 'free air near me', 'free air pump', 'gas stations with free air'],
   };
 }
