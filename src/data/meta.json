@@ -1,5 +1,5 @@
 {
- "total": 19833,
+ "total": 20782,
  "byChain": {
   "americas-tire": 123,
   "belle-tire": 185,
@@ -9,10 +9,12 @@
   "family-express": 86,
   "firestone": 1540,
   "goodyear": 383,
+  "just-tires": 63,
   "kroger": 1574,
   "kwik-trip": 920,
   "les-schwab": 607,
   "mavis": 1633,
+  "pep-boys": 596,
   "quickchek": 145,
   "quiktrip": 1120,
   "royal-farms": 319,
@@ -20,61 +22,62 @@
   "sheetz": 865,
   "stewarts-shops": 389,
   "sullivan-tire": 78,
+  "tires-plus": 290,
   "wawa": 1093,
   "state-law": 5917
  },
  "byState": {
-  "CA": 6092,
-  "PA": 795,
-  "NJ": 583,
-  "NY": 656,
-  "IN": 359,
-  "IL": 284,
-  "OH": 543,
-  "MI": 348,
-  "TX": 1197,
-  "AZ": 508,
-  "NM": 86,
-  "AR": 74,
-  "OK": 133,
-  "TN": 264,
-  "NV": 118,
-  "MO": 261,
-  "KY": 180,
-  "UT": 187,
-  "CO": 394,
-  "VA": 549,
-  "KS": 180,
-  "NE": 55,
+  "CA": 6166,
+  "PA": 856,
+  "NJ": 629,
+  "NY": 677,
+  "IN": 372,
+  "IL": 325,
+  "OH": 558,
+  "MI": 355,
+  "TX": 1261,
+  "AZ": 528,
+  "NM": 91,
+  "AR": 77,
+  "OK": 152,
+  "TN": 279,
+  "NV": 141,
+  "MO": 267,
+  "KY": 192,
+  "UT": 190,
+  "CO": 404,
+  "VA": 570,
+  "KS": 187,
+  "NE": 61,
   "WY": 34,
-  "IA": 225,
-  "OR": 190,
+  "IA": 235,
+  "OR": 191,
   "ID": 99,
   "MT": 49,
-  "ND": 25,
-  "WA": 313,
-  "HI": 35,
-  "FL": 987,
-  "LA": 115,
-  "AL": 157,
-  "GA": 611,
-  "MS": 81,
-  "SC": 267,
-  "NC": 481,
-  "MD": 399,
+  "ND": 30,
+  "WA": 321,
+  "HI": 36,
+  "FL": 1138,
+  "LA": 124,
+  "AL": 190,
+  "GA": 697,
+  "MS": 86,
+  "SC": 277,
+  "NC": 511,
+  "MD": 426,
   "DC": 3,
-  "DE": 95,
-  "CT": 534,
-  "MA": 107,
-  "WI": 579,
-  "NH": 29,
-  "SD": 32,
+  "DE": 103,
+  "CT": 542,
+  "MA": 114,
+  "WI": 598,
+  "NH": 33,
+  "SD": 34,
   "ME": 19,
-  "MN": 332,
+  "MN": 363,
   "VT": 33,
   "AK": 18,
   "WV": 125,
-  "RI": 13
+  "RI": 15
  },
  "states": {
   "AL": "Alabama",
@@ -520,6 +523,58 @@
    "policy": "Firestone says it will check and refill your tires free of charge, but some Firestone pages tie free checks to a coupon or tire purchase. Ask at the service desk during store hours.",
    "sources": [
     "https://www.firestonecompleteautocare.com/blog/tires/car-tire-inflation/"
+   ]
+  },
+  {
+   "slug": "tires-plus",
+   "name": "Tires Plus",
+   "spiders": [
+    "outscraper_tires-plus"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Tires Plus offers a free tire pressure check at its stores, whether you're there for the check alone or for other service. Available during store hours.",
+   "sources": [
+    "https://www.tiresplus.com/tires/tire-guide/maintenance/importance-of-tire-pressure/"
+   ]
+  },
+  {
+   "slug": "just-tires",
+   "name": "Just Tires",
+   "spiders": [
+    "outscraper_just-tires"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Just Tires says to come in and they'll check your tire pressure and set it to the correct PSI, free of charge, during store hours.",
+   "sources": [
+    "https://justtires.com/en-US/services/free-tire-pressure-check"
+   ]
+  },
+  {
+   "slug": "pep-boys",
+   "name": "Pep Boys",
+   "spiders": [
+    "outscraper_pep-boys"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Pep Boys says your local store will check your tire pressure for free, and consumer guides report they'll adjust it to the right PSI at no charge. Ask at the service desk during store hours.",
+   "sources": [
+    "https://www.pepboys.com/car-care/tire-care/how-to-read-tire-pressure",
+    "https://hip2save.com/tips/free-air-for-tires/"
    ]
   }
  ],
