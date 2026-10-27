@@ -322,7 +322,7 @@ const faq = [
       if (you) map.removeLayer(you);
       you = L.marker([lat, lon], { icon: FAF.youPin(), zIndexOffset: 1000 }).addTo(map).bindPopup(esc(where));
       if (overview && map.hasLayer(overview)) map.removeLayer(overview);
-      titleEl.textContent = !near.length ? 'Closest free air' : sortMode === 'rating' ? `Surest free air near ${where}` : `Closest to ${where}`;
+      titleEl.textContent = !near.length ? 'Closest free air' : sortMode === 'rating' ? `Highest free air rating near ${where}` : `Closest to ${where}`;
       if (!near.length) {
         resultsEl.innerHTML = ''; emptyEl.style.display = 'grid'; statusEl.textContent = '';
         if (all.length) { emptyEl.querySelector('p').innerHTML = 'No nearby spots match those filters yet. Try turning one off.'; return; }
