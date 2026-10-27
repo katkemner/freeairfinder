@@ -49,20 +49,12 @@ const faq = [
     <div class="hero">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
-      <svg class="hero-tire" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="100" cy="100" r="96" fill="#0d0d0f" stroke="#1d1d21" stroke-width="2"/>
-        <circle cx="100" cy="100" r="88" fill="none" stroke="#202024" stroke-width="10" stroke-dasharray="6 5"/>
-        <circle cx="100" cy="100" r="62" fill="#111114" stroke="#26262b" stroke-width="2"/>
-        <g stroke="#2c2c31" stroke-width="7" stroke-linecap="round">
-          <path d="M100 48v28M100 124v28M48 100h28M124 100h28M63 63l20 20M117 117l20 20M137 63l-20 20M83 117l-20 20"/>
-        </g>
-        <circle cx="100" cy="100" r="16" fill="#18181b" stroke="#e3241b" stroke-width="3"/>
-      </svg>
+      <img class="hero-machine" src="/img/free-air-machine-360.webp" srcset="/img/free-air-machine-360.webp 360w, /img/free-air-machine-640.webp 640w" sizes="(max-width: 860px) 150px, 270px" width="360" height="685" alt="A free air machine for tires with a coiled hose" decoding="async" fetchpriority="low" />
       <div class="hero-inner">
         <span class="eyebrow"><span class="pulse"></span>{fmtNum(total)} free air stations<span class="eb-extra"> · Updated Oct 2026</span></span>
         <h1 class="hero-title">Free air<br /><span class="accent-text">for tires</span></h1>
         <p class="hero-h1">If you find yourself asking “where can I find free air for tires near me,” look no further.</p>
-        <p class="lede">Free tire air near you: gas stations and tire shops with a free air pump, how sure we are it's free, and how far away it is. No $2 air machines.</p>
+        <p class="lede">Free tire air near you: gas stations and tire shops with a free air pump, how sure we are it's free, and how far away it is.</p>
 
         <button type="button" class="near-big" id="locate-big">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor" transform="rotate(45 12 12)"/></svg>
@@ -443,8 +435,9 @@ const faq = [
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--checker); opacity: .85; z-index: 1; }
   .hero-grid { position: absolute; inset: 0; z-index: -2; background: repeating-linear-gradient(115deg, rgba(255,255,255,.022) 0 2px, transparent 2px 14px); mask-image: linear-gradient(180deg, transparent, #000 40%, transparent 92%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, transparent 92%); }
   .hero-glow { position: absolute; z-index: -1; width: 900px; height: 640px; left: 50%; top: -300px; translate: -50% 0; background: radial-gradient(closest-side, rgba(255,255,255,.16), rgba(255,255,255,.04) 55%, transparent); filter: blur(6px); }
-  .hero-tire { position: absolute; z-index: -1; width: 520px; height: 520px; right: -170px; bottom: -150px; opacity: .75; filter: drop-shadow(0 0 60px rgba(0,0,0,.9)); }
-  @media (max-width: 860px) { .hero-tire { width: 340px; height: 340px; right: -150px; bottom: -40px; opacity: .55; } }
+  .hero-machine { position: absolute; z-index: -1; width: 270px; height: auto; right: 34px; bottom: 114px; filter: drop-shadow(0 20px 50px rgba(0,0,0,.85)); pointer-events: none; }
+  @media (max-width: 1180px) { .hero-machine { width: 190px; right: -14px; bottom: 108px; opacity: .8; } }
+  @media (max-width: 860px) { .hero-machine { display: none; } }
   .hero-inner { position: relative; max-width: 820px; margin: 0 auto; text-align: center; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); border-radius: 8px; padding: 6px 14px; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-muted); }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(227,36,27,.6); animation: pulse 2.2s infinite; }
