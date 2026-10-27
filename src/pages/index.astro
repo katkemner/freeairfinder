@@ -121,17 +121,17 @@ const faq = [
       <div class="card table-card">
         <table>
           <caption class="sr">Chains with free air for tires, store counts and how sure we are</caption>
-          <thead><tr><th scope="col">Chain</th><th scope="col">Type</th><th scope="col">Locations</th><th scope="col">Free air</th></tr></thead>
+          <thead><tr><th scope="col">Chain</th><th scope="col" class="hide-sm">Type</th><th scope="col">Locations</th><th scope="col">Free air</th></tr></thead>
           <tbody>
             {chainRows.map((c) => (
               <tr>
                 <td><a href={`/chains/${c.slug}/`}>{c.name}</a></td>
-                <td>{c.kind === 'tire' ? 'Tire shop' : 'Gas station'}</td>
+                <td class="hide-sm">{c.kind === 'tire' ? 'Tire shop' : 'Gas station'}</td>
                 <td>{fmtNum(byChain.get(c.slug)?.length ?? 0)}</td>
                 <td><span class={`tire-score l${LEVEL[c.confidence][0]}`}>{LEVEL[c.confidence][0]}/5</span> {LEVEL[c.confidence][1]}{c.paid_note ? ` (${c.paid_note})` : ''}</td>
               </tr>
             ))}
-            <tr><td><a href="/free-air-laws/">Any gas station in CA or CT</a></td><td>Gas station</td><td>{lawCount}</td><td><span class="tire-score l5">5/5</span> Free by state law</td></tr>
+            <tr><td><a href="/free-air-laws/">Any gas station in CA or CT</a></td><td class="hide-sm">Gas station</td><td>{lawCount}</td><td><span class="tire-score l5">5/5</span> Free by state law</td></tr>
           </tbody>
         </table>
       </div>

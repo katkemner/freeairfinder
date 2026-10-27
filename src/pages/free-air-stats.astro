@@ -91,10 +91,10 @@ const faq = [
     <h2>Free air locations by chain</h2>
     <div class="card table-card">
       <table>
-        <thead><tr><th>Chain</th><th>Locations</th><th>Confidence</th><th>Checked</th></tr></thead>
+        <thead><tr><th>Chain</th><th>Locations</th><th>Confidence</th><th class="hide-sm">Checked</th></tr></thead>
         <tbody>
-          {chainRows.map(({ c, n }) => <tr><td><a href={`/chains/${c.slug}/`}>{c.name}</a></td><td>{fmtNum(n)}</td><td>{LEVEL[c.confidence]}</td><td>{c.checked}</td></tr>)}
-          <tr><td><a href="/free-air-laws/">Other gas stations (CA and CT law)</a></td><td>{fmtNum(law.length)}</td><td>5 of 5 (state law)</td><td>{dataDate.slice(0, 7)}</td></tr>
+          {chainRows.map(({ c, n }) => <tr><td><a href={`/chains/${c.slug}/`}>{c.name}</a></td><td>{fmtNum(n)}</td><td>{LEVEL[c.confidence]}</td><td class="hide-sm">{c.checked}</td></tr>)}
+          <tr><td><a href="/free-air-laws/">Other gas stations (CA and CT law)</a></td><td>{fmtNum(law.length)}</td><td>5 of 5 (state law)</td><td class="hide-sm">{dataDate.slice(0, 7)}</td></tr>
         </tbody>
       </table>
     </div>

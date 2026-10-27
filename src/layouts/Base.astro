@@ -272,6 +272,14 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   tr:last-child td { border-bottom: 0; }
   td a { text-decoration: none; font-weight: 500; font-family: var(--font); }
   td a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .table-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    th, td { padding: 10px 10px; font-size: .9rem; }
+    th { font-size: .66rem; letter-spacing: .04em; }
+    th:first-child, td:first-child { padding-left: 14px; }
+    td:last-child { font-family: var(--font); font-size: .86rem; }
+    .hide-sm { display: none; }
+  }
 
   /* Page hero for inner pages */
   .page-hero { position: relative; padding: 52px 0 14px; margin-bottom: 8px; }
