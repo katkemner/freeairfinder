@@ -5,17 +5,24 @@ import { AMENITY_ICONS } from '../lib/icons';
 interface Props { items: Loc[]; chain?: Chain; }
 const { items, chain } = Astro.props;
 const count = (id: string) => items.filter((l) => amenities(l).some((a) => a.id === id)).length;
+const grChecked = items.filter((l) => l.gr).length;
+const grClean = items.filter((l) => l.gr?.[0] === 2).length;
+const grOnSite = items.filter((l) => l.gr && l.gr[0] >= 1).length;
 const rows = [
   { id: 'hwy', n: count('hwy'), text: 'have easy highway access (about 1.5 miles of driving or less to an Interstate)' },
   { id: 'ev', n: count('ev'), text: 'have EV charging on site' },
   { id: 'autopsi', n: count('autopsi'), text: 'have auto-stop air machines, reported by drivers' },
 ].filter((r) => r.n > 0);
 ---
-{(rows.length > 0 || chain?.restrooms) && (
+{(rows.length > 0 || chain?.restrooms || grChecked > 0) && (
   <div class="amen-sum card">
     <h2>Amenities</h2>
     <ul>
       {rows.map((r) => <li><span class={`amen-ico ${r.id}`}><Fragment set:html={AMENITY_ICONS[r.id]} /></span><span><strong>{fmtNum(r.n)}</strong> of {fmtNum(items.length)} locations {r.text}</span></li>)}
+      {grChecked > 0 && (
+        <li><span class="amen-ico restroom"><Fragment set:html={AMENITY_ICONS.restroom} /></span>
+          <span>Of the <strong>{fmtNum(grChecked)}</strong> locations we've checked on Google Maps so far, <strong>{fmtNum(grOnSite)}</strong> list a restroom and <strong>{fmtNum(grClean)}</strong> have "clean restrooms" as a common review topic.</span></li>
+      )}
       {chain?.restrooms && (
         <li><span class="amen-ico restroom"><Fragment set:html={AMENITY_ICONS.restroom} /></span>
           <span><strong>Top-rated restrooms.</strong>{' '}{chain.restrooms.note}{' '}<span class="muted small">Sources: {chain.restrooms.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < chain.restrooms!.sources.length - 1 ? ', ' : ''}</>)}</span></span></li>

@@ -44,11 +44,13 @@ console.log(`reports: ${confRows} rows, ${Object.keys(conf).length} places${conf
 
 // Amenities from scripts/build_extras.py (freeway access, EV chargers) and weekly gas prices.
 const extras = existsSync('src/data/extras.json') ? JSON.parse(readFileSync('src/data/extras.json', 'utf8')) : {};
+// Restroom labels from the Google listing (scripts/import_restrooms.py): { key: [2 clean | 1 on site, 'YYYY-MM'] }
+const restrooms = existsSync('src/data/restrooms.json') ? JSON.parse(readFileSync('src/data/restrooms.json', 'utf8')) : {};
 const prices = existsSync('src/data/prices.json') ? JSON.parse(readFileSync('src/data/prices.json', 'utf8')) : null;
 const restroomChains = meta.chains.filter((c) => c.restrooms).map((c) => c.slug);
 
 // Point: [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours, key, info | 0, tzIndex]
-// info: { c:[date,result], rc:[1|0,date], ap:[1|0,date], pr:[price,date], hw:[road, driveMi], ev:[fast 1|0, ...networks] }
+// info: { c:[date,result], rc:[1|0,date], ap:[1|0,date], pr:[price,date], hw:[road, driveMi], ev:[fast 1|0, ...networks], gr:[2|1, 'YYYY-MM'] }
 const tzs = [...new Set(Object.values(extras).map((x) => x.tz).filter(Boolean))].sort();
 const tzIdx = Object.fromEntries(tzs.map((t, i) => [t, i]));
 const points = locs.map((r) => {
@@ -59,6 +61,7 @@ const points = locs.map((r) => {
   if (c?.pr) info.pr = c.pr;
   if (x?.hwy) info.hw = [x.hwy.road, x.hwy.drive];
   if (x?.ev) info.ev = [x.ev.fast ? 1 : 0, ...x.ev.nets];
+  if (restrooms[r.key]) info.gr = restrooms[r.key];
   return [
     r.lat, r.lon, chainIdx[r.chain], r.status === 'law' ? 1 : 0,
     r.brand, r.addr, r.city, r.state, r.zip, r.hours,

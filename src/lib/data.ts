@@ -3,6 +3,7 @@ import meta from '../data/meta.json';
 import confirmationsRaw from '../data/confirmations.json';
 import extrasRaw from '../data/extras.json';
 import pricesRaw from '../data/prices.json';
+import restroomsRaw from '../data/restrooms.json';
 
 export type Loc = {
   id: number; chain: string; brand: string; addr: string; city: string; state: string;
@@ -12,6 +13,7 @@ export type Loc = {
   hwy?: { road: string; drive: number };
   tz?: string;
   ev?: { nets: string[]; fast: boolean };
+  gr?: [number, string]; // Google listing: 2 = "clean restrooms" review topic, 1 = restroom on site, 0 = checked, nothing listed; [level, 'YYYY-MM']
 };
 export type Confirmation = {
   count: number; date?: string; result?: 'working' | 'not_working' | 'charges';
@@ -25,10 +27,12 @@ export type Chain = {
 
 const confirmations = confirmationsRaw as Record<string, Confirmation>;
 const extras = extrasRaw as Record<string, { hwy?: Loc['hwy']; ev?: Loc['ev']; tz?: string }>;
+const restrooms = restroomsRaw as Record<string, [number, string]>;
 export const locations = (locationsRaw as Loc[]).map((l) => {
-  const c = confirmations[l.key], x = extras[l.key];
-  return c || x ? { ...l, ...(c ? { conf: c } : {}), ...(x?.hwy ? { hwy: x.hwy } : {}), ...(x?.ev ? { ev: x.ev } : {}), ...(x?.tz ? { tz: x.tz } : {}) } : l;
+  const c = confirmations[l.key], x = extras[l.key], g = restrooms[l.key];
+  return c || x || g ? { ...l, ...(c ? { conf: c } : {}), ...(x?.hwy ? { hwy: x.hwy } : {}), ...(x?.ev ? { ev: x.ev } : {}), ...(x?.tz ? { tz: x.tz } : {}), ...(g ? { gr: g } : {}) } : l;
 });
+const monthLabel = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 export const confirmedCount = Object.values(confirmations).filter((c) => c.date).length;
 
 export type GasPrices = { week: string; us: { price: number; change: number }; byState: Record<string, { price: number; change: number; area: string }>; source: string };
@@ -52,14 +56,16 @@ export function confState(l: Loc, now = Date.now()) {
 
 // Amenity chips. Same rules as amenities() in public/js/core.js.
 export const AMENITY_DAYS = { restroom: 180, autoPsi: 365, price: 7 };
-export type Amenity = { id: 'hwy' | 'ev' | 'restroom' | 'autopsi' | 'price'; text: string; title: string };
+export type Amenity = { id: 'hwy' | 'ev' | 'restroom' | 'wc' | 'autopsi' | 'price'; text: string; title: string };
 export function amenities(l: Loc, now = Date.now()): Amenity[] {
   const out: Amenity[] = [];
   if (l.hwy) out.push({ id: 'hwy', text: `Easy highway access · ${l.hwy.road}`, title: `About ${l.hwy.drive.toFixed(1).replace(/\.0$/, '')} miles of driving to or from ${l.hwy.road}` });
   if (l.ev) out.push({ id: 'ev', text: l.ev.fast ? 'EV fast charging' : 'EV charging', title: `On site: ${l.ev.nets.join(', ')}` });
   const rc = l.conf?.rc && ageDays(l.conf.rc[1], now) <= AMENITY_DAYS.restroom ? l.conf.rc : null;
   if (rc?.[0] === 1) out.push({ id: 'restroom', text: 'Clean restrooms', title: `Reported clean by a driver on ${fmtDate(rc[1])}` });
+  else if (!rc && l.gr?.[0] === 2) out.push({ id: 'restroom', text: 'Clean restrooms (reviews)', title: `Google reviewers often mention clean restrooms here (checked ${monthLabel(l.gr[1])})` });
   else if (!rc && chainBySlug[l.chain]?.restrooms) out.push({ id: 'restroom', text: 'Top-rated restrooms', title: chainBySlug[l.chain].restrooms!.note });
+  else if (l.gr?.[0] === 1) out.push({ id: 'wc', text: 'Restroom on site', title: `From the Google Maps listing (checked ${monthLabel(l.gr[1])})` });
   const ap = l.conf?.ap;
   if (ap?.[0] === 1 && ageDays(ap[1], now) <= AMENITY_DAYS.autoPsi) out.push({ id: 'autopsi', text: 'Auto-stop air (set your PSI)', title: `Reported by a driver on ${fmtDate(ap[1])}` });
   const pr = l.conf?.pr;
