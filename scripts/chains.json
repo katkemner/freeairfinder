@@ -392,6 +392,58 @@
    "sources": [
     "https://www.firestonecompleteautocare.com/blog/tires/car-tire-inflation/"
    ]
+  },
+  {
+   "slug": "tires-plus",
+   "name": "Tires Plus",
+   "spiders": [
+    "outscraper_tires-plus"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Tires Plus offers a free tire pressure check at its stores, whether you're there for the check alone or for other service. Available during store hours.",
+   "sources": [
+    "https://www.tiresplus.com/tires/tire-guide/maintenance/importance-of-tire-pressure/"
+   ]
+  },
+  {
+   "slug": "just-tires",
+   "name": "Just Tires",
+   "spiders": [
+    "outscraper_just-tires"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-10",
+   "policy": "Just Tires says to come in and they'll check your tire pressure and set it to the correct PSI, free of charge, during store hours.",
+   "sources": [
+    "https://justtires.com/en-US/services/free-tire-pressure-check"
+   ]
+  },
+  {
+   "slug": "pep-boys",
+   "name": "Pep Boys",
+   "spiders": [
+    "outscraper_pep-boys"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "reported",
+   "checked": "2026-10",
+   "policy": "Pep Boys says your local store will check your tire pressure for free, and consumer guides report they'll adjust it to the right PSI at no charge. Ask at the service desk during store hours.",
+   "sources": [
+    "https://www.pepboys.com/car-care/tire-care/how-to-read-tire-pressure",
+    "https://hip2save.com/tips/free-air-for-tires/"
+   ]
   }
  ],
  "state_law_spiders": [
