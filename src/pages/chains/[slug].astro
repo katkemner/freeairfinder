@@ -27,7 +27,7 @@ const locs = byChain.get(chain.slug) ?? [];
 const perState = [...groupBy(locs, (l) => l.state).entries()].sort((a, b) => b[1].length - a[1].length);
 const short = chain.name.split(' / ')[0].replace(' Tire Center', '');
 const isTire = chain.kind === 'tire';
-const titleName = ({ quiktrip: 'QuikTrip (QT)' } as Record<string, string>)[chain.slug] ?? short;
+const titleName = ({ quiktrip: 'QuikTrip (QT)', firestone: 'Firestone', goodyear: 'Goodyear' } as Record<string, string>)[chain.slug] ?? short;
 const yes = chain.confidence === 'confirmed';
 const mixed = chain.confidence === 'mixed';
 const answer = yes ? `Yes. ${chain.policy}` : mixed ? `Sometimes. It depends on the store. ${chain.policy}` : `Often, but it isn't guaranteed. ${chain.policy}`;

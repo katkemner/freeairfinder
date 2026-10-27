@@ -50,6 +50,8 @@ npm run refresh            # newest All the Places run, EV chargers, gas prices,
 npm run refresh -- --skip-wawa   # faster: keep the current Wawa file
 ```
 
+America's Tire, Firestone and Goodyear Auto Service are not in All the Places. They come from a one-time paid Outscraper (Google Maps) pull saved in `data/outscraper/`; `refresh` leaves them alone. To rebuild them: `python3 scripts/import_outscraper.py firestone "Firestone Complete Auto Care" data/outscraper/pull_firestone.json` (same for `americas-tire` / `goodyear`).
+
 The script keeps the old file for any chain whose new download looks broken (30%+ fewer stores), then lists the
 chain policies that are due for a re-check. Update `policy`, `sources` and `checked` in `scripts/chains.json`,
 then `npm run build`, commit and push. Once the deploy is live, run `npm run indexnow` so Bing picks up the changes.
