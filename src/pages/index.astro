@@ -63,7 +63,6 @@ const faq = [
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor" transform="rotate(45 12 12)"/></svg>
           Find free air near me
         </button>
-        <p class="or-line"><span>or type an address, city or ZIP</span></p>
         <form id="search" class="search" autocomplete="off" role="search">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <label for="q" class="sr">Address, city or ZIP</label>
@@ -440,15 +439,6 @@ const faq = [
   .hero-glow { position: absolute; z-index: -1; width: 900px; height: 640px; left: 50%; top: -300px; translate: -50% 0; background: radial-gradient(closest-side, rgba(255,255,255,.16), rgba(255,255,255,.04) 55%, transparent); filter: blur(6px); }
   .hero-machine { position: absolute; z-index: -1; width: 270px; height: auto; right: 34px; bottom: 114px; filter: drop-shadow(0 20px 50px rgba(0,0,0,.85)); pointer-events: none; }
   @media (max-width: 1180px) { .hero-machine { width: 190px; right: -14px; bottom: 108px; opacity: .8; } }
-  @media (max-width: 860px) { .hero-machine { width: 175px; left: -34px; right: auto; top: 46px; bottom: auto; opacity: .5; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%); mask-image: linear-gradient(180deg, #000 55%, transparent 98%); } }
-  @media (max-width: 860px) {
-    .hero-inner { display: flex; flex-direction: column; }
-    .hero-inner > * { order: 2; }
-    .hero-inner > .hero-title, .hero-inner > .hero-h1 { order: 0; }
-    .hero-inner > .eyebrow { order: 1; align-self: center; margin: 4px 0 22px; }
-    .hero .hero-title { text-align: right; margin-top: 0; }
-    .hero-inner > .lede { display: none; }
-  }
   .hero-inner { position: relative; max-width: 820px; margin: 0 auto; text-align: center; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); border-radius: 8px; padding: 6px 14px; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-muted); }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(227,36,27,.6); animation: pulse 2.2s infinite; }
@@ -478,7 +468,7 @@ const faq = [
   .hero-stats dd { margin: 6px 0 0; font: 800 clamp(1.5rem, 3vw, 2.2rem) var(--display); font-stretch: 125%; letter-spacing: -.03em; color: var(--on-ink); }
   .hero-stats div:first-child dd { color: var(--accent); }
 
-  .near-big, .or-line { display: none; }
+  .near-big { display: none; }
   .view-toggle { display: none; }
   .price-li { list-style: none; }
   .locator { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 18px; scroll-margin-top: calc(var(--header-h, 64px) + 8px); }
@@ -559,8 +549,6 @@ const faq = [
   @media (max-width: 560px) {
     .near-big { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 18px; font: 800 1.08rem var(--font); cursor: pointer; box-shadow: 0 20px 44px -18px rgba(255,196,23,.55); }
     .near-big svg { width: 20px; height: 20px; }
-    .or-line { display: flex; align-items: center; gap: 12px; margin: 16px 0 12px; font: 500 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-ink-muted); }
-    .or-line::before, .or-line::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.14); }
     .search .icon-btn { display: none; }
     .search { padding: 6px 6px 6px 16px; }
     .search input { font-size: 1rem; }
@@ -571,5 +559,24 @@ const faq = [
     .hero { padding: 56px 16px 0; border-radius: 14px; }
     .hero-stats { margin: 44px -16px 0; }
     .hero-stats div { padding: 16px; }
+  }
+  /* Phones and tablets: machine photo in a left column beside the title, everything else full width and left-aligned */
+  @media (max-width: 860px) {
+    .hero { display: grid; grid-template-columns: 96px 1fr; column-gap: 12px; align-items: center; padding-top: 26px; }
+    .hero-inner { display: contents; text-align: left; }
+    .hero > *, .hero-inner > * { grid-column: 1 / -1; order: 3; min-width: 0; }
+    .hero-inner > .search { margin: 0; max-width: 640px; }
+    .hero-machine-pic { display: block; width: 102px; grid-column: 1; grid-row: 1; order: 0; margin-left: -6px; }
+    .hero-machine { position: static; display: block; width: 100%; opacity: 1; filter: drop-shadow(0 14px 30px rgba(0,0,0,.8)); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+    .hero .hero-title { grid-column: 2; grid-row: 1; order: 0; text-align: left; margin: 0; font-size: clamp(1.5rem, 7.3vw, 3.3rem); white-space: nowrap; }
+    .hero-inner > .hero-h1 { order: 1; text-align: left; margin: 18px 0 14px; max-width: none; }
+    .hero-inner > .eyebrow { order: 2; justify-self: start; margin: 0 0 22px; }
+    .hero-inner > .lede { display: none; }
+    .near-big { margin-bottom: 12px; }
+    .chips, .hero-inner > .quick, .hero-inner > nav { justify-content: flex-start; }
+  }
+  @media (min-width: 561px) and (max-width: 860px) {
+    .hero { grid-template-columns: 150px 1fr; column-gap: 18px; padding-top: 40px; }
+    .hero-machine-pic { width: 150px; }
   }
 </style>
