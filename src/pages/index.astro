@@ -304,12 +304,11 @@ const faq = [
       const hasDrive = near.length && near.every(([, p]) => drive.has(p[10]));
       if (hasDrive) near.sort((a, b) => (drive.get(a[1][10]).min + 3 * C.sortPenalty(a[1])) - (drive.get(b[1][10]).min + 3 * C.sortPenalty(b[1])) || a[0] - b[0]);
       else near.sort((a, b) => (a[0] + C.sortPenalty(a[1])) - (b[0] + C.sortPenalty(b[1])));
-      let ratingWide = false;
       if (sortMode === 'rating') {
         // Only rank spots that are close by, so a 5/5 station 40 miles away doesn't beat a 4/5 one around the corner.
         const miOf = ([d, p]) => (drive.has(p[10]) ? drive.get(p[10]).mi : d);
         const close = near.filter((x) => miOf(x) <= RATING_RADIUS);
-        if (close.length >= 3) near = close; else ratingWide = true;
+        if (close.length >= 3) near = close;
         // Stable sort: same rating keeps the closest-first order.
         near.sort((a, b) => C.meter(b[1]).level - C.meter(a[1]).level);
       }
@@ -342,12 +341,7 @@ const faq = [
         return C.locHTML(p, i, { right: pill }) + (i === Math.min(2, near.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
       }).join('');
       if (firstShow || !opts.refilter) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
-      const fresh = resultsEl.querySelectorAll('.badge.fresh').length;
-      const how = sortMode === 'rating'
-        ? `, highest free air rating first: chain policy and state law, then "ask first" spots`
-        : hasDrive ? ', closest by driving time' : driveState === 'failed' ? ' (straight-line distance)' : '';
-      const radius = sortMode === 'rating' && !ratingWide ? RATING_RADIUS : 30;
-      statusEl.textContent = `${near.length} free air spot${near.length === 1 ? '' : 's'} within ${radius} miles${fb.active.size ? ' matching your filters' : ''}${how}${fresh ? `, ${fresh} confirmed working recently` : ''}.${o.zipCenter ? ` Measured from the middle of ZIP ${o.zipCenter}; type your street address for exact distances.` : ''}`;
+      statusEl.textContent = '';
       if (isPhone() && !opts.refilter && !opts.quiet) { setView('list'); $('locator').scrollIntoView({ behavior: 'smooth' }); }
       else if (!isPhone() && !opts.refilter && !opts.quiet) $('locator').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -597,13 +591,13 @@ const faq = [
   }
   /* Phones and tablets: machine photo in a left column beside the title, everything else full width and left-aligned */
   @media (max-width: 860px) {
-    .hero { display: grid; grid-template-columns: 96px 1fr; column-gap: 12px; align-items: center; padding-top: 26px; }
+    .hero { display: grid; grid-template-columns: 84px 1fr; column-gap: 10px; align-items: center; padding-top: 26px; }
     .hero-inner { display: contents; text-align: left; }
     .hero > *, .hero-inner > * { grid-column: 1 / -1; order: 3; min-width: 0; }
     .hero-inner > .search { margin: 0; max-width: 640px; }
-    .hero-machine-pic { display: block; width: 102px; grid-column: 1; grid-row: 1; order: 0; margin-left: -6px; }
+    .hero-machine-pic { display: block; width: 98px; grid-column: 1; grid-row: 1; order: 0; margin-left: -10px; }
     .hero-machine { position: static; display: block; width: 100%; opacity: 1; filter: drop-shadow(0 14px 30px rgba(0,0,0,.8)); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
-    .hero .hero-title { grid-column: 2; grid-row: 1; order: 0; text-align: left; margin: 0; font-size: clamp(1.5rem, 7.3vw, 3.3rem); white-space: nowrap; }
+    .hero .hero-title { grid-column: 2; grid-row: 1; order: 0; text-align: left; margin: 0; font-size: clamp(1.6rem, 8.9vw, 3.6rem); white-space: nowrap; }
     .hero-inner > .hero-h1 { order: 1; text-align: left; margin: 18px 0 14px; max-width: none; }
     .hero-inner > .eyebrow { order: 2; justify-self: start; margin: 0 0 22px; }
     .hero-inner > .lede { display: none; }
