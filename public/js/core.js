@@ -128,8 +128,9 @@ window.FAFCore = (function () {
   // "Oct 2026" from "2026-10"
   const monthLabel = (ym) => (ym ? new Date(`${ym.slice(0, 7)}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
   function freshHTML(p) {
-    const ym = (data.checked || {})[data.chains[p[2]]];
-    return `<span class="loc-fresh">${ym ? `Free air checked ${monthLabel(ym)} · ` : ''}<a href="${reportURL(p)}" rel="nofollow">Report a problem</a></span>`;
+    const sn = info(p).sn, ym = (data.checked || {})[data.chains[p[2]]];
+    const when = sn ? `Suggested by a driver · used ${monthLabel(sn)} · ` : ym ? `Free air checked ${monthLabel(ym)} · ` : '';
+    return `<span class="loc-fresh">${when}<a href="${reportURL(p)}" rel="nofollow">Report a problem</a></span>`;
   }
   const reportURL = (p) => `/report/?key=${encodeURIComponent(p[10])}&place=${encodeURIComponent(`${p[4]}, ${p[5]}, ${p[6]}, ${p[7]}`)}`;
 
@@ -248,7 +249,7 @@ window.FAFCore = (function () {
   // One result card. opts: { num, right (html for the top-right pill), directions (url), extra (html) }
   function locHTML(p, i, opts = {}) {
     const c = cls(p), slug = data.chains[p[2]];
-    const policyHref = slug !== 'state-law' ? `/chains/${slug}/` : '/free-air-laws/';
+    const policyHref = slug === 'state-law' ? '/free-air-laws/' : slug === 'community' ? '/about/#community' : `/chains/${slug}/`;
     const dir = opts.directions || `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
     const go = opts.goLabel || 'Directions';
     return `<li class="loc ${c}" data-i="${i}">

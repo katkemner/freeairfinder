@@ -9,6 +9,7 @@ export type Loc = {
   id: number; chain: string; brand: string; addr: string; city: string; state: string;
   zip: string; lat: number; lon: number; kind: string; status: 'chain' | 'law';
   hours: string; url: string; citySlug: string; key: string; phone?: string;
+  seen?: string; // community spots: month a driver last used the air ('YYYY-MM')
   conf?: Confirmation;
   hwy?: { road: string; drive: number };
   tz?: string;
@@ -20,7 +21,7 @@ export type Confirmation = {
   rc?: [number, string]; ap?: [number, string]; pr?: [number, string];
 };
 export type Chain = {
-  slug: string; name: string; kind: string; confidence: 'confirmed' | 'reported' | 'mixed'; paid_note?: string;
+  slug: string; name: string; kind: string; confidence: 'confirmed' | 'reported' | 'mixed'; paid_note?: string; meter_note?: string;
   checked: string; policy: string; sources: string[];
   restrooms?: { note: string; sources: string[] };
 };
@@ -88,7 +89,9 @@ export const stateFromSlug = (slug: string) =>
 
 export const chainBySlug = Object.fromEntries(chains.map((c) => [c.slug, c]));
 export const chainName = (slug: string) =>
-  slug === 'state-law' ? 'Gas station (state law)' : chainBySlug[slug]?.name ?? slug;
+  slug === 'state-law' ? 'Gas station (state law)' : slug === 'community' ? 'Local spots suggested by drivers' : chainBySlug[slug]?.name ?? slug;
+// Where a listing's confidence badge links to.
+export const policyHref = (chain: string) => (chain === 'state-law' ? '/free-air-laws/' : chain === 'community' ? '/about/#community' : `/chains/${chain}/`);
 
 export const confidenceLabel = (l: Loc) => {
   // Plain-language labels (mirrored in public/js/core.js).
@@ -108,7 +111,7 @@ export function meter(l: Loc, now = Date.now()) {
   if (s && s.kind === 'problem') return { ...b, level: 1, text: 'May not be free right now' };
   if (b.cls === 'law') return { ...b, level: 5, text: LAW_NOTE[l.state] ?? 'Free by state law' };
   if (b.cls === 'confirmed' || (s && s.kind === 'fresh')) return { ...b, level: 5, text: 'Free air' };
-  const paid = chainBySlug[l.chain]?.paid_note;
+  const paid = chainBySlug[l.chain]?.paid_note ?? chainBySlug[l.chain]?.meter_note;
   if (b.cls === 'mixed') return { ...b, level: 2, text: `Sometimes free · ${paid ?? 'otherwise about $1.50–$2.50'}` };
   return { ...b, level: 4, text: `Usually free · ${paid ?? 'ask first'}` };
 }

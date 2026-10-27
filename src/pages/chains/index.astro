@@ -7,7 +7,7 @@ import { chains, byChain, byState, stateLaws, locations, fmtNum } from '../../li
 import paidChains from '../../data/paid_chains.json';
 const groups = [
   { title: 'Gas stations', items: chains.filter((c) => c.kind === 'gas') },
-  { title: 'Tire shops & warehouse clubs', items: chains.filter((c) => c.kind !== 'gas') },
+  { title: 'Tire shops, warehouse clubs & stores', items: chains.filter((c) => c.kind !== 'gas') },
 ];
 const lawCount = (st: string) => fmtNum((byState.get(st) ?? []).filter((l) => l.status === 'law').length);
 const faq = [

@@ -444,6 +444,26 @@
     "https://www.pepboys.com/car-care/tire-care/how-to-read-tire-pressure",
     "https://hip2save.com/tips/free-air-for-tires/"
    ]
+  },
+  {
+   "slug": "lowes",
+   "name": "Lowe's",
+   "spiders": [
+    "lowes_us"
+   ],
+   "types": [
+    "doityourself"
+   ],
+   "kind": "store",
+   "confidence": "mixed",
+   "checked": "2026-10",
+   "policy": "Some Lowe's stores have a free air hose outside, usually near the Pro or contractor pickup entrance. It isn't a company-wide policy, so not every store has one. Ask an employee.",
+   "sources": [
+    "https://www.reddit.com/r/Boise/comments/1gl9w9l/",
+    "https://www.reddit.com/r/anchorage/comments/1akjate/",
+    "https://www.reddit.com/r/athensohio/comments/1gcsjt0/"
+   ],
+   "meter_note": "not every store has one"
   }
  ],
  "state_law_spiders": [

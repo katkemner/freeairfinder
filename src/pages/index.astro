@@ -132,7 +132,7 @@ const faq = [
             {chainRows.map((c) => (
               <tr>
                 <td><a href={`/chains/${c.slug}/`}>{c.name}</a></td>
-                <td class="hide-sm">{c.kind === 'tire' ? 'Tire shop' : 'Gas station'}</td>
+                <td class="hide-sm">{c.kind === 'tire' ? 'Tire shop' : c.kind === 'store' ? 'Store' : 'Gas station'}</td>
                 <td>{fmtNum(byChain.get(c.slug)?.length ?? 0)}</td>
                 <td><span class={`tire-score l${LEVEL[c.confidence][0]}`}>{LEVEL[c.confidence][0]}/5</span> {LEVEL[c.confidence][1]}{c.paid_note ? ` (${c.paid_note})` : ''}</td>
               </tr>
@@ -191,7 +191,7 @@ const faq = [
           <span class="chain-mono" aria-hidden="true">{initials(c.name)}</span>
           <span class="chain-info">
             <strong>{c.name}</strong>
-            <span class="muted small">{fmtNum(byChain.get(c.slug)?.length ?? 0)} · {c.kind === 'gas' ? 'Gas' : 'Tires'} · {c.confidence === 'confirmed' ? 'Free here' : c.confidence === 'mixed' ? 'Sometimes' : 'Ask first'}</span>
+            <span class="muted small">{fmtNum(byChain.get(c.slug)?.length ?? 0)} · {c.kind === 'gas' ? 'Gas' : c.kind === 'store' ? 'Store' : 'Tires'} · {c.confidence === 'confirmed' ? 'Free here' : c.confidence === 'mixed' ? 'Sometimes' : 'Ask first'}</span>
           </span>
           <span class="chain-arrow" aria-hidden="true">→</span>
         </a>

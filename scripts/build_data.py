@@ -225,6 +225,23 @@ def main():
             grid[key].append(r)
             kept.append(r)
 
+    # 3. Spots suggested by drivers (data/community_spots.json, added with scripts/add_spot.py after review).
+    #    Skipped if any listed station is already within 80 m.
+    cfile = ROOT / "data" / "community_spots.json"
+    added_c = 0
+    for s in (json.loads(cfile.read_text()) if cfile.exists() else []):
+        r = {
+            "chain": "community", "brand": s["name"], "addr": s["addr"], "city": s["city"], "state": s["state"],
+            "zip": s.get("zip", ""), "lat": round(s["lat"], 5), "lon": round(s["lon"], 5), "kind": s.get("kind", "gas"),
+            "status": "chain", "hours": s.get("hours", ""), "url": s.get("url", ""), "phone": s.get("phone", ""),
+            "seen": s["seen"][:7],
+        }
+        if any(dist_m(o, r) < 80 for o in kept if abs(o["lat"] - r["lat"]) < 0.01 and abs(o["lon"] - r["lon"]) < 0.01):
+            continue
+        kept.append(r)
+        added_c += 1
+    print("community spots:", added_c)
+
     # Fill any remaining missing city with the nearest located city (within 25 km).
     with_city = [r for r in kept if r["city"]]
     for r in kept:

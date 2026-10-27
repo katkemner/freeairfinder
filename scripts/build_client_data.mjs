@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 const locs = JSON.parse(readFileSync('src/data/locations.json', 'utf8'));
 const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
 
-const chainSlugs = [...meta.chains.map((c) => c.slug), 'state-law'];
+const chainSlugs = [...meta.chains.map((c) => c.slug), 'state-law', 'community'];
 const chainIdx = Object.fromEntries(chainSlugs.map((s, i) => [s, i]));
 
 // Driver reports: data/confirmations.csv. Columns are matched by header name:
@@ -62,6 +62,7 @@ const points = locs.map((r) => {
   if (x?.hwy) info.hw = [x.hwy.road, x.hwy.drive];
   if (x?.ev) info.ev = [x.ev.fast ? 1 : 0, ...x.ev.nets];
   if (restrooms[r.key]) info.gr = restrooms[r.key];
+  if (r.seen) info.sn = r.seen; // community spot: month a driver last used it
   return [
     r.lat, r.lon, chainIdx[r.chain], r.status === 'law' ? 1 : 0,
     r.brand, r.addr, r.city, r.state, r.zip, r.hours,
@@ -115,7 +116,7 @@ console.log(`zips: ${geo.length} in ${Object.keys(zipShards).length} files, town
 
 const confirmed = meta.chains.filter((c) => c.confidence === 'confirmed').map((c) => c.slug);
 const mixed = meta.chains.filter((c) => c.confidence === 'mixed').map((c) => c.slug);
-const paidNotes = Object.fromEntries(meta.chains.filter((c) => c.paid_note).map((c) => [c.slug, c.paid_note]));
+const paidNotes = Object.fromEntries(meta.chains.filter((c) => c.paid_note || c.meter_note).map((c) => [c.slug, c.paid_note || c.meter_note]));
 const checked = Object.fromEntries(meta.chains.map((c) => [c.slug, c.checked]));
 checked['state-law'] = meta.dataDate.slice(0, 7);
 writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, mixed, paidNotes, checked, restroomChains, prices, tzs, points }));

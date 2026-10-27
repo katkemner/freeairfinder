@@ -27,19 +27,22 @@ const locs = byChain.get(chain.slug) ?? [];
 const perState = [...groupBy(locs, (l) => l.state).entries()].sort((a, b) => b[1].length - a[1].length);
 const short = chain.name.split(' / ')[0].replace(' Tire Center', '');
 const isTire = chain.kind === 'tire';
+const isStore = chain.kind === 'store';
 const titleName = ({ quiktrip: 'QuikTrip (QT)', firestone: 'Firestone', goodyear: 'Goodyear' } as Record<string, string>)[chain.slug] ?? short;
 const yes = chain.confidence === 'confirmed';
 const mixed = chain.confidence === 'mixed';
 const answer = yes ? `Yes. ${chain.policy}` : mixed ? `Sometimes. It depends on the store. ${chain.policy}` : `Often, but it isn't guaranteed. ${chain.policy}`;
 const faq = [
   { q: `Does ${short} have free air?`, a: answer },
-  { q: chain.slug === 'discount-tire' ? `Does ${short} do free air?` : `Do I have to buy something to use the air at ${short}?`, a: isTire
+  { q: chain.slug === 'discount-tire' ? `Does ${short} do free air?` : `Do I have to buy something to use the air at ${short}?`, a: isStore
+      ? `Reports say no purchase is needed, but not every store has an air hose. Ask an employee where it is.`
+      : isTire
       ? `Tire shops generally top off tires for anyone during store hours, but staff may be busy. Ask at the service desk.`
       : `Usually not, but policies can vary by store. In California, stations are only required to give free air to fuel customers.` },
   { q: `How many ${short} locations are there?`, a: `We list ${fmtNum(locs.length)} ${short} locations in ${perState.length} state${perState.length === 1 ? '' : 's'}, from the chain's own store list.` },
   { q: `What if the air machine at ${short} charges or is broken?`, a: `Ask an employee. Some stations need staff to switch the machine on. If a location no longer offers free air, <a href="/report/">let us know</a> and we'll update the listing.` },
 ];
-const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.kind).slice(0, 6);
+const others = chains.filter((c) => c.slug !== chain.slug && c.kind === (chain.kind === 'store' ? 'tire' : chain.kind)).slice(0, 6);
 ---
 {paid ? <PaidChainPage chain={paid} others={paidOthers} /> : (
 <Base
@@ -53,7 +56,7 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { href: '/chains/', label: 'Chains' }, { label: short }]}
     title={`Does ${short} have free air?`}
-    stats={[{ value: fmtNum(locs.length), label: 'locations' }, { value: String(perState.length), label: perState.length === 1 ? 'state' : 'states' }, { value: isTire ? 'Tire shop' : 'Gas station', label: '' }]}
+    stats={[{ value: fmtNum(locs.length), label: 'locations' }, { value: String(perState.length), label: perState.length === 1 ? 'state' : 'states' }, { value: isStore ? 'Store' : isTire ? 'Tire shop' : 'Gas station', label: '' }]}
   />
   <div class="wrap">
     <div class={`answer ${chain.confidence}`}>
@@ -97,7 +100,7 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === chain.ki
 
     {others.length > 0 && (
       <>
-        <h2>Other {isTire ? 'tire shops' : 'gas stations'} with free air</h2>
+        <h2>Other {isStore ? 'places' : isTire ? 'tire shops' : 'gas stations'} with free air</h2>
         <div class="chips">{others.map((c) => <a class="chip" href={`/chains/${c.slug}/`}>{c.name}</a>)}</div>
       </>
     )}

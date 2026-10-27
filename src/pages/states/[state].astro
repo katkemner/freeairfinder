@@ -10,7 +10,7 @@ import PriceNote from '../../components/PriceNote.astro';
 import AmenitySummary from '../../components/AmenitySummary.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../config';
-import { byState, states, stateSlug, stateLaws, cityPages, chainName, chainBySlug, fmtNum, groupBy, meter, fmtDate, dataDate } from '../../lib/data';
+import { byState, states, stateSlug, stateLaws, cityPages, chainName, chainBySlug, policyHref, fmtNum, groupBy, meter, fmtDate, dataDate } from '../../lib/data';
 import { breadcrumbs } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -82,7 +82,7 @@ const faq = [
         <thead><tr><th>Chain</th><th>Locations</th></tr></thead>
         <tbody>
           {perChain.map(([slug, v]) => (
-            <tr><td>{slug === 'state-law' ? <a href="/free-air-laws/">Other gas stations (state law)</a> : <a href={`/chains/${slug}/`}>{chainName(slug)}</a>}</td><td>{fmtNum(v.length)}</td></tr>
+            <tr><td>{slug === 'state-law' ? <a href="/free-air-laws/">Other gas stations (state law)</a> : <a href={policyHref(slug)}>{chainName(slug)}</a>}</td><td>{fmtNum(v.length)}</td></tr>
           ))}
         </tbody>
       </table>

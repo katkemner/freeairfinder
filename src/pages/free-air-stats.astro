@@ -18,7 +18,8 @@ const law = locations.filter((l) => l.status === 'law');
 const lawCA = law.filter((l) => l.state === 'CA').length;
 const lawCT = law.filter((l) => l.state === 'CT').length;
 const tire = locations.filter((l) => l.kind === 'tire').length;
-const gas = total - tire;
+const store = locations.filter((l) => l.kind === 'store').length;
+const gas = total - tire - store;
 const open24 = locations.filter((l) => /24\/7|00:00-24:00/.test(l.hours || '')).length;
 const hwy = locations.filter((l) => l.hwy).length;
 const ev = locations.filter((l) => l.ev).length;
@@ -38,7 +39,7 @@ const cite = `Source: ${SITE.name} (${SITE.url.replace('https://', '')}), data a
 const LEVEL: Record<string, string> = { confirmed: '5 of 5 (chain policy)', reported: '4 of 5 (usually free)', mixed: '2 of 5 (some stores)' };
 
 const facts = [
-  `There are ${fmtNum(total)} places with free air for tires in the US on our map: ${fmtNum(gas)} gas stations and ${fmtNum(tire)} tire shops.`,
+  `There are ${fmtNum(total)} places with free air for tires in the US on our map: ${fmtNum(gas)} gas stations, ${fmtNum(tire)} tire shops${store ? ` and ${fmtNum(store)} other stores (like Lowe's)` : ''}.`,
   `${pct(n5)} of them (${fmtNum(n5)}) are near-certain to have free air, either by chain policy or by state law.`,
   `Only two states require free air by law: California (with a fuel purchase) and Connecticut (while the station is open). That covers ${fmtNum(lawCA + lawCT)} gas stations on our map (${fmtNum(lawCA)} in California, ${fmtNum(lawCT)} in Connecticut).`,
   `${confirmedChains.length} chains offer free air as a policy: ${list(confirmedChains.map((c) => short(c.name)))}.`,

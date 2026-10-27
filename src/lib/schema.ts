@@ -31,7 +31,7 @@ const hoursList = (h: string) => (h === '24/7' ? ['Mo-Su 00:00-24:00'] : h.split
 export function place(l: Loc) {
   const chain = chainBySlug[l.chain];
   const m = meter(l);
-  const type = l.kind === 'tire' ? 'TireShop' : 'GasStation';
+  const type = l.kind === 'tire' ? 'TireShop' : l.kind === 'store' ? 'HardwareStore' : 'GasStation';
   return {
     '@type': type,
     name: l.status === 'law' ? l.brand : `${l.brand}${l.city ? ` ${l.city}` : ''}`,
