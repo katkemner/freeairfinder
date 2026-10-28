@@ -34,7 +34,8 @@ window.FAFCore = (function () {
       let idx = data.chains.indexOf('bike-pump');
       if (idx < 0) { idx = data.chains.push('bike-pump') - 1; (data.kinds ||= [])[idx] = 'bike'; }
       (data.chainGas ||= {})['bike-pump'] = 0;
-      bikePoints = b.pumps.map((q) => [q[0], q[1], idx, 0, q[6] ? 'Public air pump' : 'Public bike pump', q[2] || (q[6] ? 'Air pump' : 'Bike repair stand'), q[3], q[4], '', q[5], `bike-${q[7]}`, { bk: 2, gs: 0 }, -1, '']);
+      const nm = (pl, air) => (!pl ? (air ? 'Public air pump' : 'Public bike pump') : /bike|pump|air/i.test(pl) ? pl : `${pl} ${air ? 'air pump' : 'bike pump'}`);
+      bikePoints = b.pumps.map((q) => [q[0], q[1], idx, 0, nm(q[2], q[6]), q[6] ? 'Public air pump' : 'Public bike repair stand', q[3], q[4], '', q[5], `bike-${q[7]}`, { bk: 2, gs: 0 }, -1, '']);
       return bikePoints;
     }));
   }
@@ -610,7 +611,7 @@ window.FAFCore = (function () {
       const el = sheetEl.querySelector('.sh-map');
       sheetMap = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false }).setView([d.lat, d.lon], 15);
       FAF.tiles(sheetMap);
-      L.marker([d.lat, d.lon], { icon: FAF.tag(d.tone === 'maybe' ? 'ask' : 'free', d.tone === 'maybe' ? 'ASK' : 'FREE', true) }).addTo(sheetMap);
+      L.marker([d.lat, d.lon], { icon: FAF.tag(d.tone === 'maybe' ? 'ask' : 'free', d.pump && d.pump[1] === 'Bike pump' ? 'BIKE' : d.tone === 'maybe' ? 'ASK' : 'FREE', true) }).addTo(sheetMap);
     }
   }
   // Any simple row on any page: tap the row (not the Go button) to open the sheet.

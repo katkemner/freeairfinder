@@ -73,6 +73,28 @@ def main():
         if len(p) > 10 and p[9] and p[10]:
             towns[p[4]].append((float(p[9]), float(p[10]), p[2]))
 
+    # Town names: the city of the nearest listed store (real street addresses) within 5 km, else the most
+    # common name among the 5 nearest ZIP centers (PO-box ZIPs share downtown points with other towns' names).
+    locs = json.loads((ROOT / "src/data/locations.json").read_text())
+    store_grid = defaultdict(list)
+    for r in locs:
+        if r["city"]:
+            store_grid[(round(r["lat"], 1), round(r["lon"], 1))].append(r)
+
+    def town_of(st, here):
+        best, bd = None, 5000
+        for dy in (-0.1, 0, 0.1):
+            for dx in (-0.1, 0, 0.1):
+                for r in store_grid[(round(here[0] + dy, 1), round(here[1] + dx, 1))]:
+                    if r["state"] == st:
+                        d = dist_m(here, (r["lat"], r["lon"]))
+                        if d < bd:
+                            best, bd = r["city"], d
+        if best:
+            return best
+        near = sorted((x for x in towns[st] if abs(x[0] - here[0]) < 0.3 and abs(x[1] - here[1]) < 0.3), key=lambda x: dist_m(here, x[:2]))[:5]
+        return max(set(n[2] for n in near), key=[n[2] for n in near].count) if near else ""
+
     pumps, dropped = [], 0
     for it in raw["items"]:
         t = it["tags"]
@@ -84,8 +106,7 @@ def main():
             dropped += 1  # Canada, Mexico or offshore
             continue
         here = (it["lat"], it["lon"])
-        near_towns = [x for x in towns[st] if abs(x[0] - here[0]) < 0.3 and abs(x[1] - here[1]) < 0.3]
-        town = min(near_towns, key=lambda x: dist_m(here, x[:2]))[2] if near_towns else ""
+        town = town_of(st, here)
         place = t.get("name") or t.get("description") or t.get("note") or t.get("operator") or ""
         if len(place) > 60:
             place = ""
@@ -96,7 +117,6 @@ def main():
         })
 
     # Car-air listings with a public bike pump within 75 m.
-    locs = json.loads((ROOT / "src/data/locations.json").read_text())
     grid = defaultdict(list)
     for p in pumps:
         grid[(round(p["lat"], 2), round(p["lon"], 2))].append(p)

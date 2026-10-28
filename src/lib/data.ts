@@ -92,10 +92,13 @@ export const stateSlug = (code: string) => slugify(states[code]);
 export const stateFromSlug = (slug: string) =>
   Object.keys(states).find((c) => stateSlug(c) === slug);
 
+// "Olentangy Trail" -> "Olentangy Trail bike pump"; no name -> "Public bike pump". Mirrored in core.js.
+export const bikeName = (place: string, air = false) =>
+  !place ? (air ? 'Public air pump' : 'Public bike pump') : /bike|pump|air/i.test(place) ? place : `${place} ${air ? 'air pump' : 'bike pump'}`;
 // Public bike pumps (bike repair stands with a pump, and free air stations tagged for bikes), as listings.
 export const bikePumps: Loc[] = bikeRaw.pumps.map((p: any, i: number) => ({
-  id: -1 - i, chain: 'bike-pump', brand: p.type === 'air' ? 'Public air pump' : 'Public bike pump',
-  addr: p.place || (p.type === 'air' ? 'Air pump' : 'Bike repair stand'), city: p.town, state: p.state, zip: '',
+  id: -1 - i, chain: 'bike-pump', brand: bikeName(p.place, p.type === 'air'),
+  addr: p.type === 'air' ? 'Public air pump' : 'Public bike repair stand', city: p.town, state: p.state, zip: '',
   lat: p.lat, lon: p.lon, kind: 'bike', status: 'chain', hours: p.hours, url: '', citySlug: '', key: `bike-${p.osm}`, gas: 0, bike: 2,
 }));
 export const bikeCredit = { fetched: bikeRaw.fetched as string, count: bikeRaw.pumps.length };
@@ -216,4 +219,4 @@ export const gasLine = (chain: string, g: number | null | undefined) =>
 export const gasFor = (l: Loc) => gasLine(l.chain, l.gas);
 export const pumpFor = (l: Loc) => (l.bike === 2 ? ['bike', 'Bike pump'] : l.bike === 1 ? ['bike', 'Car + bike pump'] : ['car', 'Car tires']);
 export const BIKE_TIP = ['bike', 'Bike tires?', 'the air hose fits car-style (Schrader) valves; thin road-bike (Presta) valves need a $2 adapter'];
-export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : ''].filter(Boolean).join(' ');
+export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : '', l.bike ? 'bike' : ''].filter(Boolean).join(' ');
