@@ -290,7 +290,10 @@ const faq = [
       setSort(b.dataset.sort);
       if (cur) { show(cur, { refilter: true }); syncURL(false); }
     }));
-    const fb = C.filterBar($('filters'), () => { if (cur) { show(cur, { refilter: true }); syncURL(false); } }, C.SIMPLE_FILTERS);
+    const fb = C.filterBar($('filters'), async () => {
+      if (fb.active.has('bike')) await C.loadBikes();
+      if (cur) { show(cur, { refilter: true }); syncURL(false); }
+    }, C.SIMPLE_FILTERS);
     function nearestState(lat, lon) {
       let best = null, bd = 1e9;
       for (const p of C.data.points) { const d = Math.abs(p[0] - lat) + Math.abs(p[1] - lon); if (d < bd) { bd = d; best = p; } }
@@ -309,12 +312,18 @@ const faq = [
       show(o, { refilter: true });
     }
 
+    // Map pin label: FREE / ASK, or BIKE for a public bike pump.
+    function tagFor(p, i, sel) {
+      const ask = C.freeShort(p).tone === 'maybe';
+      return FAF.tag(ask ? 'ask' : 'free', `${C.isBikePump(p) ? 'BIKE' : ask ? 'ASK' : 'FREE'} · ${i + 1}`, sel);
+    }
     function show(o, opts = {}) {
       const { lat, lon, where } = o;
       const firstShow = !cur || originKey(cur) !== originKey(o);
       cur = o;
       if (driveFor !== originKey(o)) { driveFor = originKey(o); drive = new Map(); driveState = 'none'; }
-      const all = C.data.points.map(p => [C.dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]);
+      const pool = fb.active.has('bike') ? C.data.points.concat(C.bikePoints) : C.data.points;
+      const all = pool.map(p => [C.dist(lat, lon, p[0], p[1]), p]).filter(x => x[0] <= 30).sort((a, b) => a[0] - b[0]);
       fb.counts(all.slice(0, 200).map(x => x[1]));
       let near = all.filter(x => C.passes(x[1], fb.active)).slice(0, 40);
       // Ask for driving times for the closest stops (once per origin, plus any new ones a filter brings in).
@@ -347,7 +356,7 @@ const faq = [
       emptyEl.style.display = 'none';
       const bounds = [[lat, lon]];
       const pinKind = (p) => (C.freeShort(p).tone === 'maybe' ? 'ask' : 'free');
-      const pinIcon = (p, i, sel) => FAF.tag(pinKind(p), `${pinKind(p) === 'ask' ? 'ASK' : 'FREE'} · ${i + 1}`, sel);
+      const pinIcon = (p, i, sel) => tagFor(p, i, sel);
       resultsEl.innerHTML = near.map(([d, p], i) => {
         const dr = drive.get(p[10]);
         const m = L.marker([p[0], p[1]], { icon: pinIcon(p, i), title: p[4], alt: `${p[4]}, ${p[5]}` }).addTo(layer);
@@ -378,9 +387,9 @@ const faq = [
     // Hovering a row highlights its pin (desktop: list and map side by side).
     let hot = null;
     const highlight = (i) => {
-      if (hot != null && markers[hot]) { const [p, j] = markers[hot]._faf; markers[hot].setIcon(FAF.tag(C.freeShort(p).tone === 'maybe' ? 'ask' : 'free', `${C.freeShort(p).tone === 'maybe' ? 'ASK' : 'FREE'} · ${j + 1}`)).setZIndexOffset(0); }
+      if (hot != null && markers[hot]) { const [p, j] = markers[hot]._faf; markers[hot].setIcon(tagFor(p, j)).setZIndexOffset(0); }
       hot = i;
-      if (i != null && markers[i]) { const [p, j] = markers[i]._faf; markers[i].setIcon(FAF.tag(C.freeShort(p).tone === 'maybe' ? 'ask' : 'free', `${C.freeShort(p).tone === 'maybe' ? 'ASK' : 'FREE'} · ${j + 1}`, true)).setZIndexOffset(900); }
+      if (i != null && markers[i]) { const [p, j] = markers[i]._faf; markers[i].setIcon(tagFor(p, j, true)).setZIndexOffset(900); }
     };
     resultsEl.addEventListener('mouseover', (e) => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== hot) highlight(+li.dataset.i); });
     resultsEl.addEventListener('focusin', (e) => { const li = e.target.closest('li[data-i]'); if (li) highlight(+li.dataset.i); });
@@ -457,6 +466,7 @@ const faq = [
     async function fromURL() {
       const qs = new URLSearchParams(location.search);
       fb.set((qs.get('f') || '').split(',').filter(Boolean));
+      if (fb.active.has('bike')) await C.loadBikes();
       setSort(qs.get('sort'));
       if (qs.get('q')) return run(qs.get('q'), { push: false, quiet: true });
       if (qs.get('near')) return locate({ push: false, quiet: true });

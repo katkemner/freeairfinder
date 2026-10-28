@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // Content hashes for files in public/, so they can be cached for a year and still update on each deploy.
 const ver = (f: string) => { try { return createHash('md5').update(readFileSync(`public/${f}`)).digest('hex').slice(0, 8); } catch { return '0'; } };
-const V = { core: ver('js/core.js'), faf: ver('js/faf.js'), points: ver('data/points.json'), places: ver('data/places.json'), overview: ver('data/overview.json') };
+const V = { core: ver('js/core.js'), faf: ver('js/faf.js'), points: ver('data/points.json'), places: ver('data/places.json'), overview: ver('data/overview.json'), bikes: ver('data/bikes.json') };
 interface Props { title: string; description: string; canonicalPath?: string; schema?: object | object[]; ogType?: string; }
 const { title, description, canonicalPath, schema, ogType = 'website' } = Astro.props;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
@@ -62,7 +62,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   <!-- Deferred so the page draws first; page scripts wait for DOMContentLoaded. -->
   <script is:inline defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
   <script is:inline defer src={`/js/faf.js?v=${V.faf}`}></script>
-  <script is:inline set:html={`window.FAF_CONFIG=${JSON.stringify({ confirmEndpoint: SITE.confirmEndpoint, routerUrl: SITE.routerUrl, v: { points: V.points, places: V.places, overview: V.overview } })};`} />
+  <script is:inline set:html={`window.FAF_CONFIG=${JSON.stringify({ confirmEndpoint: SITE.confirmEndpoint, routerUrl: SITE.routerUrl, v: { points: V.points, places: V.places, overview: V.overview, bikes: V.bikes } })};`} />
   <script is:inline defer src={`/js/core.js?v=${V.core}`}></script>
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <slot name="head" />
@@ -120,7 +120,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
       </div>
     </div>
     <div class="wrap credits small">
-      Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0) · Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors · Directions: <a href="https://project-osrm.org/" rel="nofollow">OSRM</a> · Highways: <a href="https://geodata.bts.gov/" rel="nofollow">BTS NTAD</a> · Gas prices: <a href="https://www.eia.gov/petroleum/gasdiesel/" rel="nofollow">EIA</a> · ZIP search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0)
+      Store locations: <a href="https://www.alltheplaces.xyz/" rel="nofollow">All the Places</a> (CC0) · Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors · Directions: <a href="https://project-osrm.org/" rel="nofollow">OSRM</a> · Highways: <a href="https://geodata.bts.gov/" rel="nofollow">BTS NTAD</a> · Bike pumps: <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> (ODbL) · Gas prices: <a href="https://www.eia.gov/petroleum/gasdiesel/" rel="nofollow">EIA</a> · ZIP search: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (CC BY 4.0)
     </div>
   </footer>
   <script is:inline>document.addEventListener('DOMContentLoaded', () => { FAFCore.refreshBadges(); setInterval(() => FAFCore.refreshBadges(), 60000); });</script>

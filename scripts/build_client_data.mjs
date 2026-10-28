@@ -48,6 +48,8 @@ const extras = existsSync('src/data/extras.json') ? JSON.parse(readFileSync('src
 const restrooms = existsSync('src/data/restrooms.json') ? JSON.parse(readFileSync('src/data/restrooms.json', 'utf8')) : {};
 const prices = existsSync('src/data/prices.json') ? JSON.parse(readFileSync('src/data/prices.json', 'utf8')) : null;
 const restroomChains = meta.chains.filter((c) => c.restrooms).map((c) => c.slug);
+// Car-air listings with a public bike pump within 75 m (scripts/build_bike_pumps.py).
+const bikeNear = new Set(existsSync('src/data/bike_pumps.json') ? JSON.parse(readFileSync('src/data/bike_pumps.json', 'utf8')).carAndBike : []);
 
 // Point: [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours, key, info | 0, tzIndex, phone10]
 // info: { c:[date,result], rc:[1|0,date], ap:[1|0,date], pr:[price,date], hw:[road, driveMi], ev:[fast 1|0, ...networks], gr:[2|1, 'YYYY-MM'] }
@@ -69,6 +71,7 @@ const points = locs.map((r) => {
   if (r.seen) info.sn = r.seen; // community spot: month a driver last used it
   const g = r.gas == null ? -1 : r.gas; // gas: 1 sells gas, 0 no gas, -1 not sure; stored only where it differs from the chain
   if (g !== chainGas[r.chain]) info.gs = g;
+  if (bikeNear.has(r.key)) info.bk = 1;
   return [
     r.lat, r.lon, chainIdx[r.chain], r.status === 'law' ? 1 : 0,
     r.brand, r.addr, r.city, r.state, r.zip, r.hours,

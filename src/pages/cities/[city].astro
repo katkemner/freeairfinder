@@ -10,6 +10,7 @@ import PsiTip from '../../components/PsiTip.astro';
 import PriceNote from '../../components/PriceNote.astro';
 import Faq from '../../components/Faq.astro';
 import { SITE } from '../../config';
+import { bikePumps } from '../../lib/data';
 import { byCity, cityPages, locations, states, stateSlug, stateLaws, chainName, distanceMi, groupBy, citySet, meter, fmtDate, dataDate } from '../../lib/data';
 import { breadcrumbs, placeList } from '../../lib/schema';
 
@@ -23,6 +24,14 @@ const center = {
   lat: locs.reduce((s, l) => s + l.lat, 0) / locs.length,
   lon: locs.reduce((s, l) => s + l.lon, 0) / locs.length,
 };
+// Public bike pumps (OpenStreetMap) within 8 miles of the city's listings.
+const bikes = bikePumps
+  .filter((b) => Math.abs(b.lat - center.lat) < 0.2 && Math.abs(b.lon - center.lon) < 0.25)
+  .map((b) => ({ b, d: distanceMi(center, b) }))
+  .filter((x) => x.d <= 8)
+  .sort((a, b) => a.d - b.d)
+  .slice(0, 12)
+  .map((x) => x.b);
 const nearby = locations
   .filter((l) => l.citySlug !== slug)
   .map((l) => ({ l, d: distanceMi(center, l) }))
@@ -94,6 +103,13 @@ const faq = [
           <div class="nearby"><LocationList items={nearby} /></div>
         </div>
       </>
+    )}
+    {bikes.length > 0 && (
+      <div data-group id="bike-pumps">
+        <h2>Public bike pumps in and near {city}</h2>
+        <p class="muted small">Free bike repair stands with an air pump, open to anyone (most are outdoors and available any time). From <a href="https://www.openstreetmap.org/copyright" rel="nofollow noopener" target="_blank">OpenStreetMap</a>.</p>
+        <LocationList items={bikes} />
+      </div>
     )}
     {nearbyCities.length > 0 && (
       <>

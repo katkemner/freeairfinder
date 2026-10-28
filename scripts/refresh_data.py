@@ -62,6 +62,12 @@ def main():
     run(f"bash scripts/download_amenity_data.sh {run_id}")
     if "--skip-wawa" not in sys.argv:
         run("python3 scripts/fetch_wawa.py")
+    # Public bike pumps from OpenStreetMap. Keep last month's file if the Overpass servers are down.
+    try:
+        run("python3 scripts/fetch_bike_pumps.py")
+    except subprocess.CalledProcessError:
+        print("  ! bike pumps: Overpass failed; keeping the old file")
+        failed.append("osm_bike_pumps")
     run("npm run data")
     run("npm run highway")
 

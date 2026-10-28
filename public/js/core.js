@@ -26,6 +26,19 @@ window.FAFCore = (function () {
     return (loadingPlaces ??= fetch(dataURL('places')).then((r) => r.json()).then((b) => { places = b; return places; }));
   }
   function load() { return Promise.all([loadPoints(), loadPlaces()]).then(() => ({ data, places })); }
+  // Public bike pumps (OpenStreetMap, ODbL; their own file): loaded only when the Bike pumps filter is turned on.
+  // Each becomes a point like the others: [lat, lon, chainIdx, 0, brand, place, town, state, '', hours, key, {bk:2, gs:0}, -1, '']
+  let bikePoints = [], loadingBikes = null;
+  function loadBikes() {
+    return (loadingBikes ??= Promise.all([loadPoints(), fetch(dataURL('bikes')).then((r) => r.json())]).then(([, b]) => {
+      let idx = data.chains.indexOf('bike-pump');
+      if (idx < 0) { idx = data.chains.push('bike-pump') - 1; (data.kinds ||= [])[idx] = 'bike'; }
+      (data.chainGas ||= {})['bike-pump'] = 0;
+      bikePoints = b.pumps.map((q) => [q[0], q[1], idx, 0, q[6] ? 'Public air pump' : 'Public bike pump', q[2] || (q[6] ? 'Air pump' : 'Bike repair stand'), q[3], q[4], '', q[5], `bike-${q[7]}`, { bk: 2, gs: 0 }, -1, '']);
+      return bikePoints;
+    }));
+  }
+  const isBikePump = (p) => data && data.chains[p[2]] === 'bike-pump';
   // Small file for the country-wide dots: [classes, flat [lat*100, lon*100, classIndex, ...]]
   const loadOverview = () => fetch(dataURL('overview')).then((r) => r.json());
 
@@ -67,6 +80,7 @@ window.FAFCore = (function () {
     restroom: '<path d="M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6.5" cy="5" r="2" fill="currentColor"/><circle cx="17.5" cy="5" r="2" fill="currentColor"/><path d="M4.5 9h4l1 6H8v6H5v-6H3.5zM15.5 9h4v6h-1v6h-2v-6h-1z" fill="currentColor"/>',
     get wc() { return this.restroom; },
     get rr() { return this.restroom; },
+    bike: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h6l2 7M10 9 8.5 6H7M12 16l4-7M14 6h2.5"/></g>',
     autopsi: '<path d="M4 16a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m12 16 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/>',
     price: '<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M8 8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 10h1.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   };
@@ -100,9 +114,10 @@ window.FAFCore = (function () {
     { id: 'open', label: 'Open now' },
     { id: 'h24', label: '24 hours' },
     { id: 'rr', label: 'Restroom' },
+    { id: 'bike', label: 'Bike pumps' },
   ];
   const is24 = (raw) => /24\/7|Mo-Su 00:00-24:00/.test(raw || '');
-  const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : id === 'open' ? isOpen(p) : id === 'h24' ? is24(p[9]) : id === 'rr' ? hasRestroom(p) : has(p, id)));
+  const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : id === 'open' ? isOpen(p) : id === 'h24' ? is24(p[9]) : id === 'rr' ? hasRestroom(p) : id === 'bike' ? (info(p).bk || 0) >= 1 : has(p, id)));
   function filterBar(el, onChange, list = FILTERS) {
     const active = new Set();
     el.innerHTML = list.map((f) => `<button type="button" class="fchip" data-f="${f.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${f.id === 'open' ? '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : ICONS[f.id] || '<path d="M3.5 12.5 9 18 20.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'}</svg>${f.label}<span class="fcount"></span></button>`).join('');
@@ -115,6 +130,7 @@ window.FAFCore = (function () {
     });
     // Show how many of the current candidates have each amenity.
     const counts = (list) => el.querySelectorAll('.fchip').forEach((b) => {
+      if (b.dataset.f === 'bike') return; // bike pumps live in their own file, so this list can't count them
       const n = list.filter((p) => passes(p, new Set([b.dataset.f]))).length;
       b.querySelector('.fcount').textContent = n ? n : '';
       b.classList.toggle('none', !n && !active.has(b.dataset.f));
@@ -451,7 +467,7 @@ window.FAFCore = (function () {
 
 
   // ── Simple rows + details sheet. Mirrors placeType/freeShort/sheetData in src/lib/data.ts. ──
-  const KIND_LABEL = { gas: 'Gas station', tire: 'Tire shop', store: 'Store' };
+  const KIND_LABEL = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand' };
   const slugOf = (p) => data.chains[p[2]];
   const placeType = (p) => { const sl = slugOf(p); return (data.typeLabels || {})[sl] || KIND_LABEL[(data.kinds || [])[p[2]]] || 'Gas station'; };
   function cleanRestroom(p) {
@@ -462,6 +478,7 @@ window.FAFCore = (function () {
   const hasRestroom = (p) => !!cleanRestroom(p) || ((info(p).gr || [0])[0] >= 1) || (data.restroomChains || []).includes(slugOf(p));
   const LAW_SHORT = { CA: 'Free with fuel', CT: 'Free air' };
   function freeShort(p) {
+    if (isBikePump(p)) return { text: 'Free', tone: 'free' };
     const c = cls(p), x = info(p), recent = x.c && ageDays(x.c[0]) <= FRESH_DAYS ? x.c : null;
     if (recent && recent[1] !== 'working') return { text: 'May not be free', tone: 'bad' };
     if (c === 'law') return { text: LAW_SHORT[p[7]] || 'Free by law', tone: 'free' };
@@ -523,12 +540,14 @@ window.FAFCore = (function () {
     const why = p[3] === 1 ? (p[7] === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
       : x.sn ? `Suggested by a driver · used ${monthLabel(x.sn)}`
       : c === 'confirmed' ? `Free air is ${chainName} policy` : c === 'mixed' ? `Free at some ${chainName} stores; ask inside` : `Listed as free at ${chainName}; ask inside if it charges`;
-    facts.push(['air', why, p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);
+    if (isBikePump(p)) facts.push(['bike', 'Public pump, free to use', 'from OpenStreetMap']);
+    else facts.push(['air', why, p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);
+    if (x.bk === 1) facts.push(['bike', 'Public bike pump next door', 'from OpenStreetMap']);
     if (!x.bk) facts.push(BIKE_TIP);
     return {
       name: p[4], addr: `${p[5]}, ${p[6]}, ${p[7]}${p[8] ? ' ' + p[8] : ''}`, lat: p[0], lon: p[1], dist,
       type: placeType(p), pump: pumpFor(p), gas: gasFor(p), free: f.text, tone: f.tone, hours: p[9] || '', tz: tzOf(p) || '', phone: p[13] || '',
-      clean: !!clean, facts, why: sl === 'state-law' ? '/free-air-laws/' : sl === 'community' ? '/about/#community' : `/chains/${sl}/`,
+      clean: !!clean, facts, why: sl === 'state-law' ? '/free-air-laws/' : sl === 'community' ? '/about/#community' : sl === 'bike-pump' ? '/about/#bike-pumps' : `/chains/${sl}/`,
       report: reportURL(p), go: `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`,
     };
   }
@@ -603,6 +622,7 @@ window.FAFCore = (function () {
   document.addEventListener('DOMContentLoaded', () => { hydrateRows(); setInterval(() => hydrateRows(), 60000); });
 
   return {
+    loadBikes, isBikePump, get bikePoints() { return bikePoints; },
     rowHTML, openSheet, hydrateRows, shortOpen, freeShort, placeType, hasRestroom, cleanRestroom, SIMPLE_FILTERS,
     load, loadPoints, loadPlaces, loadOverview, get data() { return data; }, get places() { return places; },
     esc, dist, miles, minutes, duration, cls, sortPenalty, label, meter, meterHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
