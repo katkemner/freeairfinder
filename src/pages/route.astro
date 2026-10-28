@@ -212,13 +212,13 @@ const examples = [
         const p = s.p, c = C.cls(p);
         const m = pinned
           ? L.marker([p[0], p[1]], { icon: FAF.tag(pinKind(p), `${pinKind(p) === 'ask' ? 'ASK' : 'FREE'} · ${i + 1}`), title: p[4], alt: `${p[4]}, ${p[5]}` })
-          : L.circleMarker([p[0], p[1]], { radius: 6, color: '#050506', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
+          : L.circleMarker([p[0], p[1]], { radius: 6, color: '#0f3d2e', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
         m._faf = [p, i];
         const dir = `https://www.google.com/maps/dir/?api=1&origin=${trip.a.lat},${trip.a.lon}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
         m.on('click', () => { focusCard(i, true); const li = resultsEl.querySelector(`li[data-i="${i}"]`); if (li) C.openSheet(JSON.parse(li.dataset.d)); });
         markers.push(m.addTo(stopLayer));
         const off = s.off < 0.15 ? 'Right on your route' : `${C.miles(s.off).replace(' miles', ' mi').replace(' mile', ' mi')} off route · +${C.minutes(s.detourMin)}`;
-        return C.rowHTML(p, i, null, { lead: `Mile ${fmtMi(s.at)}`, extra: ['🛣️', off], go: dir })
+        return C.rowHTML(p, i, null, { lead: `Mile ${fmtMi(s.at)}`, extra: ['road', off], go: dir })
           + (i === Math.min(2, shown.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
       }).join('');
       emptyEl.style.display = shown.length ? 'none' : 'grid';
@@ -243,8 +243,8 @@ const examples = [
       trip = { a, b, ...r };
       stops = stopsAlong(r.line, maxOff);
       routeLayer.clearLayers();
-      L.polyline(r.line, { color: '#050506', weight: 9, opacity: .95 }).addTo(routeLayer);
-      L.polyline(r.line, { color: '#ffc417', weight: 4.5, opacity: 1 }).addTo(routeLayer);
+      L.polyline(r.line, { color: '#0f3d2e', weight: 9, opacity: .95 }).addTo(routeLayer);
+      L.polyline(r.line, { color: '#b8f53a', weight: 4.5, opacity: 1 }).addTo(routeLayer);
       L.marker([a.lat, a.lon], { icon: endIcon('A'), zIndexOffset: 1000 }).bindPopup(esc(a.label)).addTo(routeLayer);
       L.marker([b.lat, b.lon], { icon: endIcon('B'), zIndexOffset: 1000 }).bindPopup(esc(b.label)).addTo(routeLayer);
       map.fitBounds(L.latLngBounds(r.line), { padding: [30, 30] });
@@ -344,8 +344,8 @@ const examples = [
   .end input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: 500 1rem var(--font); padding: 8px 2px; }
   .end input::placeholder { color: var(--faint); }
   :global(.end-dot) { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 600 .76rem var(--mono); color: #f4f4ee; box-shadow: 0 0 0 3px var(--surface); }
-  :global(.end-dot.a) { background: #f3f3f1; color: #09090a; }
-  :global(.end-dot.b) { background: #ffc417; color: #09090a; }
+  :global(.end-dot.a) { background: #ffffff; color: #0f3d2e; box-shadow: 0 0 0 2px #0f3d2e; }
+  :global(.end-dot.b) { background: #b8f53a; color: #0f3d2e; }
   .mini, .swap { display: grid; place-items: center; border: 1px solid var(--border); background: var(--surface); color: var(--brand); border-radius: 10px; width: 36px; height: 36px; cursor: pointer; }
   .mini:hover, .swap:hover { background: var(--brand-soft); }
   .mini svg, .swap svg { width: 18px; height: 18px; }

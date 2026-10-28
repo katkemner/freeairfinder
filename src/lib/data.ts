@@ -177,16 +177,16 @@ const is24 = (h: string) => /24\/7|Mo-Su 00:00-24:00/.test(h || '');
 export function sheetData(l: Loc) {
   const c = chainBySlug[l.chain], f = freeShort(l), clean = cleanRestroom(l);
   const facts: string[][] = [];
-  if (clean) facts.push(['🚻', 'Clean restrooms', clean === 'driver' ? 'reported by a driver' : 'from Google reviews']);
-  else if ((l.gr?.[0] ?? 0) >= 1) facts.push(['🚻', 'Restroom on site', 'from the Google listing']);
-  else if (c?.restrooms) facts.push(['🚻', 'Chain known for good restrooms', 'GasBuddy ratings']);
-  if (l.hwy) facts.push(['🛣️', `Near ${l.hwy.road}`, `${l.hwy.drive.toFixed(1).replace(/\.0$/, '')} mi of driving off the exit`]);
-  if (l.ev) facts.push(['⚡', l.ev.fast ? 'EV fast charging' : 'EV charging', l.ev.nets.join(', ')]);
+  if (clean) facts.push(['wc', 'Clean restrooms', clean === 'driver' ? 'reported by a driver' : 'from Google reviews']);
+  else if ((l.gr?.[0] ?? 0) >= 1) facts.push(['wc', 'Restroom on site', 'from the Google listing']);
+  else if (c?.restrooms) facts.push(['wc', 'Chain known for good restrooms', 'GasBuddy ratings']);
+  if (l.hwy) facts.push(['road', `Near ${l.hwy.road}`, `${l.hwy.drive.toFixed(1).replace(/\.0$/, '')} mi of driving off the exit`]);
+  if (l.ev) facts.push(['bolt', l.ev.fast ? 'EV fast charging' : 'EV charging', l.ev.nets.join(', ')]);
   const month = (ym: string) => new Date(`${ym.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   const why = l.status === 'law' ? (l.state === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
     : l.chain === 'community' ? `Suggested by a driver · used ${month(l.seen || dataDate)}`
     : c ? (c.confidence === 'confirmed' ? `Free air is ${c.name.split(' / ')[0]} policy` : c.confidence === 'mixed' ? `Free at some ${c.name.split(' / ')[0]} stores; ask inside` : `Listed as free at ${c.name.split(' / ')[0]}; ask inside if it charges`) : '';
-  facts.push(['💨', why, l.status === 'law' || l.chain === 'community' ? '' : `checked ${month(c?.checked || dataDate)}`]);
+  facts.push(['air', why, l.status === 'law' || l.chain === 'community' ? '' : `checked ${month(c?.checked || dataDate)}`]);
   return {
     name: l.brand, addr: `${l.addr}, ${l.city}, ${l.state}${l.zip ? ` ${l.zip}` : ''}`, lat: l.lat, lon: l.lon,
     type: placeType(l), free: f.text, tone: f.tone, hours: l.hours || '', tz: l.tz || '', phone: l.phone || '',

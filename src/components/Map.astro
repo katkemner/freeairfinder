@@ -21,7 +21,7 @@ const many = items.length > 60;
     pts.forEach(([lat, lon, name, addr, kind, key]) => {
       let m;
       if (el.dataset.many) {
-        m = L.circleMarker([lat, lon], { radius: 5, color: '#050506', weight: 1.5, fillColor: kind === 'ask' ? '#8d8d96' : '#ffc417', fillOpacity: .95 })
+        m = L.circleMarker([lat, lon], { radius: 5, color: '#0f3d2e', weight: 1.5, fillColor: kind === 'ask' ? '#ffffff' : '#b8f53a', fillOpacity: 1 })
           .bindPopup(`<strong>${esc(name)}</strong><br><span style="color:var(--muted)">${esc(addr)}</span>`);
         byKey[key] = [m, kind, true];
       } else {
@@ -36,7 +36,7 @@ const many = items.length > 60;
     let hot = null;
     const mark = (key, on) => {
       const e = byKey[key]; if (!e) return;
-      if (e[2]) { e[0].setStyle({ radius: on ? 10 : 5, color: on ? '#ffffff' : '#050506', weight: on ? 3 : 1.5 }); if (on) e[0].bringToFront(); }
+      if (e[2]) { e[0].setStyle({ radius: on ? 10 : 5, color: '#0f3d2e', weight: on ? 3 : 1.5 }); if (on) e[0].bringToFront(); }
       else e[0].setIcon(FAF.tag(e[1], e[1] === 'ask' ? 'ASK' : 'FREE', on)).setZIndexOffset(on ? 900 : 0);
     };
     document.addEventListener('mouseover', (e) => {

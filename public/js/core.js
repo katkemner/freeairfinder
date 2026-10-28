@@ -66,6 +66,7 @@ window.FAFCore = (function () {
     ev: '<path d="M13 2 5 13h6l-1 9 8-11h-6z" fill="currentColor"/>',
     restroom: '<path d="M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6.5" cy="5" r="2" fill="currentColor"/><circle cx="17.5" cy="5" r="2" fill="currentColor"/><path d="M4.5 9h4l1 6H8v6H5v-6H3.5zM15.5 9h4v6h-1v6h-2v-6h-1z" fill="currentColor"/>',
     get wc() { return this.restroom; },
+    get rr() { return this.restroom; },
     autopsi: '<path d="M4 16a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m12 16 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/>',
     price: '<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M8 8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 10h1.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V8l-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   };
@@ -98,7 +99,7 @@ window.FAFCore = (function () {
   const SIMPLE_FILTERS = [
     { id: 'open', label: 'Open now' },
     { id: 'h24', label: '24 hours' },
-    { id: 'rr', label: '🚻 Restroom' },
+    { id: 'rr', label: 'Restroom' },
   ];
   const is24 = (raw) => /24\/7|Mo-Su 00:00-24:00/.test(raw || '');
   const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : id === 'open' ? isOpen(p) : id === 'h24' ? is24(p[9]) : id === 'rr' ? hasRestroom(p) : has(p, id)));
@@ -488,20 +489,30 @@ window.FAFCore = (function () {
       const line = el.closest('.r2-when'); if (line) line.hidden = !o;
     });
   }
+  // Line icons; mirrors src/lib/icons.ts.
+  const LINE = {
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  wc: '<svg viewBox="0 0 24 24"><circle cx="7" cy="4.5" r="1.8"/><circle cx="17" cy="4.5" r="1.8"/><path d="M7 8v13M4.5 9h5v6h-5zM17 8l-3 8h6l-3-8M15.5 16v5M18.5 16v5"/></svg>',
+  road: '<svg viewBox="0 0 24 24"><path d="M4 20 8 4M20 20 16 4M12 5v2M12 11v2M12 17v2"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  air: '<svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></svg>',
+  };
+  const ICON = (k) => `<span class="r2-ic" aria-hidden="true">${LINE[k] || esc(k)}</span>`;
   const GO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>';
   function sheetData(p, dist) {
     const x = info(p), sl = slugOf(p), f = freeShort(p), clean = cleanRestroom(p), facts = [];
     const chainName = (data.chainNames || {})[sl] || p[4];
-    if (clean) facts.push(['🚻', 'Clean restrooms', clean === 'driver' ? 'reported by a driver' : 'from Google reviews']);
-    else if (x.gr && x.gr[0] >= 1) facts.push(['🚻', 'Restroom on site', 'from the Google listing']);
-    else if ((data.restroomChains || []).includes(sl)) facts.push(['🚻', 'Chain known for good restrooms', 'GasBuddy ratings']);
-    if (x.hw) facts.push(['🛣️', `Near ${x.hw[0]}`, `${num(+x.hw[1])} mi of driving off the exit`]);
-    if (x.ev) facts.push(['⚡', x.ev[0] ? 'EV fast charging' : 'EV charging', x.ev.slice(1).join(', ')]);
+    if (clean) facts.push(['wc', 'Clean restrooms', clean === 'driver' ? 'reported by a driver' : 'from Google reviews']);
+    else if (x.gr && x.gr[0] >= 1) facts.push(['wc', 'Restroom on site', 'from the Google listing']);
+    else if ((data.restroomChains || []).includes(sl)) facts.push(['wc', 'Chain known for good restrooms', 'GasBuddy ratings']);
+    if (x.hw) facts.push(['road', `Near ${x.hw[0]}`, `${num(+x.hw[1])} mi of driving off the exit`]);
+    if (x.ev) facts.push(['bolt', x.ev[0] ? 'EV fast charging' : 'EV charging', x.ev.slice(1).join(', ')]);
     const c = cls(p), ym = (data.checked || {})[sl];
     const why = p[3] === 1 ? (p[7] === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
       : x.sn ? `Suggested by a driver · used ${monthLabel(x.sn)}`
       : c === 'confirmed' ? `Free air is ${chainName} policy` : c === 'mixed' ? `Free at some ${chainName} stores; ask inside` : `Listed as free at ${chainName}; ask inside if it charges`;
-    facts.push(['💨', why, p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);
+    facts.push(['air', why, p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);
     return {
       name: p[4], addr: `${p[5]}, ${p[6]}, ${p[7]}${p[8] ? ' ' + p[8] : ''}`, lat: p[0], lon: p[1], dist,
       type: placeType(p), free: f.text, tone: f.tone, hours: p[9] || '', tz: tzOf(p) || '', phone: p[13] || '',
@@ -520,10 +531,10 @@ window.FAFCore = (function () {
       <button type="button" class="r2-open" aria-label="Details for ${esc(p[4])}, ${esc(p[5])}">
         <span class="r2-name">${esc(p[4])}</span>
         <span class="r2-line">${opts.lead ? `<b class="r2-mi">${esc(opts.lead)}</b><span class="dotsep"> · </span>` : dist != null ? `<b class="r2-mi">${miles(dist).replace(' miles', ' mi').replace(' mile', ' mi')}</b><span class="dotsep"> · </span>` : ''}<span class="r2-free ${f.tone}">${f.text}</span></span>
-        ${o ? `<span class="r2-meta r2-when"><span class="r2-ic" aria-hidden="true">🕒</span><span class="r2-hrs ${o.open ? 'open' : 'closed'}">${esc(o.text)}</span></span>` : ''}
-        ${opts.extra ? `<span class="r2-meta"><span class="r2-ic" aria-hidden="true">${opts.extra[0]}</span>${esc(opts.extra[1])}</span>` : ''}
-        <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>${esc(placeType(p))}</span>
-        ${clean ? '<span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>' : ''}
+        ${o ? `<span class="r2-meta r2-when">${ICON('clock')}<span class="r2-hrs ${o.open ? 'open' : 'closed'}">${esc(o.text)}</span></span>` : ''}
+        ${opts.extra ? `<span class="r2-meta">${ICON(opts.extra[0])}${esc(opts.extra[1])}</span>` : ''}
+        <span class="r2-meta">${ICON('pin')}${esc(placeType(p))}</span>
+        ${clean ? `<span class="r2-meta">${ICON('wc')}Clean restrooms</span>` : ''}
       </button>
       <a class="r2-go" href="${d.go}" target="_blank" rel="nofollow noopener" aria-label="Directions to ${esc(p[4])}">${GO_SVG}</a>
     </li>`;
@@ -549,13 +560,13 @@ window.FAFCore = (function () {
         <h2 id="sheet-name" class="sh-name">${esc(d.name)}</h2>
         <p class="sh-addr">${esc(d.addr)}${d.dist != null ? ` · <b>${miles(d.dist)}</b>` : ''}</p>
         <p class="sh-line"><span class="r2-free ${d.tone}">${esc(d.free)}</span></p>
-        ${hrs ? `<span class="r2-meta r2-when"><span class="r2-ic" aria-hidden="true">🕒</span><span class="r2-hrs ${o && !o.open ? 'closed' : 'open'}">${esc(hrs)}</span></span>` : ''}
-        ${d.extra ? `<span class="r2-meta"><span class="r2-ic" aria-hidden="true">${esc(d.extra[0])}</span>${esc(d.extra[1])}</span>` : ''}
-        <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>${esc(d.type)}</span>
-        ${d.clean ? '<span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>' : ''}
+        ${hrs ? `<span class="r2-meta r2-when">${ICON('clock')}<span class="r2-hrs ${o && !o.open ? 'closed' : 'open'}">${esc(hrs)}</span></span>` : ''}
+        ${d.extra ? `<span class="r2-meta">${ICON(d.extra[0])}${esc(d.extra[1])}</span>` : ''}
+        <span class="r2-meta">${ICON('pin')}${esc(d.type)}</span>
+        ${d.clean ? `<span class="r2-meta">${ICON('wc')}Clean restrooms</span>` : ''}
         <a class="sh-go" href="${d.go}" target="_blank" rel="nofollow noopener">${GO_SVG}Directions</a>
         ${d.phone ? `<a class="sh-call" href="tel:+1${d.phone}">Call ${fmtP(d.phone)}</a>` : ''}
-        <ul class="sh-facts">${d.facts.map(([ic, t, sub]) => `<li><span class="r2-ic" aria-hidden="true">${ic}</span><span><b>${esc(t)}</b>${sub ? ` <span class="muted">· ${esc(sub)}</span>` : ''}</span></li>`).join('')}</ul>
+        <ul class="sh-facts">${d.facts.map(([ic, t, sub]) => `<li>${ICON(ic)}<span><b>${esc(t)}</b>${sub ? ` <span class="muted">· ${esc(sub)}</span>` : ''}</span></li>`).join('')}</ul>
         <p class="sh-links"><a href="${d.why}">Why we list it as free</a> · <a href="${d.report}" rel="nofollow">Report a problem</a></p>
       </div></div>`;
     sheetEl.showModal();

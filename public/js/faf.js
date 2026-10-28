@@ -1,7 +1,7 @@
 // Shared map helpers: map style (light/dark) and custom pins.
 window.FAF = (function () {
-  const dark = () => true; // the site is dark everywhere
-  const COLORS = { confirmed: '#ffc417', reported: '#ff8a3d', mixed: '#9a9aa2', law: '#7aa7ff' };
+  const dark = () => false; // light maps with a green tint
+  const COLORS = { confirmed: '#b8f53a', reported: '#f59e0b', mixed: '#ffffff', law: '#60a5fa' };
 
   function tiles(map) {
     return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -11,7 +11,7 @@ window.FAF = (function () {
   }
 
   function pin(kind, label) {
-    const c = COLORS[kind] || '#ffc417';
+    const c = COLORS[kind] || '#b8f53a';
     return L.divIcon({
       className: 'faf-pin',
       html: `<span class="faf-pin-inner" style="--c:${c}">${label ? `<b>${label}</b>` : ''}</span>`,
@@ -19,7 +19,7 @@ window.FAF = (function () {
     });
   }
 
-  // Label pin: "FREE" (yellow) or "ASK" (gray), optionally with a number. sel = highlighted.
+  // Label pin: "FREE" (lime) or "ASK" (white), optionally with a number. sel = highlighted.
   function tag(kind, label, sel) {
     return L.divIcon({
       className: `faf-tag ${kind === 'ask' ? 'ask' : 'free'}${sel ? ' sel' : ''}`,
