@@ -71,8 +71,8 @@ const faq = [
 >
   <PageHero
     crumbs={[{ href: '/', label: 'Home' }, { href: `/states/${stateSlug(state)}/`, label: states[state] }, { label: city }]}
-    title={`Free air for tires in ${city}, ${state}`}
-    stats={[{ value: String(locs.length), label: `in ${city}` }, ...(nearby.length ? [{ value: String(nearby.length), label: 'more within 15 miles' }] : []), ...(chainNames.length ? [{ value: chainNames.slice(0, 2).join(' · '), label: '' }] : [])]}
+    lead={`${locs.length} ${locs.length === 1 ? 'place' : 'places'}`}
+    title={`with free air for tires in ${city}, ${state}`}
   ><PriceNote state={state} /></PageHero>
   <div class="wrap"><p class="city-answer">{summary} Not in {city}? Search any address on <a href="/">{homeAnchor}</a>.</p></div>
   <div class="wrap" id="city-lists">
@@ -111,6 +111,6 @@ const faq = [
   .city-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; margin-top: 8px; }
   .city-map { position: sticky; top: calc(var(--header-h, 63px) + 80px); display: grid; gap: 12px; }
   h2.first { margin-top: 0; }
-  .nearby :global(.loc-list) { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .nearby :global(.rows) { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); column-gap: 24px; }
   @media (max-width: 860px) { .city-layout { grid-template-columns: 1fr; } .city-map { position: static; } .city-map :global(.static-map) { height: 340px !important; } }
 </style>

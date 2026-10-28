@@ -376,7 +376,8 @@
    "sources": [
     "https://tires.costco.com/Home?whs=1101"
    ],
-   "paid_note": "for Costco members"
+   "paid_note": "for Costco members",
+   "type_label": "Warehouse club"
   },
   {
    "slug": "kroger",
@@ -400,7 +401,8 @@
     "https://moneypantry.com/free-air-for-tires/",
     "https://freeairpump.org/kentucky/prospect/kroger-fuel-center-1833/"
    ],
-   "paid_note": "otherwise about $1\u20132"
+   "paid_note": "otherwise about $1\u20132",
+   "type_label": "Grocery gas station"
   },
   {
    "slug": "sullivan-tire",
@@ -472,7 +474,8 @@
    "sources": [
     "https://help.samsclub.com/app/answers/detail/a_id/2659/~/sams-club-tire-&-battery-center-services"
    ],
-   "paid_note": "for Sam's Club members"
+   "paid_note": "for Sam's Club members",
+   "type_label": "Warehouse club"
   },
   {
    "slug": "americas-tire",
@@ -596,7 +599,8 @@
     "https://www.reddit.com/r/anchorage/comments/1akjate/",
     "https://www.reddit.com/r/athensohio/comments/1gcsjt0/"
    ],
-   "meter_note": "not every store has one"
+   "meter_note": "not every store has one",
+   "type_label": "Home improvement store"
   }
  ],
  "stateLaws": {
@@ -616,5 +620,5 @@
    ]
   }
  },
- "dataDate": "2026-10-27"
+ "dataDate": "2026-10-28"
 }

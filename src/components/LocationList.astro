@@ -1,42 +1,29 @@
 ---
-import { type Loc, confidenceLabel, mapsLink, prettyHours, amenities, meter, reportLink, chainBySlug, dataDate, fmtPhone, policyHref } from '../lib/data';
-const monthLabel = (ym: string) => new Date(`${ym.slice(0, 7)}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-import ConfBadge from './ConfBadge.astro';
-const TIRE = '<svg class="tire" viewBox="0 0 24 24"><circle class="t" cx="12" cy="12" r="11.5"/><circle class="tr" cx="12" cy="12" r="9.7" fill="none" stroke-width="1.3" stroke-dasharray="1.7 1.5"/><circle class="r" cx="12" cy="12" r="6.6"/><circle class="h" cx="12" cy="12" r="4.4"/></svg>';
-import Amenities from './Amenities.astro';
+// One simple row per place: name · (address) · free? · open? · place type · clean restrooms, and a Go button.
+// Tapping the row opens the details sheet (FAFCore.openSheet), built from data-d.
+import { type Loc, mapsLink, prettyHours, placeType, freeShort, cleanRestroom, rowFlags, sheetData } from '../lib/data';
 interface Props { items: Loc[]; showCity?: boolean; limit?: number; }
 const { items, showCity = true, limit } = Astro.props;
 const list = limit ? items.slice(0, limit) : items;
-const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>';
+const is24 = (h: string) => /24\/7|Mo-Su 00:00-24:00/.test(h || '');
 ---
-<ul class="loc-list">
+<ul class="rows">
   {list.map((l) => {
-    const b = confidenceLabel(l);
+    const f = freeShort(l);
     return (
-      <li class={`loc ${b.cls}`} data-amen={amenities(l).map((x) => x.id).join(' ')}>
-        <span class="loc-avatar" aria-hidden="true">{initials(l.brand)}</span>
-        <div class="loc-body">
-          <div class="loc-top">
-            <span class="loc-name">{l.brand}</span>
-          </div>
-          <div class="loc-status">
-            {(() => { const m = meter(l); return (
-              <a class={`meter m${m.level} ${b.cls}`} href={policyHref(l.chain)} title={b.why} aria-label={`Free air confidence: ${m.level} of 5 tires. ${m.text}`}>
-                <span class="tires" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Fragment set:html={TIRE} />)}</span><span class="meter-text">{m.text}</span>
-              </a>); })()}
-            {l.hours && <div class="loc-hours" data-hours={l.hours} data-tz={l.tz ?? ''} title={prettyHours(l.hours)}><span class="hrs-raw">{prettyHours(l.hours)}</span></div>}
-          </div>
-          <ConfBadge loc={l} />
-          <div class="loc-addr">{l.addr}{showCity && <>, {l.city}, {l.state}</>}{l.zip && ` ${l.zip}`}</div>
-          <Amenities loc={l} />
-          <div class="loc-actions">
-            <a href={mapsLink(l)} rel="nofollow noopener" target="_blank" class="go-btn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>Directions
-            </a>
-            {l.phone && <a href={`tel:+1${l.phone}`} class="call-btn" aria-label={`Call ${l.brand} at ${fmtPhone(l.phone)}`}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>'} /><span class="call-word">Call</span><span class="call-num">{fmtPhone(l.phone)}</span></a>}
-            <span class="loc-fresh">{l.seen ? `Suggested by a driver · used ${monthLabel(l.seen)}` : <>Free air checked {monthLabel(l.status === 'law' ? dataDate : chainBySlug[l.chain]?.checked || dataDate)}</>} · <a href={reportLink(l)} rel="nofollow">Report a problem</a></span>
-          </div>
-        </div>
+      <li class="r2" data-key={l.key} data-f={rowFlags(l)} data-d={JSON.stringify(sheetData(l))}>
+        <button type="button" class="r2-open" aria-label={`Details for ${l.brand}, ${l.addr}`}>
+          <span class="r2-name">{l.brand}</span>
+          <span class="r2-line">
+            <span class="r2-where">{l.addr}{showCity && `, ${l.city}`}</span>
+            <span class="dotsep"> · </span><span class={`r2-free ${f.tone}`}>{f.text}</span>
+            {l.hours && <><span class="dotsep"> · </span><span class="r2-hrs" data-hours={l.hours} data-tz={l.tz ?? ''} title={prettyHours(l.hours)}>{is24(l.hours) ? 'Open 24h' : ''}</span></>}
+          </span>
+          <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>{placeType(l)}</span>
+          {cleanRestroom(l) && <span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>}
+        </button>
+        <a class="r2-go" href={mapsLink(l)} target="_blank" rel="nofollow noopener" aria-label={`Directions to ${l.brand}, ${l.addr}`}><Fragment set:html={GO} /></a>
       </li>
     );
   })}

@@ -96,12 +96,6 @@ const faq = [
     <div class="results-panel">
       <div class="results-head">
         <strong id="results-title">Closest free air</strong>
-        <div class="legend">
-          <span><i class="dot confirmed"></i>Free here</span>
-          <span><i class="dot reported"></i>Ask first</span>
-          <span><i class="dot mixed"></i>Sometimes</span>
-          <span><i class="dot law"></i>State law</span>
-        </div>
         <div class="sortrow">
           <span class="sort-label" id="sort-label">Sort by</span>
           <div class="sortbar" role="group" aria-labelledby="sort-label">
@@ -111,7 +105,7 @@ const faq = [
         </div>
         <div id="filters" class="fbar" aria-label="Filter results"></div>
       </div>
-      <ul id="results" class="loc-list"></ul>
+      <ul id="results" class="rows"></ul>
       <div id="results-empty" class="empty">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>
         <p>Search a city or ZIP, or tap <strong>Near me</strong>, to see the closest free air.</p>
@@ -296,7 +290,7 @@ const faq = [
       setSort(b.dataset.sort);
       if (cur) { show(cur, { refilter: true }); syncURL(false); }
     }));
-    const fb = C.filterBar($('filters'), () => { if (cur) { show(cur, { refilter: true }); syncURL(false); } });
+    const fb = C.filterBar($('filters'), () => { if (cur) { show(cur, { refilter: true }); syncURL(false); } }, C.SIMPLE_FILTERS);
     function nearestState(lat, lon) {
       let best = null, bd = 1e9;
       for (const p of C.data.points) { const d = Math.abs(p[0] - lat) + Math.abs(p[1] - lon); if (d < bd) { bd = d; best = p; } }
@@ -339,7 +333,6 @@ const faq = [
       }
       near = near.slice(0, 25);
 
-      const priceHTML = C.priceLine(nearestState(lat, lon));
       layer.clearLayers(); markers = [];
       if (you) map.removeLayer(you);
       you = L.marker([lat, lon], { icon: FAF.youPin(), zIndexOffset: 1000 }).addTo(map).bindPopup(esc(where));
@@ -353,17 +346,15 @@ const faq = [
       }
       emptyEl.style.display = 'none';
       const bounds = [[lat, lon]];
+      const pinKind = (p) => (C.freeShort(p).tone === 'maybe' ? 'ask' : 'free');
+      const pinIcon = (p, i, sel) => FAF.tag(pinKind(p), `${pinKind(p) === 'ask' ? 'ASK' : 'FREE'} · ${i + 1}`, sel);
       resultsEl.innerHTML = near.map(([d, p], i) => {
         const dr = drive.get(p[10]);
-        const distTxt = dr ? `${C.miles(dr.mi)} · ${C.minutes(dr.min)} drive` : C.miles(d);
-        const pill = dr
-          ? `<span class="dist-wrap"><span class="dist">${C.miles(dr.mi)}</span><span class="drive">${C.minutes(dr.min)}</span></span>`
-          : `<span class="dist" title="Straight-line distance">${C.miles(d)}</span>`;
-        const m = L.marker([p[0], p[1]], { icon: FAF.pin(C.cls(p), i + 1) })
-          .bindPopup(`<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>${distTxt}</b><br><a class="pop-go" href="https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}" target="_blank" rel="nofollow noopener">Directions →</a>`).addTo(layer);
-        m.on('click', () => focusCard(i, true));
+        const m = L.marker([p[0], p[1]], { icon: pinIcon(p, i), title: p[4], alt: `${p[4]}, ${p[5]}` }).addTo(layer);
+        m._faf = [p, i];
+        m.on('click', () => { focusCard(i, true); const li = resultsEl.querySelector(`li[data-i="${i}"]`); if (li) C.openSheet(JSON.parse(li.dataset.d)); });
         markers.push(m); bounds.push([p[0], p[1]]);
-        return C.locHTML(p, i, { right: pill }) + (i === Math.min(2, near.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
+        return C.rowHTML(p, i, dr ? dr.mi : d);
       }).join('');
       if (firstShow || !opts.refilter) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
       statusEl.textContent = '';
@@ -373,7 +364,7 @@ const faq = [
 
     // Pin -> card: highlight the card and scroll it into view in the list.
     function focusCard(i, fromMap) {
-      resultsEl.querySelectorAll('.loc.active').forEach(el => el.classList.remove('active'));
+      resultsEl.querySelectorAll('li.active').forEach(el => el.classList.remove('active'));
       const li = resultsEl.querySelector(`li[data-i="${i}"]`);
       if (!li) return;
       li.classList.add('active');
@@ -384,17 +375,20 @@ const faq = [
       }
     }
 
-    resultsEl.addEventListener('mouseover', (e) => {
-      const li = e.target.closest('li[data-i]'); if (!li) return;
-      const m = markers[+li.dataset.i]; if (m) m.setZIndexOffset(900);
-    });
+    // Hovering a row highlights its pin (desktop: list and map side by side).
+    let hot = null;
+    const highlight = (i) => {
+      if (hot != null && markers[hot]) { const [p, j] = markers[hot]._faf; markers[hot].setIcon(FAF.tag(C.freeShort(p).tone === 'maybe' ? 'ask' : 'free', `${C.freeShort(p).tone === 'maybe' ? 'ASK' : 'FREE'} · ${j + 1}`)).setZIndexOffset(0); }
+      hot = i;
+      if (i != null && markers[i]) { const [p, j] = markers[i]._faf; markers[i].setIcon(FAF.tag(C.freeShort(p).tone === 'maybe' ? 'ask' : 'free', `${C.freeShort(p).tone === 'maybe' ? 'ASK' : 'FREE'} · ${j + 1}`, true)).setZIndexOffset(900); }
+    };
+    resultsEl.addEventListener('mouseover', (e) => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== hot) highlight(+li.dataset.i); });
+    resultsEl.addEventListener('focusin', (e) => { const li = e.target.closest('li[data-i]'); if (li) highlight(+li.dataset.i); });
+    // Tapping a row opens the details sheet (core.js); on desktop also center its pin.
     resultsEl.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) return;
-      const li = e.target.closest('li[data-i]'); if (!li) return;
-      const i = +li.dataset.i, m = markers[i]; if (!m) return;
-      focusCard(i, false);
-      if (isPhone()) setView('map');
-      map.setView(m.getLatLng(), Math.max(map.getZoom(), 14)); m.openPopup();
+      const li = e.target.closest('li[data-i]'); if (!li || e.target.closest('.r2-go')) return;
+      const m = markers[+li.dataset.i]; if (!m || isPhone()) return;
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 14));
     });
 
     // Phones: list first, with a List / Map toggle.

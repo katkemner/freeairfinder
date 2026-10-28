@@ -94,10 +94,17 @@ window.FAFCore = (function () {
     { id: 'autopsi', label: 'Auto-stop air' },
     { id: 'fresh', label: 'Working recently' },
   ];
-  const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : id === 'open' ? isOpen(p) : has(p, id)));
-  function filterBar(el, onChange) {
+  // The simple set used on the homepage and the city/state/chain lists.
+  const SIMPLE_FILTERS = [
+    { id: 'open', label: 'Open now' },
+    { id: 'h24', label: '24 hours' },
+    { id: 'rr', label: '🚻 Restroom' },
+  ];
+  const is24 = (raw) => /24\/7|Mo-Su 00:00-24:00/.test(raw || '');
+  const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : id === 'open' ? isOpen(p) : id === 'h24' ? is24(p[9]) : id === 'rr' ? hasRestroom(p) : has(p, id)));
+  function filterBar(el, onChange, list = FILTERS) {
     const active = new Set();
-    el.innerHTML = FILTERS.map((f) => `<button type="button" class="fchip" data-f="${f.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${f.id === 'open' ? '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : ICONS[f.id] || '<path d="M3.5 12.5 9 18 20.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'}</svg>${f.label}<span class="fcount"></span></button>`).join('');
+    el.innerHTML = list.map((f) => `<button type="button" class="fchip" data-f="${f.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${f.id === 'open' ? '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : ICONS[f.id] || '<path d="M3.5 12.5 9 18 20.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'}</svg>${f.label}<span class="fcount"></span></button>`).join('');
     el.addEventListener('click', (e) => {
       const b = e.target.closest('.fchip'); if (!b) return;
       const on = !active.has(b.dataset.f);
@@ -112,7 +119,7 @@ window.FAFCore = (function () {
       b.classList.toggle('none', !n && !active.has(b.dataset.f));
     });
     const set = (ids) => {
-      active.clear(); ids.forEach((id) => FILTERS.some((f) => f.id === id) && active.add(id));
+      active.clear(); ids.forEach((id) => list.some((f) => f.id === id) && active.add(id));
       el.querySelectorAll('.fchip').forEach((b) => b.setAttribute('aria-pressed', active.has(b.dataset.f)));
     };
     return { active, counts, set };
@@ -348,15 +355,14 @@ window.FAFCore = (function () {
   // ── Filters on static city / state pages ──────────────────────
   // Cards carry data-amen / data-fresh; open status comes from the hours element.
   function staticFilters(bar, root) {
-    const cards = [...root.querySelectorAll('li.loc')];
+    const cards = [...root.querySelectorAll('li.r2')];
     const groups = [...root.querySelectorAll('[data-group]')];
     const has = (li, id) => {
-      if (id === 'open') { const h = li.querySelector('.loc-hours'); const st = h && openStatus(h.dataset.hours, h.dataset.tz); return !!(st && st.open); }
-      if (id === 'fresh') { const c = li.querySelector('.loc-conf'); return !!(c && c.dataset.result === 'working' && ageDays(c.dataset.conf) <= FRESH_DAYS); }
-      return (li.dataset.amen || '').split(' ').includes(id);
+      if (id === 'open') { const h = li.querySelector('.r2-hrs'); const st = h && openStatus(h.dataset.hours, h.dataset.tz); return !!(st && st.open); }
+      return (li.dataset.f || '').split(' ').includes(id);
     };
     const active = new Set();
-    bar.innerHTML = FILTERS.map((f) => `<button type="button" class="fchip" data-f="${f.id}" aria-pressed="false">${f.label}<span class="fcount"></span></button>`).join('');
+    bar.innerHTML = SIMPLE_FILTERS.map((f) => `<button type="button" class="fchip" data-f="${f.id}" aria-pressed="false">${f.label}<span class="fcount"></span></button>`).join('');
     const empty = document.createElement('p'); empty.className = 'muted filter-empty'; empty.hidden = true;
     empty.textContent = 'No locations here match those filters. Try turning one off.';
     bar.after(empty);
@@ -364,7 +370,7 @@ window.FAFCore = (function () {
       let shown = 0;
       cards.forEach((li) => { const ok = [...active].every((id) => has(li, id)); li.hidden = !ok; if (ok) shown++; });
       empty.hidden = shown > 0;
-      groups.forEach((g) => { g.hidden = !!active.size && !g.querySelector('li.loc:not([hidden])'); });
+      groups.forEach((g) => { g.hidden = !!active.size && !g.querySelector('li.r2:not([hidden])'); });
       bar.querySelectorAll('.fchip').forEach((b) => {
         const n = cards.filter((li) => has(li, b.dataset.f)).length;
         b.querySelector('.fcount').textContent = n || '';
@@ -442,7 +448,128 @@ window.FAFCore = (function () {
     root.querySelectorAll('.loc-hours[data-hours]').forEach((el) => { el.innerHTML = hoursInner(el.dataset.hours, el.dataset.tz); });
   }
 
+
+  // ── Simple rows + details sheet. Mirrors placeType/freeShort/sheetData in src/lib/data.ts. ──
+  const KIND_LABEL = { gas: 'Gas station', tire: 'Tire shop', store: 'Store' };
+  const slugOf = (p) => data.chains[p[2]];
+  const placeType = (p) => { const sl = slugOf(p); return (data.typeLabels || {})[sl] || KIND_LABEL[(data.kinds || [])[p[2]]] || 'Gas station'; };
+  function cleanRestroom(p) {
+    const x = info(p), rc = x.rc && ageDays(x.rc[1]) <= DAYS.restroom ? x.rc : null;
+    if (rc) return rc[0] === 1 ? 'driver' : '';
+    return x.gr && x.gr[0] === 2 ? 'reviews' : '';
+  }
+  const hasRestroom = (p) => !!cleanRestroom(p) || ((info(p).gr || [0])[0] >= 1) || (data.restroomChains || []).includes(slugOf(p));
+  const LAW_SHORT = { CA: 'Free with fuel', CT: 'Free air' };
+  function freeShort(p) {
+    const c = cls(p), x = info(p), recent = x.c && ageDays(x.c[0]) <= FRESH_DAYS ? x.c : null;
+    if (recent && recent[1] !== 'working') return { text: 'May not be free', tone: 'bad' };
+    if (c === 'law') return { text: LAW_SHORT[p[7]] || 'Free by law', tone: 'free' };
+    const members = /member/i.test((data.paidNotes || {})[slugOf(p)] || '');
+    if (c === 'confirmed' || recent) return { text: members ? 'Free for members' : 'Free air', tone: 'free' };
+    if (c === 'mixed') return { text: 'Sometimes free', tone: 'maybe' };
+    return { text: members ? 'Free for members' : 'Usually free', tone: 'free' };
+  }
+  // "Open 24h" / "Open til 7 PM" / "Closes soon" / "Closed · opens 6 AM" / "Closed"
+  function shortOpen(raw, tz) {
+    const st = openStatus(raw, tz);
+    if (!st) return is24(raw) ? { text: 'Open 24h', open: true } : null;
+    if (st.text === 'Open 24 hours') return { text: 'Open 24h', open: true };
+    const tzRe = / [A-Z]{2,5}$/;
+    if (st.open) { const m = st.text.match(/Closes (.+)$/); return { text: st.soon ? 'Closes soon' : `Open til ${m ? m[1].replace(tzRe, '') : ''}`.trim(), open: true }; }
+    const m = st.text.match(/Opens (\d.*)$/);
+    return { text: m ? `Closed · opens ${m[1].replace(tzRe, '')}` : 'Closed', open: false };
+  }
+  // Fill in the open/closed text on rows rendered at build time (and keep it current).
+  function hydrateRows(root = document) {
+    root.querySelectorAll('.r2-hrs[data-hours]').forEach((el) => {
+      const o = shortOpen(el.dataset.hours, el.dataset.tz);
+      el.textContent = o ? o.text : '';
+      el.classList.toggle('open', !!(o && o.open)); el.classList.toggle('closed', !!(o && !o.open));
+      const sep = el.previousElementSibling; if (sep && sep.classList.contains('dotsep')) sep.hidden = !o;
+    });
+  }
+  const GO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>';
+  function sheetData(p, dist) {
+    const x = info(p), sl = slugOf(p), f = freeShort(p), clean = cleanRestroom(p), facts = [];
+    const chainName = (data.chainNames || {})[sl] || p[4];
+    if (clean) facts.push(['🚻', 'Clean restrooms', clean === 'driver' ? 'reported by a driver' : 'from Google reviews']);
+    else if (x.gr && x.gr[0] >= 1) facts.push(['🚻', 'Restroom on site', 'from the Google listing']);
+    else if ((data.restroomChains || []).includes(sl)) facts.push(['🚻', 'Chain known for good restrooms', 'GasBuddy ratings']);
+    if (x.hw) facts.push(['🛣️', `Near ${x.hw[0]}`, `${num(+x.hw[1])} mi of driving off the exit`]);
+    if (x.ev) facts.push(['⚡', x.ev[0] ? 'EV fast charging' : 'EV charging', x.ev.slice(1).join(', ')]);
+    const c = cls(p), ym = (data.checked || {})[sl];
+    const why = p[3] === 1 ? (p[7] === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
+      : x.sn ? `Suggested by a driver · used ${monthLabel(x.sn)}`
+      : c === 'confirmed' ? `Free air is ${chainName} policy` : c === 'mixed' ? `Free at some ${chainName} stores; ask inside` : `Listed as free at ${chainName}; ask inside if it charges`;
+    facts.push(['💨', why, p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);
+    return {
+      name: p[4], addr: `${p[5]}, ${p[6]}, ${p[7]}${p[8] ? ' ' + p[8] : ''}`, lat: p[0], lon: p[1], dist,
+      type: placeType(p), free: f.text, tone: f.tone, hours: p[9] || '', tz: tzOf(p) || '', phone: p[13] || '',
+      clean: !!clean, facts, why: sl === 'state-law' ? '/free-air-laws/' : sl === 'community' ? '/about/#community' : `/chains/${sl}/`,
+      report: reportURL(p), go: `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`,
+    };
+  }
+  // One result row for the homepage. dist = straight-line or driving miles.
+  function rowHTML(p, i, dist) {
+    const f = freeShort(p), o = shortOpen(p[9], tzOf(p)), clean = cleanRestroom(p);
+    const d = sheetData(p, dist);
+    return `<li class="r2" data-i="${i}" data-key="${esc(p[10])}" data-d="${esc(JSON.stringify(d))}">
+      <button type="button" class="r2-open" aria-label="Details for ${esc(p[4])}, ${esc(p[5])}">
+        <span class="r2-name">${esc(p[4])}</span>
+        <span class="r2-line">${dist != null ? `<b class="r2-mi">${miles(dist).replace(' miles', ' mi').replace(' mile', ' mi')}</b><span class="dotsep"> · </span>` : ''}<span class="r2-free ${f.tone}">${f.text}</span>${o ? `<span class="dotsep"> · </span><span class="r2-hrs ${o.open ? 'open' : 'closed'}">${esc(o.text)}</span>` : ''}</span>
+        <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>${esc(placeType(p))}</span>
+        ${clean ? '<span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>' : ''}
+      </button>
+      <a class="r2-go" href="${d.go}" target="_blank" rel="nofollow noopener" aria-label="Directions to ${esc(p[4])}">${GO_SVG}</a>
+    </li>`;
+  }
+  // Details sheet (a native <dialog>: Esc and the back gesture close it, focus stays inside).
+  let sheetEl = null, sheetMap = null;
+  function openSheet(d) {
+    if (!sheetEl) {
+      sheetEl = document.createElement('dialog');
+      sheetEl.className = 'sheet';
+      sheetEl.setAttribute('aria-labelledby', 'sheet-name');
+      document.body.appendChild(sheetEl);
+      sheetEl.addEventListener('click', (e) => { if (e.target === sheetEl || e.target.closest('.sh-x')) sheetEl.close(); });
+      sheetEl.addEventListener('close', () => { if (sheetMap) { sheetMap.remove(); sheetMap = null; } });
+    }
+    const o = d.hours ? openStatus(d.hours, d.tz) : null;
+    const hrs = o ? o.text : is24(d.hours) ? 'Open 24 hours' : '';
+    const fmtP = (n) => (n && n.length === 10 ? `(${n.slice(0, 3)}) ${n.slice(3, 6)}-${n.slice(6)}` : '');
+    sheetEl.innerHTML = `<div class="sh-in">
+      <div class="sh-map" aria-hidden="true"></div>
+      <div class="sh-body">
+        <button type="button" class="sh-x" aria-label="Close">✕</button>
+        <h2 id="sheet-name" class="sh-name">${esc(d.name)}</h2>
+        <p class="sh-addr">${esc(d.addr)}${d.dist != null ? ` · <b>${miles(d.dist)}</b>` : ''}</p>
+        <p class="sh-line"><span class="r2-free ${d.tone}">${esc(d.free)}</span>${hrs ? ` · <span class="r2-hrs ${o && !o.open ? 'closed' : 'open'}">${esc(hrs)}</span>` : ''}</p>
+        <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>${esc(d.type)}</span>
+        ${d.clean ? '<span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>' : ''}
+        <a class="sh-go" href="${d.go}" target="_blank" rel="nofollow noopener">${GO_SVG}Directions</a>
+        ${d.phone ? `<a class="sh-call" href="tel:+1${d.phone}">Call ${fmtP(d.phone)}</a>` : ''}
+        <ul class="sh-facts">${d.facts.map(([ic, t, sub]) => `<li><span class="r2-ic" aria-hidden="true">${ic}</span><span><b>${esc(t)}</b>${sub ? ` <span class="muted">· ${esc(sub)}</span>` : ''}</span></li>`).join('')}</ul>
+        <p class="sh-links"><a href="${d.why}">Why we list it as free</a> · <a href="${d.report}" rel="nofollow">Report a problem</a></p>
+      </div></div>`;
+    sheetEl.showModal();
+    sheetEl.querySelector('.sh-x').focus();
+    if (window.L) {
+      const el = sheetEl.querySelector('.sh-map');
+      sheetMap = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false }).setView([d.lat, d.lon], 15);
+      FAF.tiles(sheetMap);
+      L.marker([d.lat, d.lon], { icon: FAF.tag(d.tone === 'maybe' ? 'ask' : 'free', d.tone === 'maybe' ? 'ASK' : 'FREE', true) }).addTo(sheetMap);
+    }
+  }
+  // Any simple row on any page: tap the row (not the Go button) to open the sheet.
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.r2-open'); if (!b) return;
+    const li = b.closest('li.r2'); if (!li || !li.dataset.d) return;
+    try { openSheet(JSON.parse(li.dataset.d)); } catch {}
+  });
+  document.addEventListener('DOMContentLoaded', () => { hydrateRows(); setInterval(() => hydrateRows(), 60000); });
+
   return {
+    rowHTML, openSheet, hydrateRows, shortOpen, freeShort, placeType, hasRestroom, cleanRestroom, SIMPLE_FILTERS,
     load, loadPoints, loadPlaces, loadOverview, get data() { return data; }, get places() { return places; },
     esc, dist, miles, minutes, duration, cls, sortPenalty, label, meter, meterHTML, driveTimes, suggest, autocomplete, staticFilters, labelWhy, fmtDate, openStatus, isOpen, hoursHTML, hoursInner, prettyHours, confHTML, isFresh, amenities, amenityHTML, passes, filterBar, priceLine, reportURL, locHTML, geocode, fillDatalist, refreshBadges, FRESH_DAYS,
   };

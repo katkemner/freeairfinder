@@ -24,6 +24,7 @@ export type Chain = {
   slug: string; name: string; kind: string; confidence: 'confirmed' | 'reported' | 'mixed'; paid_note?: string; meter_note?: string;
   checked: string; policy: string; sources: string[];
   restrooms?: { note: string; sources: string[] };
+  type_label?: string; // e.g. 'Grocery gas station' when the kind's default label doesn't fit
 };
 
 const confirmations = confirmationsRaw as Record<string, Confirmation>;
@@ -148,3 +149,48 @@ export const mapsLink = (l: Loc) =>
 
 export const prettyHours = (raw: string) => raw.replace(/;\s*/g, ' · ').replace(/Mo-Su 00:00-24:00|24\/7/, 'Open 24 hours');
 export const fmtNum = (n: number) => n.toLocaleString('en-US');
+
+// ── Simple result rows (city/state/chain lists). Mirrors rowData() in public/js/core.js. ──
+const KIND_LABEL: Record<string, string> = { gas: 'Gas station', tire: 'Tire shop', store: 'Store' };
+export const placeType = (l: Loc) => (l.chain === 'state-law' || l.chain === 'community' ? KIND_LABEL[l.kind] : chainBySlug[l.chain]?.type_label ?? KIND_LABEL[l.kind] ?? 'Gas station');
+// Short free-air wording for one-line rows: tone 'free' (yellow), 'maybe' (gray), 'bad' (red).
+const LAW_SHORT: Record<string, string> = { CA: 'Free with fuel', CT: 'Free air' };
+export function freeShort(l: Loc, now = Date.now()): { text: string; tone: 'free' | 'maybe' | 'bad' } {
+  const b = confidenceLabel(l), s = confState(l, now);
+  if (s?.kind === 'problem') return { text: 'May not be free', tone: 'bad' };
+  if (b.cls === 'law') return { text: LAW_SHORT[l.state] ?? 'Free by law', tone: 'free' };
+  const members = /member/i.test(chainBySlug[l.chain]?.paid_note ?? '');
+  if (b.cls === 'confirmed' || s?.kind === 'fresh') return { text: members ? 'Free for members' : 'Free air', tone: 'free' };
+  if (b.cls === 'mixed') return { text: 'Sometimes free', tone: 'maybe' };
+  return { text: members ? 'Free for members' : 'Usually free', tone: 'free' };
+}
+// Clean restrooms we know about at this store: a driver's recent report, or Google review topics.
+export function cleanRestroom(l: Loc, now = Date.now()): '' | 'driver' | 'reviews' {
+  const rc = l.conf?.rc && ageDays(l.conf.rc[1], now) <= AMENITY_DAYS.restroom ? l.conf.rc : null;
+  if (rc) return rc[0] === 1 ? 'driver' : '';
+  return l.gr?.[0] === 2 ? 'reviews' : '';
+}
+// Has a restroom at all (for the Restroom filter): clean, on the Google listing, or a chain known for restrooms.
+export const hasRestroom = (l: Loc) => !!cleanRestroom(l) || (l.gr?.[0] ?? 0) >= 1 || !!chainBySlug[l.chain]?.restrooms;
+const is24 = (h: string) => /24\/7|Mo-Su 00:00-24:00/.test(h || '');
+// Everything the details sheet shows, as plain data (rendered by FAFCore.openSheet in the browser).
+export function sheetData(l: Loc) {
+  const c = chainBySlug[l.chain], f = freeShort(l), clean = cleanRestroom(l);
+  const facts: string[][] = [];
+  if (clean) facts.push(['🚻', 'Clean restrooms', clean === 'driver' ? 'reported by a driver' : 'from Google reviews']);
+  else if ((l.gr?.[0] ?? 0) >= 1) facts.push(['🚻', 'Restroom on site', 'from the Google listing']);
+  else if (c?.restrooms) facts.push(['🚻', 'Chain known for good restrooms', 'GasBuddy ratings']);
+  if (l.hwy) facts.push(['🛣️', `Near ${l.hwy.road}`, `${l.hwy.drive.toFixed(1).replace(/\.0$/, '')} mi of driving off the exit`]);
+  if (l.ev) facts.push(['⚡', l.ev.fast ? 'EV fast charging' : 'EV charging', l.ev.nets.join(', ')]);
+  const month = (ym: string) => new Date(`${ym.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const why = l.status === 'law' ? (l.state === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
+    : l.chain === 'community' ? `Suggested by a driver · used ${month(l.seen || dataDate)}`
+    : c ? (c.confidence === 'confirmed' ? `Free air is ${c.name.split(' / ')[0]} policy` : c.confidence === 'mixed' ? `Free at some ${c.name.split(' / ')[0]} stores; ask inside` : `Listed as free at ${c.name.split(' / ')[0]}; ask inside if it charges`) : '';
+  facts.push(['💨', why, l.status === 'law' || l.chain === 'community' ? '' : `checked ${month(c?.checked || dataDate)}`]);
+  return {
+    name: l.brand, addr: `${l.addr}, ${l.city}, ${l.state}${l.zip ? ` ${l.zip}` : ''}`, lat: l.lat, lon: l.lon,
+    type: placeType(l), free: f.text, tone: f.tone, hours: l.hours || '', tz: l.tz || '', phone: l.phone || '',
+    clean: !!clean, facts, why: policyHref(l.chain), report: reportLink(l), go: mapsLink(l),
+  };
+}
+export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : ''].filter(Boolean).join(' ');

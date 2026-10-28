@@ -1,8 +1,8 @@
 ---
-import { type Loc, confidenceLabel } from '../lib/data';
+import { type Loc, freeShort } from '../lib/data';
 interface Props { items: Loc[]; height?: string; }
 const { items, height = '380px' } = Astro.props;
-const pts = items.map((l) => [l.lat, l.lon, l.brand, `${l.addr}, ${l.city}`, confidenceLabel(l).cls]);
+const pts = items.map((l) => [l.lat, l.lon, l.brand, `${l.addr}, ${l.city}`, freeShort(l).tone === 'maybe' ? 'ask' : 'free', l.key]);
 const many = items.length > 60;
 ---
 <div class="map-frame"><div class="static-map" style={`height:${height}`} data-many={many ? '1' : ''} data-points={JSON.stringify(pts)}></div></div>
@@ -16,14 +16,32 @@ const many = items.length > 60;
     FAF.tiles(map);
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const bounds = [];
-    pts.forEach(([lat, lon, name, addr, cls]) => {
-      const pop = `<strong>${esc(name)}</strong><br><span style="color:var(--muted)">${esc(addr)}</span>`;
+    const byKey = {};
+    const openRow = (key) => { const li = document.querySelector(`li.r2[data-key="${key}"]`); if (li && li.dataset.d) FAFCore.openSheet(JSON.parse(li.dataset.d)); };
+    pts.forEach(([lat, lon, name, addr, kind, key]) => {
+      let m;
       if (el.dataset.many) {
-        L.circleMarker([lat, lon], { radius: 5, color: '#050506', weight: 1.5, fillColor: FAF.COLORS[cls], fillOpacity: .95 }).bindPopup(pop).addTo(map);
+        m = L.circleMarker([lat, lon], { radius: 5, color: '#050506', weight: 1.5, fillColor: kind === 'ask' ? '#8d8d96' : '#ffc417', fillOpacity: .95 })
+          .bindPopup(`<strong>${esc(name)}</strong><br><span style="color:var(--muted)">${esc(addr)}</span>`);
+        byKey[key] = [m, kind, true];
       } else {
-        L.marker([lat, lon], { icon: FAF.pin(cls) }).bindPopup(pop).addTo(map);
+        m = L.marker([lat, lon], { icon: FAF.tag(kind, kind === 'ask' ? 'ASK' : 'FREE'), title: name, alt: `${name}, ${addr}` });
+        m.on('click', () => openRow(key));
+        byKey[key] = [m, kind];
       }
+      m.addTo(map);
       bounds.push([lat, lon]);
+    });
+    // Hovering a row in the list highlights its pin on this map.
+    let hot = null;
+    const mark = (key, on) => {
+      const e = byKey[key]; if (!e) return;
+      if (e[2]) { e[0].setStyle({ radius: on ? 10 : 5, color: on ? '#ffffff' : '#050506', weight: on ? 3 : 1.5 }); if (on) e[0].bringToFront(); }
+      else e[0].setIcon(FAF.tag(e[1], e[1] === 'ask' ? 'ASK' : 'FREE', on)).setZIndexOffset(on ? 900 : 0);
+    };
+    document.addEventListener('mouseover', (e) => {
+      const li = e.target.closest && e.target.closest('li.r2'); const key = li && li.dataset.key;
+      if (key === hot) return; if (hot) mark(hot, false); hot = key && byKey[key] ? key : null; if (hot) mark(hot, true);
     });
     if (bounds.length) map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
     else map.setView([39.5, -98.35], 4);

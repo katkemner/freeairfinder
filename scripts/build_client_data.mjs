@@ -119,7 +119,11 @@ const mixed = meta.chains.filter((c) => c.confidence === 'mixed').map((c) => c.s
 const paidNotes = Object.fromEntries(meta.chains.filter((c) => c.paid_note || c.meter_note).map((c) => [c.slug, c.paid_note || c.meter_note]));
 const checked = Object.fromEntries(meta.chains.map((c) => [c.slug, c.checked]));
 checked['state-law'] = meta.dataDate.slice(0, 7);
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, confirmed, mixed, paidNotes, checked, restroomChains, prices, tzs, points }));
+// Place type for the simple rows: each chain's kind, plus labels for chains where the kind's default doesn't fit.
+const kinds = chainSlugs.map((sl) => meta.chains.find((c) => c.slug === sl)?.kind || 'gas');
+const typeLabels = Object.fromEntries(meta.chains.filter((c) => c.type_label).map((c) => [c.slug, c.type_label]));
+const chainNames = Object.fromEntries(meta.chains.map((c) => [c.slug, c.name.split(' / ')[0]]));
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, kinds, typeLabels, chainNames, confirmed, mixed, paidNotes, checked, restroomChains, prices, tzs, points }));
 // Tiny file for the homepage's country-wide dots (position + color class only).
 {
   const CLS = ['confirmed', 'reported', 'mixed', 'law'];

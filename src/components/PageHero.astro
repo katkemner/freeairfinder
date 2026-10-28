@@ -1,6 +1,6 @@
 ---
-interface Props { crumbs?: { href?: string; label: string }[]; title: string; lede?: string; stats?: { value: string; label: string }[]; }
-const { crumbs = [], title, lede, stats = [] } = Astro.props;
+interface Props { crumbs?: { href?: string; label: string }[]; title: string; lead?: string; lede?: string; stats?: { value: string; label: string }[]; }
+const { crumbs = [], title, lead, lede, stats = [] } = Astro.props;
 ---
 <section class="page-hero">
   <div class="wrap">
@@ -14,7 +14,7 @@ const { crumbs = [], title, lede, stats = [] } = Astro.props;
         ))}
       </nav>
     )}
-    <h1>{title}</h1>
+    <h1>{lead && <><span class="hero-count">{lead}</span> </>}{title}</h1>
     {lede && <p class="lede" set:html={lede} />}
     {stats.length > 0 && (
       <div class="stat-row">
@@ -24,3 +24,6 @@ const { crumbs = [], title, lede, stats = [] } = Astro.props;
     <slot />
   </div>
 </section>
+<style>
+  .hero-count { color: var(--accent); }
+</style>

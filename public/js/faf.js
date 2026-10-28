@@ -19,9 +19,17 @@ window.FAF = (function () {
     });
   }
 
+  // Label pin: "FREE" (yellow) or "ASK" (gray), optionally with a number. sel = highlighted.
+  function tag(kind, label, sel) {
+    return L.divIcon({
+      className: `faf-tag ${kind === 'ask' ? 'ask' : 'free'}${sel ? ' sel' : ''}`,
+      html: `<span>${label}</span>`, iconSize: null, iconAnchor: [0, 0], popupAnchor: [0, -30],
+    });
+  }
+
   function youPin() {
     return L.divIcon({ className: 'faf-you', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11] });
   }
 
-  return { tiles, pin, youPin, COLORS, dark };
+  return { tiles, pin, tag, youPin, COLORS, dark };
 })();
