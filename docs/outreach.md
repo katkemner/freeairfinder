@@ -14,7 +14,7 @@ Source: Ahrefs, sites linking to freeairpump.com, DR 40+, still live (Oct 27, 20
   (https://www.freeairfortires.com/free-air-stats/) that is free to quote with a link.
 
 Ask for a link to the homepage, using the brand name ("Free Air for Tires") or a plain description
-("a map of 20,000+ places with free air"). Per CLAUDE.md rule 5, don't ask for the exact phrase "free air for tires near me".
+("a map of 20,000+ places with free air"). Per CLAUDE.md rule 5, don't ask for the exact phrases "free air near me" or "free air for tires near me".
 
 ## Targets, best first
 
