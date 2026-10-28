@@ -16,6 +16,8 @@ export const LINE_ICONS: Record<string, string> = {
   wc: '<svg viewBox="0 0 24 24"><circle cx="7" cy="4.5" r="1.8"/><circle cx="17" cy="4.5" r="1.8"/><path d="M7 8v13M4.5 9h5v6h-5zM17 8l-3 8h6l-3-8M15.5 16v5M18.5 16v5"/></svg>',
   road: '<svg viewBox="0 0 24 24"><path d="M4 20 8 4M20 20 16 4M12 5v2M12 11v2M12 17v2"/></svg>',
   bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  car: '<svg viewBox="0 0 24 24"><path d="M5 16h14M5 16v2.5M19 16v2.5M3.5 12.5 6 7h12l2.5 5.5V16h-17z"/><circle cx="7.5" cy="13" r=".9"/><circle cx="16.5" cy="13" r=".9"/></svg>',
+  bike: '<svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h6l2 7M10 9 8.5 6H7M12 16l4-7M14 6h2.5"/></svg>',
   air: '<svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></svg>',
 };
 export const icon = (k: string) => `<span class="r2-ic" aria-hidden="true">${LINE_ICONS[k] ?? ''}</span>`;

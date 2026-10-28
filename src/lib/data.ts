@@ -187,10 +187,15 @@ export function sheetData(l: Loc) {
     : l.chain === 'community' ? `Suggested by a driver · used ${month(l.seen || dataDate)}`
     : c ? (c.confidence === 'confirmed' ? `Free air is ${c.name.split(' / ')[0]} policy` : c.confidence === 'mixed' ? `Free at some ${c.name.split(' / ')[0]} stores; ask inside` : `Listed as free at ${c.name.split(' / ')[0]}; ask inside if it charges`) : '';
   facts.push(['air', why, l.status === 'law' || l.chain === 'community' ? '' : `checked ${month(c?.checked || dataDate)}`]);
+  if (!(l as any).bike) facts.push(BIKE_TIP);
   return {
     name: l.brand, addr: `${l.addr}, ${l.city}, ${l.state}${l.zip ? ` ${l.zip}` : ''}`, lat: l.lat, lon: l.lon,
-    type: placeType(l), free: f.text, tone: f.tone, hours: l.hours || '', tz: l.tz || '', phone: l.phone || '',
+    type: placeType(l), pump: pumpFor(l), free: f.text, tone: f.tone, hours: l.hours || '', tz: l.tz || '', phone: l.phone || '',
     clean: !!clean, facts, why: policyHref(l.chain), report: reportLink(l), go: mapsLink(l),
   };
 }
+// What the air is for. Every listing today is car air (an air machine or a tire shop compressor).
+// bike: 1 = public bike pump on site too, 2 = bike pump only (from OpenStreetMap, once imported).
+export const pumpFor = (l: Loc) => ((l as any).bike === 2 ? ['bike', 'Bike pump'] : (l as any).bike === 1 ? ['bike', 'Car + bike pump'] : ['car', 'Car tires']);
+export const BIKE_TIP = ['bike', 'Bike tires?', 'the air hose fits car-style (Schrader) valves; thin road-bike (Presta) valves need a $2 adapter'];
 export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : ''].filter(Boolean).join(' ');
