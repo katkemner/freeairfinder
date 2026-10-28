@@ -510,14 +510,18 @@ window.FAFCore = (function () {
     };
   }
   // One result row for the homepage. dist = straight-line or driving miles.
-  function rowHTML(p, i, dist) {
+  // opts (route planner): lead = text in place of the distance, extra = [icon, text] line, go = directions URL.
+  function rowHTML(p, i, dist, opts = {}) {
     const f = freeShort(p), o = shortOpen(p[9], tzOf(p)), clean = cleanRestroom(p);
     const d = sheetData(p, dist);
+    if (opts.go) d.go = opts.go;
+    if (opts.extra) d.extra = opts.extra;
     return `<li class="r2" data-i="${i}" data-key="${esc(p[10])}" data-d="${esc(JSON.stringify(d))}">
       <button type="button" class="r2-open" aria-label="Details for ${esc(p[4])}, ${esc(p[5])}">
         <span class="r2-name">${esc(p[4])}</span>
-        <span class="r2-line">${dist != null ? `<b class="r2-mi">${miles(dist).replace(' miles', ' mi').replace(' mile', ' mi')}</b><span class="dotsep"> · </span>` : ''}<span class="r2-free ${f.tone}">${f.text}</span></span>
+        <span class="r2-line">${opts.lead ? `<b class="r2-mi">${esc(opts.lead)}</b><span class="dotsep"> · </span>` : dist != null ? `<b class="r2-mi">${miles(dist).replace(' miles', ' mi').replace(' mile', ' mi')}</b><span class="dotsep"> · </span>` : ''}<span class="r2-free ${f.tone}">${f.text}</span></span>
         ${o ? `<span class="r2-meta r2-when"><span class="r2-ic" aria-hidden="true">🕒</span><span class="r2-hrs ${o.open ? 'open' : 'closed'}">${esc(o.text)}</span></span>` : ''}
+        ${opts.extra ? `<span class="r2-meta"><span class="r2-ic" aria-hidden="true">${opts.extra[0]}</span>${esc(opts.extra[1])}</span>` : ''}
         <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>${esc(placeType(p))}</span>
         ${clean ? '<span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>' : ''}
       </button>
@@ -546,6 +550,7 @@ window.FAFCore = (function () {
         <p class="sh-addr">${esc(d.addr)}${d.dist != null ? ` · <b>${miles(d.dist)}</b>` : ''}</p>
         <p class="sh-line"><span class="r2-free ${d.tone}">${esc(d.free)}</span></p>
         ${hrs ? `<span class="r2-meta r2-when"><span class="r2-ic" aria-hidden="true">🕒</span><span class="r2-hrs ${o && !o.open ? 'closed' : 'open'}">${esc(hrs)}</span></span>` : ''}
+        ${d.extra ? `<span class="r2-meta"><span class="r2-ic" aria-hidden="true">${esc(d.extra[0])}</span>${esc(d.extra[1])}</span>` : ''}
         <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>${esc(d.type)}</span>
         ${d.clean ? '<span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>' : ''}
         <a class="sh-go" href="${d.go}" target="_blank" rel="nofollow noopener">${GO_SVG}Directions</a>

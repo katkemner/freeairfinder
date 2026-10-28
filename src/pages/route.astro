@@ -88,7 +88,7 @@ const examples = [
           <label><input type="checkbox" id="f-policy" /> Policy &amp; state law only</label>
         </div>
       </div>
-      <ul id="results" class="loc-list"></ul>
+      <ul id="results" class="rows"></ul>
       <div id="results-empty" class="empty">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38c8 0 8-10 14-14s14-6 14-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="10" cy="38" r="4" fill="currentColor"/><circle cx="38" cy="10" r="4" fill="currentColor"/></svg>
         <p>Enter a start and destination to see free air stops along the way.</p>
@@ -119,7 +119,7 @@ const examples = [
     C.load();
     C.autocomplete($('from'), () => $('to').value.trim() ? plan($('from').value, $('to').value) : $('to').focus());
     C.autocomplete($('to'), () => $('from').value.trim() && plan($('from').value, $('to').value));
-    const fb = C.filterBar($('fbar'), () => trip && render());
+    const fb = C.filterBar($('fbar'), () => trip && render(), C.SIMPLE_FILTERS);
 
     // Closest location's state stands in for the state of a point.
     const stateAt = (pt) => { let best = null, bd = 1e9; for (const p of C.data.points) { const d = Math.abs(p[0] - pt.lat) + Math.abs(p[1] - pt.lon); if (d < bd) { bd = d; best = p; } } return best && best[7]; };
@@ -205,19 +205,20 @@ const examples = [
       }
       const MAX = 150;
       shown = list.slice(0, MAX);
-      stopLayer.clearLayers(); markers = [];
+      stopLayer.clearLayers(); markers = []; hot = null;
       const pinned = shown.length <= 60;
+      const pinKind = (p) => (C.freeShort(p).tone === 'maybe' ? 'ask' : 'free');
       resultsEl.innerHTML = shown.map((s, i) => {
         const p = s.p, c = C.cls(p);
-        const pop = `<strong>${esc(p[4])}</strong><br><span style="color:var(--muted)">${esc(p[5])}, ${esc(p[6])}</span><br><b>Mile ${fmtMi(s.at)}</b> · ${s.off < 0.15 ? 'on your route' : `${C.miles(s.off)} off route`}`;
         const m = pinned
-          ? L.marker([p[0], p[1]], { icon: FAF.pin(c, i + 1) })
+          ? L.marker([p[0], p[1]], { icon: FAF.tag(pinKind(p), `${pinKind(p) === 'ask' ? 'ASK' : 'FREE'} · ${i + 1}`), title: p[4], alt: `${p[4]}, ${p[5]}` })
           : L.circleMarker([p[0], p[1]], { radius: 6, color: '#050506', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
+        m._faf = [p, i];
         const dir = `https://www.google.com/maps/dir/?api=1&origin=${trip.a.lat},${trip.a.lon}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
-        m.on('click', () => focusCard(i, true));
-        markers.push(m.bindPopup(pop + `<br><a class="pop-go" href="${dir}" target="_blank" rel="nofollow noopener">Add to route →</a>`).addTo(stopLayer));
-        const extra = `<div class="detour"><span class="mile">Mile ${fmtMi(s.at)}</span><span>${s.off < 0.15 ? 'Right on your route' : `${C.miles(s.off)} off route`} · about ${C.minutes(s.detourMin)} extra</span></div>`;
-        return C.locHTML(p, i, { right: `<span class="dist">${s.off < 0.15 ? 'On route' : `+${C.minutes(s.detourMin)}`}</span>`, directions: dir, extra, goLabel: 'Add to route' })
+        m.on('click', () => { focusCard(i, true); const li = resultsEl.querySelector(`li[data-i="${i}"]`); if (li) C.openSheet(JSON.parse(li.dataset.d)); });
+        markers.push(m.addTo(stopLayer));
+        const off = s.off < 0.15 ? 'Right on your route' : `${C.miles(s.off).replace(' miles', ' mi').replace(' mile', ' mi')} off route · +${C.minutes(s.detourMin)}`;
+        return C.rowHTML(p, i, null, { lead: `Mile ${fmtMi(s.at)}`, extra: ['🛣️', off], go: dir })
           + (i === Math.min(2, shown.length - 1) && priceHTML ? `<li class="price-li">${priceHTML}</li>` : '');
       }).join('');
       emptyEl.style.display = shown.length ? 'none' : 'grid';
@@ -273,20 +274,29 @@ const examples = [
     $('f-policy').addEventListener('change', () => trip && render());
     $('off').addEventListener('change', () => { if (trip) plan($('from').value, $('to').value, { keepSort: true }); });
 
+    // Tapping a row opens the details sheet (core.js); on desktop also center its pin.
     resultsEl.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) return;
-      const li = e.target.closest('li[data-i]'); if (!li) return;
-      const m = markers[+li.dataset.i]; if (!m) return;
+      const li = e.target.closest('li[data-i]'); if (!li || e.target.closest('.r2-go')) return;
+      const m = markers[+li.dataset.i]; if (!m || isPhone()) return;
       focusCard(+li.dataset.i, false);
-      if (isPhone()) setView('map');
-      map.setView(m.getLatLng(), Math.max(map.getZoom(), 13)); m.openPopup();
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 13));
     });
+    // Hovering a row highlights its pin.
+    let hot = null;
+    const tagFor = (i, sel) => { const [p, j] = markers[i]._faf; const k = C.freeShort(p).tone === 'maybe' ? 'ask' : 'free'; return FAF.tag(k, `${k === 'ask' ? 'ASK' : 'FREE'} · ${j + 1}`, sel); };
+    const highlight = (i) => {
+      if (hot != null && markers[hot] && markers[hot].setIcon) markers[hot].setIcon(tagFor(hot)).setZIndexOffset(0);
+      hot = i;
+      if (i != null && markers[i] && markers[i].setIcon) markers[i].setIcon(tagFor(i, true)).setZIndexOffset(900);
+    };
+    resultsEl.addEventListener('mouseover', (e) => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== hot) highlight(+li.dataset.i); });
+    resultsEl.addEventListener('focusin', (e) => { const li = e.target.closest('li[data-i]'); if (li) highlight(+li.dataset.i); });
 
     // Phones: list first, with a List / Map toggle.
     const planner = document.querySelector('.planner');
     const panel = planner.querySelector('.results-panel');
     function focusCard(i, fromMap) {
-      resultsEl.querySelectorAll('.loc.active').forEach((el) => el.classList.remove('active'));
+      resultsEl.querySelectorAll('li.active').forEach((el) => el.classList.remove('active'));
       const li = resultsEl.querySelector(`li[data-i="${i}"]`);
       if (!li) return;
       li.classList.add('active');
@@ -368,7 +378,6 @@ const examples = [
   .more { text-align: center; margin: 4px 0; }
   .price-li { list-style: none; display: grid; gap: 6px; }
   .view-toggle { display: none; }
-  :global(#results .loc) { cursor: pointer; }
   :global(.detour) { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .84rem; color: var(--muted); margin-top: 4px; }
   :global(.detour .mile) { font: 600 .74rem var(--mono); color: var(--ink); background: var(--accent); border-radius: 6px; padding: 1px 7px; }
   :global(.faf-end) { background: none; border: 0; }
