@@ -1,0 +1,65 @@
+---
+// DRAFT. POSTS entry to add when publishing:
+// { slug: 'free-tire-pressure-check', title: 'Where can I get a free tire pressure check?',
+//   description: "Most big tire shops will check and set your tire pressure for free, with no appointment and nothing to buy. Which chains do it, how many stores each has, and what to ask for.",
+//   date: '<publish date>', tag: 'Car care' },
+import Post from '../../layouts/Post.astro';
+import { byChain, fmtNum } from '../../lib/data';
+
+// Store counts come from the map data, so they stay current after each monthly refresh.
+const n = (slug: string) => fmtNum(byChain.get(slug)?.length ?? 0);
+const total = (slugs: string[]) => fmtNum(slugs.reduce((s, c) => s + (byChain.get(c)?.length ?? 0), 0));
+const anyTires = ['discount-tire', 'americas-tire', 'les-schwab', 'goodyear', 'just-tires', 'tires-plus', 'sullivan-tire'];
+
+const faq = [
+  { q: 'Will a tire shop check my tire pressure for free?', a: "Yes, at most big chains. Discount Tire, America's Tire, Les Schwab, Goodyear Auto Service, Just Tires, Tires Plus and Sullivan Tire all say they'll check and set your pressure for free during store hours, even if you didn't buy your tires there. Big O Tires, Firestone and Pep Boys usually do too; just ask at the counter." },
+  { q: 'Do I need an appointment for a free tire pressure check?', a: "No. Discount Tire, America's Tire and Sullivan Tire say no appointment is needed, and the others treat it as a quick drive-in service. It usually takes a few minutes. Going when the shop is quiet, like mid-morning on a weekday, helps." },
+  { q: 'Do I have to buy something to get my tire pressure checked?', a: "Not at the chains that advertise it. Discount Tire's site lists no purchase requirement, and Les Schwab offers free pressure checks at every location. The exceptions are warehouse clubs: Sam's Club checks pressure for members, and Costco's free inflation checks come with tires bought at Costco." },
+  { q: 'What PSI should my tires be?', a: "Use the number on the sticker inside your driver's door, not the number on the tire's sidewall. The sidewall number is the maximum the tire can hold, not what your car needs." },
+  { q: 'Can I check tire pressure myself for free?', a: "Yes. Many gas station air machines have a built-in gauge, and chains like Wawa, Sheetz, QuikTrip and Kwik Trip have free air at most stores. A basic gauge also costs only a few dollars." },
+];
+---
+<Post slug="free-tire-pressure-check" faq={faq} readMins={4}>
+  <p>Your tire light is on, or you just want someone to check your tires without buying anything. Good news: most big tire shops will check your tire pressure and set it to the right level for free, during store hours, with no appointment. Here's which chains do it and what to expect.</p>
+
+  <h2>Tire shops that check tire pressure for free</h2>
+  <p>These chains say on their own websites that they'll check and adjust your tire pressure at no charge, including on tires you bought somewhere else. Together they have <strong>{total(anyTires)} stores</strong> on our map.</p>
+  <div class="card table-card">
+    <table>
+      <thead><tr><th scope="col">Chain</th><th scope="col">Stores</th><th scope="col">What they offer</th></tr></thead>
+      <tbody>
+        <tr><td><a href="/chains/discount-tire/">Discount Tire</a></td><td>{n('discount-tire')}</td><td>Free drive-up pressure check and fill, no appointment, nothing to buy</td></tr>
+        <tr><td><a href="/chains/americas-tire/">America's Tire</a> (Discount Tire in California)</td><td>{n('americas-tire')}</td><td>Free check in the Air Check lane, no appointment</td></tr>
+        <tr><td><a href="/chains/les-schwab/">Les Schwab</a></td><td>{n('les-schwab')}</td><td>Free pressure checks and air top-offs at every location</td></tr>
+        <tr><td><a href="/chains/goodyear/">Goodyear Auto Service</a></td><td>{n('goodyear')}</td><td>Free check that sets all four tires to your car maker's spec</td></tr>
+        <tr><td><a href="/chains/tires-plus/">Tires Plus</a></td><td>{n('tires-plus')}</td><td>Free pressure check, even if it's all you came in for</td></tr>
+        <tr><td><a href="/chains/sullivan-tire/">Sullivan Tire</a></td><td>{n('sullivan-tire')}</td><td>Free check and adjustment, as often as you like, no appointment</td></tr>
+        <tr><td><a href="/chains/just-tires/">Just Tires</a></td><td>{n('just-tires')}</td><td>Free check, set to the correct PSI</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Sources: each chain's own website, checked October 2026. Stores can change policies, so if you're unsure, call ahead.</p>
+
+  <h2>Shops that usually do it if you ask</h2>
+  <p>These chains don't promise it on every page, but they generally check tire pressure for free. Ask at the service desk during store hours.</p>
+  <ul>
+    <li><a href="/chains/big-o-tires/">Big O Tires</a> ({n('big-o-tires')} stores) says to drive in and they'll check and adjust your pressure for free. Stores are independently owned, so it can vary.</li>
+    <li><a href="/chains/firestone/">Firestone Complete Auto Care</a> ({n('firestone')} stores) says it will check and refill your tires free of charge, though some of its offers are tied to a coupon or a tire purchase.</li>
+    <li><a href="/chains/pep-boys/">Pep Boys</a> ({n('pep-boys')} stores) says your local store will check your tire pressure for free.</li>
+    <li><a href="/chains/mavis/">Mavis, NTB and Tire Kingdom</a> ({n('mavis')} stores) don't advertise it, but some stores will top off your tires if you ask.</li>
+  </ul>
+
+  <h2>Warehouse clubs: free for members</h2>
+  <ul>
+    <li><a href="/chains/sams-club/">Sam's Club</a> Tire & Battery Centers check and adjust tire pressure for members at no charge, even on tires bought elsewhere.</li>
+    <li><a href="/chains/costco/">Costco</a> includes free inflation checks with tires bought at Costco, and many Tire Centers have a self-serve nitrogen station for members. (Wondering whether nitrogen is worth it? Here's <a href="/blog/nitrogen-vs-air-in-tires/">nitrogen vs. air in tires</a>.)</li>
+  </ul>
+
+  <h2>What happens at a free tire pressure check</h2>
+  <p>You pull up or park and tell someone at the counter you'd like your tire pressure checked. A tech checks all four tires (ask about the spare too) and fills them to the pressure on the sticker inside your driver's door. It usually takes a few minutes. If a tire is very low, they may look for a nail or a leak; <a href="/chains/discount-tire/">Discount Tire</a> also repairs flats for free when the tire can be safely fixed.</p>
+  <p>If your tire pressure light was on, on most cars it goes off after a few minutes of driving once the tires are filled. If it doesn't, or it's flashing, read <a href="/blog/tire-pressure-light-on/">what the tire pressure light means</a>.</p>
+
+  <h2>Checking it yourself, for free</h2>
+  <p>If no tire shop is open, you can do it yourself in about five minutes. Many gas station air machines have a gauge built in, and chains like <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a> and <a href="/chains/kwik-trip/">Kwik Trip</a> have free air at most stores. <a href="/chains/belle-tire/">Belle Tire</a> has free self-service air at every location, around the clock. Our map of <a href="/">free air near me</a> shows the closest spots with hours and driving time, and our guide on <a href="/blog/how-to-check-tire-pressure/">how to check tire pressure</a> walks you through it.</p>
+  <p>Try to check about once a month, and more often when the weather turns cold: tires lose about 1 PSI for every 10°F drop. Here's <a href="/blog/tire-pressure-cold-weather/">why tire pressure drops in cold weather</a>.</p>
+</Post>

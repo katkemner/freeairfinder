@@ -30,7 +30,7 @@ const related = POSTS.filter((p) => p.slug !== slug);
       <slot />
       <a class="post-cta" href="/?near=1">
         <span><strong>Low on air right now?</strong> See the closest free air, open now, with driving times.</span>
-        <span class="btn accent">Find free air near me <span aria-hidden="true">→</span></span>
+        <span class="btn accent">Find free air near you <span aria-hidden="true">→</span></span>
       </a>
       {faq.length > 0 && (<><h2>Questions</h2><Faq items={faq} /></>)}
     </div>
