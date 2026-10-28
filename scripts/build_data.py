@@ -117,7 +117,20 @@ def record(feat, chain, status):
         "hours": p.get("opening_hours") or "",
         "url": p.get("website") or "",
         "phone": phone10(p),
+        "gas": gas_flag(p, chain, status),
     }
+
+
+def gas_flag(p, chain, status):
+    """1 = sells gas, 0 = no gas, None = not sure. Only claim gas where the record says so."""
+    if status == "law":
+        return 1  # state-law listings are gas stations by definition
+    if chain["slug"] in ("costco", "sams-club"):
+        return None  # warehouse records; Sam's is matched to its fuel stations below, Costco data has no fuel info
+    if chain.get("kind", "gas") != "gas":
+        return 0  # tire shops and stores without pumps
+    has_fuel = p.get("amenity") == "fuel" or any(k.startswith("fuel:") and v == "yes" for k, v in p.items())
+    return 1 if has_fuel else None
 
 
 def phone10(p):
@@ -216,6 +229,8 @@ def main():
                     same_station = r["status"] == "law" and o["status"] == "law" and o["brand"] == r["brand"] and d < 120
                     if (same and d < 60) or same_station:
                         dup = True
+                        if r.get("gas") == 1 and o.get("gas") is None:
+                            o["gas"] = 1  # store record kept, its fuel point dropped: the station still sells gas
                         break
                 if dup:
                     break
@@ -224,6 +239,15 @@ def main():
         if not dup:
             grid[key].append(r)
             kept.append(r)
+
+    # Sam's Club: the store and its fuel station are separate records. A club sells gas if one is within 800 m.
+    sams_fuel = [(g["coordinates"][1], g["coordinates"][0]) for f in load("sams_club")
+                 if f["properties"].get("amenity") == "fuel" and (g := f.get("geometry") or {}).get("type") == "Point"]
+    for r in kept:
+        if r["chain"] == "sams-club":
+            near = any(abs(la - r["lat"]) < 0.02 and abs(lo - r["lon"]) < 0.02 and dist_m({"lat": la, "lon": lo}, r) < 800 for la, lo in sams_fuel)
+            r["gas"] = 1 if near else 0
+    print("sams clubs with gas:", sum(1 for r in kept if r["chain"] == "sams-club" and r["gas"] == 1), "of", sum(1 for r in kept if r["chain"] == "sams-club"))
 
     # 3. Spots suggested by drivers (data/community_spots.json, added with scripts/add_spot.py after review).
     #    Skipped if any listed station is already within 80 m.
@@ -234,7 +258,7 @@ def main():
             "chain": "community", "brand": s["name"], "addr": s["addr"], "city": s["city"], "state": s["state"],
             "zip": s.get("zip", ""), "lat": round(s["lat"], 5), "lon": round(s["lon"], 5), "kind": s.get("kind", "gas"),
             "status": "chain", "hours": s.get("hours", ""), "url": s.get("url", ""), "phone": s.get("phone", ""),
-            "seen": s["seen"][:7],
+            "seen": s["seen"][:7], "gas": s.get("gas"),
         }
         if any(dist_m(o, r) < 80 for o in kept if abs(o["lat"] - r["lat"]) < 0.01 and abs(o["lon"] - r["lon"]) < 0.01):
             continue

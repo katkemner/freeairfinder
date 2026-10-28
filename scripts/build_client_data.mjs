@@ -51,6 +51,10 @@ const restroomChains = meta.chains.filter((c) => c.restrooms).map((c) => c.slug)
 
 // Point: [lat, lon, chainIndex, status(0 chain,1 law), brand, addr, city, state, zip, hours, key, info | 0, tzIndex, phone10]
 // info: { c:[date,result], rc:[1|0,date], ap:[1|0,date], pr:[price,date], hw:[road, driveMi], ev:[fast 1|0, ...networks], gr:[2|1, 'YYYY-MM'] }
+// Most common gas value per chain (1 sells gas, 0 no gas, -1 not sure).
+const chainGas = {};
+{ const n = {}; for (const r of locs) { const g = r.gas == null ? -1 : r.gas; (n[r.chain] ??= {})[g] = (n[r.chain][g] || 0) + 1; }
+  for (const [c, m] of Object.entries(n)) chainGas[c] = +Object.entries(m).sort((a, b) => b[1] - a[1])[0][0]; }
 const tzs = [...new Set(Object.values(extras).map((x) => x.tz).filter(Boolean))].sort();
 const tzIdx = Object.fromEntries(tzs.map((t, i) => [t, i]));
 const points = locs.map((r) => {
@@ -63,6 +67,8 @@ const points = locs.map((r) => {
   if (x?.ev) info.ev = [x.ev.fast ? 1 : 0, ...x.ev.nets];
   if (restrooms[r.key]) info.gr = restrooms[r.key];
   if (r.seen) info.sn = r.seen; // community spot: month a driver last used it
+  const g = r.gas == null ? -1 : r.gas; // gas: 1 sells gas, 0 no gas, -1 not sure; stored only where it differs from the chain
+  if (g !== chainGas[r.chain]) info.gs = g;
   return [
     r.lat, r.lon, chainIdx[r.chain], r.status === 'law' ? 1 : 0,
     r.brand, r.addr, r.city, r.state, r.zip, r.hours,
@@ -123,7 +129,7 @@ checked['state-law'] = meta.dataDate.slice(0, 7);
 const kinds = chainSlugs.map((sl) => meta.chains.find((c) => c.slug === sl)?.kind || 'gas');
 const typeLabels = Object.fromEntries(meta.chains.filter((c) => c.type_label).map((c) => [c.slug, c.type_label]));
 const chainNames = Object.fromEntries(meta.chains.map((c) => [c.slug, c.name.split(' / ')[0]]));
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, kinds, typeLabels, chainNames, confirmed, mixed, paidNotes, checked, restroomChains, prices, tzs, points }));
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, kinds, typeLabels, chainNames, confirmed, mixed, paidNotes, checked, restroomChains, chainGas, prices, tzs, points }));
 // Tiny file for the homepage's country-wide dots (position + color class only).
 {
   const CLS = ['confirmed', 'reported', 'mixed', 'law'];

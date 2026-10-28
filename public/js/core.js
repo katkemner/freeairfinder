@@ -498,12 +498,18 @@ window.FAFCore = (function () {
   bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
   car: '<svg viewBox="0 0 24 24"><path d="M5 16h14M5 16v2.5M19 16v2.5M3.5 12.5 6 7h12l2.5 5.5V16h-17z"/><circle cx="7.5" cy="13" r=".9"/><circle cx="16.5" cy="13" r=".9"/></svg>',
   bike: '<svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h6l2 7M10 9 8.5 6H7M12 16l4-7M14 6h2.5"/></svg>',
+  yes: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-width="2.6"/></svg>',
+  no: '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-width="2.6"/></svg>',
+  maybe: '<svg viewBox="0 0 24 24"><path d="M9.2 9a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.2-1.4 2.2M12 17.5v.01" stroke-width="2.4"/></svg>',
   air: '<svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></svg>',
   };
   const ICON = (k) => `<span class="r2-ic" aria-hidden="true">${LINE[k] || esc(k)}</span>`;
   const GO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>';
   // What the air is for (mirrors pumpFor in src/lib/data.ts). info.bk: 1 = bike pump too, 2 = bike pump only.
   const pumpFor = (p) => { const b = info(p).bk; return b === 2 ? ['bike', 'Bike pump'] : b === 1 ? ['bike', 'Car + bike pump'] : ['car', 'Car tires']; };
+  // Gas line (mirrors gasLine in src/lib/data.ts). info.gs overrides the chain's usual value (1 yes, 0 no, -1 not sure).
+  const gasFor = (p) => { const x = info(p), sl = slugOf(p); const g = x.gs !== undefined ? x.gs : (data.chainGas || {})[sl];
+    return g === 1 ? ['yes', 'Sells gas'] : g === 0 ? ['no', 'No gas'] : sl === 'costco' ? ['maybe', 'Gas at most Costcos (members)'] : ['maybe', 'Gas not confirmed']; };
   const BIKE_TIP = ['bike', 'Bike tires?', 'the air hose fits car-style (Schrader) valves; thin road-bike (Presta) valves need a $2 adapter'];
   function sheetData(p, dist) {
     const x = info(p), sl = slugOf(p), f = freeShort(p), clean = cleanRestroom(p), facts = [];
@@ -521,7 +527,7 @@ window.FAFCore = (function () {
     if (!x.bk) facts.push(BIKE_TIP);
     return {
       name: p[4], addr: `${p[5]}, ${p[6]}, ${p[7]}${p[8] ? ' ' + p[8] : ''}`, lat: p[0], lon: p[1], dist,
-      type: placeType(p), pump: pumpFor(p), free: f.text, tone: f.tone, hours: p[9] || '', tz: tzOf(p) || '', phone: p[13] || '',
+      type: placeType(p), pump: pumpFor(p), gas: gasFor(p), free: f.text, tone: f.tone, hours: p[9] || '', tz: tzOf(p) || '', phone: p[13] || '',
       clean: !!clean, facts, why: sl === 'state-law' ? '/free-air-laws/' : sl === 'community' ? '/about/#community' : `/chains/${sl}/`,
       report: reportURL(p), go: `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`,
     };
@@ -541,6 +547,7 @@ window.FAFCore = (function () {
         ${opts.extra ? `<span class="r2-meta">${ICON(opts.extra[0])}${esc(opts.extra[1])}</span>` : ''}
         <span class="r2-meta">${ICON('pin')}${esc(placeType(p))}</span>
         <span class="r2-meta">${ICON(pumpFor(p)[0])}${pumpFor(p)[1]}</span>
+        <span class="r2-meta gas-${gasFor(p)[0]}">${ICON(gasFor(p)[0])}${gasFor(p)[1]}</span>
         ${clean ? `<span class="r2-meta">${ICON('wc')}Clean restrooms</span>` : ''}
       </button>
       <a class="r2-go" href="${d.go}" target="_blank" rel="nofollow noopener" aria-label="Directions to ${esc(p[4])}">${GO_SVG}</a>
@@ -571,6 +578,7 @@ window.FAFCore = (function () {
         ${d.extra ? `<span class="r2-meta">${ICON(d.extra[0])}${esc(d.extra[1])}</span>` : ''}
         <span class="r2-meta">${ICON('pin')}${esc(d.type)}</span>
         ${d.pump ? `<span class="r2-meta">${ICON(d.pump[0])}${esc(d.pump[1])}</span>` : ''}
+        ${d.gas ? `<span class="r2-meta gas-${d.gas[0]}">${ICON(d.gas[0])}${esc(d.gas[1])}</span>` : ''}
         ${d.clean ? `<span class="r2-meta">${ICON('wc')}Clean restrooms</span>` : ''}
         <a class="sh-go" href="${d.go}" target="_blank" rel="nofollow noopener">${GO_SVG}Directions</a>
         ${d.phone ? `<a class="sh-call" href="tel:+1${d.phone}">Call ${fmtP(d.phone)}</a>` : ''}

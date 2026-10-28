@@ -9,6 +9,7 @@ export type Loc = {
   id: number; chain: string; brand: string; addr: string; city: string; state: string;
   zip: string; lat: number; lon: number; kind: string; status: 'chain' | 'law';
   hours: string; url: string; citySlug: string; key: string; phone?: string;
+  gas?: number | null; // 1 sells gas, 0 no gas, null not sure
   seen?: string; // community spots: month a driver last used the air ('YYYY-MM')
   conf?: Confirmation;
   hwy?: { road: string; drive: number };
@@ -190,12 +191,16 @@ export function sheetData(l: Loc) {
   if (!(l as any).bike) facts.push(BIKE_TIP);
   return {
     name: l.brand, addr: `${l.addr}, ${l.city}, ${l.state}${l.zip ? ` ${l.zip}` : ''}`, lat: l.lat, lon: l.lon,
-    type: placeType(l), pump: pumpFor(l), free: f.text, tone: f.tone, hours: l.hours || '', tz: l.tz || '', phone: l.phone || '',
+    type: placeType(l), pump: pumpFor(l), gas: gasFor(l), free: f.text, tone: f.tone, hours: l.hours || '', tz: l.tz || '', phone: l.phone || '',
     clean: !!clean, facts, why: policyHref(l.chain), report: reportLink(l), go: mapsLink(l),
   };
 }
 // What the air is for. Every listing today is car air (an air machine or a tire shop compressor).
 // bike: 1 = public bike pump on site too, 2 = bike pump only (from OpenStreetMap, once imported).
+// Gas line: [icon, text]. Only claim gas where the store record says so (see gas_flag in scripts/build_data.py).
+export const gasLine = (chain: string, g: number | null | undefined) =>
+  g === 1 ? ['yes', 'Sells gas'] : g === 0 ? ['no', 'No gas'] : chain === 'costco' ? ['maybe', 'Gas at most Costcos (members)'] : ['maybe', 'Gas not confirmed'];
+export const gasFor = (l: Loc) => gasLine(l.chain, l.gas);
 export const pumpFor = (l: Loc) => ((l as any).bike === 2 ? ['bike', 'Bike pump'] : (l as any).bike === 1 ? ['bike', 'Car + bike pump'] : ['car', 'Car tires']);
 export const BIKE_TIP = ['bike', 'Bike tires?', 'the air hose fits car-style (Schrader) valves; thin road-bike (Presta) valves need a $2 adapter'];
 export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : ''].filter(Boolean).join(' ');

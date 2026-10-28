@@ -2,7 +2,7 @@
 // One simple row per place: name · (address) · free? · open? · place type · clean restrooms, and a Go button.
 // Tapping the row opens the details sheet (FAFCore.openSheet), built from data-d.
 import { icon } from '../lib/icons';
-import { type Loc, pumpFor, mapsLink, prettyHours, placeType, freeShort, cleanRestroom, rowFlags, sheetData } from '../lib/data';
+import { type Loc, pumpFor, gasFor, mapsLink, prettyHours, placeType, freeShort, cleanRestroom, rowFlags, sheetData } from '../lib/data';
 interface Props { items: Loc[]; showCity?: boolean; limit?: number; }
 const { items, showCity = true, limit } = Astro.props;
 const list = limit ? items.slice(0, limit) : items;
@@ -23,6 +23,7 @@ const is24 = (h: string) => /24\/7|Mo-Su 00:00-24:00/.test(h || '');
           {l.hours && <span class="r2-meta r2-when" hidden={!is24(l.hours)}><Fragment set:html={icon('clock')} /><span class={`r2-hrs${is24(l.hours) ? ' open' : ''}`} data-hours={l.hours} data-tz={l.tz ?? ''} title={prettyHours(l.hours)}>{is24(l.hours) ? 'Open 24h' : ''}</span></span>}
           <span class="r2-meta"><Fragment set:html={icon('pin')} />{placeType(l)}</span>
           <span class="r2-meta"><Fragment set:html={icon(pumpFor(l)[0])} />{pumpFor(l)[1]}</span>
+          <span class={`r2-meta gas-${gasFor(l)[0]}`}><Fragment set:html={icon(gasFor(l)[0])} />{gasFor(l)[1]}</span>
           {cleanRestroom(l) && <span class="r2-meta"><Fragment set:html={icon('wc')} />Clean restrooms</span>}
         </button>
         <a class="r2-go" href={mapsLink(l)} target="_blank" rel="nofollow noopener" aria-label={`Directions to ${l.brand}, ${l.addr}`}><Fragment set:html={GO} /></a>

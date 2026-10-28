@@ -310,6 +310,9 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   .r2-meta { display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted); }
   .r2-ic { width: 18px; height: 18px; flex: none; display: grid; place-items: center; color: var(--muted); }
   .r2-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .gas-yes .r2-ic { color: var(--ok); }
+  .gas-no .r2-ic, .gas-no { color: #b91c1c; }
+  .gas-maybe .r2-ic { color: var(--faint); }
   .r2-go { flex: none; width: 52px; height: 52px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; transform: skewX(-6deg); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
   .r2-go:hover { transform: skewX(-6deg) translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
   .r2-go svg { width: 22px; height: 22px; transform: rotate(45deg); }
