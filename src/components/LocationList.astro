@@ -18,8 +18,8 @@ const is24 = (h: string) => /24\/7|Mo-Su 00:00-24:00/.test(h || '');
           <span class="r2-line">
             <span class="r2-where">{l.addr}{showCity && `, ${l.city}`}</span>
             <span class="dotsep"> · </span><span class={`r2-free ${f.tone}`}>{f.text}</span>
-            {l.hours && <><span class="dotsep"> · </span><span class="r2-hrs" data-hours={l.hours} data-tz={l.tz ?? ''} title={prettyHours(l.hours)}>{is24(l.hours) ? 'Open 24h' : ''}</span></>}
           </span>
+          {l.hours && <span class="r2-meta r2-when" hidden={!is24(l.hours)}><span class="r2-ic" aria-hidden="true">🕒</span><span class={`r2-hrs${is24(l.hours) ? ' open' : ''}`} data-hours={l.hours} data-tz={l.tz ?? ''} title={prettyHours(l.hours)}>{is24(l.hours) ? 'Open 24h' : ''}</span></span>}
           <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>{placeType(l)}</span>
           {cleanRestroom(l) && <span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>}
         </button>

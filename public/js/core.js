@@ -485,7 +485,7 @@ window.FAFCore = (function () {
       const o = shortOpen(el.dataset.hours, el.dataset.tz);
       el.textContent = o ? o.text : '';
       el.classList.toggle('open', !!(o && o.open)); el.classList.toggle('closed', !!(o && !o.open));
-      const sep = el.previousElementSibling; if (sep && sep.classList.contains('dotsep')) sep.hidden = !o;
+      const line = el.closest('.r2-when'); if (line) line.hidden = !o;
     });
   }
   const GO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z" fill="currentColor"/></svg>';
@@ -516,7 +516,8 @@ window.FAFCore = (function () {
     return `<li class="r2" data-i="${i}" data-key="${esc(p[10])}" data-d="${esc(JSON.stringify(d))}">
       <button type="button" class="r2-open" aria-label="Details for ${esc(p[4])}, ${esc(p[5])}">
         <span class="r2-name">${esc(p[4])}</span>
-        <span class="r2-line">${dist != null ? `<b class="r2-mi">${miles(dist).replace(' miles', ' mi').replace(' mile', ' mi')}</b><span class="dotsep"> · </span>` : ''}<span class="r2-free ${f.tone}">${f.text}</span>${o ? `<span class="dotsep"> · </span><span class="r2-hrs ${o.open ? 'open' : 'closed'}">${esc(o.text)}</span>` : ''}</span>
+        <span class="r2-line">${dist != null ? `<b class="r2-mi">${miles(dist).replace(' miles', ' mi').replace(' mile', ' mi')}</b><span class="dotsep"> · </span>` : ''}<span class="r2-free ${f.tone}">${f.text}</span></span>
+        ${o ? `<span class="r2-meta r2-when"><span class="r2-ic" aria-hidden="true">🕒</span><span class="r2-hrs ${o.open ? 'open' : 'closed'}">${esc(o.text)}</span></span>` : ''}
         <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>${esc(placeType(p))}</span>
         ${clean ? '<span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>' : ''}
       </button>
@@ -543,7 +544,8 @@ window.FAFCore = (function () {
         <button type="button" class="sh-x" aria-label="Close">✕</button>
         <h2 id="sheet-name" class="sh-name">${esc(d.name)}</h2>
         <p class="sh-addr">${esc(d.addr)}${d.dist != null ? ` · <b>${miles(d.dist)}</b>` : ''}</p>
-        <p class="sh-line"><span class="r2-free ${d.tone}">${esc(d.free)}</span>${hrs ? ` · <span class="r2-hrs ${o && !o.open ? 'closed' : 'open'}">${esc(hrs)}</span>` : ''}</p>
+        <p class="sh-line"><span class="r2-free ${d.tone}">${esc(d.free)}</span></p>
+        ${hrs ? `<span class="r2-meta r2-when"><span class="r2-ic" aria-hidden="true">🕒</span><span class="r2-hrs ${o && !o.open ? 'closed' : 'open'}">${esc(hrs)}</span></span>` : ''}
         <span class="r2-meta"><span class="r2-ic" aria-hidden="true">📍</span>${esc(d.type)}</span>
         ${d.clean ? '<span class="r2-meta"><span class="r2-ic" aria-hidden="true">🚻</span>Clean restrooms</span>' : ''}
         <a class="sh-go" href="${d.go}" target="_blank" rel="nofollow noopener">${GO_SVG}Directions</a>
