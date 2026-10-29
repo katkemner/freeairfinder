@@ -8,8 +8,8 @@ Source: Ahrefs, sites linking to freeairpump.com, DR 40+, still live (Oct 27, 20
 
 ## The pitch hook: their list is out of date
 
-- **GetGo started charging $3 for air in October 2026** (TribLive, KDKA). Most "free air" articles still list GetGo as free.
-- **Kum & Go is now Maverik**, and Maverik has no company-wide free air policy.
+- **GetGo is switching its stations to $3 paid air** (rollout began in September 2026; CBS Pittsburgh, KDKA and TribLive covered it Oct 22-23, and the company says all stations will switch "in the coming weeks"). Some articles still list GetGo as free.
+- **Kum & Go stores are being rebranded as Maverik** (Maverik announced it in Nov 2024 and is converting market by market), so lists that name Kum & Go are aging.
 - We have numbers they can cite: **20,000+ places**, a confidence level for each, both state laws, and a stats page
   (https://www.freeairfortires.com/free-air-stats/) that is free to quote with a link.
 
@@ -20,19 +20,19 @@ Ask for a link to the homepage, using the brand name ("Free Air for Tires") or a
 
 | # | Site (DR) | Article | Why they'd care | Their link type |
 |---|---|---|---|---|
-| 1 | SlashGear (82) | [13 Places You Can Get Free Air For Your Tires](https://www.slashgear.com/1938317/places-to-get-free-air-for-tires/) | Listicle from Aug 2025; check whether it lists GetGo | dofollow |
+| 1 | SlashGear (82) | [13 Places You Can Get Free Air For Your Tires](https://www.slashgear.com/1938317/places-to-get-free-air-for-tires/) | Listicle from Aug 2025; does not list GetGo (checked Oct 29) | dofollow |
 | 2 | Lifehacker (90) | [Where to Get Free Air for Your Tires](https://lifehacker.com/where-to-get-free-air-for-your-tires-1850792700) | 2023 article, likely outdated | dofollow |
 | 3 | Cars.com (86) | [How to Find Free Air for Your Tires](https://www.cars.com/articles/how-to-find-free-air-for-your-tires-1420662990906/) | Evergreen guide they update | dofollow |
 | 4 | Mental Floss (86) | [Why Do Gas Stations Charge for Air?](https://www.mentalfloss.com/transportation/why-gas-stations-charge-for-tire-air) | Our stats page and the GetGo change fit this story | dofollow |
 | 5 | Albuquerque Journal (80) | [Where to find free air for your tires in Albuquerque](https://www.abqjournal.com/lifestyles/essential-overland-needs-air/2949795) | Local: point them to our Albuquerque city page | dofollow |
 | 6 | KCtoday / 6AM City (76) | [How to keep your car costs down in Kansas City](https://kctoday.6amcity.com/car-maintenance) | 6AM City runs local newsletters in ~25 cities; pitch city pages for each | dofollow |
-| 7 | Hip2Save (69) | [24 Places To Get FREE Air For Your Car Tires](https://hip2save.com/tips/free-air-for-tires/) | Lists GetGo; they update deal posts often | dofollow |
+| 7 | Hip2Save (69) | [24 Places To Get FREE Air For Your Car Tires](https://hip2save.com/tips/free-air-for-tires/) | Lists GetGo as free (checked Oct 29); they update deal posts often | dofollow |
 | 8 | MoneyPantry (54) | [Free Air for Tires ... (2026 List)](https://moneypantry.com/free-air-for-tires/) | Updated yearly; lists the same chains | dofollow |
 | 9 | Cheapism (70) | [Gas Station Changes Over the Last Century](https://www.cheapism.com/gas-station/) | History piece; cite our stats | dofollow |
 | 10 | MotorBiscuit (74) | [Can You Air up Your Tires for Free at Walmart?](https://www.motorbiscuit.com/can-you-actually-air-up-your-tires-for-free-at-walmart/) | Car site, writes many "is X free" pieces | dofollow |
 | 11 | Motor1 (80) | [Wawa: Do They Charge For Air?](https://www.motor1.com/news/781450/florida-wawa-nissan-air-tires/) | Point to our Wawa page | nofollow (still worth it for traffic) |
 | 12 | Family Handyman (85) | [How to Refill Your Tires for Free](https://www.familyhandyman.com/article/refill-tires-air-for-free/) | Nov 2025 article | nofollow |
-| 13 | The Krazy Coupon Lady (72) | [Where to Find Free Air for Tires](https://thekrazycouponlady.com/tips/money/free-air-for-tires) | Lists chains; likely GetGo | nofollow |
+| 13 | The Krazy Coupon Lady (72) | [Where to Find Free Air for Tires](https://thekrazycouponlady.com/tips/money/free-air-for-tires) | Lists GetGo as free (checked Oct 29) | nofollow |
 | 14 | CarParts.com (74) | [Go to Gas Stations With Free Air](https://www.carparts.com/blog/forget-paid-gas-station-air-pumps-go-to-gas-stations-with-free-air/) | Blog, updates posts | nofollow |
 | 15 | TheFreeSite.com (73) | Freebies directory | Submit the site to their free-resources list | dofollow |
 | 16 | Winnebago (68) | [7 Tips for Maximizing Your RV Fuel Economy](https://www.winnebago.com/lifestyle/winnebagolife/education/7-tips-for-maximizing-your-rv-fuel-economy-on-the-road) | Our route planner is a fit for RV trips | dofollow |
@@ -45,7 +45,7 @@ Only MoneySmartFamily links to FreeAirPump; the others mention free air sites wi
 | # | Site (DR) | Article | Why they'd care | Notes |
 |---|---|---|---|---|
 | 17 | MoneySmartFamily (33) | [Free Air For Tires Near Me: 15+ Places](https://moneysmartfamily.com/free-air-for-tires/) | Links to FreeAirPump (dofollow, since Mar 2026) | Ask to add us next to it |
-| 18 | Clark.com | [Where to Get Free Air for Your Tires](https://clark.com/cars/free-air-for-tires/) | Lists GetGo as free (outdated) | Consumer advice brand, updates articles |
+| 18 | Clark.com | [Where to Get Free Air for Your Tires](https://clark.com/cars/free-air-for-tires/) | Couldn't be opened from here; may list GetGo or Kum & Go, so read it in a browser before pitching | Consumer advice brand, updates articles |
 | 19 | The Penny Hoarder | [Stay Safe on the Road: 11 Places to Find Free Air for Your Tires](https://www.thepennyhoarder.com/save-money/free-air-for-tires) | Syndicated to Yahoo Finance and newspapers | One update reaches several copies |
 | 20 | SuperMoney | [Free Air for Tires: Where to Find Free Tire Air](https://www.supermoney.com/free-air-for-tires-where-to-find-free-tire-air-services) | Describes FreeAirPump; no link | |
 | 21 | Money Talks News | [11 Places to Find Free Air for Your Tires](https://www.moneytalksnews.com/slideshows/11-places-to-find-free-air-for-your-tires/) | Slideshow, syndicated | |
@@ -56,20 +56,20 @@ Also linking to them (lower priority, not pitchable or spammy): MSN syndication,
 
 ## Contacts (researched Oct 29, 2026)
 
-Every email below was found published (contact page, author page, staff directory, corrections policy, or the article itself);
-the source page is in the research notes. "Unverified" = seen only in a search snippet or third-party site: confirm in a browser first.
-Hooks: **GetGo** = the article still says GetGo is free (it charges $3 since Oct 2026). **Map** = the article links only to
+Every email below was found published (contact page, author page, staff directory, corrections policy, or the article itself),
+and 19 of them were re-checked directly on the source page on Oct 29. The GetGo claim was re-checked in all five "send first" articles. "Unverified" = seen only in a search snippet or third-party site: confirm in a browser first.
+Hooks: **GetGo** = the article still says GetGo is free (GetGo is switching to $3 paid air, fall 2026). **Map** = the article links only to
 FreeAirPump (12,000 places) or names no chains; offer our 22,546-place map with current policies. Send 3-5 a week.
 
 ### Send first: articles that still list GetGo as free
 
 | Site | Article (author, date) | Send to | Backup |
 |---|---|---|---|
-| Lifehacker (90) | Where to Get Free Air (Elizabeth Yuko, Sep 2023). Also lists Kum & Go and Holiday, which have been renamed | corrections@lifehacker.com | Author: elizabethyuko@gmail.com (her site's contact page) |
+| Lifehacker (90) | Where to Get Free Air (Elizabeth Yuko, Sep 2023). Also lists Kum & Go (being rebranded as Maverik) | corrections@lifehacker.com | Author: elizabethyuko@gmail.com (her site's contact page) |
 | The Krazy Coupon Lady (72) | Where to Find Free Air for Tires (Shannyn Allan, updated Sep 2024) | Author: cakemixmedia@gmail.com (her KCL author page) | inquiries@thekrazycouponlady.com |
 | Hip2Save (69) | 24 Places to Get FREE Air (Kara, Apr 2024; "2024" in title) | contact@hip2save.com | — |
 | MotorBiscuit (74) | Free Air at Walmart? (Henry Cesari, Nov 2022) | feedback@motorbiscuit.com (their corrections address) | contact@motorbiscuit.com |
-| Motor1 (80) | Wawa: Do They Charge For Air? (Mustafa Gatollari, Dec 2025). Also links only FreeAirPump | Author: mustafa.gatollari@gmail.com (his Motor1 team page) | tips@motor1.com; Editor-in-Chief jeff.perez@motor1.com |
+| Motor1 (80) | Wawa: Do They Charge For Air? (Mustafa Gatollari, Dec 2025). Also links only FreeAirPump | Author: mustafa.gatollari@gmail.com (in his Motor1 bio: "You can email him at...") | tips@motor1.com (article footer); editor-in-chief address unverified, skip |
 
 ### Then: articles that send readers only to FreeAirPump (Map hook)
 
@@ -77,14 +77,14 @@ FreeAirPump (12,000 places) or names no chains; offer our 22,546-place map with 
 |---|---|---|---|
 | The Penny Hoarder | 11 Best Places to Pump Up Your Tires (Rachel Christian, updated Sep 22, 2026 by Tiffany Connors). Syndicated to Yahoo Finance, Money Talks News, Yakima Herald. One update fixes all copies | Contact form, reason "question about something we wrote": thepennyhoarder.com/contact (address it to Tiffany Connors, Senior Managing Editor) | press@thepennyhoarder.com (unverified, Crunchbase) |
 | KCtoday / 6AM City (76) | Keep your car costs down in KC (Sarah Leonhardt, 2023). Same template runs on other 6AM City sites | Author: sleonhardt@6amcity.com (her author page) | KC editor TMeier@theKCtoday.com; contact form 6amcity.com/contact |
-| Cars.com (86) | How to Find Free Air (Matt Schmitz, 2018) | pr@cars.com (contact page) | "Leave feedback" on cars.com/contact |
+| Cars.com (86) | How to Find Free Air (Matt Schmitz, 2018) | pr@cars.com (contact page; hidden behind anti-spam encoding, so open cars.com/contact in a browser to confirm) | "Leave feedback" on cars.com/contact |
 | CarParts.com (74) | Go to Gas Stations With Free Air (Research Team, May 2025) | carparts.research.team@gmail.com (in the article's author box) | Form: carparts.com/blog/contact-us/ |
 | Winnebago (68) | 7 Tips for RV Fuel Economy (Kelly Laustsen & David Somach, 2021). Pitch the route planner | Media@winnebagoind.com (press releases; ask to forward to WinnebagoLife) | Form: winnebago.com/contact-us ("Other") |
 | MoneySmartFamily (33) | Free Air For Tires: 100+ Places (Steve Economides; counts from 2024) | Media@MoneySmartFamily.com (their media page) | Form: moneysmartfamily.com/contact/ |
 | Mental Floss (86) | Why Gas Stations Charge for Air (Jake Rossen, Jun 2025; he has left) | contact@mentalfloss.com (include the story link) | — |
 | Albuquerque Journal (80) | Essential Overland Needs: Air (Donn Friedman, Jan 2026). Local hook: Albuquerque city page | Author: dfriedman@abqjournal.com (staff directory) | go@abqjournal.com |
 | MoneyPantry (54) | Free Air for Tires (2026 List) (Lauren Bennett, left; founder edits) | satrap@moneypantry.com, subject "Correction — Free Air for Tires" (their contact page asks for this) | — |
-| SuperMoney | Free Air for Tires (Benjamin Locke; editor Andrew Latham). Lists Shell, BP, Chevron, 7-Eleven as free | content@supermoney.com (address it to Andrew Latham) | press@supermoney.com |
+| SuperMoney | Free Air for Tires (Benjamin Locke; editor Andrew Latham; updated Sep 28, 2026). Says "many" Chevron, 7-Eleven and Circle K stations and "some" Shell, Exxon and BP stations have free air; none of these has a chain-wide policy, and our chain pages show that | content@supermoney.com (address it to Andrew Latham) | press@supermoney.com |
 
 ### Lower priority
 
@@ -99,12 +99,12 @@ FreeAirPump (12,000 places) or names no chains; offer our 22,546-place map with 
 
 ## Email template (short, specific, no attachments)
 
-> Subject: Quick update for your free air article (GetGo now charges)
+> Subject: Quick update for your free air article (GetGo is switching to paid air)
 >
 > Hi [name],
 >
-> I read your piece "[article title]". Quick heads-up: GetGo started charging $3 for air this October
-> (TribLive and KDKA covered it), so it's no longer free.
+> I read your piece "[article title]". Quick heads-up: GetGo has been replacing its free air machines with
+> $3 paid ones since this fall (CBS Pittsburgh and KDKA covered it in October), so it's no longer a free option.
 >
 > I run Free Air for Tires (freeairfortires.com), a map of 20,000+ gas stations and tire shops with free air,
 > with a confidence rating for each spot and the state laws in California and Connecticut. If you update the
