@@ -54,6 +54,49 @@ Only MoneySmartFamily links to FreeAirPump; the others mention free air sites wi
 Also linking to them (lower priority, not pitchable or spammy): MSN syndication, wikiHow (nofollow), forums
 (Edmunds, MetaFilter, RedFlagDeals, DC Urban Mom), and paid-link spam sites. Skip the spam ones.
 
+## Contacts (researched Oct 29, 2026)
+
+Every email below was found published (contact page, author page, staff directory, corrections policy, or the article itself);
+the source page is in the research notes. "Unverified" = seen only in a search snippet or third-party site: confirm in a browser first.
+Hooks: **GetGo** = the article still says GetGo is free (it charges $3 since Oct 2026). **Map** = the article links only to
+FreeAirPump (12,000 places) or names no chains; offer our 22,546-place map with current policies. Send 3-5 a week.
+
+### Send first: articles that still list GetGo as free
+
+| Site | Article (author, date) | Send to | Backup |
+|---|---|---|---|
+| Lifehacker (90) | Where to Get Free Air (Elizabeth Yuko, Sep 2023). Also lists Kum & Go and Holiday, which have been renamed | corrections@lifehacker.com | Author: elizabethyuko@gmail.com (her site's contact page) |
+| The Krazy Coupon Lady (72) | Where to Find Free Air for Tires (Shannyn Allan, updated Sep 2024) | Author: cakemixmedia@gmail.com (her KCL author page) | inquiries@thekrazycouponlady.com |
+| Hip2Save (69) | 24 Places to Get FREE Air (Kara, Apr 2024; "2024" in title) | contact@hip2save.com | — |
+| MotorBiscuit (74) | Free Air at Walmart? (Henry Cesari, Nov 2022) | feedback@motorbiscuit.com (their corrections address) | contact@motorbiscuit.com |
+| Motor1 (80) | Wawa: Do They Charge For Air? (Mustafa Gatollari, Dec 2025). Also links only FreeAirPump | Author: mustafa.gatollari@gmail.com (his Motor1 team page) | tips@motor1.com; Editor-in-Chief jeff.perez@motor1.com |
+
+### Then: articles that send readers only to FreeAirPump (Map hook)
+
+| Site | Article (author, date) | Send to | Backup |
+|---|---|---|---|
+| The Penny Hoarder | 11 Best Places to Pump Up Your Tires (Rachel Christian, updated Sep 22, 2026 by Tiffany Connors). Syndicated to Yahoo Finance, Money Talks News, Yakima Herald. One update fixes all copies | Contact form, reason "question about something we wrote": thepennyhoarder.com/contact (address it to Tiffany Connors, Senior Managing Editor) | press@thepennyhoarder.com (unverified, Crunchbase) |
+| KCtoday / 6AM City (76) | Keep your car costs down in KC (Sarah Leonhardt, 2023). Same template runs on other 6AM City sites | Author: sleonhardt@6amcity.com (her author page) | KC editor TMeier@theKCtoday.com; contact form 6amcity.com/contact |
+| Cars.com (86) | How to Find Free Air (Matt Schmitz, 2018) | pr@cars.com (contact page) | "Leave feedback" on cars.com/contact |
+| CarParts.com (74) | Go to Gas Stations With Free Air (Research Team, May 2025) | carparts.research.team@gmail.com (in the article's author box) | Form: carparts.com/blog/contact-us/ |
+| Winnebago (68) | 7 Tips for RV Fuel Economy (Kelly Laustsen & David Somach, 2021). Pitch the route planner | Media@winnebagoind.com (press releases; ask to forward to WinnebagoLife) | Form: winnebago.com/contact-us ("Other") |
+| MoneySmartFamily (33) | Free Air For Tires: 100+ Places (Steve Economides; counts from 2024) | Media@MoneySmartFamily.com (their media page) | Form: moneysmartfamily.com/contact/ |
+| Mental Floss (86) | Why Gas Stations Charge for Air (Jake Rossen, Jun 2025; he has left) | contact@mentalfloss.com (include the story link) | — |
+| Albuquerque Journal (80) | Essential Overland Needs: Air (Donn Friedman, Jan 2026). Local hook: Albuquerque city page | Author: dfriedman@abqjournal.com (staff directory) | go@abqjournal.com |
+| MoneyPantry (54) | Free Air for Tires (2026 List) (Lauren Bennett, left; founder edits) | satrap@moneypantry.com, subject "Correction — Free Air for Tires" (their contact page asks for this) | — |
+| SuperMoney | Free Air for Tires (Benjamin Locke; editor Andrew Latham). Lists Shell, BP, Chevron, 7-Eleven as free | content@supermoney.com (address it to Andrew Latham) | press@supermoney.com |
+
+### Lower priority
+
+| Site | Why lower | Send to |
+|---|---|---|
+| SlashGear (82) | No GetGo error; author is a freelancer | staff@slashgear.com (in their site's contact data) |
+| Family Handyman (85) | No GetGo error; short chain list | feedback@familyhandyman.com (Contact the Editors). Author's address only appears hidden in page code, so use the editors |
+| Clark.com | Article couldn't be opened from here; open it in a browser to see the author's email in the bio box | Form: clark.com/contact/ (team emails are firstname@clark.com, e.g. nick@clark.com, unverified) |
+| Cheapism (70) | Target page is a history piece; newer "things that used to be free" pieces fit better. They block guest-post pitches, so frame as a data tip | info@cheapism.com |
+| TheFreeSite.com (73) | Directory; they ask for a link back in return | marc.mcdonald@gmail.com (their submit page) |
+| Money Talks News / Yahoo / Yakima Herald | Copies of the Penny Hoarder article; they update only if the original does | hello@moneytalksnews.com · finance.corrections@yahooinc.com · news@yakimaherald.com |
+
 ## Email template (short, specific, no attachments)
 
 > Subject: Quick update for your free air article (GetGo now charges)
@@ -67,6 +110,20 @@ Also linking to them (lower priority, not pitchable or spammy): MSN syndication,
 > with a confidence rating for each spot and the state laws in California and Connecticut. If you update the
 > article, it might be a useful resource for readers. Our numbers are free to quote:
 > freeairfortires.com/free-air-stats/
+>
+> Thanks either way,
+> [Your name]
+
+**Map hook version** (for articles without GetGo):
+
+> Subject: A more complete free air map for your tire article
+>
+> Hi [name],
+>
+> Your article "[article title]" points readers to one free-air map. I run Free Air for Tires (freeairfortires.com),
+> which maps 22,546 gas stations and tire shops with free air, each with how sure we are it's free (chain policy,
+> reported, store by store, or state law), opening hours and directions. Policies were checked in October 2026.
+> If you refresh the piece, it might be a useful addition. Our numbers are free to quote: freeairfortires.com/free-air-stats/
 >
 > Thanks either way,
 > [Your name]
