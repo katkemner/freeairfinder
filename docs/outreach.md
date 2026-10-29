@@ -37,6 +37,20 @@ Ask for a link to the homepage, using the brand name ("Free Air for Tires") or a
 | 15 | TheFreeSite.com (73) | Freebies directory | Submit the site to their free-resources list | dofollow |
 | 16 | Winnebago (68) | [7 Tips for Maximizing Your RV Fuel Economy](https://www.winnebago.com/lifestyle/winnebagolife/education/7-tips-for-maximizing-your-rv-fuel-economy-on-the-road) | Our route planner is a fit for RV trips | dofollow |
 
+### AI-quoted articles (added Oct 29, 2026)
+
+These are the pages ChatGPT-style answers quote for "which gas stations have free air" (AI audit, Oct 29).
+Only MoneySmartFamily links to FreeAirPump; the others mention free air sites without a link, so nobody owns a link there yet.
+
+| # | Site (DR) | Article | Why they'd care | Notes |
+|---|---|---|---|---|
+| 17 | MoneySmartFamily (33) | [Free Air For Tires Near Me: 15+ Places](https://moneysmartfamily.com/free-air-for-tires/) | Links to FreeAirPump (dofollow, since Mar 2026) | Ask to add us next to it |
+| 18 | Clark.com | [Where to Get Free Air for Your Tires](https://clark.com/cars/free-air-for-tires/) | Lists GetGo as free (outdated) | Consumer advice brand, updates articles |
+| 19 | The Penny Hoarder | [Stay Safe on the Road: 11 Places to Find Free Air for Your Tires](https://www.thepennyhoarder.com/save-money/free-air-for-tires) | Syndicated to Yahoo Finance and newspapers | One update reaches several copies |
+| 20 | SuperMoney | [Free Air for Tires: Where to Find Free Tire Air](https://www.supermoney.com/free-air-for-tires-where-to-find-free-tire-air-services) | Describes FreeAirPump; no link | |
+| 21 | Money Talks News | [11 Places to Find Free Air for Your Tires](https://www.moneytalksnews.com/slideshows/11-places-to-find-free-air-for-your-tires/) | Slideshow, syndicated | |
+| 22 | Yahoo Finance (syndicated) | [Don't Pay $2 at the Pump: 11 Places](https://finance.yahoo.com/ownership/articles/stay-safe-road-11-places-172635479.html) | Usually a copy of #19; pitch the original publisher | Yakima Herald copy too |
+
 Also linking to them (lower priority, not pitchable or spammy): MSN syndication, wikiHow (nofollow), forums
 (Edmunds, MetaFilter, RedFlagDeals, DC Urban Mom), and paid-link spam sites. Skip the spam ones.
 
