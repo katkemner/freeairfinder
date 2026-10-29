@@ -17,8 +17,7 @@ const is24 = (h: string) => /24\/7|Mo-Su 00:00-24:00/.test(h || '');
         <button type="button" class="r2-open" aria-label={`Details for ${l.brand}, ${l.addr}`}>
           <span class="r2-name">{l.brand}</span>
           <span class="r2-line">
-            <span class="r2-where">{l.addr}{showCity && `, ${l.city}`}</span>
-            <span class="dotsep"> · </span><span class={`r2-free ${f.tone}`}>{f.text}</span>
+            {l.chain !== 'bike-pump' && <><span class="r2-where">{l.addr}{showCity && `, ${l.city}`}</span><span class="dotsep"> · </span></>}<span class={`r2-free ${f.tone}`}>{f.text}</span>
           </span>
           {l.hours && <span class="r2-meta r2-when" hidden={!is24(l.hours)}><Fragment set:html={icon('clock')} /><span class={`r2-hrs${is24(l.hours) ? ' open' : ''}`} data-hours={l.hours} data-tz={l.tz ?? ''} title={prettyHours(l.hours)}>{is24(l.hours) ? 'Open 24h' : ''}</span></span>}
           <span class="r2-meta"><Fragment set:html={icon('pin')} />{placeType(l)}</span>

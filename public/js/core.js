@@ -35,7 +35,7 @@ window.FAFCore = (function () {
       if (idx < 0) { idx = data.chains.push('bike-pump') - 1; (data.kinds ||= [])[idx] = 'bike'; }
       (data.chainGas ||= {})['bike-pump'] = 0;
       const nm = (pl, air) => (!pl ? (air ? 'Public air pump' : 'Public bike pump') : /bike|pump|air/i.test(pl) ? pl : `${pl} ${air ? 'air pump' : 'bike pump'}`);
-      bikePoints = b.pumps.map((q) => [q[0], q[1], idx, 0, nm(q[2], q[6]), q[6] ? 'Public air pump' : 'Public bike repair stand', q[3], q[4], '', q[5], `bike-${q[7]}`, { bk: 2, gs: 0 }, -1, '']);
+      bikePoints = b.pumps.map((q) => [q[0], q[1], idx, 0, nm(q[2], q[6]), q[6] ? 'Public air pump' : 'Public bike repair stand', q[3], q[4], '', q[5], `bike-${q[7]}`, q[8] ? { bk: 2, gs: 0, ck: q[8] } : { bk: 2, gs: 0 }, -1, '']);
       return bikePoints;
     }));
   }
@@ -479,7 +479,7 @@ window.FAFCore = (function () {
   const hasRestroom = (p) => !!cleanRestroom(p) || ((info(p).gr || [0])[0] >= 1) || (data.restroomChains || []).includes(slugOf(p));
   const LAW_SHORT = { CA: 'Free with fuel', CT: 'Free air' };
   function freeShort(p) {
-    if (isBikePump(p)) return { text: 'Free', tone: 'free' };
+    if (isBikePump(p)) return { text: 'Mapped pump', tone: 'mapped' };
     const c = cls(p), x = info(p), recent = x.c && ageDays(x.c[0]) <= FRESH_DAYS ? x.c : null;
     if (recent && recent[1] !== 'working') return { text: 'May not be free', tone: 'bad' };
     if (c === 'law') return { text: LAW_SHORT[p[7]] || 'Free by law', tone: 'free' };
@@ -541,12 +541,13 @@ window.FAFCore = (function () {
     const why = p[3] === 1 ? (p[7] === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
       : x.sn ? `Suggested by a driver · used ${monthLabel(x.sn)}`
       : c === 'confirmed' ? `Free air is ${chainName} policy` : c === 'mixed' ? `Free at some ${chainName} stores; ask inside` : `Listed as free at ${chainName}; ask inside if it charges`;
-    if (isBikePump(p)) facts.push(['bike', 'Public pump, free to use', 'from OpenStreetMap']);
+    if (isBikePump(p)) facts.push(['bike', 'Mapped by OpenStreetMap volunteers', x.ck ? `last checked ${monthLabel(x.ck)}` : '']);
     else facts.push(['air', why, p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);
-    if (x.bk === 1) facts.push(['bike', 'Public bike pump next door', 'from OpenStreetMap']);
+    if (x.bk === 1) facts.push(['bike', 'Public bike pump next door', 'mapped by OpenStreetMap volunteers']);
     if (!x.bk) facts.push(BIKE_TIP);
     return {
-      name: p[4], addr: `${p[5]}, ${p[6]}, ${p[7]}${p[8] ? ' ' + p[8] : ''}`, lat: p[0], lon: p[1], dist,
+      name: p[4], addr: isBikePump(p) ? p[5] : `${p[5]}, ${p[6]}, ${p[7]}${p[8] ? ' ' + p[8] : ''}`, lat: p[0], lon: p[1], dist,
+      note: isBikePump(p) ? 'Public pumps sometimes break or go missing. Check before you rely on it, and tell us if this one doesn\u2019t work.' : '',
       type: placeType(p), pump: pumpFor(p), gas: gasFor(p), free: f.text, tone: f.tone, hours: p[9] || '', tz: tzOf(p) || '', phone: p[13] || '',
       clean: !!clean, facts, why: sl === 'state-law' ? '/free-air-laws/' : sl === 'community' ? '/about/#community' : sl === 'bike-pump' ? '/about/#bike-pumps' : `/chains/${sl}/`,
       report: reportURL(p), go: `https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`,
@@ -603,6 +604,7 @@ window.FAFCore = (function () {
         <a class="sh-go" href="${d.go}" target="_blank" rel="nofollow noopener">${GO_SVG}Directions</a>
         ${d.phone ? `<a class="sh-call" href="tel:+1${d.phone}">Call ${fmtP(d.phone)}</a>` : ''}
         <ul class="sh-facts">${d.facts.map(([ic, t, sub]) => `<li>${ICON(ic)}<span><b>${esc(t)}</b>${sub ? ` <span class="muted">· ${esc(sub)}</span>` : ''}</span></li>`).join('')}</ul>
+        ${d.note ? `<p class="bk-note">${esc(d.note).replace('tell us', `<a href="${d.report}" rel="nofollow">tell us</a>`)}</p>` : ''}
         <p class="sh-links"><a href="${d.why}">Why we list it as free</a> · <a href="${d.report}" rel="nofollow">Report a problem</a></p>
       </div></div>`;
     sheetEl.showModal();
@@ -611,7 +613,7 @@ window.FAFCore = (function () {
       const el = sheetEl.querySelector('.sh-map');
       sheetMap = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false }).setView([d.lat, d.lon], 15);
       FAF.tiles(sheetMap);
-      L.marker([d.lat, d.lon], { icon: FAF.tag(d.tone === 'maybe' ? 'ask' : 'free', d.pump && d.pump[1] === 'Bike pump' ? 'BIKE' : d.tone === 'maybe' ? 'ASK' : 'FREE', true) }).addTo(sheetMap);
+      L.marker([d.lat, d.lon], { icon: FAF.tag(d.tone === 'free' ? 'free' : 'ask', d.tone === 'mapped' ? 'BIKE' : d.tone === 'maybe' ? 'ASK' : 'FREE', true) }).addTo(sheetMap);
     }
   }
   // Any simple row on any page: tap the row (not the Go button) to open the sheet.

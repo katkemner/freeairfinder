@@ -12,6 +12,7 @@ export type Loc = {
   hours: string; url: string; citySlug: string; key: string; phone?: string;
   gas?: number | null; // 1 sells gas, 0 no gas, null not sure
   bike?: number; // 1 = public bike pump within 75 m, 2 = public bike pump (OpenStreetMap)
+  checked?: string; // bike pumps: month a mapper last checked it ('YYYY-MM'), if recorded
   seen?: string; // community spots: month a driver last used the air ('YYYY-MM')
   conf?: Confirmation;
   hwy?: { road: string; drive: number };
@@ -99,7 +100,7 @@ export const bikeName = (place: string, air = false) =>
 export const bikePumps: Loc[] = bikeRaw.pumps.map((p: any, i: number) => ({
   id: -1 - i, chain: 'bike-pump', brand: bikeName(p.place, p.type === 'air'),
   addr: p.type === 'air' ? 'Public air pump' : 'Public bike repair stand', city: p.town, state: p.state, zip: '',
-  lat: p.lat, lon: p.lon, kind: 'bike', status: 'chain', hours: p.hours, url: '', citySlug: '', key: `bike-${p.osm}`, gas: 0, bike: 2,
+  lat: p.lat, lon: p.lon, kind: 'bike', status: 'chain', hours: p.hours, url: '', citySlug: '', key: `bike-${p.osm}`, gas: 0, bike: 2, checked: p.checked,
 }));
 export const bikeCredit = { fetched: bikeRaw.fetched as string, count: bikeRaw.pumps.length };
 export const chainBySlug = Object.fromEntries(chains.map((c) => [c.slug, c]));
@@ -170,7 +171,7 @@ export const placeType = (l: Loc) => (l.chain === 'state-law' || l.chain === 'co
 // Short free-air wording for one-line rows: tone 'free' (yellow), 'maybe' (gray), 'bad' (red).
 const LAW_SHORT: Record<string, string> = { CA: 'Free with fuel', CT: 'Free air' };
 export function freeShort(l: Loc, now = Date.now()): { text: string; tone: 'free' | 'maybe' | 'bad' } {
-  if (l.chain === 'bike-pump') return { text: 'Free', tone: 'free' };
+  if (l.chain === 'bike-pump') return { text: 'Mapped pump', tone: 'mapped' as any };
   const b = confidenceLabel(l), s = confState(l, now);
   if (s?.kind === 'problem') return { text: 'May not be free', tone: 'bad' };
   if (b.cls === 'law') return { text: LAW_SHORT[l.state] ?? 'Free by law', tone: 'free' };
@@ -201,12 +202,13 @@ export function sheetData(l: Loc) {
   const why = l.status === 'law' ? (l.state === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
     : l.chain === 'community' ? `Suggested by a driver · used ${month(l.seen || dataDate)}`
     : c ? (c.confidence === 'confirmed' ? `Free air is ${c.name.split(' / ')[0]} policy` : c.confidence === 'mixed' ? `Free at some ${c.name.split(' / ')[0]} stores; ask inside` : `Listed as free at ${c.name.split(' / ')[0]}; ask inside if it charges`) : '';
-  if (l.chain === 'bike-pump') facts.push(['bike', 'Public pump, free to use', `from OpenStreetMap · ${month(bikeCredit.fetched)}`]);
+  if (l.chain === 'bike-pump') facts.push(['bike', 'Mapped by OpenStreetMap volunteers', l.checked ? `last checked ${month(l.checked)}` : '']);
   else facts.push(['air', why, l.status === 'law' || l.chain === 'community' ? '' : `checked ${month(c?.checked || dataDate)}`]);
-  if (l.bike === 1) facts.push(['bike', 'Public bike pump next door', 'from OpenStreetMap']);
+  if (l.bike === 1) facts.push(['bike', 'Public bike pump next door', 'mapped by OpenStreetMap volunteers']);
   if (!l.bike) facts.push(BIKE_TIP);
   return {
-    name: l.brand, addr: `${l.addr}, ${l.city}, ${l.state}${l.zip ? ` ${l.zip}` : ''}`, lat: l.lat, lon: l.lon,
+    name: l.brand, addr: l.chain === 'bike-pump' ? l.addr : `${l.addr}, ${l.city}, ${l.state}${l.zip ? ` ${l.zip}` : ''}`, lat: l.lat, lon: l.lon,
+    note: l.chain === 'bike-pump' ? BIKE_NOTE : '',
     type: placeType(l), pump: pumpFor(l), gas: gasFor(l), free: f.text, tone: f.tone, hours: l.hours || '', tz: l.tz || '', phone: l.phone || '',
     clean: !!clean, facts, why: policyHref(l.chain), report: reportLink(l), go: mapsLink(l),
   };
@@ -218,5 +220,6 @@ export const gasLine = (chain: string, g: number | null | undefined) =>
   g === 1 ? ['yes', 'Sells gas'] : g === 0 ? ['no', 'No gas'] : chain === 'costco' ? ['maybe', 'Gas at most Costcos (members)'] : ['maybe', 'Gas not confirmed'];
 export const gasFor = (l: Loc) => gasLine(l.chain, l.gas);
 export const pumpFor = (l: Loc) => (l.bike === 2 ? ['bike', 'Bike pump'] : l.bike === 1 ? ['bike', 'Car + bike pump'] : ['car', 'Car tires']);
+export const BIKE_NOTE = 'Public pumps sometimes break or go missing. Check before you rely on it, and tell us if this one doesn\u2019t work.';
 export const BIKE_TIP = ['bike', 'Bike tires?', 'the air hose fits car-style (Schrader) valves; thin road-bike (Presta) valves need a $2 adapter'];
 export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : '', l.bike ? 'bike' : ''].filter(Boolean).join(' ');

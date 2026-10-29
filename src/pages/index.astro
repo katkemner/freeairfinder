@@ -314,7 +314,7 @@ const faq = [
 
     // Map pin label: FREE / ASK, or BIKE for a public bike pump.
     function tagFor(p, i, sel) {
-      const ask = C.freeShort(p).tone === 'maybe';
+      const ask = C.freeShort(p).tone !== 'free';
       return FAF.tag(ask ? 'ask' : 'free', `${C.isBikePump(p) ? 'BIKE' : ask ? 'ASK' : 'FREE'} · ${i + 1}`, sel);
     }
     function show(o, opts = {}) {
@@ -355,7 +355,7 @@ const faq = [
       }
       emptyEl.style.display = 'none';
       const bounds = [[lat, lon]];
-      const pinKind = (p) => (C.freeShort(p).tone === 'maybe' ? 'ask' : 'free');
+      const pinKind = (p) => (C.freeShort(p).tone === 'free' ? 'free' : 'ask');
       const pinIcon = (p, i, sel) => tagFor(p, i, sel);
       resultsEl.innerHTML = near.map(([d, p], i) => {
         const dr = drive.get(p[10]);

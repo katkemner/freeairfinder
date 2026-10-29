@@ -95,26 +95,45 @@ def main():
         near = sorted((x for x in towns[st] if abs(x[0] - here[0]) < 0.3 and abs(x[1] - here[1]) < 0.3), key=lambda x: dist_m(here, x[:2]))[:5]
         return max(set(n[2] for n in near), key=[n[2] for n in near].count) if near else ""
 
-    pumps, dropped = [], 0
+    import re
+
+    def norm(s):
+        return re.sub(r"\brec\b", "recreation", re.sub(r"[^a-z0-9 ]", "", s.lower())).strip()
+
+    pumps, dropped = [], defaultdict(int)
     for it in raw["items"]:
         t = it["tags"]
-        if t.get("access") in ("private", "no", "customers") or t.get("fee") == "yes":
-            dropped += 1
+        if t.get("access") in ("private", "no", "customers", "permit") or t.get("fee") == "yes":
+            dropped["private or paid"] += 1
+            continue
+        status = " ".join(str(v) for k, v in t.items() if "operational_status" in k or k in ("disused", "status"))
+        if re.search(r"broken|nonfunctional|not_working|disused|removed", status) or any(k.startswith("disused") for k in t):
+            dropped["reported broken or removed"] += 1
             continue
         st = state_of(states, it["lat"], it["lon"])
         if not st:
-            dropped += 1  # Canada, Mexico or offshore
+            dropped["outside the US"] += 1
             continue
         here = (it["lat"], it["lon"])
         town = town_of(st, here)
         place = t.get("name") or t.get("description") or t.get("note") or t.get("operator") or ""
         if len(place) > 60:
             place = ""
-        pumps.append({
+        checked = t.get("check_date:service:bicycle:pump") or t.get("check_date") or t.get("survey:date") or ""
+        here_p = {
             "osm": it["osm"], "lat": it["lat"], "lon": it["lon"], "state": st, "town": town,
-            "place": place, "hours": t.get("opening_hours", ""),
+            "place": place, "hours": t.get("opening_hours", ""), "checked": checked[:7] if re.match(r"20\d\d-\d\d", checked) else "",
             "type": "air" if t.get("amenity") == "compressed_air" else "stand",
-        })
+        }
+        # The same stand mapped twice: any pump within 15 m, or the same name within 150 m. Keep the newer check.
+        dup = next((q for q in pumps if abs(q["lat"] - here_p["lat"]) < 0.002 and abs(q["lon"] - here_p["lon"]) < 0.002 and (
+            dist_m((q["lat"], q["lon"]), here) < 15 or (place and norm(q["place"]) == norm(place) and dist_m((q["lat"], q["lon"]), here) < 150))), None)
+        if dup:
+            dropped["duplicates merged"] += 1
+            if here_p["checked"] > dup["checked"]:
+                dup.update(checked=here_p["checked"], hours=dup["hours"] or here_p["hours"])
+            continue
+        pumps.append(here_p)
 
     # Car-air listings with a public bike pump within 75 m.
     grid = defaultdict(list)
@@ -129,13 +148,13 @@ def main():
 
     meta = {"fetched": raw["fetched"], "license": "ODbL", "credit": "© OpenStreetMap contributors"}
     (ROOT / "src/data/bike_pumps.json").write_text(json.dumps({**meta, "pumps": pumps, "carAndBike": both}))
-    # Client file: [lat, lon, place, town, state, hours, type 0 stand | 1 air, osm id]
+    # Client file: [lat, lon, place, town, state, hours, type 0 stand | 1 air, osm id, last checked 'YYYY-MM' | '']
     (ROOT / "public/data/bikes.json").write_text(json.dumps({**meta, "pumps": [
-        [p["lat"], p["lon"], p["place"], p["town"], p["state"], p["hours"], 1 if p["type"] == "air" else 0, p["osm"]] for p in pumps]}))
+        [p["lat"], p["lon"], p["place"], p["town"], p["state"], p["hours"], 1 if p["type"] == "air" else 0, p["osm"], p["checked"]] for p in pumps]}))
     by_state = defaultdict(int)
     for p in pumps:
         by_state[p["state"]] += 1
-    print(f"bike pumps: {len(pumps)} in {len(by_state)} states (dropped {dropped}); car listings with a bike pump: {len(both)}")
+    print(f"bike pumps: {len(pumps)} in {len(by_state)} states; dropped {dict(dropped)}; with a check date: {sum(1 for p in pumps if p['checked'])}; car listings with a bike pump: {len(both)}")
     print("top states:", sorted(by_state.items(), key=lambda x: -x[1])[:8])
 
 
