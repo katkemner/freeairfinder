@@ -97,6 +97,69 @@ FreeAirPump (12,000 places) or names no chains; offer our 22,546-place map with 
 | TheFreeSite.com (73) | Directory; they ask for a link back in return | marc.mcdonald@gmail.com (their submit page) |
 | Money Talks News / Yahoo / Yakima Herald | Copies of the Penny Hoarder article; they update only if the original does | hello@moneytalksnews.com · finance.corrections@yahooinc.com · news@yakimaherald.com |
 
+## Frey's 5-sentence script (The Koerner Office, at 28:00)
+
+Same structure every time:
+1. **Intro + hook:** "Hi [first name] (or "Hi there"), my name is [name] and I had an oddly specific question about your post "[title]"."
+2. **Personalization:** one short line that proves you read it (a store on their list, a detail).
+3. **The ask:** what you want added, and where (one section of that article).
+4. **Who you are and why you built it:** the problem, and one real number.
+5. **Founder POV:** "Honestly, this is a side project... nothing you have to do, I'll send you the sentence. No worries if it's not a fit."
+
+Frey offers $50-75 in sentence 3 (more for DR 60+). Don't offer money to newsrooms or corrections inboxes (Lifehacker,
+MotorBiscuit, Motor1, Cars.com, Mental Floss, newspapers): editorial outlets don't sell links and an offer can get you
+ignored. Paid offers only fit small owner-run blogs (MoneyPantry, MoneySmartFamily, Hip2Save-type deal sites). Note that
+Google's rules say paid links should be marked "sponsored"; that's your call.
+Other Frey rules: check the page has real traffic in Ahrefs first; give them the exact sentence to paste; point local
+outlets to a city page; nonprofits often list you for free.
+
+### First 5 emails (Frey script, no payment)
+
+**1. Lifehacker** - to: corrections@lifehacker.com
+> Subject: Quick question about "Where to Get Free Air for Your Tires"
+>
+> Hi there, my name is Kat and I had an oddly specific question about your post "Where to Get Free Air for Your Tires."
+> It lists GetGo as a free air stop, but GetGo has been replacing its free machines with $3 paid ones this fall (CBS Pittsburgh and KDKA covered it in October), and Kum & Go is being rebranded as Maverik.
+> Would you consider updating the gas station list, and adding a link to Free Air for Tires (freeairfortires.com) for readers who want the closest spot?
+> I built it because finding free air on Google Maps is hit or miss: it maps 22,546 gas stations and tire shops with free air, with policies checked in October 2026.
+> Honestly, it's a side project I'm trying to get in front of more people. Happy to send the exact sentence, and no worries if it's not a fit.
+
+**2. The Krazy Coupon Lady** - to: cakemixmedia@gmail.com (Shannyn Allan)
+> Subject: Quick question about your free air for tires post
+>
+> Hi Shannyn, my name is Kat and I had an oddly specific question about your post "Where to Find Free Air for Tires" on The Krazy Coupon Lady.
+> You recommend GetGo at Giant Eagle for free tire fills, but GetGo has been switching its stations to $3 paid air this fall (CBS Pittsburgh and KDKA covered it in October).
+> Could the GetGo section be updated, with a link to Free Air for Tires (freeairfortires.com) so readers can find the nearest free pump?
+> I built it because free air is so hard to find on Google Maps: it maps 22,546 gas stations and tire shops with free air, with policies checked in October 2026.
+> Honestly, it's a side project I'm trying to grow. I'll send you the exact sentence, and no worries if it's not a fit.
+
+**3. Hip2Save** - to: contact@hip2save.com
+> Subject: Quick question about "24 Places to Get FREE Air for Car Tires"
+>
+> Hi there, my name is Kat and I had an oddly specific question about your post "24 Places to Get FREE Air for Car Tires in 2024."
+> Number 18 is GetGo at Giant Eagle, but GetGo has been replacing its free air machines with $3 paid ones this fall (CBS Pittsburgh and KDKA covered it in October).
+> Would you consider updating that spot, and adding Free Air for Tires (freeairfortires.com) as a way to find the closest free pump?
+> I built it because free air is so hard to find on Google Maps: it maps 22,546 gas stations and tire shops with free air, checked in October 2026.
+> Honestly, it's a side project I'm trying to grow. I'll send the exact sentence, and no worries if it's not a fit.
+
+**4. MotorBiscuit** - to: feedback@motorbiscuit.com
+> Subject: Correction request: "Can You Actually Air up Your Tires for Free at Walmart?"
+>
+> Hi there, my name is Kat and I had an oddly specific question about Henry Cesari's post "Can You Actually Air up Your Tires for Free at Walmart?"
+> It lists GetGo among the chains with free air compressors, but GetGo has been replacing its free machines with $3 paid ones this fall (CBS Pittsburgh and KDKA covered it in October).
+> Could the list be updated, and would a link to Free Air for Tires (freeairfortires.com) be useful for readers looking for the closest free pump?
+> I built it because finding free air on Google Maps is hit or miss: it maps 22,546 gas stations and tire shops with free air, with policies checked in October 2026.
+> Honestly, it's a side project I'm trying to get in front of more people. Happy to send the exact sentence, and no worries if it's not a fit.
+
+**5. Motor1** - to: mustafa.gatollari@gmail.com (Mustafa Gatollari)
+> Subject: Quick question about your Wawa free air story
+>
+> Hi Mustafa, my name is Kat and I had an oddly specific question about your post "Wawa: Do They Charge For Air?" on Motor1.
+> You list GetGo with Sheetz and Wawa as free, but GetGo has been replacing its free machines with $3 paid ones this fall (CBS Pittsburgh and KDKA covered it in October).
+> If you update it, would you consider linking Free Air for Tires (freeairfortires.com) next to the map you already mention?
+> I built it because free air is hard to find on Google Maps: it maps 22,546 gas stations and tire shops with free air, including every Wawa that sells gas, with policies checked in October 2026.
+> Honestly, it's a side project I'm trying to grow. I'll send the exact sentence, and no worries if it's not a fit.
+
 ## Email template (short, specific, no attachments)
 
 > Subject: Quick update for your free air article (GetGo is switching to paid air)
