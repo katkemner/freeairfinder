@@ -69,6 +69,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <slot name="top" />
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="/" class="logo" aria-label={`${SITE.name} home`}>
