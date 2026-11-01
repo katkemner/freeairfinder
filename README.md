@@ -39,6 +39,7 @@ npm run build      # outputs dist/
 | Data | Source | License |
 |---|---|---|
 | Store locations, addresses, hours | [All the Places](https://www.alltheplaces.xyz/) (chains' own store locators) | CC0, no attribution required (credited anyway) |
+| Independent gas stations in CA and CT (free-air-law states) | [OpenStreetMap](https://www.openstreetmap.org/) via Overpass (`scripts/fetch_osm_fuel.py`, `build_osm_stations.py`; addresses filled by Nominatim, `fill_osm_addresses.py`) | ODbL: kept in their own files (`src/data/osm_stations.json`, `public/data/osmgas.json`), credited in the footer and About page |
 | ZIP and town search | [GeoNames postal codes](https://www.geonames.org/) | CC BY 4.0, credit required (in footer) |
 | Map tiles | OpenStreetMap | Free for light use. **Before you get real traffic, switch to a tile provider** (MapTiler, Stadia, Protomaps) in `src/components/Map.astro` and `src/pages/index.astro`. OSM's servers don't allow heavy commercial use. |
 | Chain free-air policies and state laws | Researched by hand, see `scripts/chains.json` (each has sources and a "checked" date) | |

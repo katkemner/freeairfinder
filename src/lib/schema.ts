@@ -36,7 +36,7 @@ export function place(l: Loc) {
     '@type': type,
     name: l.status === 'law' ? l.brand : `${l.brand}${l.city ? ` ${l.city}` : ''}`,
     ...(chain ? { brand: { '@type': 'Brand', name: chain.name } } : {}),
-    address: { '@type': 'PostalAddress', streetAddress: l.addr, addressLocality: l.city, addressRegion: l.state, postalCode: l.zip || undefined, addressCountry: 'US' },
+    address: { '@type': 'PostalAddress', streetAddress: l.addr || undefined, addressLocality: l.city, addressRegion: l.state, postalCode: l.zip || undefined, addressCountry: 'US' },
     geo: { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon },
     ...(l.hours ? { openingHours: hoursList(l.hours) } : {}),
     amenityFeature: [{ '@type': 'LocationFeatureSpecification', name: 'Free air for tires', value: m.level >= 4 }],

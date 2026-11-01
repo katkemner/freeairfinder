@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "data": "python3 scripts/build_data.py && python3 scripts/build_paid_chains.py && python3 scripts/build_extras.py && python3 scripts/build_bike_pumps.py && node scripts/build_client_data.mjs",
+    "data": "python3 scripts/build_data.py && python3 scripts/build_osm_stations.py && python3 scripts/build_paid_chains.py && python3 scripts/build_extras.py && python3 scripts/build_bike_pumps.py && node scripts/build_client_data.mjs",
     "dev": "astro dev",
     "build": "node scripts/build_client_data.mjs && astro build",
     "preview": "astro preview",

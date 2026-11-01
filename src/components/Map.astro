@@ -2,7 +2,7 @@
 import { type Loc, freeShort } from '../lib/data';
 interface Props { items: Loc[]; height?: string; }
 const { items, height = '380px' } = Astro.props;
-const pts = items.map((l) => [l.lat, l.lon, l.brand, `${l.addr}, ${l.city}`, freeShort(l).tone === 'maybe' ? 'ask' : 'free', l.key]);
+const pts = items.map((l) => [l.lat, l.lon, l.brand, [l.addr, l.city].filter(Boolean).join(', '), freeShort(l).tone === 'maybe' ? 'ask' : 'free', l.key]);
 const many = items.length > 60;
 ---
 <div class="map-frame"><div class="static-map" style={`height:${height}`} data-many={many ? '1' : ''} data-points={JSON.stringify(pts)}></div></div>

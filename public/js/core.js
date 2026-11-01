@@ -18,8 +18,10 @@ window.FAFCore = (function () {
 
   // Full store list (big): only fetched when someone searches.
   function loadPoints() {
-    return (loadingPts ??= fetch(dataURL('points')).then((r) => r.json())
-      .then((a) => { data = a; confirmed = new Set(a.confirmed || []); mixed = new Set(a.mixed || []); return data; }));
+    // Gas stations from OpenStreetMap (ODbL) live in their own file and are added to the list here.
+    const osm = fetch(dataURL('osmgas')).then((r) => (r.ok ? r.json() : { points: [] })).catch(() => ({ points: [] }));
+    return (loadingPts ??= Promise.all([fetch(dataURL('points')).then((r) => r.json()), osm])
+      .then(([a, o]) => { a.points = a.points.concat(o.points || []); data = a; confirmed = new Set(a.confirmed || []); mixed = new Set(a.mixed || []); return data; }));
   }
   // City list for the search box: fetched when someone starts typing or searches.
   function loadPlaces() {
@@ -40,8 +42,13 @@ window.FAFCore = (function () {
     }));
   }
   const isBikePump = (p) => data && data.chains[p[2]] === 'bike-pump';
+  // "123 Main St, Fresno, CA 93701"; some mapped gas stations have no street address, so skip empty parts.
+  const fullAddr = (p) => [p[5], p[6], `${p[7]}${p[8] ? ' ' + p[8] : ''}`].filter(Boolean).join(', ');
   // Small file for the country-wide dots: [classes, flat [lat*100, lon*100, classIndex, ...]]
-  const loadOverview = () => fetch(dataURL('overview')).then((r) => r.json());
+  const loadOverview = () => Promise.all([
+    fetch(dataURL('overview')).then((r) => r.json()),
+    fetch(dataURL('osmgas')).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+  ]).then(([[CLS, flat], o]) => [CLS, o.dots ? flat.concat(o.dots) : flat]);
 
   // Point fields: [lat, lon, chainIdx, law, brand, addr, city, state, zip, hours, key, conf]
   const cls = (p) => (p[3] === 1 ? 'law' : confirmed.has(data.chains[p[2]]) ? 'confirmed' : mixed.has(data.chains[p[2]]) ? 'mixed' : 'reported');
@@ -157,7 +164,7 @@ window.FAFCore = (function () {
     const when = sn ? `Suggested by a driver · used ${monthLabel(sn)} · ` : ym ? `Free air checked ${monthLabel(ym)} · ` : '';
     return `<span class="loc-fresh">${when}<a href="${reportURL(p)}" rel="nofollow">Report a problem</a></span>`;
   }
-  const reportURL = (p) => `/report/?key=${encodeURIComponent(p[10])}&place=${encodeURIComponent(`${p[4]}, ${p[5]}, ${p[6]}, ${p[7]}`)}`;
+  const reportURL = (p) => `/report/?key=${encodeURIComponent(p[10])}&place=${encodeURIComponent([p[4], p[5], p[6], p[7]].filter(Boolean).join(', '))}`;
 
   // ── Opening hours ────────────────────────────────────────────
   // Parses the OpenStreetMap-style hours in the data ("Mo-Fr 08:00-18:00; Sa 08:00-17:00; Su closed",
@@ -283,7 +290,7 @@ window.FAFCore = (function () {
         <div class="loc-top"><span class="loc-name">${esc(p[4])}</span>${opts.right || ''}</div>
         <div class="loc-status">${meterHTML(p, policyHref)}${hoursHTML(p)}</div>
         ${confHTML(p)}
-        <div class="loc-addr">${esc(p[5])}, ${esc(p[6])}, ${esc(p[7])} ${esc(p[8])}</div>
+        <div class="loc-addr">${esc(fullAddr(p))}</div>
         ${opts.extra || ''}
         ${amenityHTML(p)}
         <div class="loc-actions">
@@ -546,7 +553,7 @@ window.FAFCore = (function () {
     if (x.bk === 1) facts.push(['bike', 'Public bike pump next door', 'mapped by OpenStreetMap volunteers']);
     if (!x.bk) facts.push(BIKE_TIP);
     return {
-      name: p[4], addr: isBikePump(p) ? p[5] : `${p[5]}, ${p[6]}, ${p[7]}${p[8] ? ' ' + p[8] : ''}`, lat: p[0], lon: p[1], dist,
+      name: p[4], addr: isBikePump(p) ? p[5] : fullAddr(p), lat: p[0], lon: p[1], dist,
       note: isBikePump(p) ? 'Public pumps sometimes break or go missing. Check before you rely on it, and tell us if this one doesn\u2019t work.' : '',
       type: placeType(p), pump: pumpFor(p), gas: gasFor(p), free: f.text, tone: f.tone, hours: p[9] || '', tz: tzOf(p) || '', phone: p[13] || '',
       clean: !!clean, facts, why: sl === 'state-law' ? '/free-air-laws/' : sl === 'community' ? '/about/#community' : sl === 'bike-pump' ? '/about/#bike-pumps' : `/chains/${sl}/`,

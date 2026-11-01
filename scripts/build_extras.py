@@ -21,6 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCS = json.loads((ROOT / "src/data/locations.json").read_text())
+# Gas stations from OpenStreetMap (scripts/build_osm_stations.py) get the same highway, EV and time-zone info.
+_osm = ROOT / "src/data/osm_stations.json"
+if _osm.exists():
+    LOCS += json.loads(_osm.read_text())["stations"]
 RAD = math.pi / 180
 
 # Store within this straight-line distance of an Interstate = candidate for "easy highway access".

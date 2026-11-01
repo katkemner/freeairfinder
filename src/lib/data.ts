@@ -5,12 +5,14 @@ import extrasRaw from '../data/extras.json';
 import pricesRaw from '../data/prices.json';
 import restroomsRaw from '../data/restrooms.json';
 import bikeRaw from '../data/bike_pumps.json'; // OpenStreetMap (ODbL), kept as its own file: scripts/build_bike_pumps.py
+import osmRaw from '../data/osm_stations.json'; // CA/CT gas stations from OpenStreetMap (ODbL), its own file: scripts/build_osm_stations.py
 
 export type Loc = {
   id: number; chain: string; brand: string; addr: string; city: string; state: string;
   zip: string; lat: number; lon: number; kind: string; status: 'chain' | 'law';
   hours: string; url: string; citySlug: string; key: string; phone?: string;
   gas?: number | null; // 1 sells gas, 0 no gas, null not sure
+  src?: 'osm'; // gas station from OpenStreetMap (CA/CT), not a chain store list
   bike?: number; // 1 = public bike pump within 75 m, 2 = public bike pump (OpenStreetMap)
   checked?: string; // bike pumps: month a mapper last checked it ('YYYY-MM'), if recorded
   seen?: string; // community spots: month a driver last used the air ('YYYY-MM')
@@ -35,7 +37,9 @@ const confirmations = confirmationsRaw as Record<string, Confirmation>;
 const extras = extrasRaw as Record<string, { hwy?: Loc['hwy']; ev?: Loc['ev']; tz?: string }>;
 const restrooms = restroomsRaw as Record<string, [number, string]>;
 const bikeNear = new Set<string>(bikeRaw.carAndBike);
-export const locations = (locationsRaw as Loc[]).map((l) => {
+const osmStations = (osmRaw.stations as unknown as Loc[]).map((l, i) => ({ ...l, id: (locationsRaw as Loc[]).length + i }));
+export const osmCredit = { fetched: osmRaw.fetched as string, count: osmStations.length };
+export const locations = [...(locationsRaw as Loc[]), ...osmStations].map((l) => {
   const c = confirmations[l.key], x = extras[l.key], g = restrooms[l.key], b = bikeNear.has(l.key);
   return c || x || g || b ? { ...l, ...(b ? { bike: 1 } : {}), ...(c ? { conf: c } : {}), ...(x?.hwy ? { hwy: x.hwy } : {}), ...(x?.ev ? { ev: x.ev } : {}), ...(x?.tz ? { tz: x.tz } : {}), ...(g ? { gr: g } : {}) } : l;
 });
@@ -82,7 +86,7 @@ export function amenities(l: Loc, now = Date.now()): Amenity[] {
 // "2159231404" -> "(215) 923-1404"
 export const fmtPhone = (d?: string) => (d && d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : '');
 export const reportLink = (l: Loc) =>
-  `/report/?key=${encodeURIComponent(l.key)}&place=${encodeURIComponent(`${l.brand}, ${l.addr}, ${l.city}, ${l.state}`)}`;
+  `/report/?key=${encodeURIComponent(l.key)}&place=${encodeURIComponent([l.brand, l.addr, l.city, l.state].filter(Boolean).join(', '))}`;
 export const chains = meta.chains as Chain[];
 export const states = meta.states as Record<string, string>;
 export const stateLaws = meta.stateLaws as Record<string, { name: string; summary: string; sources: string[] }>;
@@ -207,7 +211,7 @@ export function sheetData(l: Loc) {
   if (l.bike === 1) facts.push(['bike', 'Public bike pump next door', 'mapped by OpenStreetMap volunteers']);
   if (!l.bike) facts.push(BIKE_TIP);
   return {
-    name: l.brand, addr: l.chain === 'bike-pump' ? l.addr : `${l.addr}, ${l.city}, ${l.state}${l.zip ? ` ${l.zip}` : ''}`, lat: l.lat, lon: l.lon,
+    name: l.brand, addr: l.chain === 'bike-pump' ? l.addr : [l.addr, l.city, `${l.state}${l.zip ? ` ${l.zip}` : ''}`].filter(Boolean).join(', '), lat: l.lat, lon: l.lon,
     note: l.chain === 'bike-pump' ? BIKE_NOTE : '',
     type: placeType(l), pump: pumpFor(l), gas: gasFor(l), free: f.text, tone: f.tone, hours: l.hours || '', tz: l.tz || '', phone: l.phone || '',
     clean: !!clean, facts, why: policyHref(l.chain), report: reportLink(l), go: mapsLink(l),

@@ -4,6 +4,10 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const locs = JSON.parse(readFileSync('src/data/locations.json', 'utf8'));
+// Independent gas stations in CA/CT from OpenStreetMap (ODbL, scripts/build_osm_stations.py): kept as their own
+// file in the browser too (public/data/osmgas.json), merged with points.json when the locator loads.
+const osmFile = existsSync('src/data/osm_stations.json') ? JSON.parse(readFileSync('src/data/osm_stations.json', 'utf8')) : { stations: [] };
+const osm = osmFile.stations;
 const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
 
 const chainSlugs = [...meta.chains.map((c) => c.slug), 'state-law', 'community'];
@@ -15,7 +19,7 @@ const chainIdx = Object.fromEntries(chainSlugs.map((s, i) => [s, i]));
 // restroom_clean / auto_psi: yes | no (blank = didn't say). price_regular: e.g. 3.09
 // For each field, the newest report that answered it wins.
 const RESULTS = new Set(['working', 'not_working', 'charges']);
-const keys = new Set(locs.map((r) => r.key));
+const keys = new Set([...locs, ...osm].map((r) => r.key));
 const conf = {};
 let confRows = 0, confUnknown = 0;
 const newer = (cur, date) => !cur || date >= cur[1];
@@ -59,7 +63,7 @@ const chainGas = {};
   for (const [c, m] of Object.entries(n)) chainGas[c] = +Object.entries(m).sort((a, b) => b[1] - a[1])[0][0]; }
 const tzs = [...new Set(Object.values(extras).map((x) => x.tz).filter(Boolean))].sort();
 const tzIdx = Object.fromEntries(tzs.map((t, i) => [t, i]));
-const points = locs.map((r) => {
+const toPoint = (r) => {
   const c = conf[r.key], x = extras[r.key], info = {};
   if (c?.date) info.c = [c.date, c.result];
   if (c?.rc) info.rc = c.rc;
@@ -77,7 +81,9 @@ const points = locs.map((r) => {
     r.brand, r.addr, r.city, r.state, r.zip, r.hours,
     r.key, Object.keys(info).length ? info : 0, x?.tz != null ? tzIdx[x.tz] : -1, r.phone || '',
   ];
-});
+};
+const points = locs.map(toPoint);
+const osmPoints = osm.map(toPoint);
 
 const acc = new Map();
 const add = (key, label, lat, lon) => {
@@ -144,6 +150,10 @@ writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, ki
     flat.push(Math.round(p[0] * 100), Math.round(p[1] * 100), c);
   }
   writeFileSync('public/data/overview.json', JSON.stringify([CLS, flat]));
+  // OpenStreetMap stations, with their own dots (all state-law: class 3).
+  const dots = [];
+  for (const p of osmPoints) dots.push(Math.round(p[0] * 100), Math.round(p[1] * 100), 3);
+  writeFileSync('public/data/osmgas.json', JSON.stringify({ license: 'ODbL', credit: '© OpenStreetMap contributors', fetched: osmFile.fetched, points: osmPoints, dots }));
 }
 writeFileSync('public/data/places.json', JSON.stringify(places));
-console.log(`points: ${points.length}, places: ${places.length}`);
+console.log(`points: ${points.length} + ${osmPoints.length} OpenStreetMap stations, places: ${places.length}`);

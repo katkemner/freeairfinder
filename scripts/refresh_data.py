@@ -73,6 +73,15 @@ def main():
     except subprocess.CalledProcessError:
         print("  ! bike pumps: Overpass failed; keeping the old file")
         failed.append("osm_bike_pumps")
+    # Independent gas stations in CA/CT from OpenStreetMap. Keep last month's file if Overpass is down.
+    try:
+        run("python3 scripts/fetch_osm_fuel.py")
+    except subprocess.CalledProcessError:
+        print("  ! CA/CT gas stations: Overpass failed; keeping the old file")
+        failed.append("osm_fuel_law_states")
+    run("npm run data")
+    # Look up addresses for newly mapped stations (1 a second), then rebuild with them.
+    run("python3 scripts/fill_osm_addresses.py")
     run("npm run data")
     run("npm run highway")
 

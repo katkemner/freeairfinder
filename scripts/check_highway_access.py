@@ -20,6 +20,9 @@ cands = json.loads((ROOT / "data/hwy/candidates.json").read_text())
 cache_f = ROOT / "data/hwy/access_cache.json"
 cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
 locs = {r["key"]: r for r in json.loads((ROOT / "src/data/locations.json").read_text())}
+_osm = ROOT / "src/data/osm_stations.json"
+if _osm.exists():
+    locs.update({r["key"]: r for r in json.loads(_osm.read_text())["stations"]})
 todo = [k for k in cands if k in locs and (k not in cache or cache[k].get('pt') != cands[k]['pt'])]
 print(f"{len(todo)} to check, {len(cache)} cached", flush=True)
 
