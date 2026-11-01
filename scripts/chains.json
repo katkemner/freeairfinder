@@ -12,7 +12,7 @@
    ],
    "kind": "gas",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Wawa is widely reported to offer free air at its stores with gas pumps, with no purchase or app needed (reports from 2021 through 2026). We only list Wawas that sell fuel; shop-only Wawas usually don't have an air pump.",
    "sources": [
     "https://savingsgrove.com/blogs/guides/free-air-for-tires",
@@ -38,7 +38,7 @@
    ],
    "kind": "gas",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Sheetz offers free air at its locations: a company spokesperson confirmed it to KDKA in October 2026. Stores are in Pennsylvania, Ohio, West Virginia, Virginia, Maryland and North Carolina.",
    "sources": [
     "https://www.audacy.com/kdkaradio/news/local/getgo-air",
@@ -63,7 +63,7 @@
    ],
    "kind": "gas",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "QuikTrip is widely reported to offer free air at most of its locations across the Midwest and South (reports through 2026). QuikTrip doesn't publish an official policy.",
    "sources": [
     "https://savingsgrove.com/blogs/guides/free-air-for-tires",
@@ -88,7 +88,7 @@
    ],
    "kind": "gas",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Kwik Trip (called Kwik Star in Iowa) is widely reported to offer free air at its locations in Wisconsin, Minnesota, Iowa and nearby states (reports through 2026). Pumps can be busy or out of service in very cold weather.",
    "sources": [
     "https://savingsgrove.com/blogs/guides/free-air-for-tires",
@@ -114,7 +114,7 @@
    ],
    "kind": "gas",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Stewart's says on its store pages that it offers free air at its locations in New York and Vermont, no purchase needed.",
    "sources": [
     "https://locations.stewartsshops.com/ny/rome/377",
@@ -133,7 +133,7 @@
    ],
    "kind": "gas",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "QuickChek lists free air as a service on its own website, at its stores in New Jersey and New York.",
    "sources": [
     "https://quickchek.com/locations-services-fuel/",
@@ -152,7 +152,7 @@
    ],
    "kind": "gas",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Family Express says on its help center that it provides free air at all of its Indiana locations.",
    "sources": [
     "https://familyexpress.zendesk.com/hc/en-us/articles/360021037031"
@@ -169,7 +169,7 @@
    ],
    "kind": "tire",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Discount Tire offers a free drive-up air pressure check and fill during store hours, no appointment needed, and its site lists no purchase requirement. It also repairs flats for free when the tire can be safely fixed.",
    "sources": [
     "https://www.discounttire.com/blog/tire-services"
@@ -186,7 +186,7 @@
    ],
    "kind": "tire",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Les Schwab offers free tire pressure checks at every location and says it will top off your air for free. Free flat repairs are for tires bought at Les Schwab.",
    "sources": [
     "https://www.lesschwab.com/more/free-services"
@@ -203,7 +203,7 @@
    ],
    "kind": "tire",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Belle Tire says free self-service air is available at every location, 24/7 (Michigan, Ohio and Indiana).",
    "sources": [
     "https://www.belletire.com/free-lifetime-maintenance"
@@ -221,7 +221,7 @@
    ],
    "kind": "tire",
    "confidence": "mixed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Mavis, NTB and Tire Kingdom don't advertise free air. Some stores will check or top off your tires at no charge if you ask at the service desk during business hours.",
    "sources": [],
    "paid_note": "ask at the service desk"
@@ -238,8 +238,8 @@
    "country": "US",
    "kind": "tire",
    "confidence": "reported",
-   "checked": "2026-10",
-   "policy": "Many Costco Tire Centers have a self-serve nitrogen station intended for Costco members, and free inflation checks come with tires bought at Costco. Not every warehouse has a station, and it's usually available during Tire Center hours.",
+   "checked": "2026-11",
+   "policy": "Costco says free inflation checks (with nitrogen) come with tires bought at Costco. Some Tire Centers also have a self-serve nitrogen station that customers report using, but Costco doesn't list it on its tire site, and not every warehouse has one. Usually available during Tire Center hours.",
    "sources": [
     "https://tires.costco.com/Home?whs=1101"
    ],
@@ -261,7 +261,7 @@
     "CA",
     "CT"
    ],
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Kroger fuel centers (including Smith's, Fry's, Fred Meyer, King Soopers, Dillons and other Kroger stores) set air store by store. Many have a free machine, sometimes switched on by the attendant; others charge $1–2 or have no machine. No purchase or loyalty card needed where it's free.",
    "sources": [
     "https://www.freeairpumps.com/chains/kroger/",
@@ -283,7 +283,7 @@
    ],
    "kind": "tire",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Sullivan Tire says you can stop by any location for a free air pressure check and adjustment, as often as you like, with no appointment, during business hours.",
    "sources": [
     "https://www.sullivantire.com/learn/tire-classroom/proper-tire-care"
@@ -300,7 +300,7 @@
    ],
    "kind": "gas",
    "confidence": "reported",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Free-air guides and customers report free air at most Royal Farms stores, but the chain doesn't publish a policy. Ask inside if the machine asks for payment.",
    "sources": [
     "https://moneypantry.com/free-air-for-tires/",
@@ -319,8 +319,8 @@
    ],
    "kind": "tire",
    "confidence": "reported",
-   "checked": "2026-10",
-   "policy": "Big O Tires says to drive in and they'll check and adjust your tire pressure for free. Stores are independently owned franchises, so it can vary; available during business hours.",
+   "checked": "2026-11",
+   "policy": "Big O Tires says to drive in and they'll check your tire pressure for free. Stores are independently owned franchises, so it can vary; available during business hours.",
    "sources": [
     "https://www.bigotires.com/services/tire-services-and-repair/tire-pressure-check"
    ]
@@ -336,7 +336,7 @@
    ],
    "kind": "tire",
    "confidence": "reported",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Sam's Club says its Tire & Battery Centers check and adjust tire pressure at no charge for members, even on tires bought elsewhere, during tire-center hours.",
    "sources": [
     "https://help.samsclub.com/app/answers/detail/a_id/2659/~/sams-club-tire-&-battery-center-services"
@@ -355,7 +355,7 @@
    ],
    "kind": "tire",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "America's Tire is Discount Tire's name in California. Every store offers a free tire air pressure check in the Air Check lane, with no appointment, during store hours.",
    "sources": [
     "https://www.americastire.com/services/tire-pressure-check"
@@ -372,7 +372,7 @@
    ],
    "kind": "tire",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Goodyear offers a free tire air pressure check at Goodyear Auto Service stores, setting all four tires to your car maker's spec, during store hours. Independent Goodyear dealers may not take part, so only company-branded Goodyear Auto Service stores are on our map.",
    "sources": [
     "https://www.goodyear.com/en-us/services/free-tire-air-pressure-check_155295",
@@ -390,7 +390,7 @@
    ],
    "kind": "tire",
    "confidence": "reported",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Firestone says it will check and refill your tires free of charge, but some Firestone pages tie free checks to a coupon or tire purchase. Ask at the service desk during store hours.",
    "sources": [
     "https://www.firestonecompleteautocare.com/blog/tires/car-tire-inflation/"
@@ -407,10 +407,11 @@
    ],
    "kind": "tire",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Tires Plus offers a free tire pressure check at its stores, whether you're there for the check alone or for other service. Available during store hours.",
    "sources": [
-    "https://www.tiresplus.com/tires/tire-guide/maintenance/importance-of-tire-pressure/"
+    "https://www.tiresplus.com/tires/tire-guide/maintenance/importance-of-tire-pressure/",
+    "https://www.tiresplus.com/auto-repair-services/tire-pressure/"
    ]
   },
   {
@@ -424,7 +425,7 @@
    ],
    "kind": "tire",
    "confidence": "confirmed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Just Tires says to come in and they'll check your tire pressure and set it to the correct PSI, free of charge, during store hours.",
    "sources": [
     "https://justtires.com/en-US/services/free-tire-pressure-check"
@@ -441,7 +442,7 @@
    ],
    "kind": "tire",
    "confidence": "reported",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Pep Boys says your local store will check your tire pressure for free, and consumer guides report they'll adjust it to the right PSI at no charge. Ask at the service desk during store hours.",
    "sources": [
     "https://www.pepboys.com/car-care/tire-care/how-to-read-tire-pressure",
@@ -459,7 +460,7 @@
    ],
    "kind": "store",
    "confidence": "mixed",
-   "checked": "2026-10",
+   "checked": "2026-11",
    "policy": "Some Lowe's stores have a free air hose outside, usually near the Pro or contractor pickup entrance. It isn't a company-wide policy, so not every store has one. Ask an employee.",
    "sources": [
     "https://www.reddit.com/r/Boise/comments/1gl9w9l/",
