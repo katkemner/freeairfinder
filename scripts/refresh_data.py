@@ -20,6 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "scripts/chains.json").read_text())
 RAW = ROOT / "data/raw"
 
+# Some data hosts refuse Python's default user agent (403), so send a plain one for every download.
+_opener = urllib.request.build_opener()
+_opener.addheaders = [("User-Agent", "freeairfortires.com monthly data refresh")]
+urllib.request.install_opener(_opener)
+
 
 def run(cmd):
     print("$", cmd, flush=True)
