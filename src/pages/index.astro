@@ -7,6 +7,7 @@ import { POSTS } from '../lib/posts';
 import { dataset } from '../lib/schema';
 import { dataDate, fmtDate, stateLaws } from '../lib/data';
 import { SITE } from '../config';
+import { largestClaim } from '../lib/compare';
 import { chains, locations, byChain, byState, states, stateSlug, fmtNum, cityPages } from '../lib/data';
 
 const total = locations.length;
@@ -54,7 +55,7 @@ const faq = [
         <img class="hero-machine" src="/img/free-air-machine-360.webp" srcset="/img/free-air-machine-360.webp 360w, /img/free-air-machine-640.webp 640w" sizes="270px" width="360" height="685" alt="Free air for tires machine" decoding="async" />
       </picture>
       <div class="hero-inner">
-        <span class="eyebrow"><span class="pulse"></span>{fmtNum(total)} free air stations<span class="eb-extra"> · Updated Oct 2026</span></span>
+        <span class="eyebrow"><span class="pulse"></span>{fmtNum(total)} free air stations<span class="eb-extra"> · Updated {new Date(`${dataDate.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</span></span>
         <h1 class="hero-title">Free air <br /><span class="accent-text">for tires</span></h1>
         <p class="hero-h1">If you find yourself asking “where can I find free air for tires near me,” look no further.</p>
         <p class="lede">Free tire air near you: gas stations and tire shops with a free air pump, how sure we are it's free, and how far away it is.</p>
@@ -79,7 +80,7 @@ const faq = [
         </div>
       </div>
       <dl class="hero-stats">
-        <div><dt>Stations</dt><dd>{fmtNum(total)}</dd></div>
+        <div><dt>Stations</dt><dd>{fmtNum(total)}</dd>{largestClaim && <a class="stat-note" href="/about/#largest">Largest US free air map</a>}</div>
         <div><dt>Near an Interstate</dt><dd>{fmtNum(hwyCount)}</dd></div>
         <div><dt>With EV charging</dt><dd>{fmtNum(evCount)}</dd></div>
         <div><dt>States</dt><dd>{stateCount}</dd></div>
@@ -521,6 +522,8 @@ const faq = [
   .hero-stats dt { font: 600 .7rem var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--on-ink-muted); }
   .hero-stats dd { margin: 4px 0 0; font: italic 800 clamp(2rem, 4vw, 3rem)/1 var(--display); letter-spacing: .01em; color: var(--on-ink); }
   .hero-stats div:first-child dd { color: var(--accent); }
+  .stat-note { display: inline-block; margin-top: 8px; font: 600 .74rem var(--font); color: var(--on-ink-muted); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .stat-note:hover { color: var(--on-ink); }
 
   .near-big { display: none; }
   .view-toggle { display: none; }

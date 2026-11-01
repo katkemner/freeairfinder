@@ -102,6 +102,7 @@ def main():
     print("Policies due for a re-check:" if due else "No policies due for a re-check.")
     for d in due:
         print("  -", d)
+    print("Every few months: re-count the other free air maps and update src/lib/compare.ts (the 'largest free air map' claim).")
     print("Next: npm run build, review, commit, push; after the deploy is live: npm run indexnow")
 
 

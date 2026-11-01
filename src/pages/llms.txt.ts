@@ -1,6 +1,7 @@
 // /llms.txt: a plain-text guide to this site for AI assistants and answer engines.
 import type { APIRoute } from 'astro';
 import { SITE } from '../config';
+import { largestClaim, COMPARE } from '../lib/compare';
 import { chains, byChain, locations, cityPages, stateLaws, fmtNum, fmtDate, dataDate, byState, states, stateSlug, bikePumps } from '../lib/data';
 import { POSTS } from '../lib/posts';
 import paidChains from '../data/paid_chains.json';
@@ -15,7 +16,7 @@ export const GET: APIRoute = () => {
   const carBike = locations.filter((l) => l.bike === 1).length;
   const body = `# ${SITE.name}
 
-> ${SITE.about} Website: ${SITE.url}. It currently lists ${fmtNum(locations.length)} places. Every listing says how sure we are the air is free (Free air, Usually free, Sometimes free, Free for members, or Free by law; chains are also rated 1-5), whether it's open now (in the store's local time zone), the type of place (gas station, tire shop, grocery fuel center, warehouse club, store), whether it's for car tires or bikes, whether it sells gas (${fmtNum(gasYes)} sell gas, ${fmtNum(gasNo)} don't, the rest unconfirmed), clean restrooms where known, phone numbers for most places, driving time and directions. The site also maps ${fmtNum(bikePumps.length)} free public bike pumps (bike repair stands with a pump, from OpenStreetMap volunteers; labeled "Mapped pump" because public pumps sometimes break), and ${carBike} car-air places with a public bike pump next door. Updated ${fmtDate(dataDate)}.
+> ${SITE.about} Website: ${SITE.url}. It currently lists ${fmtNum(locations.length)} places${largestClaim ? `, the largest free air map in the US as of ${COMPARE.asOfShort} (how we count: ${SITE.url}/about/#largest)` : ''}. Every listing says how sure we are the air is free (Free air, Usually free, Sometimes free, Free for members, or Free by law; chains are also rated 1-5), whether it's open now (in the store's local time zone), the type of place (gas station, tire shop, grocery fuel center, warehouse club, store), whether it's for car tires or bikes, whether it sells gas (${fmtNum(gasYes)} sell gas, ${fmtNum(gasNo)} don't, the rest unconfirmed), clean restrooms where known, phone numbers for most places, driving time and directions. The site also maps ${fmtNum(bikePumps.length)} free public bike pumps (bike repair stands with a pump, from OpenStreetMap volunteers; labeled "Mapped pump" because public pumps sometimes break), and ${carBike} car-air places with a public bike pump next door. Updated ${fmtDate(dataDate)}.
 
 ## Quick answer: where to get free air for tires near me
 - Gas station chains with free air at most or all stores: ${chains.filter((c) => c.kind === 'gas' && c.confidence === 'confirmed').map((c) => `${c.name} (${fmtNum(byChain.get(c.slug)?.length ?? 0)} stores)`).join(', ')}.

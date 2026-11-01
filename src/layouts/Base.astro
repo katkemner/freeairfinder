@@ -157,7 +157,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   :root { --header-h: 63px; }
   @media (max-width: 600px) { :root { --header-h: 57px; } }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; font-feature-settings: 'ss01', 'cv11'; }
   body > main { flex: 1; }
   a { color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--text) 30%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .15s; }

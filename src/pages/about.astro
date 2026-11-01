@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../config';
+import { COMPARE, largestClaim } from '../lib/compare';
 import { chains, locations, dataDate, fmtNum, osmCredit } from '../lib/data';
 ---
 <Base title={`About ${SITE.name} and Our Data`} description={`How ${SITE.name} finds free air for tires: where the locations come from and how we decide what counts as free.`}>
@@ -13,6 +14,13 @@ import { chains, locations, dataDate, fmtNum, osmCredit } from '../lib/data';
     <h2>Where the locations come from</h2>
     <p>We currently list <strong>{fmtNum(locations.length)}</strong> locations. Store addresses and hours come from each chain's own store list, collected by the open-data project <a href="https://www.alltheplaces.xyz/" rel="nofollow noopener">All the Places</a> (CC0 license). America's Tire, Firestone, Goodyear Auto Service, Pep Boys, Tires Plus and Just Tires locations, and the restroom labels on some stations, come from their Google Maps listings. In California and Connecticut, where the law requires every gas station to offer free air, we also list <strong>{fmtNum(osmCredit.count)}</strong> independent and small-brand gas stations from <a href="https://www.openstreetmap.org/copyright" rel="nofollow noopener" target="_blank">OpenStreetMap</a> (© OpenStreetMap contributors, Open Database License), leaving out private, fleet-only, closed and diesel-only stations and any already listed. A spot check of 25 at random in November 2026 found all 25 open at the mapped spot (one under a newer brand name). Data last refreshed {dataDate}.</p>
 
+    <h2 id="largest">How our count compares</h2>
+    <p>{largestClaim ? <>As of {COMPARE.asOfShort}, Free Air for Tires is the largest free air map in the US we could find, with <strong>{fmtNum(locations.length)}</strong> places.</> : <>We list <strong>{fmtNum(locations.length)}</strong> places.</>} We compared it with the other US free air maps on {COMPARE.asOf}, counting only places each map says have free air:</p>
+    <ul>
+      <li><strong>Free Air for Tires:</strong> {fmtNum(locations.length)}. Every place carries a label: Free air, Usually free, Sometimes free, Free for members or Free by law.</li>
+      {COMPARE.rivals.map((r) => <li><strong>{r.name}:</strong> {r.note}</li>)}
+    </ul>
+    <p>Two things to know about our number: it includes chains where free air depends on the store (like Lowe's, Mavis and Kroger), which we label "Sometimes free", and the gas stations we know of in California and Connecticut, where state law requires free air (California's law applies to customers who buy fuel). Each place is counted once. We re-check this comparison every few months.</p>
     <h2>How we decide a place has free air</h2>
     <ul>
       <li><span class="badge confirmed">Free here</span>: several independent sources report the chain offers free air at all or most locations.</li>
