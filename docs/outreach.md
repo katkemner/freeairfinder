@@ -202,3 +202,36 @@ Send 3-5 a week, not all at once. Note the date and reply here. Check in Ahrefs 
 | Date sent | Site | Contact | Reply | Linked? |
 |---|---|---|---|---|
 | | | | | |
+
+## Sites linking to FreeAirPump.com, ranked by traffic (Ahrefs, Nov 2 2026)
+
+Every page that links to FreeAirPump.com and gets search traffic. "Visits/mo" = Ahrefs' estimate of the linking page's
+own search traffic (only a few percent click through). Contacts checked Nov 2 2026; all addresses are published
+somewhere unless marked. Template: Kat's 5-line email (oddly specific question about the post → a store on their list
+→ the ask → "largest free air map in the US (25,000+ places)" → side project, no worries).
+Paid ask: only for small independent sites (Google requires paid links to be marked sponsored; say that's fine).
+Big newsrooms (Cars.com, Family Handyman, Lifehacker, SlashGear, Mental Floss, Penny Hoarder): ask as a reader-facing
+update, no money (Lifehacker's policy rules out paid content).
+
+| # | Site / page | Visits/mo | Contact | Email | Notes |
+|---|---|---|---|---|---|
+| 1 | freesamples.org (homepage card "Free Tire Refill Locations") | 2,398 | Site admin (unnamed) | info@FreeSamples.org | One-person freebie site; ask to add or swap the card. Paid ask OK. |
+| 2 | Cars.com "How to find free air for your tires" (2018) | 884 | Matt Schmitz, asst. managing editor | pr@cars.com (backup: "Leave feedback" on /contact) | He wrote FreeAirPump "found few results" near Chicago: lead with your Chicago count. |
+| 3 | Family Handyman "Refill tires air for free" (Nov 2025) | 744 | Karuna Eberl (freelance) | feedback@familyhandyman.com | Link is nofollow (clicks only). |
+| 4 | SlashGear free-air-law explainer (1946473, Aug 2025) | 171 | Nate Williams, writer | staff@slashgear.com | Says FreeAirPump "isn't perfect": lead with CA/CT law-station coverage. |
+| 5 | CarParts.com blog (May 2025) | 160 | Research Team; reviewer Anthony Harlin | carparts.research.team@gmail.com | nofollow. |
+| 6 | MoneySmartFamily "Free air for tires" (Mar 2024) | 128 | Steve Economides, co-owner | Media@MoneySmartFamily.com | Small site: paid ask OK. Has a "Use FreeAirPump.com" subsection. |
+| 7 | Lifehacker "Where to get free air" (Sep 2023) | 124 | Elizabeth Yuko (freelance, likely inactive) | corrections@lifehacker.com, cc elizabethyuko@gmail.com | No paid content: frame as an accuracy update. |
+| 8 | MoneyPantry "Free air for tires" (Jan 2026) | 122 | Saeed Darabi, founder (author Lauren Bennett) | satrap@moneypantry.com | Subject must be "Correction — Free Air for Tires". Links FreeAirPump 3 times. |
+| 9 | Hip2Save "Free air for tires" (Apr 2024) | 112 | "Kara", staff writer | contact@hip2save.com | Still lists GetGo as free (switching to paid): good hook. |
+| 10 | wikiHow "Check tire pressure at a gas station" | 47 | — | none (suggest a source in browser) | nofollow, low value. Optional. |
+| 11 | DC Urban Moms forum thread (2023) | 44 | — | — | Skip: their FAQ treats self-promotion as advertising. |
+| 12 | Ask MetaFilter thread (~2021) | 43 | — | — | Skip: closed; no self-promotion. |
+| 13 | Delaney CDJR dealer blog (DuBois PA) | 22 | — | form: delaneycdjr.com/contact-us/ | Vendor-written post. Low value. |
+| 14 | Mental Floss "Why gas stations charge for air" (Jun 2025) | 19 | Editors (author Jake Rossen has left) | contact@mentalfloss.com | Include the story link. |
+| 15 | 20somethingfinance "Free air for tires" (Jan 2026) | 17 | G.E. Miller, owner | form only: 20somethingfinance.com/contact-form/ | Ignores business pitches: keep it to one reader-facing fix. |
+| 16 | Penny Hoarder (syndicated in Yakima Herald, Aug 2026) | 14 | Rachel Christian (freelance) / Yakima newsroom | rachel.christian@thepennyhoarder.com (may not reach her; backup thepennyhoarder.com/contact); Yakima copy: news@yakimaherald.com | Yakima copy is a fixed snapshot. |
+| 17 | Krazy Coupon Lady "Free air for tires" (Sep 2024) | 6 | Shannyn Allan | cakemixmedia@gmail.com | Still says GetGo is free: hook. nofollow. |
+| 18 | MotorBiscuit "Free air at Walmart?" (2022) | 5 | Henry Cesari (no personal email) | feedback@motorbiscuit.com (backup contact@motorbiscuit.com) | Never updated. |
+| 19 | KPEL 96.5 Lafayette LA (Oct 2025) | 1 | Michael Scott; editor Dave Landry | michael.scott@973thedawg.com, lafayette.dme@townsquaremedia.com | Point to the Lafayette, LA city page. |
+| 20 | wikiHow Japan | 4 | — | — | Skip. |
