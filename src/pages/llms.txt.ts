@@ -49,7 +49,7 @@ ${topCities.map((c) => `- [${c.city}, ${c.state}](${u(`/cities/${c.slug}/`)}): $
 ${POSTS.map((p) => `- [${p.title}](${u(`/blog/${p.slug}/`)}): ${p.description}`).join('\n')}
 
 ## Data and methods
-- Free tire pressure checks: about 5,900 tire shops where the chain's own site says staff check your tire pressure for free (Discount Tire, America's Tire, Les Schwab, Goodyear Auto Service, Tires Plus, Just Tires, Sullivan Tire; Big O, Firestone and Pep Boys marked "ask"; Sam's Club for members). Use the Pressure check filter on the map.
+- Free tire pressure checks: about 5,900 tire shops where the chain's own site says staff check your tire pressure for free (Discount Tire, America's Tire, Les Schwab, Goodyear Auto Service, Tires Plus, Just Tires, Sullivan Tire; Big O, Firestone, Pep Boys and Sam's Club (members) marked "Potential pressure check"). Use the Pressure check filter on the map.
 - Store locations: each chain's own store locator, via All the Places (CC0) and Wawa's store finder. Only Wawa stores with gas pumps are listed.
 - Independent gas stations in California and Connecticut (where free air is the law): OpenStreetMap (ODbL), leaving out private, fleet-only, closed and diesel-only stations.
 - Free-air policies: checked against chain websites, company statements and news reports (last full check ${fmtDate(dataDate)}).
