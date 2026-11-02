@@ -122,10 +122,14 @@ window.FAFCore = (function () {
     { id: 'open', label: 'Open now' },
     { id: 'h24', label: '24 hours' },
     { id: 'rr', label: 'Restroom' },
+    { id: 'pc', label: 'Pressure check' },
     { id: 'bike', label: 'Bike pumps' },
   ];
+  // Free tire pressure check by staff, from the chain's own site (points.json pressureCheck).
+  const PC_TEXT = { free: 'Free pressure check', ask: 'Free pressure check · ask', members: 'Free pressure check for members' };
+  const pcText = (p) => { const t = data && data.pressureCheck && data.pressureCheck[data.chains[p[2]]]; return t ? PC_TEXT[t] : ''; };
   const is24 = (raw) => /24\/7|Mo-Su 00:00-24:00/.test(raw || '');
-  const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : id === 'open' ? isOpen(p) : id === 'h24' ? is24(p[9]) : id === 'rr' ? hasRestroom(p) : id === 'bike' ? (info(p).bk || 0) >= 1 : has(p, id)));
+  const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : id === 'open' ? isOpen(p) : id === 'h24' ? is24(p[9]) : id === 'rr' ? hasRestroom(p) : id === 'pc' ? !!pcText(p) : id === 'bike' ? (info(p).bk || 0) >= 1 : has(p, id)));
   function filterBar(el, onChange, list = FILTERS) {
     const active = new Set();
     el.innerHTML = list.map((f) => `<button type="button" class="fchip" data-f="${f.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${f.id === 'open' ? '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : ICONS[f.id] || '<path d="M3.5 12.5 9 18 20.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'}</svg>${f.label}<span class="fcount"></span></button>`).join('');
@@ -516,6 +520,7 @@ window.FAFCore = (function () {
   }
   // Line icons; mirrors src/lib/icons.ts.
   const LINE = {
+  gauge: '<svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><circle cx="12" cy="16" r="1.3"/></svg>',
   clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   wc: '<svg viewBox="0 0 24 24"><circle cx="7" cy="4.5" r="1.8"/><circle cx="17" cy="4.5" r="1.8"/><path d="M7 8v13M4.5 9h5v6h-5zM17 8l-3 8h6l-3-8M15.5 16v5M18.5 16v5"/></svg>',
@@ -576,6 +581,7 @@ window.FAFCore = (function () {
         <span class="r2-meta">${ICON('pin')}${esc(placeType(p))}</span>
         <span class="r2-meta">${ICON(pumpFor(p)[0])}${pumpFor(p)[1]}</span>
         <span class="r2-meta gas-${gasFor(p)[0]}">${ICON(gasFor(p)[0])}${gasFor(p)[1]}</span>
+        ${pcText(p) ? `<span class="r2-meta">${ICON('gauge')}${pcText(p)}</span>` : ''}
         ${clean ? `<span class="r2-meta">${ICON('wc')}Clean restrooms</span>` : ''}
       </button>
       <a class="r2-go" href="${d.go}" target="_blank" rel="nofollow noopener" aria-label="Directions to ${esc(p[4])}">${GO_SVG}</a>

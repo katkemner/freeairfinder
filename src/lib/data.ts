@@ -30,7 +30,8 @@ export type Chain = {
   slug: string; name: string; kind: string; confidence: 'confirmed' | 'reported' | 'mixed'; paid_note?: string; meter_note?: string;
   checked: string; policy: string; sources: string[];
   restrooms?: { note: string; sources: string[] };
-  type_label?: string; // e.g. 'Grocery gas station' when the kind's default label doesn't fit
+  type_label?: string;
+  pressure_check?: 'free' | 'ask' | 'members'; // free tire pressure check, per the chain's own site // e.g. 'Grocery gas station' when the kind's default label doesn't fit
 };
 
 const confirmations = confirmationsRaw as Record<string, Confirmation>;
@@ -226,4 +227,7 @@ export const gasFor = (l: Loc) => gasLine(l.chain, l.gas);
 export const pumpFor = (l: Loc) => (l.bike === 2 ? ['bike', 'Bike pump'] : l.bike === 1 ? ['bike', 'Car + bike pump'] : ['car', 'Car tires']);
 export const BIKE_NOTE = 'Public pumps sometimes break or go missing. Check before you rely on it, and tell us if this one doesn\u2019t work.';
 export const BIKE_TIP = ['bike', 'Bike tires?', 'the air hose fits car-style (Schrader) valves; thin road-bike (Presta) valves need a $2 adapter'];
-export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : '', l.bike ? 'bike' : ''].filter(Boolean).join(' ');
+// Free tire pressure check by staff, from the chain's own site (scripts/chains.json pressure_check).
+export const PC_TEXT = { free: 'Free pressure check', ask: 'Free pressure check · ask', members: 'Free pressure check for members' } as const;
+export const pressureCheck = (l: Loc) => { const t = chainBySlug[l.chain]?.pressure_check; return t ? PC_TEXT[t] : ''; };
+export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : '', pressureCheck(l) ? 'pc' : '', l.bike ? 'bike' : ''].filter(Boolean).join(' ');

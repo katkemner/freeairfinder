@@ -138,7 +138,9 @@ checked['state-law'] = meta.dataDate.slice(0, 7);
 const kinds = chainSlugs.map((sl) => meta.chains.find((c) => c.slug === sl)?.kind || 'gas');
 const typeLabels = Object.fromEntries(meta.chains.filter((c) => c.type_label).map((c) => [c.slug, c.type_label]));
 const chainNames = Object.fromEntries(meta.chains.map((c) => [c.slug, c.name.split(' / ')[0]]));
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, kinds, typeLabels, chainNames, confirmed, mixed, paidNotes, checked, restroomChains, chainGas, prices, tzs, points }));
+// Free tire pressure check, from each chain's own site: free (every store) | ask (varies by store) | members
+const pressureCheck = Object.fromEntries(meta.chains.filter((c) => c.pressure_check).map((c) => [c.slug, c.pressure_check]));
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, kinds, typeLabels, chainNames, pressureCheck, confirmed, mixed, paidNotes, checked, restroomChains, chainGas, prices, tzs, points }));
 // Tiny file for the homepage's country-wide dots (position + color class only).
 {
   const CLS = ['confirmed', 'reported', 'mixed', 'law'];

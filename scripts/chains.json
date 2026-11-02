@@ -160,6 +160,7 @@
   },
   {
    "slug": "discount-tire",
+   "pressure_check": "free",
    "name": "Discount Tire",
    "spiders": [
     "discount_tire"
@@ -177,6 +178,7 @@
   },
   {
    "slug": "les-schwab",
+   "pressure_check": "free",
    "name": "Les Schwab",
    "spiders": [
     "les_schwab_us"
@@ -273,6 +275,7 @@
   },
   {
    "slug": "sullivan-tire",
+   "pressure_check": "free",
    "name": "Sullivan Tire",
    "spiders": [
     "sullivan_tire_and_auto_service_us"
@@ -309,6 +312,7 @@
   },
   {
    "slug": "big-o-tires",
+   "pressure_check": "ask",
    "name": "Big O Tires",
    "spiders": [
     "big_o_tires_us"
@@ -327,6 +331,7 @@
   },
   {
    "slug": "sams-club",
+   "pressure_check": "members",
    "name": "Sam's Club Tire & Battery",
    "spiders": [
     "sams_club"
@@ -346,6 +351,7 @@
   },
   {
    "slug": "americas-tire",
+   "pressure_check": "free",
    "name": "America's Tire",
    "spiders": [
     "outscraper_americas-tire"
@@ -363,6 +369,7 @@
   },
   {
    "slug": "goodyear",
+   "pressure_check": "free",
    "name": "Goodyear Auto Service",
    "spiders": [
     "outscraper_goodyear"
@@ -381,6 +388,7 @@
   },
   {
    "slug": "firestone",
+   "pressure_check": "ask",
    "name": "Firestone Complete Auto Care",
    "spiders": [
     "outscraper_firestone"
@@ -398,6 +406,7 @@
   },
   {
    "slug": "tires-plus",
+   "pressure_check": "free",
    "name": "Tires Plus",
    "spiders": [
     "outscraper_tires-plus"
@@ -416,6 +425,7 @@
   },
   {
    "slug": "just-tires",
+   "pressure_check": "free",
    "name": "Just Tires",
    "spiders": [
     "outscraper_just-tires"
@@ -433,6 +443,7 @@
   },
   {
    "slug": "pep-boys",
+   "pressure_check": "ask",
    "name": "Pep Boys",
    "spiders": [
     "outscraper_pep-boys"
