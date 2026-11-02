@@ -24,3 +24,23 @@ First data after launch. Use it to compare at the late-November review (title de
 
 Notes: many queries have no "free" in them ("gas stations with air near me", "air pumps near me").
 Only the homepage gets impressions so far.
+
+## Nov 2, 2026 export (last 28 days; data through Oct 31)
+
+445 impressions, 0 clicks in Search Console (Vercel shows 17 visitors from google.com over 30 days; Search Console lags 2-3 days).
+Daily impressions 58 → 127, daily average position 34 → 10.5 between Oct 27 and Oct 30. Mobile position 11.6, desktop 27.2.
+Still only the homepage gets impressions (420 on www, 25 on the bare domain, which already 308-redirects to www and will merge).
+
+| Query | Impressions | Position |
+|---|---|---|
+| gas stations with air pumps near me | 69 | 11.3 |
+| gas stations with free air | 54 | 10.9 |
+| gas stations with free air near me | 24 | 10.5 |
+| gas stations with air near me | 13 | 15.9 |
+| gas station with air near me | 10 | 10.7 |
+| free air pump near me | 10 | 15.6 |
+| what gas stations have free air | 9 | 11.7 |
+| free air near me | 9 | 19.8 |
+| free air for tires | 7 | 28.0 |
+
+Vercel (30 days): 115 visitors, 495 page views, 71% bounce; referrers google 17, reddit 8, duckduckgo 3, bing 2. 56% mobile.
