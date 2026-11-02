@@ -9,3 +9,5 @@ data/prices/*.xls
 freeairfinder-site.zip
 prev.log
 __pycache__/
+# Raw Google Maps pulls with review text: keep out of the public repo (only derived labels are published)
+data/outscraper/chi_*.json
