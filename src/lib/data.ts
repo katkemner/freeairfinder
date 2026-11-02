@@ -228,6 +228,6 @@ export const pumpFor = (l: Loc) => (l.bike === 2 ? ['bike', 'Bike pump'] : l.bik
 export const BIKE_NOTE = 'Public pumps sometimes break or go missing. Check before you rely on it, and tell us if this one doesn\u2019t work.';
 export const BIKE_TIP = ['bike', 'Bike tires?', 'the air hose fits car-style (Schrader) valves; thin road-bike (Presta) valves need a $2 adapter'];
 // Free tire pressure check by staff, from the chain's own site (scripts/chains.json pressure_check).
-export const PC_TEXT = { free: 'Free pressure check', ask: 'Free pressure check · ask', members: 'Free pressure check for members' } as const;
+export const PC_TEXT = { free: 'Free pressure check', ask: 'Potential pressure check', members: 'Potential pressure check' } as const;
 export const pressureCheck = (l: Loc) => { const t = chainBySlug[l.chain]?.pressure_check; return t ? PC_TEXT[t] : ''; };
 export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : '', pressureCheck(l) ? 'pc' : '', l.bike ? 'bike' : ''].filter(Boolean).join(' ');

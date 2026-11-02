@@ -126,7 +126,7 @@ window.FAFCore = (function () {
     { id: 'bike', label: 'Bike pumps' },
   ];
   // Free tire pressure check by staff, from the chain's own site (points.json pressureCheck).
-  const PC_TEXT = { free: 'Free pressure check', ask: 'Free pressure check · ask', members: 'Free pressure check for members' };
+  const PC_TEXT = { free: 'Free pressure check', ask: 'Potential pressure check', members: 'Potential pressure check' };
   const pcText = (p) => { const t = data && data.pressureCheck && data.pressureCheck[data.chains[p[2]]]; return t ? PC_TEXT[t] : ''; };
   const is24 = (raw) => /24\/7|Mo-Su 00:00-24:00/.test(raw || '');
   const passes = (p, active) => [...active].every((id) => (id === 'fresh' ? isFresh(p) : id === 'open' ? isOpen(p) : id === 'h24' ? is24(p[9]) : id === 'rr' ? hasRestroom(p) : id === 'pc' ? !!pcText(p) : id === 'bike' ? (info(p).bk || 0) >= 1 : has(p, id)));
