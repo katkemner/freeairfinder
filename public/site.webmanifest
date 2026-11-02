@@ -1,7 +1,7 @@
 {
   "name": "Free Air for Tires",
   "short_name": "Free Air",
-  "description": "Find free air for tires near you: 20,000+ gas stations and tire shops with free air pumps.",
+  "description": "Find free air for tires near you: 25,000+ gas stations and tire shops with free air pumps.",
   "start_url": "/?near=1",
   "display": "standalone",
   "background_color": "#0f3d2e",
