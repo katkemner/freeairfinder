@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "name": "The Pride of Cicero",
+  "addr": "3100 S Cicero Ave",
+  "city": "Cicero",
+  "state": "IL",
+  "zip": "60804",
+  "lat": 41.836261,
+  "lon": -87.744461,
+  "kind": "gas",
+  "seen": "2026-08-08",
+  "phone": "7086529025",
+  "hours": ""
+ }
+]

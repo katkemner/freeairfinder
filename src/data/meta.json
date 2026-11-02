@@ -1,5 +1,5 @@
 {
- "total": 22579,
+ "total": 22580,
  "byChain": {
   "americas-tire": 123,
   "belle-tire": 185,
@@ -25,7 +25,8 @@
   "sullivan-tire": 78,
   "tires-plus": 290,
   "wawa": 1096,
-  "state-law": 5922
+  "state-law": 5922,
+  "community": 1
  },
  "byState": {
   "CA": 6283,
@@ -33,7 +34,7 @@
   "NJ": 671,
   "NY": 758,
   "IN": 415,
-  "IL": 361,
+  "IL": 362,
   "OH": 645,
   "MI": 400,
   "TX": 1414,
@@ -621,5 +622,5 @@
    ]
   }
  },
- "dataDate": "2026-11-01"
+ "dataDate": "2026-11-02"
 }

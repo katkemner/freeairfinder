@@ -161,7 +161,7 @@ window.FAFCore = (function () {
   const monthLabel = (ym) => (ym ? new Date(`${ym.slice(0, 7)}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
   function freshHTML(p) {
     const sn = info(p).sn, ym = (data.checked || {})[data.chains[p[2]]];
-    const when = sn ? `Suggested by a driver · used ${monthLabel(sn)} · ` : ym ? `Free air checked ${monthLabel(ym)} · ` : '';
+    const when = sn ? `Drivers report free air · used ${monthLabel(sn)} · ` : ym ? `Free air checked ${monthLabel(ym)} · ` : '';
     return `<span class="loc-fresh">${when}<a href="${reportURL(p)}" rel="nofollow">Report a problem</a></span>`;
   }
   const reportURL = (p) => `/report/?key=${encodeURIComponent(p[10])}&place=${encodeURIComponent([p[4], p[5], p[6], p[7]].filter(Boolean).join(', '))}`;
@@ -546,7 +546,7 @@ window.FAFCore = (function () {
     if (x.ev) facts.push(['bolt', x.ev[0] ? 'EV fast charging' : 'EV charging', x.ev.slice(1).join(', ')]);
     const c = cls(p), ym = (data.checked || {})[sl];
     const why = p[3] === 1 ? (p[7] === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
-      : x.sn ? `Suggested by a driver · used ${monthLabel(x.sn)}`
+      : x.sn ? `Drivers report free air · used ${monthLabel(x.sn)}`
       : c === 'confirmed' ? `Free air is ${chainName} policy` : c === 'mixed' ? `Free at some ${chainName} stores; ask inside` : `Listed as free at ${chainName}; ask inside if it charges`;
     if (isBikePump(p)) facts.push(['bike', 'Mapped by OpenStreetMap volunteers', x.ck ? `last checked ${monthLabel(x.ck)}` : '']);
     else facts.push(['air', why, p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);

@@ -109,7 +109,7 @@ export const bikePumps: Loc[] = bikeRaw.pumps.map((p: any, i: number) => ({
 export const bikeCredit = { fetched: bikeRaw.fetched as string, count: bikeRaw.pumps.length };
 export const chainBySlug = Object.fromEntries(chains.map((c) => [c.slug, c]));
 export const chainName = (slug: string) =>
-  slug === 'state-law' ? 'Gas station (state law)' : slug === 'community' ? 'Local spots suggested by drivers' : chainBySlug[slug]?.name ?? slug;
+  slug === 'state-law' ? 'Gas station (state law)' : slug === 'community' ? 'Local spots reported by drivers' : chainBySlug[slug]?.name ?? slug;
 // Where a listing's confidence badge links to.
 export const policyHref = (chain: string) => (chain === 'state-law' ? '/free-air-laws/' : chain === 'community' ? '/about/#community' : chain === 'bike-pump' ? '/about/#bike-pumps' : `/chains/${chain}/`);
 
@@ -204,7 +204,7 @@ export function sheetData(l: Loc) {
   if (l.ev) facts.push(['bolt', l.ev.fast ? 'EV fast charging' : 'EV charging', l.ev.nets.join(', ')]);
   const month = (ym: string) => new Date(`${ym.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   const why = l.status === 'law' ? (l.state === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
-    : l.chain === 'community' ? `Suggested by a driver · used ${month(l.seen || dataDate)}`
+    : l.chain === 'community' ? `Drivers report free air · used ${month(l.seen || dataDate)}`
     : c ? (c.confidence === 'confirmed' ? `Free air is ${c.name.split(' / ')[0]} policy` : c.confidence === 'mixed' ? `Free at some ${c.name.split(' / ')[0]} stores; ask inside` : `Listed as free at ${c.name.split(' / ')[0]}; ask inside if it charges`) : '';
   if (l.chain === 'bike-pump') facts.push(['bike', 'Mapped by OpenStreetMap volunteers', l.checked ? `last checked ${month(l.checked)}` : '']);
   else facts.push(['air', why, l.status === 'law' || l.chain === 'community' ? '' : `checked ${month(c?.checked || dataDate)}`]);
