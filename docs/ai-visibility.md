@@ -70,8 +70,33 @@ Note: some snapshots were taken before freeairfortires.com launched (Oct 25), so
    and our chain pages answer exactly that question.
 5. **The articles AI cites are the outreach targets** in docs/outreach.md (Cars.com, Penny Hoarder, Money Talks News, MoneyPantry).
 
+## Nov 3, 2026 check (Ahrefs SERP snapshots; Ahrefs refreshes them on its own schedule, some are a few weeks old)
+
+All 18 tracked questions checked. 15 show a Google AI Overview (not "free air for tires near me", "bike pump near me" or
+"does discount tire fill tires for free"). **We are cited in 0 of 15.** Ahrefs snapshots are taken from one US location
+(often Wichita, KS), so the local results it shows reflect that city.
+
+What changed since October:
+- **First top-10 result:** our Wichita city page ranks #8 organically for "free air near me" (Wichita snapshot).
+  Search Console also shows city pages in the top 10 across many cities (see search-console-baseline.md).
+- **FreeAirPumps.com is gaining fast.** It's now cited in AI Overviews for "gas stations with free air", "free air for
+  tires", "where can i get free air for my tires" and "does circle k have free air" (its chain page), and ranks #3
+  organically for "gas stations with free air", plus state, city and Sheetz pages in the top 10. It was cited on 4 in October.
+- **New sources the AI Overviews lean on:** AirTalk Wireless blog (4 questions: gas stations with free air, what gas stations
+  have free air, Sheetz, QuikTrip), Money Talks News (3), Yahoo copy of Penny Hoarder (3), Cars.com (2), SlashGear law explainer,
+  MoneyPantry (Circle K), billtrack50 (a free-air bill), Discount Tire, Goodyear and Just Tires (pressure check question).
+- **Chain questions:** Wawa's AI Overview now cites only wawa.com and Reddit; Sheetz's cites Sheetz's own Facebook posts.
+  Our chain pages aren't in the top 10 for any chain question yet.
+- **"free tire pressure check near me":** AI Overview cites Discount Tire, Goodyear, Just Tires and Money Talks News. Our post
+  on this publishes Nov 24, and the new Pressure check filter covers it.
+
+Suggested action: add **AirTalk Wireless** (airtalkwireless.com/blog/what-gas-stations-have-free-air-near-me) to outreach.
+It's cited in 4 AI Overviews and is a company blog, so a "here's a free map your readers can use" note has a real chance.
+Cars.com and Money Talks News stay top priorities (already on the list).
+
 ## Monthly log
 
 | Month | Google AI Overviews citing us (of 12) | ChatGPT naming us (of 10*) | Perplexity naming us (of 10*) | Notes |
 |---|---|---|---|---|
 | Oct 2026 (baseline) | 0 | not checked | not checked | Site launched Oct 25 |
+| Nov 2026 | 0 (of 15 questions with an AI Overview) | waiting on Kat | waiting on Kat | First organic top-10: Wichita city page #8 for "free air near me" |
