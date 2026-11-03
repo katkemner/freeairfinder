@@ -14,10 +14,10 @@ Shared closing lines (used in every email):
 ---
 
 ## 1. U.S. Tire Manufacturers Association
-**To:** kkleine@ustires.org (cc rbuaben@ustires.org)
+**To:** rbuaben@ustires.org (Roland Buaben, Public Affairs; cc kkleine@ustires.org, Kim Kleine, SVP Public Affairs)
 **Subject:** Quick question about National Tire Safety Week
 
-Hi there,
+Hi Roland,
 
 My name is Kat and I have an oddly specific question about your National Tire Safety Week page.
 
@@ -54,7 +54,7 @@ Kat
 ---
 
 ## 3. RV Safety & Education Foundation
-**To:** contact form, rvsafety.com/contact-rvsef
+**To:** staff@rvsafety.com (from a 2018 listing; backup: contact form, rvsafety.com/contact-rvsef)
 **Subject:** Quick question about your RV tire pages
 
 Hi there,
@@ -74,7 +74,7 @@ Kat
 ---
 
 ## 4. Road Safe Seniors (ChORUS)
-**To:** roadsafeseniors@neweditions.net
+**To:** RoadSafeSeniors@neweditions.net (cc Kmills@neweditions.net, Kate Mills)
 **Subject:** Quick question about your winter safety tips
 
 Hi there,
@@ -94,10 +94,10 @@ Kat
 ---
 
 ## 5. Kids and Car Safety
-**To:** email@kidsandcars.org
+**To:** Amber@KidsAndCars.org (Amber Rollins, Executive Director; cc email@kidsandcars.org)
 **Subject:** Quick question about your winter dangers page
 
-Hi there,
+Hi Amber,
 
 My name is Kat and I have an oddly specific question about your winter dangers page.
 
@@ -114,7 +114,7 @@ Kat
 ---
 
 ## 6. Road Ready Foundation
-**To:** contact form, roadreadyfoundation.org/contact-us (attn: Alex Bebiak)
+**To:** alex@roadreadyfoundation.org (Alex Bebiak, founder; backup: roadreadyfoundation.org/contact-us)
 **Subject:** Quick question about your tire safety page
 
 Hi Alex,
@@ -134,10 +134,10 @@ Kat
 ---
 
 ## 7. DRIVE SMART Virginia
-**To:** info@drivesmartva.org
+**To:** rich.jacobs@drivesmartva.org (Rich Jacobs, Senior Communications Manager; cc info@drivesmartva.org)
 **Subject:** Quick question about your resources page
 
-Hi there,
+Hi Rich,
 
 My name is Kat and I have an oddly specific question about your resources page.
 
@@ -154,10 +154,10 @@ Kat
 ---
 
 ## 8. League of American Bicyclists
-**To:** communications@bikeleague.org
+**To:** lauren@bikeleague.org (Lauren Jenkins, Communications Director; cc communications@bikeleague.org)
 **Subject:** Quick question about your ABC Quick Check
 
-Hi there,
+Hi Lauren,
 
 My name is Kat and I have an oddly specific question about your Basic Bike Check video.
 
@@ -174,7 +174,7 @@ Kat
 ---
 
 ## 9. ADTSEA (driver education teachers)
-**To:** contact form on adtsea.org (attn: Christie Falgione)
+**To:** office@adtsea.org, attn Christie Falgione (address from an older directory; backup: contact form at adtsea.org/who-we-are.phtml)
 **Subject:** Quick question about your driver ed resources
 
 Hi Christie,
@@ -194,10 +194,10 @@ Kat
 ---
 
 ## 10. Tire Industry Association
-**To:** contact form, tireindustry.org/contact-us
+**To:** contact form, tireindustry.org/navigation/about/overview/contact-us/, attn Maggie Blevins, Marketing & Communications Manager
 **Subject:** Quick question about your tire questions page
 
-Hi there,
+Hi Maggie,
 
 My name is Kat and I have an oddly specific question about your consumer tire questions page.
 
