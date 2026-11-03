@@ -256,7 +256,7 @@ Pages and emails checked live unless noted.
 | 11 | Tire Rack Street Survival | streetsurvival.org/schools/parents/ | survive@streetsurvival.org; Bill Wade bill.wade@streetsurvival.org | 2 | Why pressure matters, and where to check it |
 | 12 | NETS (employer road safety) | Drive Safely Work Week archive | LMorrissey@trafficsafety.org | 2 | Fleet pre-trip and winter toolkits |
 | 13 | SADD | sadd.org/resources | communications@sadd.org | 2 | Teen driver-readiness |
-| 14 | National Road Safety Foundation | nrsf.org/resources | info@nrsf.org | 2 | Free tool next to their free materials |
+| 14 | National Road Safety Foundation (declined Nov 3: established partners only) | nrsf.org/resources | info@nrsf.org | 2 | Free tool next to their free materials |
 | 15 | GHSA (state highway safety offices) | ghsa.org/resource-hub | asnider@ghsa.org (Adam Snider) | 1 | Reaches all 50 state safety offices |
 | 16 | National Sleep Foundation | thensf.org/drowsy-driving-prevention/ | form: thensf.org/contact/ | 1 | Road-trip prep (stretch) |
 | 17 | Safe Kids Worldwide | safekids.org/safetytips | info@safekids.org | 1 | Family road trips |

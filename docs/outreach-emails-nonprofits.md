@@ -273,7 +273,7 @@ Kat
 
 ---
 
-## 14. National Road Safety Foundation
+## 14. National Road Safety Foundation (DECLINED Nov 3: links only from established partners. Don't re-send.)
 **To:** david@nrsf.org (cc info@nrsf.org)
 **Subject:** Quick question about your resources
 
