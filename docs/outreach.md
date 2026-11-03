@@ -235,3 +235,34 @@ update, no money (Lifehacker's policy rules out paid content).
 | 18 | MotorBiscuit "Free air at Walmart?" (2022) | 5 | Henry Cesari (no personal email) | feedback@motorbiscuit.com (backup contact@motorbiscuit.com) | Never updated. |
 | 19 | KPEL 96.5 Lafayette LA (Oct 2025) | 1 | Michael Scott; editor Dave Landry | michael.scott@973thedawg.com, lafayette.dme@townsquaremedia.com | Point to the Lafayette, LA city page. |
 | 20 | wikiHow Japan | 4 | — | — | Skip. |
+
+## Safety and free-resource nonprofits (researched Nov 3 2026)
+
+Ask: list the map as a free resource. No paid offer. Fit 3 = has a tire / pressure / winter page that already links out.
+Pages and emails checked live unless noted.
+
+| # | Org | Page for the link | Contact | Fit | Hook |
+|---|---|---|---|---|---|
+| 1 | U.S. Tire Manufacturers Association (trade group) | ustires.org/national-tire-safety-week | kkleine@ustires.org or rbuaben@ustires.org (newsroom) | 3 | P.A.R.T. starts with Pressure; 25k places to do it free |
+| 2 | Car Care Council | carcare.org/car-care-resources/ | info@carcare.org | 3 | Inflation saves 3% on gas; here's where to inflate free (email drafted) |
+| 3 | RV Safety & Education Foundation | rvsafety.com/rveducation/rv-tires | form: rvsafety.com/contact-rvsef | 3 | Check pressure every driving day; free air along the route |
+| 4 | ChORUS / Road Safe Seniors (Roadway Safety Foundation) | roadsafeseniors.org/blog/winter-safety-tips | roadsafeseniors@neweditions.net | 3 | Winter tips say fill to recommended pressure |
+| 5 | Kids and Car Safety | kidsandcars.org/winter-dangers | email@kidsandcars.org | 3 | "Make sure tires are properly inflated" |
+| 6 | Road Ready Foundation | roadreadyfoundation.org/tire-safety-initiatives | form: /contact-us (founder Alex Bebiak) | 3 | "Inspect, Inflate, Install": the Inflate step |
+| 7 | DRIVE SMART Virginia | drivesmartva.org/resources/ (seen via search) | info@drivesmartva.org; media: Rich Jacobs | 3 | Next to their car-care links |
+| 8 | League of American Bicyclists | bikeleague.org/videos/basic-bike-check/ | communications@bikeleague.org | 3 | ABC Quick Check: A is Air; 3,000 public bike pumps |
+| 9 | ADTSEA (driver-ed teachers) | adtsea.org/driver-ed-resources.phtml | form only; Christie Falgione | 3 | Teachers show students where to check pressure free |
+| 10 | Tire Industry Association (trade group) | tireindustry.org/consumers/tire-questions/ | form: /contact-us | 2 | Inflation Q&A plus where to do it free |
+| 11 | Tire Rack Street Survival | streetsurvival.org/schools/parents/ | survive@streetsurvival.org; Bill Wade bill.wade@streetsurvival.org | 2 | Why pressure matters, and where to check it |
+| 12 | NETS (employer road safety) | Drive Safely Work Week archive | LMorrissey@trafficsafety.org | 2 | Fleet pre-trip and winter toolkits |
+| 13 | SADD | sadd.org/resources | communications@sadd.org | 2 | Teen driver-readiness |
+| 14 | National Road Safety Foundation | nrsf.org/resources | info@nrsf.org | 2 | Free tool next to their free materials |
+| 15 | GHSA (state highway safety offices) | ghsa.org/resource-hub | asnider@ghsa.org (Adam Snider) | 1 | Reaches all 50 state safety offices |
+| 16 | National Sleep Foundation | thensf.org/drowsy-driving-prevention/ | form: thensf.org/contact/ | 1 | Road-trip prep (stretch) |
+| 17 | Safe Kids Worldwide | safekids.org/safetytips | info@safekids.org | 1 | Family road trips |
+| 18 | Center for Auto Safety | autosafety.org/vehicle-safety-check/ | contact@autosafety.org | 1 | Consumer free tool |
+| 19 | AAA Foundation for Traffic Safety | none | Prhotline@national.aaa.com | 1 | Data angle only |
+| 20 | Rails-to-Trails Conservancy | none confirmed | media@railstotrails.org | 1 | Bike pumps near trails |
+
+Couldn't verify: NOYS and CARS (sites down), B.R.A.K.E.S. (domain gone), National Safety Council (blocks bots; winter
+checklist reportedly mentions tire pressure, check by hand), Impact Teen Drivers (info@impactteendrivers.org, unverified).
