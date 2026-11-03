@@ -44,3 +44,26 @@ Still only the homepage gets impressions (420 on www, 25 on the bare domain, whi
 | free air for tires | 7 | 28.0 |
 
 Vercel (30 days): 115 visitors, 495 page views, 71% bounce; referrers google 17, reddit 8, duckduckgo 3, bing 2. 56% mobile.
+
+## Nov 2, 2026 export (last 24 hours: Nov 1 6 PM to Nov 2 5 PM ET)
+
+Breakout day: about 2,100 impressions and 9 clicks in 24 hours (vs 445 impressions in the 28 days before).
+146 pages got impressions: 122 city pages (1,863 impressions, 8 clicks), 13 state pages (550, 1 click),
+6 chain pages, the homepage (58) and 3 blog posts. 85% of query impressions were at position 10 or better.
+Mobile average position 7.9, desktop 10.1.
+
+| Query | Clicks | Impressions | Position |
+|---|---|---|---|
+| gas stations with free air | 0 | 364 | 4.8 |
+| free air for tires near me | 2 | 184 | 6.5 |
+| free air near me | 0 | 70 | 6.7 |
+| air for tires near me | 0 | 53 | 8.2 |
+| air pump near me | 0 | 44 | 7.8 |
+| free tire air near me | 0 | 38 | 7.5 |
+| gas stations with air pumps near me | 1 | 29 | 8.1 |
+
+Pages with clicks: Boynton Beach FL, Ohio (state), Wichita KS, Baltimore MD, Edmond OK, Honolulu HI, Bakersfield CA,
+Visalia CA, Windsor Mill MD. Most impressions: Boynton Beach (200), Charlotte (172), Arkansas (144), Tulsa (118),
+Jacksonville (118), North Carolina (105), Ohio (103).
+Note: Google is answering "near me" searches with the searcher's city page, not the homepage. That's local matching, not
+two pages competing for the same search, so no rewording for now; re-check on Nov 25.
