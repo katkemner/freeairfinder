@@ -1,0 +1,124 @@
+---
+// Cold weather tire pressure calculator: how much pressure your tires lost since you last filled them.
+// Gay-Lussac's law on absolute pressure (gauge + 14.7 psi at sea level), temperatures in Rankine/Kelvin.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config';
+
+const ATM = 14.7;
+const estimate = (psi: number, fFrom: number, fTo: number) => ((psi + ATM) * (fTo + 459.67)) / (fFrom + 459.67) - ATM;
+// Default example, rendered on the server so the page is complete before any script runs.
+const D = { psi: 35, from: 70, to: 30 };
+const est = estimate(D.psi, D.from, D.to);
+const faq = [
+  { q: 'How much does tire pressure drop in cold weather?', a: 'About 1 PSI for every 10°F the temperature drops. A tire filled to 35 PSI on a 70°F afternoon reads about 31 PSI on a 30°F morning.' },
+  { q: 'Should I add air when it gets cold?', a: "Yes. Fill to the number on the sticker inside the driver's door, measured when the tires are cold (before driving, or after sitting a few hours). That number is meant for cold tires, so don't add extra to make up for the weather." },
+  { q: 'Why does the tire pressure light come on when it is cold?', a: 'The warning light comes on when a tire is about 25% below the recommended pressure. A cold night can push a tire that was already a little low past that point. It often goes off after driving warms the tires, but the tire is still low: add air.' },
+  { q: 'Is this calculator exact?', a: "It's an estimate based on how air pressure changes with temperature. Real tires also lose about 1 PSI a month on their own, and sun or driving warms them. Check with a gauge to be sure." },
+];
+const r1 = (n: number) => (Math.round(n * 10) / 10).toFixed(1);
+---
+<Base
+  title={`Cold Weather Tire Pressure Calculator | ${SITE.name}`}
+  description="How much air did your tires lose in the cold? Enter your tire pressure and the temperatures to see your estimated PSI now, and whether you need to add air."
+  schema={[
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Cold Weather Tire Pressure Calculator', url: `${SITE.url}/cold-tire-pressure-calculator/`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Cold weather tire pressure calculator' }]} title="Cold weather tire pressure calculator" />
+  <div class="wrap narrow">
+    <p><strong>How much air did your tires lose in the cold?</strong> Tires lose about 1 PSI for every 10°F drop. Enter your numbers to see where yours are now.</p>
+
+    <form class="calc" id="calc" onsubmit="return false">
+      <div class="units" role="group" aria-label="Temperature units">
+        <button type="button" data-u="F" aria-pressed="true">°F</button>
+        <button type="button" data-u="C" aria-pressed="false">°C</button>
+      </div>
+      <label>Your tire pressure <small>from the sticker inside the driver's door</small>
+        <span class="in"><input id="psi" type="number" inputmode="decimal" min="10" max="120" step="1" value={D.psi} /><b>PSI</b></span></label>
+      <label>Temperature when you last filled up
+        <span class="in"><input id="from" type="number" inputmode="decimal" step="1" value={D.from} /><b class="u">°F</b></span></label>
+      <label>Temperature now
+        <span class="in"><input id="to" type="number" inputmode="decimal" step="1" value={D.to} /><b class="u">°F</b></span></label>
+
+      <div class="result" id="res" aria-live="polite">
+        <p class="big"><span id="now">{r1(est)}</span> <small>PSI now (estimate)</small></p>
+        <p id="msg"><b>About {r1(D.psi - est)} PSI low.</b> Add air to {D.psi} PSI.</p>
+        <div class="bar"><i id="fill" style={`width:${Math.max(0, Math.min(100, (est / D.psi) * 100))}%`}></i></div>
+      </div>
+    </form>
+
+    <p class="cta"><a class="btn accent" href="/">Find free air near you</a></p>
+    <p class="muted small">An estimate based on how air pressure changes with temperature (about 1 PSI per 10°F). Tires also lose about 1 PSI a month on their own, so check with a gauge.</p>
+
+    <h2>What to do when it gets cold</h2>
+    <ul>
+      <li><b>Fill to the door sticker number,</b> measured cold: before driving, or after the car has sat a few hours. That number is meant for cold tires, so don't add extra.</li>
+      <li><b>Check again after a big cold snap.</b> A 40°F drop can take 4 PSI out of every tire.</li>
+      <li><b>Don't let air out on warm afternoons.</b> Pressure rises as tires warm up; that's normal.</li>
+      <li>Many tire shops check tire pressure for free: turn on the <b>Pressure check</b> filter on <a href="/">the free air map</a>.</li>
+    </ul>
+    <p>Why it happens, and why the warning light comes on in the morning: <a href="/blog/tire-pressure-cold-weather/">Why does tire pressure drop in cold weather?</a> Want it on paper? Print our <a href="/tire-check-printable/">tire check card</a>.</p>
+
+    <h2>Questions</h2>
+    {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+  </div>
+</Base>
+
+<style>
+  .calc { display: grid; gap: 14px; max-width: 460px; margin: 18px 0; padding: 18px; background: var(--surface, #fff); border: 1px solid var(--line, #d6e2da); border-radius: 14px; }
+  .calc label { display: grid; gap: 6px; font-weight: 600; }
+  .calc label small { font-weight: 400; color: var(--muted); }
+  .in { display: flex; align-items: center; gap: 8px; }
+  .in input { width: 120px; font: 600 1.15rem system-ui, sans-serif; padding: 9px 12px; border: 1px solid var(--line, #c9d8cf); border-radius: 9px; }
+  .in b { font-weight: 600; color: var(--muted); }
+  .units { display: inline-flex; gap: 4px; justify-self: start; background: var(--bg); padding: 4px; border-radius: 9px; }
+  .units button { border: 0; background: transparent; font: 700 .9rem system-ui, sans-serif; padding: 6px 12px; border-radius: 7px; cursor: pointer; color: var(--text); }
+  .units button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .result { border-top: 1px solid var(--line, #d6e2da); padding-top: 12px; }
+  .result p { margin: 0 0 6px; }
+  .big { font: italic 800 2.6rem/1 var(--display); color: var(--ink); }
+  .big small { font: 600 .9rem system-ui, sans-serif; color: var(--muted); font-style: normal; }
+  .bar { height: 10px; border-radius: 99px; background: var(--bg); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .result.warn .bar i { background: #f59e0b; }
+  .result.bad .bar i { background: #dc2626; }
+  .cta { margin: 6px 0 4px; }
+</style>
+<script is:inline>
+  (function () {
+    var ATM = 14.7, unit = 'F';
+    var $ = function (id) { return document.getElementById(id); };
+    var toF = function (t) { return unit === 'C' ? t * 9 / 5 + 32 : t; };
+    function calc() {
+      var psi = parseFloat($('psi').value), from = parseFloat($('from').value), to = parseFloat($('to').value);
+      var res = $('res');
+      if (!(psi > 0) || isNaN(from) || isNaN(to)) { $('now').textContent = '–'; $('msg').textContent = 'Enter your tire pressure and both temperatures.'; return; }
+      var now = (psi + ATM) * (toF(to) + 459.67) / (toF(from) + 459.67) - ATM;
+      var diff = psi - now, pct = diff / psi * 100;
+      $('now').textContent = now.toFixed(1);
+      $('fill').style.width = Math.max(0, Math.min(100, now / psi * 100)) + '%';
+      res.className = 'result' + (pct >= 25 ? ' bad' : pct >= 10 ? ' warn' : '');
+      var m;
+      if (diff <= -0.5) m = '<b>About ' + (-diff).toFixed(1) + ' PSI higher</b> than when you filled up, because it’s warmer. That’s normal: don’t let air out.';
+      else if (diff < 1) m = '<b>About the same as when you filled up.</b> You’re fine.';
+      else if (pct >= 25) m = '<b>About ' + diff.toFixed(1) + ' PSI low (' + Math.round(pct) + '%).</b> Low enough to turn on the tire pressure light. Add air to ' + psi + ' PSI soon.';
+      else m = '<b>About ' + diff.toFixed(1) + ' PSI low.</b> Add air to ' + psi + ' PSI.';
+      $('msg').innerHTML = m;
+    }
+    ['psi', 'from', 'to'].forEach(function (id) { $(id).addEventListener('input', calc); });
+    document.querySelectorAll('.units button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.u === unit) return;
+        var conv = b.dataset.u === 'C' ? function (t) { return (t - 32) * 5 / 9; } : function (t) { return t * 9 / 5 + 32; };
+        ['from', 'to'].forEach(function (id) { var v = parseFloat($(id).value); if (!isNaN(v)) $(id).value = Math.round(conv(v)); });
+        unit = b.dataset.u;
+        document.querySelectorAll('.units button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        document.querySelectorAll('.u').forEach(function (x) { x.textContent = '°' + unit; });
+        calc();
+      });
+    });
+    calc();
+  })();
+</script>

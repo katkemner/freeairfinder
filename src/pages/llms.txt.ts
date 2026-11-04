@@ -49,6 +49,7 @@ ${topCities.map((c) => `- [${c.city}, ${c.state}](${u(`/cities/${c.slug}/`)}): $
 ${POSTS.map((p) => `- [${p.title}](${u(`/blog/${p.slug}/`)}): ${p.description}`).join('\n')}
 
 ## Data and methods
+- Free tools: a cold weather tire pressure calculator (${u('/cold-tire-pressure-calculator/')}), a printable one-page tire check card (${u('/tire-check-printable/')}), and a free air finder box other websites can embed (${u('/free-air-widget/')}).
 - Free tire pressure checks: about 5,900 tire shops where the chain's own site says staff check your tire pressure for free (Discount Tire, America's Tire, Les Schwab, Goodyear Auto Service, Tires Plus, Just Tires, Sullivan Tire; Big O, Firestone, Pep Boys and Sam's Club (members) marked "Potential pressure check"). Use the Pressure check filter on the map.
 - Store locations: each chain's own store locator, via All the Places (CC0) and Wawa's store finder. Only Wawa stores with gas pumps are listed.
 - Independent gas stations in California and Connecticut (where free air is the law): OpenStreetMap (ODbL), leaving out private, fleet-only, closed and diesel-only stations.
