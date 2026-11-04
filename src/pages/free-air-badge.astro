@@ -1,0 +1,95 @@
+---
+// "Free air here" badge for gas stations and tire shops that offer free air. Images: scripts/brand/make_badges.cjs.
+// The badge links to the business's city page (or the homepage if their city has no page yet).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config';
+import { cityPages, states } from '../lib/data';
+
+const cities = cityPages.map((c) => [`${c.city}, ${c.state}`, c.slug]);
+const code = (href: string, light = false) =>
+  `<a href="${href}" title="Free air for tires"><img src="${SITE.url}/badges/free-air-here${light ? '-light' : ''}.png" alt="Free air here: listed on Free Air for Tires" width="220" height="88"></a>`;
+const faq = [
+  { q: 'Who can use the free air badge?', a: 'Any gas station, tire shop or other business that offers free air for car tires to the public, and any bike shop, campus, park or trailhead with a free public bike pump. Please only show it if your air is free.' },
+  { q: 'Does it cost anything?', a: 'No. The badge is free, and so is your listing.' },
+  { q: "My business isn't on the map yet, or the details are wrong.", a: 'Tell us on the report page and we will add or fix it, usually within a week.' },
+];
+---
+<Base
+  title={`Free Air Here Badge for Your Business | ${SITE.name}`}
+  description="Offer free air for car or bike tires? Add a free 'Free air here' badge to your website so drivers and riders know. It links to your listing on Free Air for Tires."
+  schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}
+>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Free air badge' }]} title="Free air here badge" />
+  <div class="wrap narrow">
+    <p><strong>Your business offers free air? Let drivers know.</strong> Add this badge to your website. It shows customers you have free air for tires and links to your listing on our map. It's free.</p>
+
+    <h3>For cars</h3>
+    <div class="badges">
+      <img src="/badges/free-air-here.png" alt="Free air here badge for cars, dark green" width="220" height="88" />
+      <img src="/badges/free-air-here-light.png" alt="Free air here badge for cars, white" width="220" height="88" />
+    </div>
+    <h3>For bikes</h3>
+    <p class="muted small">For bike shops, campuses, trailheads and parks with a free public bike pump.</p>
+    <div class="badges">
+      <img src="/badges/free-bike-air-here.png" alt="Free air here badge for bikes, dark green" width="220" height="88" />
+      <img src="/badges/free-bike-air-here-light.png" alt="Free air here badge for bikes, white" width="220" height="88" />
+    </div>
+
+    <h2>Get your badge</h2>
+    <form class="pick" id="pick" onsubmit="return false">
+      <label for="city">Your city</label>
+      <input id="city" list="cities" placeholder="Start typing, e.g. Columbus, OH" autocomplete="off" />
+      <datalist id="cities">{cities.map(([label]) => <option value={label} />)}</datalist>
+      <div class="style" role="group" aria-label="Badge type">
+        <label><input type="radio" name="kind" value="car" checked /> Car tires</label>
+        <label><input type="radio" name="kind" value="bike" /> Bikes</label>
+      </div>
+      <div class="style" role="group" aria-label="Badge color">
+        <label><input type="radio" name="look" value="dark" checked /> Dark green</label>
+        <label><input type="radio" name="look" value="light" /> White</label>
+      </div>
+    </form>
+    <p class="muted small" id="where">Your badge will link to our free air map.</p>
+    <div class="code-box">
+      <pre id="code"><code>{code(`${SITE.url}/`)}</code></pre>
+      <button type="button" class="btn accent" id="copy">Copy code</button>
+    </div>
+    <p>Paste the code into your website's footer or "About" page. On WordPress use a "Custom HTML" block, on Squarespace a "Code" block, and on Wix an "Embed HTML" element.</p>
+
+    <h2>Questions</h2>
+    {faq.map((f) => <><h3>{f.q}</h3><p>{f.a} {f.q.includes('wrong') && <a href="/report/">Report or suggest a spot</a>}</p></>)}
+    <p>Want drivers to search for free air right on your site? Try our <a href="/free-air-widget/">free air finder</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .badges { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 8px; }
+  .badges img { max-width: 100%; height: auto; }
+  .pick { display: grid; gap: 8px; max-width: 420px; }
+  .pick label { font-weight: 600; }
+  .pick input[type="text"], .pick input:not([type]) , #city { font: inherit; padding: 10px 12px; border: 1px solid var(--line, #c9d8cf); border-radius: 9px; }
+  .style { display: flex; gap: 18px; }
+  .style label { font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+  .code-box { margin: 8px 0 14px; }
+  .code-box pre { margin: 0 0 8px; padding: 14px 16px; background: #0a2c21; color: #e6f2ea; border-radius: 12px; font-size: .82rem; white-space: pre-wrap; word-break: break-all; }
+</style>
+<script is:inline define:vars={{ cities, site: SITE.url }}>
+  var map = Object.fromEntries(cities.map(function (c) { return [c[0].toLowerCase(), c[1]]; }));
+  var input = document.getElementById('city'), pre = document.getElementById('code'), where = document.getElementById('where');
+  function update() {
+    var slug = map[(input.value || '').trim().toLowerCase()];
+    var href = slug ? site + '/cities/' + slug + '/' : site + '/';
+    var light = document.querySelector('input[name=look]:checked').value === 'light';
+    var bike = document.querySelector('input[name=kind]:checked').value === 'bike';
+    where.textContent = slug ? 'Your badge will link to our free air page for ' + input.value.trim() + '.' : 'Your badge will link to our free air map.' + (input.value.trim() ? ' (We don’t have a page for that city yet.)' : '');
+    pre.textContent = '<a href="' + href + '" title="Free air for tires"><img src="' + site + '/badges/free-' + (bike ? 'bike-' : '') + 'air-here' + (light ? '-light' : '') + '.png" alt="Free air here' + (bike ? ' for bikes' : '') + ': listed on Free Air for Tires" width="220" height="88"></a>';
+  }
+  input.addEventListener('input', update);
+  document.querySelectorAll('input[name=look], input[name=kind]').forEach(function (r) { r.addEventListener('change', update); });
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this, done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500); };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Ctrl+C'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, fallback); else fallback();
+  });
+</script>
