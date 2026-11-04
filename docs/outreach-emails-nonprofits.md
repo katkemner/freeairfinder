@@ -121,7 +121,7 @@ Hi Alex,
 
 My name is Kat and I have an oddly specific question about your tire safety initiatives page.
 
-You've got "Inspect, Inflate, Install," and I really like that one. The Inflate step is the one I built something for.
+You've got "Know Your Tire Pressure" in your tips for teens, and I really like that one. Knowing where to fill up for free is the part I built something for.
 
 Would you consider adding a link to my map so teens know where to fill up for free?
 

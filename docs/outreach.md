@@ -248,7 +248,7 @@ Pages and emails checked live unless noted.
 | 3 | RV Safety & Education Foundation | rvsafety.com/rveducation/rv-tires | form: rvsafety.com/contact-rvsef | 3 | Check pressure every driving day; free air along the route |
 | 4 | ChORUS / Road Safe Seniors (Roadway Safety Foundation) | roadsafeseniors.org/blog/winter-safety-tips | roadsafeseniors@neweditions.net | 3 | Winter tips say fill to recommended pressure |
 | 5 | Kids and Car Safety | kidsandcars.org/winter-dangers | email@kidsandcars.org | 3 | "Make sure tires are properly inflated" |
-| 6 | Road Ready Foundation | roadreadyfoundation.org/tire-safety-initiatives | form: /contact-us (founder Alex Bebiak) | 3 | "Inspect, Inflate, Install": the Inflate step |
+| 6 | Road Ready Foundation | roadreadyfoundation.org/tire-safety-initiatives | alex@roadreadyfoundation.org (founder Alex Bebiak); John Schadl, Director of Programs (no email found) | 3 | "Know Your Tire Pressure" tip; Quarter Test page. ("Inspect, Inflate, Install" could not be verified: don't use) |
 | 7 | DRIVE SMART Virginia | drivesmartva.org/resources/ (seen via search) | info@drivesmartva.org; media: Rich Jacobs | 3 | Next to their car-care links |
 | 8 | League of American Bicyclists | bikeleague.org/videos/basic-bike-check/ | communications@bikeleague.org | 3 | ABC Quick Check: A is Air; 3,000 public bike pumps |
 | 9 | ADTSEA (driver-ed teachers) | adtsea.org/driver-ed-resources.phtml | form only; Christie Falgione | 3 | Teachers show students where to check pressure free |
