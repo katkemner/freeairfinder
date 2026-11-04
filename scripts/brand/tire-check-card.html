@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>5-Minute Tire Check · Free Air for Tires</title>
+<style>
+  /* One US Letter page, mostly white so it's cheap to print. Built by scripts/brand/make_printable.cjs. */
+  @page { size: Letter; margin: 0; }
+  @font-face { font-family: B; src: url(__FONT__) format('woff2'); font-style: italic; font-weight: 800; }
+  :root { --ink: #0f3d2e; --text: #0f2a20; --muted: #4c6559; --lime: #b8f53a; --line: #c9d8cf; --soft: #f1f6f2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 8.5in; height: 11in; padding: 0.5in 0.55in 0.45in; font: 11.2pt/1.42 'Helvetica Neue', Arial, sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; display: flex; flex-direction: column; }
+  .d { font-family: B, 'Arial Narrow', sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
+  header { display: flex; align-items: center; gap: 14px; border-bottom: 4px solid var(--ink); padding-bottom: 12px; }
+  header svg { width: 58px; height: 58px; flex: none; }
+  header h1 { margin: 0; font-size: 40pt; line-height: .9; color: var(--ink); }
+  header h1 span { background: var(--lime); padding: 0 6px; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 11.5pt; }
+  .checker { height: 8px; margin-top: 4px; background: conic-gradient(var(--ink) 25%, #fff 0 50%, var(--ink) 0 75%, #fff 0) 0 0 / 8px 8px; }
+  .psi { margin-top: 14px; border: 2px solid var(--ink); border-radius: 12px; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px 22px; align-items: center; }
+  .psi h2 { margin: 0; font-size: 17pt; color: var(--ink); }
+  .psi p { margin: 0; font-size: 10.4pt; color: var(--text); }
+  .blanks { grid-row: 1 / span 2; grid-column: 2; display: grid; gap: 8px; font-weight: 700; }
+  .blanks div { display: flex; align-items: baseline; gap: 6px; }
+  .blanks i { display: inline-block; width: 64px; border-bottom: 2px solid var(--text); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; margin-top: 16px; flex: 1; }
+  h3 { margin: 0 0 6px; font-size: 16pt; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  h3 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12pt; font-style: normal; }
+  ul, ol { margin: 0; padding-left: 18px; }
+  li { margin: 3px 0; }
+  li::marker { color: var(--ink); font-weight: 700; }
+  .note { margin-top: 6px; font-size: 9.8pt; color: var(--muted); }
+  .find { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--soft); border-radius: 12px; padding: 14px 18px; }
+  .find .qr { width: 1.35in; height: 1.35in; background: #fff; padding: 8px; border-radius: 8px; }
+  .find .qr svg { width: 100%; height: 100%; display: block; }
+  .find h2 { margin: 0 0 4px; font-size: 22pt; color: var(--ink); line-height: 1; }
+  .find h2 span { background: var(--lime); padding: 0 5px; }
+  .find p { margin: 3px 0; }
+  .find .url { font-weight: 700; font-size: 13pt; color: var(--ink); }
+  footer { margin-top: 10px; display: flex; justify-content: space-between; font-size: 8.8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+  <header>
+    __LOGO__
+    <div>
+      <h1 class="d">5-minute <span>tire check</span></h1>
+      <p>Safer driving, better gas mileage, and you can fill up for free.</p>
+    </div>
+  </header>
+  <div class="checker"></div>
+
+  <section class="psi">
+    <h2 class="d">Your car's tire pressure</h2>
+    <p>Find it on the sticker inside the <b>driver's door</b> (or in the owner's manual). Don't use the number on the tire itself. That's the most the tire can hold, not what your car needs.</p>
+    <div class="blanks">
+      <div>Front <i></i> PSI</div>
+      <div>Rear <i></i> PSI</div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h3 class="d"><b>1</b>When to check</h3>
+      <ul>
+        <li><b>Once a month</b>, even if the tires look fine.</li>
+        <li><b>Before a long trip</b> or a heavy load.</li>
+        <li><b>When it gets cold.</b> Tires lose about 1 PSI for every 10°F drop.</li>
+        <li><b>When the tire pressure light</b> comes on.</li>
+      </ul>
+      <p class="note">Check when tires are cold: before driving, or after the car has been parked a few hours.</p>
+    </section>
+
+    <section>
+      <h3 class="d"><b>2</b>Fill up at an air machine</h3>
+      <ol>
+        <li>Park so the hose reaches every tire.</li>
+        <li>Unscrew the valve cap. Put it in your pocket.</li>
+        <li>Press the nozzle straight onto the valve until the hissing stops.</li>
+        <li>Add air in short bursts, then check the gauge.</li>
+        <li>Too much? Press the pin in the valve to let some out.</li>
+        <li>Put the cap back on. Repeat on every tire.</li>
+      </ol>
+      <p class="note">Some machines let you set your PSI and stop on their own.</p>
+    </section>
+
+    <section>
+      <h3 class="d"><b>3</b>While you're there</h3>
+      <ul>
+        <li>Look for nails, cuts or bulges in the sides.</li>
+        <li><b>Penny test:</b> put a penny in the tread, Lincoln's head down. If you can see all of his head, it's time for new tires.</li>
+        <li>Check the spare too, if your car has one.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3 class="d"><b>4</b>Light still on?</h3>
+      <ul>
+        <li>On most cars the light goes off after a few minutes of driving once the tires are filled.</li>
+        <li>If it stays on, or flashes, have a tire shop look at it. Many check tire pressure for free.</li>
+        <li>A tire that keeps losing air may have a slow leak.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="find">
+    <div class="qr">__QR__</div>
+    <div>
+      <h2 class="d">Find <span>free air</span> near you</h2>
+      <p>Scan the code for a map of <b>25,000+ gas stations and tire shops with free air</b> across the US, with hours and directions.</p>
+      <p class="url">freeairfortires.com</p>
+      <p class="note">In California and Connecticut, gas stations must offer free air by law (in California, with a fuel purchase). If the machine asks for coins, ask the cashier.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Free to print, copy and share.</span>
+    <span>Free Air for Tires · freeairfortires.com · November 2026</span>
+  </footer>
+</body>
+</html>

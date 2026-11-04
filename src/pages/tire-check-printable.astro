@@ -1,0 +1,51 @@
+---
+// Free printable "5-minute tire check" card (PDF). Built by scripts/brand/make_printable.cjs.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config';
+
+const pdf = '/printables/tire-check-card.pdf';
+const faq = [
+  { q: 'Can I print and share the tire check card?', a: 'Yes. It is free to print, copy and hand out, in classes, at events, in newsletters or on your website. A link back to freeairfortires.com is appreciated but not required.' },
+  { q: 'What does the tire check card cover?', a: "How to find your car's correct tire pressure, when to check it (monthly, before long trips and when it gets cold), how to use a gas station air machine, the penny tread test, what to do if the tire pressure light stays on, and a QR code to find free air nearby." },
+  { q: 'What paper size is it?', a: 'One US Letter page (8.5 x 11 inches). It is mostly white, so it is cheap to print in color or black and white.' },
+];
+---
+<Base
+  title={`Free Printable Tire Check Card (PDF) | ${SITE.name}`}
+  description="A free one-page tire check card to print and share: find your car's tire pressure, when to check, how to use a gas station air machine, the penny test, and a QR code to find free air near you."
+  schema={[
+    { '@context': 'https://schema.org', '@type': 'DigitalDocument', name: '5-Minute Tire Check (printable card)', url: `${SITE.url}${pdf}`, encodingFormat: 'application/pdf', isAccessibleForFree: true, inLanguage: 'en-US', publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Printable tire check card' }]} title="Free printable tire check card" />
+  <div class="wrap narrow">
+    <p><strong>A one-page guide anyone can use in five minutes.</strong> Print it, hand it out, or add it to your newsletter. It's free to share.</p>
+    <p><a class="btn accent" href={pdf} download>Download the PDF</a></p>
+
+    <a class="card-preview" href={pdf}><img src="/printables/tire-check-card-preview.webp" width="800" height="1035" alt="The 5-minute tire check card: find your car's tire pressure on the driver's door sticker, when to check, how to use a gas station air machine, the penny test, what to do if the tire pressure light stays on, and a QR code to find free air near you." loading="lazy" /></a>
+
+    <h2>What's on the card</h2>
+    <ul>
+      <li><b>Your car's tire pressure:</b> where to find the right number (the driver's door sticker, not the tire), with blanks to write it down.</li>
+      <li><b>When to check:</b> once a month, before long trips, when the tire pressure light comes on, and when it gets cold (tires lose about 1 PSI for every 10°F drop).</li>
+      <li><b>How to use a gas station air machine,</b> step by step.</li>
+      <li><b>The penny tread test,</b> and what to look for on the tire.</li>
+      <li><b>What to do if the light stays on.</b></li>
+      <li><b>A QR code</b> that opens our map of free air near you.</li>
+    </ul>
+
+    <h2>Good for</h2>
+    <p>Driver education classes, new and teen drivers, senior centers, winter driving checklists, community events, campus orientation, and car care clinics.</p>
+    <p>Want people to find free air right on your website too? Add our free <a href="/free-air-widget/">free air finder</a>. For more detail, read <a href="/blog/how-to-check-tire-pressure/">how to check tire pressure</a>.</p>
+
+    <h2>Questions</h2>
+    {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+  </div>
+</Base>
+
+<style>
+  .card-preview { display: block; max-width: 520px; margin: 18px 0 8px; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 24px rgba(15, 61, 46, .16); }
+  .card-preview img { display: block; width: 100%; height: auto; }
+</style>
