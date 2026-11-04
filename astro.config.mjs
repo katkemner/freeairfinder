@@ -34,7 +34,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/report/') && !page.includes('/404'),
+      filter: (page) => !page.includes('/report/') && !page.includes('/404') && !page.includes('/embed/'),
       serialize(item) {
         item.lastmod = lastmod(item.url);
         if (item.url === `${SITE}/`) { item.priority = 1.0; item.changefreq = 'weekly'; }

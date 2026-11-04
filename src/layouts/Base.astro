@@ -62,7 +62,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   <!-- Deferred so the page draws first; page scripts wait for DOMContentLoaded. -->
   <script is:inline defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
   <script is:inline defer src={`/js/faf.js?v=${V.faf}`}></script>
-  <script is:inline set:html={`window.FAF_CONFIG=${JSON.stringify({ confirmEndpoint: SITE.confirmEndpoint, routerUrl: SITE.routerUrl, v: { points: V.points, places: V.places, overview: V.overview, bikes: V.bikes } })};`} />
+  <script is:inline set:html={`window.FAF_CONFIG=${JSON.stringify({ confirmEndpoint: SITE.confirmEndpoint, routerUrl: SITE.routerUrl, v: { points: V.points, places: V.places, overview: V.overview, bikes: V.bikes, osmgas: V.osmgas } })};`} />
   <script is:inline defer src={`/js/core.js?v=${V.core}`}></script>
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <slot name="head" />
@@ -116,6 +116,7 @@ const moreActive = nav.some((n) => n.more && active(n.href));
       <div>
         <h2 class="footer-h">About</h2>
         <a href="/about/">About &amp; data</a>
+        <a href="/free-air-widget/">Free air finder for your site</a>
         <a href="/report/">Report a change</a>
         <a href="/privacy/">Privacy</a>
       </div>

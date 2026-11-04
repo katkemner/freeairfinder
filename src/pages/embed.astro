@@ -1,0 +1,124 @@
+---
+// Embeddable "Find free air near you" box for other websites (nonprofits, blogs, schools).
+// Shown inside an <iframe> on their page; the code they paste lives on /free-air-widget/.
+// Options in the iframe address: ?q=Columbus, OH (start with a place) · &n=5 (how many results, 3-10).
+// Not indexed (it's a tool, not a page) and left out of the sitemap.
+import { SITE } from '../config';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const ver = (f: string) => { try { return createHash('md5').update(readFileSync(`public/${f}`)).digest('hex').slice(0, 8); } catch { return '0'; } };
+const V = { core: ver('js/core.js'), points: ver('data/points.json'), places: ver('data/places.json'), osmgas: ver('data/osmgas.json') };
+const logo = readFileSync('scripts/brand/logo-small.svg', 'utf8').trim()
+  .replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">', '<svg class="mark" viewBox="0 0 100 100" aria-hidden="true">');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Find free air near you · Free Air for Tires</title>
+  <link rel="preload" href="/fonts/barlow-condensed-800i-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline set:html={`window.FAF_CONFIG=${JSON.stringify({ routerUrl: SITE.routerUrl, v: { points: V.points, places: V.places, osmgas: V.osmgas } })};`} />
+  <script is:inline defer src={`/js/core.js?v=${V.core}`}></script>
+  <style is:global>
+    @font-face { font-family: 'Barlow Condensed'; src: url('/fonts/barlow-condensed-800i-latin.woff2') format('woff2'); font-weight: 800; font-style: italic; font-display: swap; }
+    :root { --ink: #0f3d2e; --ink-2: #0a2c21; --accent: #b8f53a; --bg: #ffffff; --soft: #eef3ef; --text: #0f2a20; --muted: #557064; --line: #d6e2da; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    html, body { height: 100%; }
+    .w { height: 100%; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); }
+    .top, .status, .foot { flex: none; }
+    .top { background: var(--ink); color: #fff; padding: 14px 16px 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+    .mark { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+    .brand b { font: italic 800 1.35rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+    .brand b span { color: var(--accent); }
+    form { display: flex; gap: 8px; margin-top: 12px; }
+    input { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; border-radius: 9px; border: 0; color: var(--text); }
+    button { font: 700 .95rem system-ui, sans-serif; border: 0; border-radius: 9px; padding: 10px 14px; cursor: pointer; background: var(--accent); color: var(--ink); }
+    .near { margin-top: 8px; background: transparent; color: #fff; padding: 4px 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .status { margin: 0; padding: 10px 16px 0; color: var(--muted); font-size: .9rem; }
+    ol { list-style: none; margin: 0; padding: 4px 16px 6px; flex: 1; min-height: 0; overflow-y: auto; }
+    li { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; }
+    li:last-child { border-bottom: 0; }
+    .name { font-weight: 700; }
+    .meta { grid-column: 1; color: var(--muted); font-size: .88rem; }
+    .pill { display: inline-block; font-weight: 700; font-size: .78rem; padding: 1px 7px; border-radius: 6px; margin-right: 6px; background: var(--soft); color: var(--text); }
+    .pill.free { background: var(--accent); color: var(--ink); }
+    .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-weight: 700; font-size: .85rem; color: var(--ink); background: var(--soft); border-radius: 8px; padding: 7px 10px; text-decoration: none; white-space: nowrap; }
+    .foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 10px 16px 12px; background: var(--soft); font-size: .85rem; }
+    .foot a { color: var(--ink); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="w">
+    <div class="top">
+      <a class="brand" href={`${SITE.url}/`} target="_blank" rel="noopener"><Fragment set:html={logo} /><b>Find free <span>air</span> near you</b></a>
+      <form id="f" role="search">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">City, ZIP or address</label>
+        <input id="q" name="q" placeholder="City, ZIP or address" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+      <button type="button" class="near" id="me">Use my location</button>
+    </div>
+    <p class="status" id="st" aria-live="polite">Free air for tires at 25,000+ gas stations and tire shops across the US.</p>
+    <ol id="out"></ol>
+    <div class="foot">
+      <a id="all" href={`${SITE.url}/`} target="_blank" rel="noopener">See all on the map</a>
+      <span>Powered by <a href={`${SITE.url}/`} target="_blank" rel="noopener">Free Air for Tires</a></span>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var SITE = 'https://www.freeairfortires.com';
+      var qs = new URLSearchParams(location.search);
+      var N = Math.min(10, Math.max(3, parseInt(qs.get('n'), 10) || 5));
+      var st = document.getElementById('st'), out = document.getElementById('out'), all = document.getElementById('all');
+      var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      function show(here, label) {
+        var C = window.FAFCore;
+        return C.loadPoints().then(function (data) {
+          var near = data.points.map(function (p) { return [C.dist(here.lat, here.lon, p[0], p[1]), p]; })
+            .filter(function (x) { return x[0] <= 30; })
+            // 'Sometimes free' places count as 3 miles farther, so surer spots come first in this short list.
+            .sort(function (a, b) { var pen = function (p) { return C.freeShort(p).tone === 'free' ? 0 : 3; }; return (a[0] + pen(a[1])) - (b[0] + pen(b[1])); })
+            .slice(0, N);
+          all.href = label === 'you' ? SITE + '/?near=1' : SITE + '/?q=' + encodeURIComponent(label);
+          if (!near.length) { st.textContent = 'No free air spots within 30 miles of ' + label + ' yet.'; out.innerHTML = ''; return; }
+          st.textContent = 'Closest free air to ' + label + ':';
+          out.innerHTML = near.map(function (x) {
+            var p = x[1], f = C.freeShort(p), mi = x[0] < 10 ? x[0].toFixed(1) : Math.round(x[0]);
+            var addr = [p[5], p[6], p[7]].filter(Boolean).join(', ');
+            return '<li><span class="name">' + esc(p[4]) + '</span>' +
+              '<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + p[0] + ',' + p[1] + '">Directions</a>' +
+              '<span class="meta"><span class="pill ' + esc(f.tone) + '">' + esc(f.text) + '</span>' + mi + ' mi · ' + esc(addr) + '</span></li>';
+          }).join('');
+        });
+      }
+      function search(q) {
+        if (!q) return;
+        st.textContent = 'Searching…'; out.innerHTML = '';
+        window.FAFCore.geocode(q).then(function (g) {
+          if (!g) { st.textContent = 'We couldn’t find "' + q + '". Try a city and state or a ZIP code.'; return; }
+          return show(g, g.label || q);
+        }).catch(function () { st.textContent = 'Something went wrong. Please try again.'; });
+      }
+      document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); search(document.getElementById('q').value.trim()); });
+      document.getElementById('me').addEventListener('click', function () {
+        if (!navigator.geolocation) { st.textContent = 'Your browser can’t share your location. Type a city or ZIP instead.'; return; }
+        st.textContent = 'Finding your location…';
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          show({ lat: pos.coords.latitude, lon: pos.coords.longitude }, 'you');
+        }, function () { st.textContent = 'Location is off. Type a city or ZIP instead.'; }, { timeout: 10000 });
+      });
+      var start = qs.get('q');
+      if (start) {
+        document.getElementById('q').value = start;
+        document.addEventListener('DOMContentLoaded', function () { search(start); });
+      }
+    })();
+  </script>
+</body>
+</html>
