@@ -480,6 +480,63 @@
    ],
    "meter_note": "not every store has one",
    "type_label": "Home improvement store"
+  },
+  {
+   "slug": "tire-discounters",
+   "pressure_check": "free",
+   "name": "Tire Discounters",
+   "spiders": [
+    "outscraper_tire-discounters"
+   ],
+   "types": [
+    "tyres",
+    "car_repair"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "Tire Discounters says that no matter where you bought your tires, if you think your tire pressure is low, they'll check and fill them for free. If the tire pressure light stays on afterward, they recalibrate the system for free. Available during store hours (Ohio, Kentucky, Tennessee, Georgia, Indiana, Alabama and nearby).",
+   "sources": [
+    "https://www.tirediscounters.com/free-things"
+   ]
+  },
+  {
+   "slug": "dunn-tire",
+   "pressure_check": "free",
+   "name": "Dunn Tire",
+   "spiders": [
+    "dunn_tire_us"
+   ],
+   "types": [
+    "tyres",
+    "car_repair"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "Dunn Tire lists a free pressure check among its lifetime services: drive up to the designated air check area at any Dunn Tire store, regardless of where you bought your tires. Available during store hours (New York, Pennsylvania, Virginia and Arizona).",
+   "sources": [
+    "https://www.dunntire.com/the-dunn-promise"
+   ]
+  },
+  {
+   "slug": "valvoline",
+   "pressure_check": "ask",
+   "name": "Valvoline Instant Oil Change",
+   "spiders": [
+    "valvoline_us"
+   ],
+   "types": [
+    "car_repair"
+   ],
+   "kind": "tire",
+   "type_label": "Oil change shop",
+   "confidence": "reported",
+   "checked": "2026-11",
+   "policy": "Valvoline says to visit any Valvoline Instant Oil Change for a free tire pressure check and air fill-up, but adds that these checks vary by location and aren't available at some franchise locations. Ask before you pull in; available during store hours.",
+   "sources": [
+    "https://www.vioc.com/free-services"
+   ]
   }
  ],
  "state_law_spiders": [
