@@ -3,27 +3,38 @@ import Post from '../../layouts/Post.astro';
 
 const faq = [
   { q: 'Is it safe to drive with the tire pressure light on?', a: "For a short trip to get air, usually yes, as long as no tire looks flat and the car isn't pulling to one side. The light means at least one tire is about 25% low, which hurts handling and braking and heats up the tire. Get air soon." },
-  { q: 'Why is my tire pressure light flashing?', a: 'On most cars, a light that flashes for about a minute after you start the car and then stays on means the tire pressure monitoring system has a fault, often a dead sensor battery. Your tires may be fine. Check them with a gauge and have a tire shop look at the sensors.' },
+  { q: 'Why is my tire pressure light blinking?', a: 'On most cars, a light that blinks for about a minute after you start the car and then stays on means the tire pressure monitoring system has a fault, not that a tire is low. The most common cause is a sensor with a dead battery. Your tires may be fine, but the system can no longer warn you, so check them with a gauge and have a tire shop test the sensors.' },
+  { q: 'What does "tire pressure sensor fault" mean?', a: 'It means the car can’t read one or more of its tire pressure sensors. It’s the same problem as a blinking tire pressure light: often a dead sensor battery, a damaged sensor, or a wheel without a sensor. A tire shop can find which one.' },
+  { q: 'How do I reset the tire pressure light?', a: "Fill all four tires to the pressure on the driver's door sticker, then drive for about 10 minutes. Most cars turn the light off on their own. Some cars also need you to press a TPMS reset button or choose a calibration option in the dashboard settings; your owner's manual shows where." },
   { q: 'Why does the tire light come on when it is cold?', a: 'Air pressure drops about 1 PSI for every 10°F drop in temperature. A big overnight temperature drop can push a slightly low tire past the warning threshold.' },
-  { q: 'How do I turn off the tire pressure light?', a: "Fill all four tires to the pressure on the driver's door sticker and drive for a few minutes. Most cars turn the light off on their own. Some have a reset button or a menu setting described in the owner's manual." },
   { q: 'What PSI turns on the tire pressure light?', a: 'Federal rules require the warning when a tire is 25% or more below the recommended cold pressure. For a car that calls for 35 PSI, that is around 26 PSI.' },
 ];
 ---
-<Post slug="tire-pressure-light-on" faq={faq} readMins={5}>
+<Post slug="tire-pressure-light-on" faq={faq} readMins={7}>
   <p>The tire pressure light is the yellow symbol that looks like a horseshoe with an exclamation point in it. It means at least one tire has lost a lot of air, and it almost always comes on at a bad time: early, cold, and on the way somewhere.</p>
-  <p>Usually the fix is a few minutes at an air machine. Sometimes it's a nail, and the pattern of the light tells you which.</p>
+  <p>Usually the fix is a few minutes at an air machine. Sometimes it's a nail, and sometimes it's the sensor itself. Whether the light is solid or blinking tells you which.</p>
 
   <h2>What the light means</h2>
   <p>Every car sold in the US since the 2008 model year has a tire pressure monitoring system (TPMS). Under the federal standard, <a href="https://www.nhtsa.gov/sites/nhtsa.dot.gov/files/fmvss/tirepressure-fmvss-138.pdf" rel="nofollow noopener" target="_blank">FMVSS 138</a>, the light has to come on when a tire is 25% or more below the pressure on your door sticker. For a car that calls for 35 PSI, that's around 26 PSI.</p>
   <p>That's a big drop. You won't always see it by looking at the tire, but you'll feel it in the steering, the braking and your fuel economy, and an underinflated tire runs hotter on the highway.</p>
+  <ul>
+    <li><b>Solid light:</b> one or more tires is low. Check all four and fill them.</li>
+    <li><b>Blinking for about a minute, then solid:</b> the monitoring system has a problem. See below.</li>
+  </ul>
 
-  <h3>Solid light</h3>
-  <p>One or more tires is low. Check all four and fill them.</p>
-  <h3>Flashing light, then solid</h3>
-  <p>On most cars, a light that blinks for about a minute after you start the car and then stays on means the monitoring system itself has a problem. The usual culprit is a sensor battery; they're sealed inside the sensors and tend to give out after several years. Your tires might be fine, so check them with a gauge anyway. A tire shop can test and replace the sensors.</p>
+  <h2>Why is my tire pressure light blinking?</h2>
+  <p>On most cars, a tire pressure light that flashes for about a minute when you start the car and then stays on means the system itself isn't working, not that a tire is low. The federal standard requires cars to warn you this way when the system can't do its job. Some cars show a message instead, like "TPMS fault," "tire pressure sensor fault" or "service tire monitor system." They all mean the same thing.</p>
+  <p>The usual causes:</p>
+  <ul>
+    <li><b>A dead sensor battery.</b> Each wheel has a small sensor with a sealed battery that can't be replaced on its own. They tend to give out after several years, often one at a time.</li>
+    <li><b>A damaged sensor,</b> sometimes from a pothole, a curb or a tire change.</li>
+    <li><b>A wheel with no sensor,</b> such as a spare tire or a set of winter wheels.</li>
+    <li><b>New tires, new sensors or a tire rotation</b> on a car that needs the sensors "relearned" so it knows which one is on which wheel.</li>
+  </ul>
+  <p>The car is fine to drive, but the warning system is off, so it can't tell you if a tire goes low. Until it's fixed, check your tires with a gauge every couple of weeks. A tire shop can test which sensor has failed and give you a quote, which varies a lot by car, so ask before agreeing to replace all four.</p>
 
   <h2>Why it comes on when it gets cold</h2>
-  <p>Air pressure drops about 1 PSI for every 10°F the temperature falls. Set your tires to 35 PSI on an 80°F afternoon and they'll read around 31 on a 40°F morning, before you've done anything wrong. If a tire was already a little low, the first cold snap of fall pushes it past the warning line.</p>
+  <p>Air pressure drops about 1 PSI for every 10°F the temperature falls. Set your tires to 35 PSI on an 80°F afternoon and they'll read around 31 on a 40°F morning, before you've done anything wrong. If a tire was already a little low, the first cold snap of fall pushes it past the warning line. Our <a href="/cold-tire-pressure-calculator/">cold weather tire pressure calculator</a> shows how much your tires have likely lost.</p>
   <p>This is why the light often goes off by the afternoon. The tires warm up, the pressure climbs back over the threshold, and the light clears. The tire is still low, and the next cold morning the light will be back.</p>
 
   <h2>What to do, in order</h2>
@@ -32,14 +43,23 @@ const faq = [
     <li>If they all look normal, drive gently to the nearest air. Our map of <a href="/">free air for tires near you</a> shows the closest free spots with driving times, and the <em>Open now</em> filter hides places that are closed.</li>
     <li>Check every tire with a gauge, including the ones that look fine. The light doesn't say which tire is low on many cars.</li>
     <li>Fill all four to the pressure on the sticker inside the driver's door. Our step-by-step guide to <a href="/blog/how-to-put-air-in-tires/">putting air in your tires</a> covers the air machine.</li>
-    <li>Drive for a few minutes. The light should go out. If it doesn't, check the owner's manual for a reset button or menu setting.</li>
+    <li>Drive for about 10 minutes. The light should go out. If it doesn't, reset it (below).</li>
   </ol>
+
+  <h2>How to reset the tire pressure light</h2>
+  <p>First fix the pressure. Resetting the light without adding air just hides the problem. Then, depending on your car:</p>
+  <ol class="steps">
+    <li><b>Drive.</b> On most cars the light turns off by itself after about 10 minutes of normal driving once all four tires are at the right pressure.</li>
+    <li><b>Press the reset button.</b> Some cars, including many Toyotas, have a TPMS reset or "SET" button, usually under the steering wheel or in the glove box. With the car on, hold it until the light blinks, then drive.</li>
+    <li><b>Use the dashboard menu.</b> Many cars, including many Hondas and Volkswagens, use a system that has to be calibrated after you add air. Look for "TPMS calibration" or "tire pressure" in the settings menu on the dashboard or screen, and choose calibrate or set.</li>
+    <li><b>After new tires, new sensors or a rotation,</b> some cars need a tire shop to relearn the sensors with a special tool. If the light stays on after all of the above, that's the likely reason.</li>
+  </ol>
+  <p>The exact steps vary by make and year, so check your owner's manual (search "TPMS"). If the light is blinking rather than solid, a reset won't fix it: the sensor needs attention.</p>
 
   <h2>If the light keeps coming back</h2>
   <p>Once after a cold snap is normal. Again within a few days means a tire is leaking. Check which one is low each time; it's usually the same tire.</p>
-  <p>The common causes are a nail or screw in the tread, a leaky valve stem, or a bad seal where the tire meets the wheel. A tire shop can find and patch most of these in under half an hour. Discount Tire repairs flats for free when the tire can be safely fixed, and Les Schwab repairs them free on tires bought there. Both will top off your air for free.</p>
-  <p>If the tire is fine but the light still won't stay off, suspect the sensor. That costs money to fix, and how much depends on the car, so it's worth asking for a quote before you agree to new sensors on all four wheels.</p>
+  <p>The common causes are a nail or screw in the tread, a leaky valve stem, or a bad seal where the tire meets the wheel. A tire shop can find and patch most of these in under half an hour. Discount Tire repairs flats for free when the tire can be safely fixed, and Les Schwab repairs them free on tires bought there. Both will top off your air for free. Turn on the <em>Pressure check</em> filter on the map to find shops that check tire pressure for free.</p>
 
   <h2>Checking before the light comes on</h2>
-  <p>The light is a last warning. A tire can be 20% low, wearing unevenly and costing you gas, without ever triggering it. Checking once a month and before long trips catches that. The <a href="/tire-pressure/">tire pressure guide</a> has typical pressures for cars, SUVs, trucks and spare tires.</p>
+  <p>The light is a last warning. A tire can be 20% low, wearing unevenly and costing you gas, without ever triggering it. Checking once a month and before long trips catches that. The <a href="/tire-pressure/">tire pressure guide</a> has typical pressures for cars, SUVs, trucks and spare tires, and our free <a href="/tire-check-printable/">tire check card</a> fits in your glove box.</p>
 </Post>

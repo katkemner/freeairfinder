@@ -23,9 +23,10 @@ export const POSTS = [
   },
   {
     slug: 'tire-pressure-light-on',
-    title: 'Tire pressure light on? What it means and what to do',
-    description: 'A solid light, a flashing light, and why it always seems to come on the first cold morning of fall. What each one means and how to fix it.',
+    title: 'Tire pressure light on or blinking? What it means and how to reset it',
+    description: 'What a solid or blinking tire pressure light means, why it comes on when it gets cold, and how to reset it after you add air (button, dashboard menu, or a short drive).',
     date: '2026-10-25',
+    updated: '2026-11-05',
     tag: 'Car care',
   },
 ];

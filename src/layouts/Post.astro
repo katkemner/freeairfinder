@@ -11,7 +11,7 @@ const post = postBySlug(slug);
 const url = `${SITE.url}/blog/${slug}/`;
 const schema: object[] = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description,
-  datePublished: post.date, dateModified: post.date, mainEntityOfPage: url,
+  datePublished: post.date, dateModified: (post as any).updated ?? post.date, mainEntityOfPage: url,
   author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, image: `${SITE.url}/og.png`,
 }];
 schema.push(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: post.title, path: `/blog/${slug}/` }]));
@@ -24,7 +24,7 @@ const related = POSTS.filter((p) => p.slug !== slug);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>{post.tag}</span></nav>
       <h1>{post.title}</h1>
       <p class="post-lede">{post.description}</p>
-      <p class="post-meta"><span>{SITE.name}</span><span>·</span><time datetime={post.date}>{fmtDate(post.date)}</time><span>·</span><span>{readMins} minute read</span></p>
+      <p class="post-meta"><span>{SITE.name}</span><span>·</span>{(post as any).updated ? <time datetime={(post as any).updated}>Updated {fmtDate((post as any).updated)}</time> : <time datetime={post.date}>{fmtDate(post.date)}</time>}<span>·</span><span>{readMins} minute read</span></p>
     </header>
     <div class="wrap post-body">
       <slot />
