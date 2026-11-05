@@ -83,7 +83,9 @@ def main():
 
     out, dropped = [], Counter()
     own = defaultdict(list)
-    for it in raw["items"]:
+    # Named stations first, so an unnamed point next to a named one is seen as the same station.
+    items = sorted(raw["items"], key=lambda it: not (it["tags"].get("brand") or it["tags"].get("name")))
+    for it in items:
         t = it["tags"]
         st = state_of(states, it["lat"], it["lon"])
         if st not in LAW_STATES:
@@ -118,6 +120,10 @@ def main():
             dropped["mapped twice"] += 1
             continue
         if not brand:
+            # An unnamed point within 150 m of any station we list is almost always that same station.
+            if near(it["lat"], it["lon"], grid, 150) or near(it["lat"], it["lon"], own, 150):
+                dropped["unnamed, next to a listed station"] += 1
+                continue
             if not verified.get(it["osm"], {}).get("ok"):
                 candidates.append({"osm": it["osm"], "lat": it["lat"], "lon": it["lon"], "state": st})
                 dropped["no name, not confirmed"] += 1
