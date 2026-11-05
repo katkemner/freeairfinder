@@ -1,6 +1,13 @@
 // Blog registry (newest first). Each post is a page in src/pages/blog/.
 export const POSTS = [
   {
+    slug: 'what-does-a-tire-pressure-sensor-do',
+    title: 'What does a tire pressure sensor (TPMS) do?',
+    description: "TPMS stands for tire pressure monitoring system. What your car's tire pressure sensors do, where they are, how long they last, what a sensor fault means, and why you still need a gauge.",
+    date: '2026-11-05',
+    tag: 'Car care',
+  },
+  {
     slug: 'tire-pressure-cold-weather',
     title: 'Why does tire pressure drop in cold weather?',
     description: "Tires lose about 1 PSI for every 10°F drop. Why it happens, why the light comes on in the morning, and what to do (without overinflating).",
