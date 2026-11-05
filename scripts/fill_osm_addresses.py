@@ -15,6 +15,10 @@ UA = "freeairfortires.com gas station import (https://www.freeairfortires.com/ab
 def main():
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     todo = [s for s in json.loads((ROOT / "src/data/osm_stations.json").read_text())["stations"] if not s["addr"] and s["osm"] not in cache]
+    # Unnamed stations waiting for a Google Maps check need an address to search by (scripts/verify_unnamed_osm.py).
+    cand = ROOT / "data/raw/osm_unnamed_candidates.json"
+    if cand.exists():
+        todo += [s for s in json.loads(cand.read_text()) if s["osm"] not in cache]
     print(f"{len(todo)} to look up, {len(cache)} cached", flush=True)
     for i, s in enumerate(todo):
         url = f"https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat={s['lat']}&lon={s['lon']}&zoom=18&addressdetails=1"

@@ -22,6 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw/osm_fuel_law_states.json"
 OUT = ROOT / "src/data/osm_stations.json"
 ACACHE = ROOT / "data/raw/osm_station_addresses.json"
+# Unnamed stations are only listed once Google Maps shows an open gas station at that spot (scripts/verify_unnamed_osm.py).
+VERIFIED = ROOT / "data/raw/osm_unnamed_verified.json"
+CANDIDATES = ROOT / "data/raw/osm_unnamed_candidates.json"
 LAW_STATES = set(json.loads((ROOT / "scripts/chains.json").read_text())["state_laws"])
 BAD_ACCESS = {"private", "no", "customers", "permit", "delivery", "agricultural", "forestry"}
 FLEET = re.compile(r"cardlock|card lock|fleet|\bcfn\b|pacific pride|commercial fuel|fuel depot|corporation yard|"
@@ -75,6 +78,9 @@ def main():
     # Street and ZIP looked up from the station's position when the map has no address (scripts/fill_osm_addresses.py).
     acache = json.loads(ACACHE.read_text()) if ACACHE.exists() else {}
 
+    verified = json.loads(VERIFIED.read_text()) if VERIFIED.exists() else {}
+    candidates = []
+
     out, dropped = [], Counter()
     own = defaultdict(list)
     for it in raw["items"]:
@@ -93,21 +99,30 @@ def main():
         if FLEET.search(names) or t.get("waterway") or t.get("aeroway") or t.get("boat") == "yes" or t.get("fuel:marine") == "yes":
             dropped["fleet, marine or airport"] += 1
             continue
+        if t.get("man_made") == "charge_point" or t.get("amenity_1") == "electricity":
+            dropped["EV charger"] += 1
+            continue
         fuels = {k.split(":", 1)[1] for k, v in t.items() if k.startswith("fuel:") and v == "yes"}
         if fuels and fuels <= NO_GAS:
             dropped["no gasoline"] += 1
             continue
         brand = (t.get("brand") or t.get("name") or "").strip()
-        if not brand or len(brand) > 40:
-            dropped["no name or brand"] += 1
+        if len(brand) > 40:
+            dropped["name too long"] += 1
             continue
         if near(it["lat"], it["lon"], grid, 120):
             dropped["already listed"] += 1
             continue
         # The same station mapped twice (pumps + shop): any OSM station within 40 m, or the same brand within 120 m.
-        if any(dist_m((it["lat"], it["lon"]), (o["lat"], o["lon"])) < 40 or o["brand"].lower() == brand.lower() for o in near(it["lat"], it["lon"], own, 120)):
+        if any(dist_m((it["lat"], it["lon"]), (o["lat"], o["lon"])) < 40 or (brand and o["brand"].lower() == brand.lower()) for o in near(it["lat"], it["lon"], own, 120)):
             dropped["mapped twice"] += 1
             continue
+        if not brand:
+            if not verified.get(it["osm"], {}).get("ok"):
+                candidates.append({"osm": it["osm"], "lat": it["lat"], "lon": it["lon"], "state": st})
+                dropped["no name, not confirmed"] += 1
+                continue
+            brand = "Gas station"
         a = acache.get(it["osm"], {})
         addr = title(" ".join(x for x in (t.get("addr:housenumber"), t.get("addr:street")) if x))
         if not addr and a.get("road"):
@@ -125,6 +140,7 @@ def main():
         own[(round(r["lat"], 2), round(r["lon"], 2))].append(r)
         out.append(r)
 
+    CANDIDATES.write_text(json.dumps(candidates))
     out.sort(key=lambda r: (r["state"], r["city"], r["brand"]))
     OUT.write_text(json.dumps({"fetched": raw["fetched"], "license": "ODbL", "credit": "© OpenStreetMap contributors", "stations": out}, separators=(",", ":")))
     print(f"OSM gas stations added: {len(out)} {dict(Counter(r['state'] for r in out))}; with street address: {sum(1 for r in out if r['addr'])}; dropped {dict(dropped)}")

@@ -288,6 +288,17 @@ def main():
         r["key"] = key
         r["citySlug"] = slug(f"{r['city']}-{r['state']}") if r["city"] else ""
 
+    # Costco / QuickChek stores that Google Maps shows with a gas station on site (scripts/check_chain_gas.py).
+    cg = ROOT / "data/raw/chain_gas_confirmed.json"
+    if cg.exists():
+        confirmed_gas = json.loads(cg.read_text())
+        n = 0
+        for r in kept:
+            if r.get("gas") is None and confirmed_gas.get(r["key"], {}).get("gas") == 1:
+                r["gas"] = 1
+                n += 1
+        print("gas confirmed from Google Maps:", n)
+
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "locations.json").write_text(json.dumps(kept, separators=(",", ":")))
 
