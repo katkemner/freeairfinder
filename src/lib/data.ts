@@ -16,6 +16,7 @@ export type Loc = {
   bike?: number; // 1 = public bike pump within 75 m, 2 = public bike pump (OpenStreetMap)
   checked?: string; // bike pumps: month a mapper last checked it ('YYYY-MM'), if recorded
   seen?: string; // community spots: month a driver last used the air ('YYYY-MM')
+  mapped?: string; // free air machine from OpenStreetMap: month the map was last edited or checked ('YYYY-MM')
   conf?: Confirmation;
   hwy?: { road: string; drive: number };
   tz?: string;
@@ -39,7 +40,7 @@ const extras = extrasRaw as Record<string, { hwy?: Loc['hwy']; ev?: Loc['ev']; t
 const restrooms = restroomsRaw as Record<string, [number, string]>;
 const bikeNear = new Set<string>(bikeRaw.carAndBike);
 const osmStations = (osmRaw.stations as unknown as Loc[]).map((l, i) => ({ ...l, id: (locationsRaw as Loc[]).length + i }));
-export const osmCredit = { fetched: osmRaw.fetched as string, count: osmStations.length };
+export const osmCredit = { fetched: osmRaw.fetched as string, count: osmStations.filter((l) => l.chain === 'state-law').length, air: osmStations.filter((l) => l.chain === 'community').length };
 export const locations = [...(locationsRaw as Loc[]), ...osmStations].map((l) => {
   const c = confirmations[l.key], x = extras[l.key], g = restrooms[l.key], b = bikeNear.has(l.key);
   return c || x || g || b ? { ...l, ...(b ? { bike: 1 } : {}), ...(c ? { conf: c } : {}), ...(x?.hwy ? { hwy: x.hwy } : {}), ...(x?.ev ? { ev: x.ev } : {}), ...(x?.tz ? { tz: x.tz } : {}), ...(g ? { gr: g } : {}) } : l;
@@ -110,7 +111,7 @@ export const bikePumps: Loc[] = bikeRaw.pumps.map((p: any, i: number) => ({
 export const bikeCredit = { fetched: bikeRaw.fetched as string, count: bikeRaw.pumps.length };
 export const chainBySlug = Object.fromEntries(chains.map((c) => [c.slug, c]));
 export const chainName = (slug: string) =>
-  slug === 'state-law' ? 'Gas station (state law)' : slug === 'community' ? 'Local spots reported by drivers' : chainBySlug[slug]?.name ?? slug;
+  slug === 'state-law' ? 'Gas station (state law)' : slug === 'community' ? 'Local free air spots' : chainBySlug[slug]?.name ?? slug;
 // Where a listing's confidence badge links to.
 export const policyHref = (chain: string) => (chain === 'state-law' ? '/free-air-laws/' : chain === 'community' ? '/about/#community' : chain === 'bike-pump' ? '/about/#bike-pumps' : `/chains/${chain}/`);
 
@@ -171,7 +172,7 @@ export const prettyHours = (raw: string) => raw.replace(/;\s*/g, ' · ').replace
 export const fmtNum = (n: number) => n.toLocaleString('en-US');
 
 // ── Simple result rows (city/state/chain lists). Mirrors rowData() in public/js/core.js. ──
-const KIND_LABEL: Record<string, string> = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand' };
+const KIND_LABEL: Record<string, string> = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand', air: 'Air machine' };
 export const placeType = (l: Loc) => (l.chain === 'state-law' || l.chain === 'community' ? KIND_LABEL[l.kind] : chainBySlug[l.chain]?.type_label ?? KIND_LABEL[l.kind] ?? 'Gas station');
 // Short free-air wording for one-line rows: tone 'free' (yellow), 'maybe' (gray), 'bad' (red).
 const LAW_SHORT: Record<string, string> = { CA: 'Free with fuel', CT: 'Free air' };
@@ -205,10 +206,11 @@ export function sheetData(l: Loc) {
   if (l.ev) facts.push(['bolt', l.ev.fast ? 'EV fast charging' : 'EV charging', l.ev.nets.join(', ')]);
   const month = (ym: string) => new Date(`${ym.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   const why = l.status === 'law' ? (l.state === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
+    : l.chain === 'community' && l.src === 'osm' ? 'Mapped as free by OpenStreetMap volunteers'
     : l.chain === 'community' ? `Drivers report free air · used ${month(l.seen || dataDate)}`
     : c ? (c.confidence === 'confirmed' ? `Free air is ${c.name.split(' / ')[0]} policy` : c.confidence === 'mixed' ? `Free at some ${c.name.split(' / ')[0]} stores; ask inside` : `Listed as free at ${c.name.split(' / ')[0]}; ask inside if it charges`) : '';
   if (l.chain === 'bike-pump') facts.push(['bike', 'Mapped by OpenStreetMap volunteers', l.checked ? `last checked ${month(l.checked)}` : '']);
-  else facts.push(['air', why, l.status === 'law' || l.chain === 'community' ? '' : `checked ${month(c?.checked || dataDate)}`]);
+  else facts.push(['air', why, l.mapped ? `map updated ${month(l.mapped)}` : l.status === 'law' || l.chain === 'community' ? '' : `checked ${month(c?.checked || dataDate)}`]);
   if (l.bike === 1) facts.push(['bike', 'Public bike pump next door', 'mapped by OpenStreetMap volunteers']);
   if (!l.bike) facts.push(BIKE_TIP);
   return {

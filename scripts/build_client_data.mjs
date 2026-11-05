@@ -73,6 +73,8 @@ const toPoint = (r) => {
   if (x?.ev) info.ev = [x.ev.fast ? 1 : 0, ...x.ev.nets];
   if (restrooms[r.key]) info.gr = restrooms[r.key];
   if (r.seen) info.sn = r.seen; // community spot: month a driver last used it
+  if (r.mapped) info.om = r.mapped; // free air machine mapped in OpenStreetMap: month last edited or checked
+  if (r.chain === 'community' && r.kind !== 'gas') info.kd = r.kind; // place type when it isn't a gas station
   const g = r.gas == null ? -1 : r.gas; // gas: 1 sells gas, 0 no gas, -1 not sure; stored only where it differs from the chain
   if (g !== chainGas[r.chain]) info.gs = g;
   if (bikeNear.has(r.key)) info.bk = 1;

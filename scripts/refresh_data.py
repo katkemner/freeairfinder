@@ -79,6 +79,12 @@ def main():
     except subprocess.CalledProcessError:
         print("  ! CA/CT gas stations: Overpass failed; keeping the old file")
         failed.append("osm_fuel_law_states")
+    # Air machines volunteers tagged as free (amenity=compressed_air, fee=no).
+    try:
+        run("python3 scripts/fetch_osm_air.py")
+    except subprocess.CalledProcessError:
+        print("  ! free air machines: Overpass failed; keeping the old file")
+        failed.append("osm_compressed_air")
     run("npm run data")
     # Look up addresses for newly mapped stations (1 a second), then rebuild with them.
     run("python3 scripts/fill_osm_addresses.py")

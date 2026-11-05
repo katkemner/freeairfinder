@@ -479,9 +479,9 @@ window.FAFCore = (function () {
 
 
   // ── Simple rows + details sheet. Mirrors placeType/freeShort/sheetData in src/lib/data.ts. ──
-  const KIND_LABEL = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand' };
+  const KIND_LABEL = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand', air: 'Air machine' };
   const slugOf = (p) => data.chains[p[2]];
-  const placeType = (p) => { const sl = slugOf(p); return (data.typeLabels || {})[sl] || KIND_LABEL[(data.kinds || [])[p[2]]] || 'Gas station'; };
+  const placeType = (p) => { const sl = slugOf(p); if (info(p).kd) return KIND_LABEL[info(p).kd]; return (data.typeLabels || {})[sl] || KIND_LABEL[(data.kinds || [])[p[2]]] || 'Gas station'; };
   function cleanRestroom(p) {
     const x = info(p), rc = x.rc && ageDays(x.rc[1]) <= DAYS.restroom ? x.rc : null;
     if (rc) return rc[0] === 1 ? 'driver' : '';
@@ -551,10 +551,11 @@ window.FAFCore = (function () {
     if (x.ev) facts.push(['bolt', x.ev[0] ? 'EV fast charging' : 'EV charging', x.ev.slice(1).join(', ')]);
     const c = cls(p), ym = (data.checked || {})[sl];
     const why = p[3] === 1 ? (p[7] === 'CA' ? 'California law: free air for fuel customers' : 'Connecticut law: free air while open')
+      : x.om ? 'Mapped as free by OpenStreetMap volunteers'
       : x.sn ? `Drivers report free air · used ${monthLabel(x.sn)}`
       : c === 'confirmed' ? `Free air is ${chainName} policy` : c === 'mixed' ? `Free at some ${chainName} stores; ask inside` : `Listed as free at ${chainName}; ask inside if it charges`;
     if (isBikePump(p)) facts.push(['bike', 'Mapped by OpenStreetMap volunteers', x.ck ? `last checked ${monthLabel(x.ck)}` : '']);
-    else facts.push(['air', why, p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);
+    else facts.push(['air', why, x.om ? `map updated ${monthLabel(x.om)}` : p[3] === 1 || x.sn ? '' : ym ? `checked ${monthLabel(ym)}` : '']);
     if (x.bk === 1) facts.push(['bike', 'Public bike pump next door', 'mapped by OpenStreetMap volunteers']);
     if (!x.bk) facts.push(BIKE_TIP);
     return {
