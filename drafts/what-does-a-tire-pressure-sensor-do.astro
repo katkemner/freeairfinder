@@ -1,0 +1,47 @@
+---
+// DRAFT. POSTS entry to add when publishing:
+// { slug: 'what-does-a-tire-pressure-sensor-do', title: 'What does a tire pressure sensor do?',
+//   description: "Your car's tire pressure sensors warn you when a tire is about 25% low. How the two kinds work, how long they last, what a sensor fault means, and why you still need a gauge.",
+//   date: '<publish date>', tag: 'Car care' },
+import Post from '../../layouts/Post.astro';
+
+const faq = [
+  { q: 'What does a tire pressure sensor do?', a: "It watches your tire pressure and turns on the dashboard warning light when a tire is about 25% below the pressure on your door sticker. Most cars have a small sensor inside each wheel that radios the pressure to the car. Others have no sensors in the wheels and instead notice when a low tire starts spinning faster than the others." },
+  { q: 'How long do tire pressure sensors last?', a: "Sensors inside the wheels run on sealed batteries that usually last around 5 to 10 years. When a battery dies, the whole sensor is replaced, and the tire pressure light starts blinking when you start the car." },
+  { q: 'Can I drive with a bad tire pressure sensor?', a: "Yes, the car drives normally. But the warning system can't tell you if a tire goes low, so check all four tires with a gauge every couple of weeks until the sensor is replaced." },
+  { q: 'Do all cars have tire pressure sensors?', a: 'Every new car and light truck sold in the US since the 2008 model year has a tire pressure monitoring system. Older cars may not.' },
+  { q: "Why doesn't my car's tire pressure reading match my gauge?", a: "A difference of 1 or 2 PSI is normal. Sensors read the tire as it warms up while you drive, and gauges vary a little. Set your pressure with a gauge when the tires are cold, using the number on the driver's door sticker." },
+];
+---
+<Post slug="what-does-a-tire-pressure-sensor-do" faq={faq} readMins={5}>
+  <p>A tire pressure sensor is your car's early warning for a low tire. When a tire drops about 25% below where it should be, the sensor system turns on the yellow horseshoe-shaped light on your dashboard. Here's how it works, what can go wrong, and why it doesn't replace checking your tires yourself.</p>
+
+  <h2>What a tire pressure sensor does</h2>
+  <p>It watches the air pressure in your tires and warns you when one gets low. Since the 2008 model year, every new car and light truck sold in the US has to have one. Under the federal standard, <a href="https://www.nhtsa.gov/sites/nhtsa.dot.gov/files/fmvss/tirepressure-fmvss-138.pdf" rel="nofollow noopener" target="_blank">FMVSS 138</a>, the warning has to come on when a tire is 25% or more below the recommended pressure. For a car that calls for 35 PSI, that's around 26 PSI.</p>
+  <p>The whole setup is called a tire pressure monitoring system, or TPMS. It comes in two kinds.</p>
+
+  <h2>The two kinds of tire pressure sensors</h2>
+  <h3>Direct: a sensor inside each wheel</h3>
+  <p>Most cars have a small sensor inside each wheel, usually attached to the inside of the valve stem (where you add air). It measures the pressure, often the temperature too, and sends it to the car by radio. If your dashboard shows the PSI of each tire, your car has this kind.</p>
+  <p>Each sensor runs on a sealed battery that can't be swapped on its own. They usually last around 5 to 10 years, and then the sensor is replaced.</p>
+
+  <h3>Indirect: no sensors in the wheels</h3>
+  <p>Some cars skip the wheel sensors and use the anti-lock brake sensors instead. A low tire is slightly smaller, so it spins a little faster than the others, and the car notices. There's nothing in the wheel to wear out, but these systems have to be reset (calibrated) after you add air or change tires, they can't tell you each tire's PSI, and they're less able to notice when all four tires lose air at the same rate, as they do when it gets cold.</p>
+
+  <h2>Signs a sensor has a problem</h2>
+  <ul>
+    <li>The tire pressure light <b>blinks for about a minute</b> when you start the car, then stays on.</li>
+    <li>A message like <b>"TPMS fault," "tire pressure sensor fault"</b> or <b>"service tire monitor system."</b></li>
+    <li>One tire shows <b>dashes instead of a number</b> on the tire pressure screen.</li>
+    <li>The light comes on even though all four tires check out fine with a gauge.</li>
+  </ul>
+  <p>Common causes are a dead sensor battery, a sensor damaged by a pothole or during a tire change, a wheel without a sensor (like a spare or winter wheels), or sensors that need to be "relearned" after new tires or a rotation. Our guide to the <a href="/blog/tire-pressure-light-on/">tire pressure light</a> covers what a blinking light means and how to reset the light after adding air.</p>
+
+  <h2>Replacing a sensor</h2>
+  <p>A tire shop can test which sensor has failed, replace it, and program it to your car. The price varies a lot by car and shop, so ask for a quote, and ask whether all four really need replacing or just the one that failed. If you're buying new tires anyway, it's a good time to ask the shop to check the sensors' age.</p>
+  <p>Until a bad sensor is replaced, the car drives normally, but the warning system can't warn you. Check your tires with a gauge every couple of weeks.</p>
+
+  <h2>Why you still need a gauge</h2>
+  <p>A tire pressure sensor is a last warning, not a full check. A tire can be 15 or 20% low, costing you gas and wearing unevenly, without turning on the light. That's why tire makers and safety groups still say to check your pressure once a month and before long trips, especially when the weather turns cold: tires lose about 1 PSI for every 10°F drop. Our <a href="/cold-tire-pressure-calculator/">cold weather tire pressure calculator</a> shows how much yours have likely lost.</p>
+  <p>Many gas station air machines have a gauge built in, and many tire shops will check your pressure for free. Search the <a href="/">free air map</a> and turn on the <em>Pressure check</em> filter to see them. For a step-by-step walkthrough, read <a href="/blog/how-to-check-tire-pressure/">how to check tire pressure</a>, or keep our free <a href="/tire-check-printable/">tire check card</a> in your glove box.</p>
+</Post>
