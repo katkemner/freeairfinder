@@ -1,32 +1,70 @@
 ---
 // DRAFT. POSTS entry to add when publishing:
-// { slug: 'what-does-a-tire-pressure-sensor-do', title: 'What does a tire pressure sensor do?',
-//   description: "Your car's tire pressure sensors warn you when a tire is about 25% low. How the two kinds work, how long they last, what a sensor fault means, and why you still need a gauge.",
+// { slug: 'what-does-a-tire-pressure-sensor-do', title: 'What does a tire pressure sensor (TPMS) do?',
+//   description: "TPMS stands for tire pressure monitoring system. What your car's tire pressure sensors do, where they are, how long they last, what a sensor fault means, and why you still need a gauge.",
 //   date: '<publish date>', tag: 'Car care' },
 import Post from '../../layouts/Post.astro';
+import { locations, pressureCheck, fmtNum } from '../../lib/data';
+
+// Tire shops on our map whose chain's own site says every store checks tire pressure for free ("Free pressure check" tier only).
+const pcShops = fmtNum(locations.filter((l) => pressureCheck(l) === 'Free pressure check').length);
 
 const faq = [
   { q: 'What does a tire pressure sensor do?', a: "It watches your tire pressure and turns on the dashboard warning light when a tire is about 25% below the pressure on your door sticker. Most cars have a small sensor inside each wheel that radios the pressure to the car. Others have no sensors in the wheels and instead notice when a low tire starts spinning faster than the others." },
+  { q: 'What does TPMS mean?', a: 'TPMS stands for tire pressure monitoring system: the sensors and warning light that tell you when a tire is low. The TPMS light is the yellow symbol shaped like a horseshoe with an exclamation point.' },
+  { q: 'Where is the tire pressure sensor located?', a: 'On most cars, inside each wheel, attached to the inside end of the valve stem where you add air. You can’t see it without taking the tire off the wheel. Cars with an indirect system have no sensors in the wheels at all.' },
   { q: 'How long do tire pressure sensors last?', a: "Sensors inside the wheels run on sealed batteries that usually last around 5 to 10 years. When a battery dies, the whole sensor is replaced, and the tire pressure light starts blinking when you start the car." },
   { q: 'Can I drive with a bad tire pressure sensor?', a: "Yes, the car drives normally. But the warning system can't tell you if a tire goes low, so check all four tires with a gauge every couple of weeks until the sensor is replaced." },
-  { q: 'Do all cars have tire pressure sensors?', a: 'Every new car and light truck sold in the US since the 2008 model year has a tire pressure monitoring system. Older cars may not.' },
   { q: "Why doesn't my car's tire pressure reading match my gauge?", a: "A difference of 1 or 2 PSI is normal. Sensors read the tire as it warms up while you drive, and gauges vary a little. Set your pressure with a gauge when the tires are cold, using the number on the driver's door sticker." },
 ];
 ---
-<Post slug="what-does-a-tire-pressure-sensor-do" faq={faq} readMins={5}>
-  <p>A tire pressure sensor is your car's early warning for a low tire. When a tire drops about 25% below where it should be, the sensor system turns on the yellow horseshoe-shaped light on your dashboard. Here's how it works, what can go wrong, and why it doesn't replace checking your tires yourself.</p>
+<Post slug="what-does-a-tire-pressure-sensor-do" faq={faq} readMins={6}>
+  <p class="lede"><strong>A tire pressure sensor warns you when a tire is low.</strong> When any tire drops about 25% below the pressure on your driver's door sticker, the sensor system turns on the yellow horseshoe-shaped light on your dashboard. Here's how it works, where it is, what can go wrong, and why it doesn't replace checking your tires yourself.</p>
 
-  <h2>What a tire pressure sensor does</h2>
-  <p>It watches the air pressure in your tires and warns you when one gets low. Since the 2008 model year, every new car and light truck sold in the US has to have one. Under the federal standard, <a href="https://www.nhtsa.gov/sites/nhtsa.dot.gov/files/fmvss/tirepressure-fmvss-138.pdf" rel="nofollow noopener" target="_blank">FMVSS 138</a>, the warning has to come on when a tire is 25% or more below the recommended pressure. For a car that calls for 35 PSI, that's around 26 PSI.</p>
-  <p>The whole setup is called a tire pressure monitoring system, or TPMS. It comes in two kinds.</p>
+  <h2>What does TPMS mean?</h2>
+  <p>TPMS stands for <b>tire pressure monitoring system</b>: the sensors and the warning light together. "TPMS sensor" and "tire pressure sensor" mean the same thing. Since the 2008 model year, every new car and light truck sold in the US has to have one. Under the federal standard, <a href="https://www.nhtsa.gov/sites/nhtsa.dot.gov/files/fmvss/tirepressure-fmvss-138.pdf" rel="nofollow noopener" target="_blank">FMVSS 138</a>, the warning has to come on when a tire is 25% or more below the recommended pressure. For a car that calls for 35 PSI, that's around 26 PSI.</p>
 
   <h2>The two kinds of tire pressure sensors</h2>
   <h3>Direct: a sensor inside each wheel</h3>
-  <p>Most cars have a small sensor inside each wheel, usually attached to the inside of the valve stem (where you add air). It measures the pressure, often the temperature too, and sends it to the car by radio. If your dashboard shows the PSI of each tire, your car has this kind.</p>
-  <p>Each sensor runs on a sealed battery that can't be swapped on its own. They usually last around 5 to 10 years, and then the sensor is replaced.</p>
-
+  <p>Most cars have a small sensor inside each wheel. It measures the pressure, often the temperature too, and sends it to the car by radio. If your dashboard shows the PSI of each tire, your car has this kind. Each sensor runs on a sealed battery that can't be swapped on its own; they're built to last <a href="https://www.jalopnik.com/2211332/how-long-are-direct-tpms-sensors-designed-to-last/" rel="nofollow noopener" target="_blank">about 5 to 10 years</a>, and then the sensor is replaced.</p>
   <h3>Indirect: no sensors in the wheels</h3>
-  <p>Some cars skip the wheel sensors and use the anti-lock brake sensors instead. A low tire is slightly smaller, so it spins a little faster than the others, and the car notices. There's nothing in the wheel to wear out, but these systems have to be reset (calibrated) after you add air or change tires, they can't tell you each tire's PSI, and they're less able to notice when all four tires lose air at the same rate, as they do when it gets cold.</p>
+  <p>Some cars skip the wheel sensors and use the anti-lock brake sensors instead. A low tire is slightly smaller, so it spins a little faster than the others, and the car notices.</p>
+
+  <div class="card table-card">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Direct (sensor in each wheel)</th><th scope="col">Indirect (no wheel sensors)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Shows each tire's PSI</th><td>Often</td><td>No</td></tr>
+        <tr><th scope="row">Needs a reset after adding air</th><td>Usually not</td><td>Yes</td></tr>
+        <tr><th scope="row">Has batteries that wear out</th><td>Yes, about 5 to 10 years</td><td>No</td></tr>
+        <tr><th scope="row">Notices all four tires dropping together (like in cold weather)</th><td>Yes</td><td>Less reliably</td></tr>
+        <tr><th scope="row">Needs service after new tires or a rotation</th><td>Sometimes (sensor relearn)</td><td>Reset only</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Where is the tire pressure sensor?</h2>
+  <p>On cars with the direct kind, the sensor sits inside each wheel, attached to the inside end of the valve stem: the little stem with a cap where you add air. You can't see it without taking the tire off the wheel, which is why sensors usually get checked or replaced when you buy new tires.</p>
+  <figure class="tpms-fig">
+    <svg viewBox="0 0 420 250" role="img" aria-label="Cross-section of a wheel: the tire pressure sensor is attached to the inside end of the valve stem, inside the tire.">
+      <rect x="0" y="0" width="420" height="250" rx="16" fill="#eef3ef" />
+      <path d="M60 60 H360 V90 H60 Z" fill="#1b1f1d" />
+      <path d="M60 160 H360 V190 H60 Z" fill="#1b1f1d" />
+      <path d="M60 90 H360 V160 H60 Z" fill="#ffffff" />
+      <rect x="60" y="148" width="300" height="12" fill="#9aa8a1" />
+      <text x="210" y="80" text-anchor="middle" font-size="13" font-family="system-ui, sans-serif" fill="#ffffff" font-weight="700">TIRE</text>
+      <text x="120" y="120" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" fill="#557064">air inside the tire</text>
+      <text x="320" y="182" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" fill="#ffffff">wheel</text>
+      <rect x="196" y="160" width="12" height="62" rx="3" fill="#4c6559" />
+      <rect x="192" y="214" width="20" height="14" rx="4" fill="#0f3d2e" />
+      <rect x="176" y="128" width="52" height="22" rx="6" fill="#b8f53a" stroke="#0f3d2e" stroke-width="2" />
+      <text x="202" y="143" text-anchor="middle" font-size="11" font-family="system-ui, sans-serif" fill="#0f3d2e" font-weight="800">SENSOR</text>
+      <path d="M230 136 C 250 128 256 116 266 112" fill="none" stroke="#0f3d2e" stroke-width="2" stroke-dasharray="4 4" />
+      <text x="270" y="116" font-size="12" font-family="system-ui, sans-serif" fill="#0f3d2e">sends PSI to the car</text>
+      <text x="222" y="225" font-size="12" font-family="system-ui, sans-serif" fill="#0f3d2e">valve stem: add air here</text>
+    </svg>
+    <figcaption>On most cars the sensor is mounted on the inside end of the valve stem, inside the tire.</figcaption>
+  </figure>
 
   <h2>Signs a sensor has a problem</h2>
   <ul>
@@ -43,5 +81,12 @@ const faq = [
 
   <h2>Why you still need a gauge</h2>
   <p>A tire pressure sensor is a last warning, not a full check. A tire can be 15 or 20% low, costing you gas and wearing unevenly, without turning on the light. That's why tire makers and safety groups still say to check your pressure once a month and before long trips, especially when the weather turns cold: tires lose about 1 PSI for every 10°F drop. Our <a href="/cold-tire-pressure-calculator/">cold weather tire pressure calculator</a> shows how much yours have likely lost.</p>
-  <p>Many gas station air machines have a gauge built in, and many tire shops will check your pressure for free. Search the <a href="/">free air map</a> and turn on the <em>Pressure check</em> filter to see them. For a step-by-step walkthrough, read <a href="/blog/how-to-check-tire-pressure/">how to check tire pressure</a>, or keep our free <a href="/tire-check-printable/">tire check card</a> in your glove box.</p>
+  <p>You don't have to pay for a check. <b>{pcShops} tire shops on our map</b> belong to chains that say every store will check your tire pressure for free, including Discount Tire, Les Schwab and Goodyear Auto Service, and many more will do it if you ask. Search the <a href="/">free air map</a> and turn on the <em>Pressure check</em> filter to see the ones near you. For a step-by-step walkthrough, read <a href="/blog/how-to-check-tire-pressure/">how to check tire pressure</a>, or keep our free <a href="/tire-check-printable/">tire check card</a> in your glove box.</p>
 </Post>
+
+<style>
+  .lede { font-size: 1.08rem; }
+  .tpms-fig { margin: 18px 0 22px; }
+  .tpms-fig svg { width: 100%; max-width: 520px; height: auto; display: block; }
+  .tpms-fig figcaption { font-size: .88rem; color: var(--muted); margin-top: 6px; }
+</style>
