@@ -9,6 +9,7 @@ import StickyNear from '../../components/StickyNear.astro';
 import PsiTip from '../../components/PsiTip.astro';
 import PriceNote from '../../components/PriceNote.astro';
 import Faq from '../../components/Faq.astro';
+import TireHelp from '../../components/TireHelp.astro';
 import { SITE } from '../../config';
 import { bikePumps } from '../../lib/data';
 import { byCity, cityPages, locations, states, stateSlug, stateLaws, chainName, distanceMi, groupBy, citySet, meter, fmtDate, dataDate } from '../../lib/data';
@@ -117,6 +118,7 @@ const faq = [
         <div class="chips">{nearbyCities.map((s) => <a class="chip" href={`/cities/${s}/`}>{byCity.get(s)![0].city}</a>)}</div>
       </>
     )}
+    <TireHelp seed={String(Astro.params.city)} />
     <h2>Questions</h2>
     <Faq items={faq} />
   </div>

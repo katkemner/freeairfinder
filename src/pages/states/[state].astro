@@ -9,6 +9,7 @@ import StickyNear from '../../components/StickyNear.astro';
 import PriceNote from '../../components/PriceNote.astro';
 import AmenitySummary from '../../components/AmenitySummary.astro';
 import Faq from '../../components/Faq.astro';
+import TireHelp from '../../components/TireHelp.astro';
 import { SITE } from '../../config';
 import { byState, states, stateSlug, stateLaws, cityPages, chainName, chainBySlug, policyHref, fmtNum, groupBy, meter, fmtDate, dataDate } from '../../lib/data';
 import { breadcrumbs } from '../../lib/schema';
@@ -106,6 +107,7 @@ const faq = [
       </>
     )}
 
+    <TireHelp seed={String(Astro.params.state)} />
     <h2>Questions</h2>
     <Faq items={faq} />
   </div>

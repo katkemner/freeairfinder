@@ -1,0 +1,28 @@
+---
+// Small "Tire help" box: links city and state pages to the most useful guides.
+// Picks 3 of the guides per page (stable for each page), so pages don't all carry the same block.
+interface Props { seed: string; count?: number }
+const { seed, count = 3 } = Astro.props;
+const GUIDES = [
+  { href: '/blog/tire-pressure-light-on/', text: 'Tire pressure light on or blinking? What it means and how to reset it' },
+  { href: '/blog/what-does-a-tire-pressure-sensor-do/', text: 'How tire pressure sensors (TPMS) work' },
+  { href: '/blog/how-to-check-tire-pressure/', text: 'How to check your tire pressure' },
+  { href: '/blog/how-to-put-air-in-tires/', text: 'How to use a gas station air machine' },
+  { href: '/blog/tire-pressure-cold-weather/', text: 'Why tire pressure drops in cold weather' },
+  { href: '/cold-tire-pressure-calculator/', text: 'How much air did your tires lose in the cold? (calculator)' },
+];
+let h = 0;
+for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+const start = h % GUIDES.length;
+const picks = Array.from({ length: Math.min(count, GUIDES.length) }, (_, i) => GUIDES[(start + i) % GUIDES.length]);
+---
+<aside class="tire-help" aria-labelledby={`th-${seed}`}>
+  <h3 id={`th-${seed}`}>Tire help</h3>
+  <ul>{picks.map((g) => <li><a href={g.href}>{g.text}</a></li>)}</ul>
+</aside>
+
+<style>
+  .tire-help { margin: 26px 0 8px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .tire-help h3 { margin: 0 0 8px; }
+  .tire-help ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+</style>
