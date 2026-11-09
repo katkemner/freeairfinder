@@ -1,5 +1,8 @@
 // Blog registry (newest first). Each post is a page in src/pages/blog/.
 export const POSTS = [
+  { slug: 'nitrogen-vs-air-in-tires', title: 'Nitrogen vs. air in tires: is nitrogen worth it?',
+    description: "Nitrogen keeps tires full a little longer, but not enough to matter for most drivers. What the tests show, what it costs, and whether you can top off with regular air.",
+    date: '2026-11-09', tag: 'Car care' },
   {
     slug: 'what-does-a-tire-pressure-sensor-do',
     title: 'What does a tire pressure sensor (TPMS) do?',
