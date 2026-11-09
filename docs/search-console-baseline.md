@@ -88,3 +88,28 @@ Overview the same day: 370 web search clicks (Oct 25 - Nov 8, climbing toward ~1
 indexed, 150 not indexed (the site builds ~2,600 pages, so about 950 aren't known to Google yet). Breadcrumbs 130 valid,
 Datasets 2 valid (the earlier dataset license warning is gone). Core Web Vitals: no data yet (not enough Chrome visits).
 One unused ownership verification token flagged.
+
+## Nov 9, 2026: full export (last 28 days; all clicks came Nov 1-7)
+
+370 clicks, 46,110 impressions. Daily clicks: Nov 1: 4, Nov 2: 15, Nov 3: 33, Nov 4: 39, Nov 5: 72, Nov 6: 87, Nov 7: 120.
+Mobile 346 clicks (avg position 7.4), desktop 21 (position 12.6).
+
+By page type: city pages 339 clicks / 48,000 impressions (941 pages); state pages 27 / 8,525; homepage 1 / 3,749
+(position 9.2); chain pages 4 / 1,281; free-air-laws 0 / 244; blog 0 / 94.
+Top city pages: Chicago 10, Indianapolis 8, Columbus 6, Charlotte 5, Omaha 5, Bentonville 5.
+
+| Query | Clicks | Impressions | Position |
+|---|---|---|---|
+| gas stations with free air | 2 | 5,694 | 5.9 |
+| free air for tires near me | 49 | 3,685 | 6.5 |
+| free air near me | 33 | 1,829 | 6.6 |
+| air pump near me | 6 | 1,059 | 7.7 |
+| free tire air near me | 8 | 877 | 8.1 |
+| free air | 9 | 418 | 7.3 |
+
+Google AI features (AI Overviews / AI Mode): 266 impressions, all from Nov 3 on, mostly city pages (Indianapolis 54,
+Cincinnati 34, Wichita 28, Orlando 24, Tulsa 19).
+
+Flags: "gas stations with free air" gets 5,694 impressions at position 5.9 but only 2 clicks: find out which page ranks
+for it. Bike pump searches ~200 impressions (no bike page). Nitrogen ~150 impressions (post published Nov 9).
+Free pressure check ~200 impressions (post Nov 24).
