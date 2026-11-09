@@ -1,14 +1,16 @@
 {
- "total": 24973,
+ "total": 25761,
  "byChain": {
   "americas-tire": 123,
   "belle-tire": 185,
+  "big-brand-tire": 184,
   "big-o-tires": 475,
+  "cenex": 439,
   "costco": 655,
   "discount-tire": 1130,
   "dunn-tire": 27,
   "family-express": 86,
-  "firestone": 1540,
+  "firestone": 1663,
   "goodyear": 383,
   "just-tires": 63,
   "kroger": 1574,
@@ -16,7 +18,7 @@
   "les-schwab": 607,
   "lowes": 1761,
   "mavis": 1658,
-  "pep-boys": 596,
+  "pep-boys": 642,
   "quickchek": 145,
   "quiktrip": 1122,
   "royal-farms": 319,
@@ -28,57 +30,57 @@
   "tires-plus": 290,
   "valvoline": 2249,
   "wawa": 1096,
-  "state-law": 5886,
+  "state-law": 5882,
   "community": 1
  },
  "byState": {
-  "CA": 6406,
+  "CA": 6491,
   "PA": 1017,
-  "NJ": 713,
-  "NY": 873,
-  "IN": 488,
-  "IL": 427,
-  "OH": 837,
-  "MI": 473,
-  "TX": 1615,
-  "AZ": 596,
+  "NJ": 716,
+  "NY": 881,
+  "IN": 489,
+  "IL": 434,
+  "OH": 843,
+  "MI": 474,
+  "TX": 1688,
+  "AZ": 637,
+  "LA": 176,
+  "GA": 856,
+  "AR": 117,
+  "SC": 381,
+  "NC": 724,
+  "NV": 191,
+  "TN": 471,
+  "UT": 236,
+  "CO": 484,
+  "IA": 288,
+  "OR": 262,
+  "WI": 725,
+  "MT": 101,
+  "ID": 139,
   "NM": 117,
-  "AR": 113,
-  "OK": 209,
-  "TN": 463,
-  "NV": 178,
-  "MO": 390,
+  "OK": 219,
+  "MO": 408,
   "KY": 351,
-  "UT": 230,
-  "CO": 469,
-  "VA": 706,
-  "KS": 215,
-  "NE": 73,
-  "WY": 37,
-  "IA": 260,
-  "OR": 258,
-  "ID": 134,
-  "MT": 63,
-  "ND": 42,
-  "WA": 421,
+  "VA": 713,
+  "KS": 236,
+  "NE": 106,
+  "WY": 43,
+  "ND": 115,
+  "WA": 423,
+  "SD": 71,
+  "MN": 580,
   "HI": 40,
-  "FL": 1372,
-  "LA": 174,
-  "AL": 262,
-  "GA": 843,
+  "FL": 1397,
+  "AL": 266,
   "MS": 123,
-  "SC": 375,
-  "NC": 716,
-  "MD": 481,
+  "MD": 482,
   "DC": 4,
   "DE": 120,
   "CT": 597,
-  "MA": 204,
-  "WI": 662,
+  "MA": 205,
   "NH": 59,
-  "SD": 48,
   "ME": 30,
-  "MN": 454,
   "VT": 37,
   "AK": 23,
   "WV": 149,
@@ -638,6 +640,25 @@
    ]
   },
   {
+   "slug": "big-brand-tire",
+   "name": "Big Brand Tire & Service",
+   "spiders": [
+    "big_brand_tire_us"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "pressure_check": "free",
+   "checked": "2026-11",
+   "policy": "Big Brand Tire & Service lists a free tire pressure check at every store, with the tires set to the pressure your car calls for, and says flat repairs are free even if you didn't buy your tires there. It's done by staff in the service bay during store hours, not a self-serve air machine.",
+   "sources": [
+    "https://www.bigbrandtire.com/car-services",
+    "https://www.bigbrandtire.com/locations"
+   ]
+  },
+  {
    "slug": "dunn-tire",
    "pressure_check": "free",
    "name": "Dunn Tire",
@@ -674,6 +695,30 @@
    "sources": [
     "https://www.vioc.com/free-services"
    ]
+  },
+  {
+   "slug": "cenex",
+   "name": "Cenex",
+   "spiders": [
+    "cenex"
+   ],
+   "types": [
+    "fuel"
+   ],
+   "kind": "gas",
+   "confidence": "reported",
+   "require_tags": {
+    "compressed_air": "yes"
+   },
+   "exclude_states": [
+    "CA",
+    "CT"
+   ],
+   "checked": "2026-11",
+   "policy": "Cenex stations are run by local co-ops and independent dealers, so air isn't set by one company policy. We list only the Cenex stations that show \"Free Air\" as an amenity in Cenex's own station locator (about 440 of 1,530). Other Cenex stations may have air too, free or paid. The dealer sets it, so ask inside if the machine charges.",
+   "sources": [
+    "https://www.cenex.com/locations"
+   ]
   }
  ],
  "stateLaws": {
@@ -693,5 +738,5 @@
    ]
   }
  },
- "dataDate": "2026-11-05"
+ "dataDate": "2026-11-09"
 }

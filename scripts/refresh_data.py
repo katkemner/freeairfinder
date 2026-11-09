@@ -40,7 +40,7 @@ def main():
     for group in ("chains", "paid_chains"):
         for c in CFG.get(group, []):
             # wawa_full comes from fetch_wawa.py; outscraper_* files are one-time paid pulls (scripts/import_outscraper.py)
-            spiders.update(s for s in c.get("spiders", []) if s != "wawa_full" and not s.startswith("outscraper_"))
+            spiders.update(s for s in c.get("spiders", []) if s not in ("wawa_full", "big_brand_tire_us") and not s.startswith("outscraper_"))
 
     failed = []
     for s in sorted(spiders):
@@ -79,6 +79,12 @@ def main():
     except subprocess.CalledProcessError:
         print("  ! CA/CT gas stations: Overpass failed; keeping the old file")
         failed.append("osm_fuel_law_states")
+    # Big Brand Tire's own store pages (All the Places' spider for it is broken).
+    try:
+        run("python3 scripts/fetch_big_brand.py")
+    except subprocess.CalledProcessError:
+        print("  ! Big Brand Tire: store pages failed; keeping the old file")
+        failed.append("big_brand_tire_us")
     # Air machines volunteers tagged as free (amenity=compressed_air, fee=no).
     try:
         run("python3 scripts/fetch_osm_air.py")

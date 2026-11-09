@@ -501,6 +501,25 @@
    ]
   },
   {
+   "slug": "big-brand-tire",
+   "name": "Big Brand Tire & Service",
+   "spiders": [
+    "big_brand_tire_us"
+   ],
+   "types": [
+    "tyres"
+   ],
+   "kind": "tire",
+   "confidence": "confirmed",
+   "pressure_check": "free",
+   "checked": "2026-11",
+   "policy": "Big Brand Tire & Service lists a free tire pressure check at every store, with the tires set to the pressure your car calls for, and says flat repairs are free even if you didn't buy your tires there. It's done by staff in the service bay during store hours, not a self-serve air machine.",
+   "sources": [
+    "https://www.bigbrandtire.com/car-services",
+    "https://www.bigbrandtire.com/locations"
+   ]
+  },
+  {
    "slug": "dunn-tire",
    "pressure_check": "free",
    "name": "Dunn Tire",
@@ -536,6 +555,30 @@
    "policy": "Valvoline says to visit any Valvoline Instant Oil Change for a free tire pressure check and air fill-up, but adds that these checks vary by location and aren't available at some franchise locations. Ask before you pull in; available during store hours.",
    "sources": [
     "https://www.vioc.com/free-services"
+   ]
+  },
+  {
+   "slug": "cenex",
+   "name": "Cenex",
+   "spiders": [
+    "cenex"
+   ],
+   "types": [
+    "fuel"
+   ],
+   "kind": "gas",
+   "confidence": "reported",
+   "require_tags": {
+    "compressed_air": "yes"
+   },
+   "exclude_states": [
+    "CA",
+    "CT"
+   ],
+   "checked": "2026-11",
+   "policy": "Cenex stations are run by local co-ops and independent dealers, so air isn't set by one company policy. We list only the Cenex stations that show \"Free Air\" as an amenity in Cenex's own station locator (about 440 of 1,530). Other Cenex stations may have air too, free or paid. The dealer sets it, so ask inside if the machine charges.",
+   "sources": [
+    "https://www.cenex.com/locations"
    ]
   }
  ],

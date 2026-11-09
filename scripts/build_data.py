@@ -169,6 +169,8 @@ def main():
                     continue
                 if c.get("exclude_states") and state_code(p) in c["exclude_states"]:
                     continue  # covered as state-law stations instead
+                if any(p.get(k) != v for k, v in c.get("require_tags", {}).items()):
+                    continue  # e.g. Cenex: only stations whose own locator lists "Free Air"
                 r = record(feat, c, "chain")
                 if r:
                     rows.append(r)
