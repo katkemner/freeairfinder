@@ -67,3 +67,19 @@ Visalia CA, Windsor Mill MD. Most impressions: Boynton Beach (200), Charlotte (1
 Jacksonville (118), North Carolina (105), Ohio (103).
 Note: Google is answering "near me" searches with the searcher's city page, not the homepage. That's local matching, not
 two pages competing for the same search, so no rewording for now; re-check on Nov 25.
+
+## Nov 9, 2026: Search Console Insights ("Queries leading to your site", vs the previous period)
+
+About 214 clicks, all new (previously 0). Google groups the whole "free air for tires near me" family (free air near me,
+gas stations with free air, air pump near me, where to put air in tires near me, ~80 variants) into one query: 193 clicks.
+
+| Query | Clicks |
+|---|---|
+| free air for tires near me (whole family) | 193 |
+| free air | 9 |
+| bike pump near me | 2 |
+| free tyre pressure check near me / lowe's free air near me | 2 |
+| 24 hour tire air near me, ct free air, free air check, free air lincoln ne, free tires, pep boys free air, where can i get nitrogen air for my tires near me | 1 each |
+
+Long-tail queries already match pages we have: bike pumps, Lowe's and Pep Boys chain pages, CT law page, Lincoln NE city
+page, pressure check (Nov 24 post), nitrogen (post published Nov 9).
