@@ -97,6 +97,30 @@ FreeAirPump (12,000 places) or names no chains; offer our 22,546-place map with 
 | TheFreeSite.com (73) | Directory; they ask for a link back in return | marc.mcdonald@gmail.com (their submit page) |
 | Money Talks News / Yahoo / Yakima Herald | Copies of the Penny Hoarder article; they update only if the original does | hello@moneytalksnews.com · finance.corrections@yahooinc.com · news@yakimaherald.com |
 
+## Kat's link email (use this wording from now on, Nov 9 2026)
+
+Subject: "Question About Your Post" (or "Question: <topic>")
+
+> Hi [first name, or "there"],
+>
+> My name is Kat and I have an oddly specific question about your post "[exact title]."
+>
+> I love that you have a whole section about finding air nearby. [one line about their post; add a fix if they list a chain that now charges, e.g. GetGo]
+>
+> Could I pay you $50 to add a link to my map in that section? Happy for it to be marked sponsored.
+>
+> I built freeairfortires.com because I could never find free air on Google Maps or a site that consistently updates.
+>
+> It's now the largest free air map in the US, with 29,000+ places, and I update it every week. It also shows which places have clean restrooms.
+>
+> It's a side project I'm trying to grow. I could send you the exact sentence to add, and no worries if it's not a fit!
+>
+> Thank you,
+> Kat Kemner
+> 513-502-0230
+
+No $50 for newsrooms, corrections inboxes or nonprofits: drop the pay sentence and ask "Would you consider adding a link to my map in that section?"
+
 ## Frey's 5-sentence script (The Koerner Office, at 28:00)
 
 Same structure every time:
@@ -201,7 +225,11 @@ Send 3-5 a week, not all at once. Note the date and reply here. Check in Ahrefs 
 
 | Date sent | Site | Contact | Reply | Linked? |
 |---|---|---|---|---|
-| | | | | |
+| Nov 4 | Road Ready Foundation | alex@roadreadyfoundation.org | Replied Nov 6 and Nov 9 | |
+| Nov 9 | MoneySmartFamily ($50 offer) | Media@MoneySmartFamily.com | | |
+| Nov 9 | MoneyPantry ($50 offer) | satrap@moneypantry.com | | |
+| Nov 9 | freesamples.org ($50 offer) | info@freesamples.org | | |
+| (draft) | Hip2Save ($50 offer) | contact@hip2save.com | | |
 
 ## Sites linking to FreeAirPump.com, ranked by traffic (Ahrefs, Nov 2 2026)
 
