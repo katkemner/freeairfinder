@@ -83,3 +83,8 @@ gas stations with free air, air pump near me, where to put air in tires near me,
 
 Long-tail queries already match pages we have: bike pumps, Lowe's and Pep Boys chain pages, CT law page, Lincoln NE city
 page, pressure check (Nov 24 post), nitrogen (post published Nov 9).
+
+Overview the same day: 370 web search clicks (Oct 25 - Nov 8, climbing toward ~100 a day by Nov 7). Indexing: 1,501 pages
+indexed, 150 not indexed (the site builds ~2,600 pages, so about 950 aren't known to Google yet). Breadcrumbs 130 valid,
+Datasets 2 valid (the earlier dataset license warning is gone). Core Web Vitals: no data yet (not enough Chrome visits).
+One unused ownership verification token flagged.
