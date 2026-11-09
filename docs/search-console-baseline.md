@@ -113,3 +113,8 @@ Cincinnati 34, Wichita 28, Orlando 24, Tulsa 19).
 Flags: "gas stations with free air" gets 5,694 impressions at position 5.9 but only 2 clicks: find out which page ranks
 for it. Bike pump searches ~200 impressions (no bike page). Nitrogen ~150 impressions (post published Nov 9).
 Free pressure check ~200 impressions (post Nov 24).
+
+## Nov 9, 2026: Vercel Analytics (last 7 days, Nov 2-9)
+
+730 visitors (+462%), 1,769 page views (+237%), about 2.4 pages per visitor. Daily visitors: 34 on Nov 2, ~140 on
+Nov 7-9. At that pace: ~4,200 visitors and ~10,000 page views a month.
