@@ -226,7 +226,8 @@
    "checked": "2026-11",
    "policy": "Mavis, NTB and Tire Kingdom don't advertise free air. Some stores will check or top off your tires at no charge if you ask at the service desk during business hours.",
    "sources": [],
-   "paid_note": "ask at the service desk"
+   "paid_note": "ask at the service desk",
+   "exclude_names": "^Midas\\b"
   },
   {
    "slug": "costco",

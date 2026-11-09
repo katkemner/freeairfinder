@@ -169,6 +169,8 @@ def main():
                     continue
                 if c.get("exclude_states") and state_code(p) in c["exclude_states"]:
                     continue  # covered as state-law stations instead
+                if c.get("exclude_names") and re.search(c["exclude_names"], p.get("name") or "", re.I):
+                    continue  # e.g. Midas shops in the Mavis list (Midas has no free-air policy)
                 if any(p.get(k) != v for k, v in c.get("require_tags", {}).items()):
                     continue  # e.g. Cenex: only stations whose own locator lists "Free Air"
                 r = record(feat, c, "chain")
