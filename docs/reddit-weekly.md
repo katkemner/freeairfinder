@@ -4,7 +4,12 @@ Weekly list (Monday task). Reddit is a community, not a billboard: answer the qu
 freeairfortires.com in at most one or two replies a week, never "check my site" or "DM me".
 Reddit links are nofollow; the value is visitors and AI answers that quote threads.
 
-## Nov 9, 2026 (threads from October, found by Kat)
+## Nov 9, 2026: Monday check
+
+Searched for new threads (Nov 1-9): none indexed yet. This week's list is the October threads below.
+Search Console: no Ahrefs project connected yet.
+
+### Threads from October, found by Kat
 
 Older threads get fewer new readers, but Google and AI answers keep quoting them. Answer the big ones first.
 
