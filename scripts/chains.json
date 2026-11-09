@@ -637,6 +637,60 @@
    "sources": [
     "https://www.tsunamiexpress.com/"
    ]
+  },
+  {
+   "slug": "dash-car-wash",
+   "name": "DASH Car Wash",
+   "spiders": [
+    "dash_car_wash_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "DASH Car Wash says its washes come with \"free tire air, vacuums, and microfiber cloths\", with \"no strings attached\". The air is a perk at the vacuum area after your wash, not a public air pump.",
+   "sources": [
+    "https://dashcarwash.com/about-us/"
+   ]
+  },
+  {
+   "slug": "clearwave-express",
+   "name": "Clearwave Express Car Wash",
+   "spiders": [
+    "clearwave_express_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "Clearwave Express lists tire air with a gauge among its free extras: \"Vacuums + towels + mats + air guns + tire air = $0.00, every wash, every time.\" It's for wash customers, not a public air pump.",
+   "sources": [
+    "https://clearwavecarwash.com/"
+   ]
+  },
+  {
+   "slug": "zoom-express",
+   "name": "Zoom Express Car Wash",
+   "spiders": [
+    "zoom_express_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "Zoom Express offers a \"complimentary tire air service\" alongside its free vacuums and detailing tools, for wash customers. It isn't a public air pump.",
+   "sources": [
+    "https://www.zoomexpresscarwash.com/"
+   ]
   }
  ],
  "state_law_spiders": [

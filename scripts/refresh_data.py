@@ -40,7 +40,7 @@ def main():
     for group in ("chains", "paid_chains"):
         for c in CFG.get(group, []):
             # wawa_full comes from fetch_wawa.py; outscraper_* files are one-time paid pulls (scripts/import_outscraper.py)
-            spiders.update(s for s in c.get("spiders", []) if s not in ("wawa_full", "big_brand_tire_us", "tsunami_express_us") and not s.startswith("outscraper_"))
+            spiders.update(s for s in c.get("spiders", []) if s not in ("wawa_full", "big_brand_tire_us", "tsunami_express_us", "dash_car_wash_us", "clearwave_express_us", "zoom_express_us") and not s.startswith("outscraper_"))
 
     failed = []
     for s in sorted(spiders):

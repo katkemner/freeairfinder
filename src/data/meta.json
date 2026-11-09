@@ -1,5 +1,5 @@
 {
- "total": 25998,
+ "total": 26027,
  "byChain": {
   "americas-tire": 123,
   "belle-tire": 185,
@@ -7,7 +7,9 @@
   "big-o-tires": 475,
   "caliber-car-wash": 63,
   "cenex": 439,
+  "clearwave-express": 5,
   "costco": 655,
+  "dash-car-wash": 21,
   "discount-tire": 1130,
   "dunn-tire": 27,
   "family-express": 86,
@@ -33,6 +35,7 @@
   "tsunami-express": 74,
   "valvoline": 2249,
   "wawa": 1096,
+  "zoom-express": 3,
   "state-law": 5881,
   "community": 1
  },
@@ -42,17 +45,17 @@
   "NJ": 717,
   "NY": 869,
   "IN": 507,
-  "IL": 435,
+  "IL": 437,
   "OH": 866,
-  "MI": 475,
+  "MI": 478,
   "TX": 1727,
-  "AZ": 693,
+  "AZ": 706,
   "LA": 176,
   "GA": 866,
   "AR": 119,
   "SC": 382,
   "NC": 730,
-  "NV": 191,
+  "NV": 199,
   "TN": 471,
   "UT": 236,
   "CO": 496,
@@ -71,7 +74,7 @@
   "WY": 43,
   "ND": 115,
   "WA": 423,
-  "FL": 1421,
+  "FL": 1424,
   "AL": 268,
   "SD": 71,
   "MN": 582,
@@ -778,6 +781,60 @@
    "policy": "Tsunami Express says you can stay after your car wash for free vacuums and \"complimentary self-service air for your tires\". It's a perk for wash customers, not a public air pump. Only some location pages mention it, so ask an attendant.",
    "sources": [
     "https://www.tsunamiexpress.com/"
+   ]
+  },
+  {
+   "slug": "dash-car-wash",
+   "name": "DASH Car Wash",
+   "spiders": [
+    "dash_car_wash_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "DASH Car Wash says its washes come with \"free tire air, vacuums, and microfiber cloths\", with \"no strings attached\". The air is a perk at the vacuum area after your wash, not a public air pump.",
+   "sources": [
+    "https://dashcarwash.com/about-us/"
+   ]
+  },
+  {
+   "slug": "clearwave-express",
+   "name": "Clearwave Express Car Wash",
+   "spiders": [
+    "clearwave_express_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "Clearwave Express lists tire air with a gauge among its free extras: \"Vacuums + towels + mats + air guns + tire air = $0.00, every wash, every time.\" It's for wash customers, not a public air pump.",
+   "sources": [
+    "https://clearwavecarwash.com/"
+   ]
+  },
+  {
+   "slug": "zoom-express",
+   "name": "Zoom Express Car Wash",
+   "spiders": [
+    "zoom_express_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "Zoom Express offers a \"complimentary tire air service\" alongside its free vacuums and detailing tools, for wash customers. It isn't a public air pump.",
+   "sources": [
+    "https://www.zoomexpresscarwash.com/"
    ]
   }
  ],
