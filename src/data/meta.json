@@ -1,10 +1,11 @@
 {
- "total": 25747,
+ "total": 25998,
  "byChain": {
   "americas-tire": 123,
   "belle-tire": 185,
   "big-brand-tire": 184,
   "big-o-tires": 475,
+  "caliber-car-wash": 63,
   "cenex": 439,
   "costco": 655,
   "discount-tire": 1130,
@@ -26,53 +27,55 @@
   "sheetz": 867,
   "stewarts-shops": 388,
   "sullivan-tire": 78,
+  "super-star-car-wash": 116,
   "tire-discounters": 153,
   "tires-plus": 290,
+  "tsunami-express": 74,
   "valvoline": 2249,
   "wawa": 1096,
-  "state-law": 5883,
+  "state-law": 5881,
   "community": 1
  },
  "byState": {
-  "CA": 6491,
+  "CA": 6517,
   "PA": 1017,
   "NJ": 717,
   "NY": 869,
-  "IN": 489,
-  "IL": 434,
-  "OH": 842,
-  "MI": 474,
-  "TX": 1691,
-  "AZ": 637,
+  "IN": 507,
+  "IL": 435,
+  "OH": 866,
+  "MI": 475,
+  "TX": 1727,
+  "AZ": 693,
   "LA": 176,
-  "GA": 849,
-  "AR": 117,
-  "SC": 381,
-  "NC": 724,
+  "GA": 866,
+  "AR": 119,
+  "SC": 382,
+  "NC": 730,
   "NV": 191,
   "TN": 471,
   "UT": 236,
-  "CO": 484,
+  "CO": 496,
   "IA": 288,
   "OR": 261,
-  "WI": 725,
+  "WI": 743,
   "MT": 101,
   "ID": 139,
   "NM": 117,
   "OK": 219,
-  "MO": 408,
+  "MO": 415,
   "KY": 351,
   "VA": 713,
-  "KS": 236,
+  "KS": 237,
   "NE": 106,
   "WY": 43,
   "ND": 115,
   "WA": 423,
+  "FL": 1421,
+  "AL": 268,
   "SD": 71,
-  "MN": 580,
+  "MN": 582,
   "HI": 40,
-  "FL": 1400,
-  "AL": 266,
   "MS": 123,
   "MD": 482,
   "DC": 4,
@@ -719,6 +722,62 @@
    "policy": "Cenex stations are run by local co-ops and independent dealers, so air isn't set by one company policy. We list only the Cenex stations that show \"Free Air\" as an amenity in Cenex's own station locator (about 440 of 1,530). Other Cenex stations may have air too, free or paid. The dealer sets it, so ask inside if the machine charges.",
    "sources": [
     "https://www.cenex.com/locations"
+   ]
+  },
+  {
+   "slug": "super-star-car-wash",
+   "name": "Super Star Car Wash",
+   "spiders": [
+    "super_star_car_wash_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "Super Star Car Wash says every wash comes with free vacuums and tire inflators (\"Stay safe and fill up your tires with free air, on us\"), and its location pages list free tire air inflators. The air is a perk for wash customers, at the vacuum stalls, not a public air pump. Super Star notes amenities can vary by location.",
+   "sources": [
+    "https://www.superstarcarwashaz.com/",
+    "https://www.superstarcarwashaz.com/blog/best-bang-for-your-buck-what-we-offer-free-with-our-washes"
+   ]
+  },
+  {
+   "slug": "caliber-car-wash",
+   "name": "Caliber Car Wash",
+   "spiders": [
+    "caliber_car_wash_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "reported",
+   "checked": "2026-11",
+   "policy": "Caliber Car Wash offers free tire air at its detailing stations for wash customers, so you can check your tire pressure and fill up after your wash. It added tire air starting in 2022, so an older site may not have it yet. Ask an attendant.",
+   "sources": [
+    "https://calibercarwash.com/caliber-announces-snellville-opening/",
+    "https://calibercarwash.com/"
+   ]
+  },
+  {
+   "slug": "tsunami-express",
+   "name": "Tsunami Express Car Wash",
+   "spiders": [
+    "tsunami_express_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "reported",
+   "checked": "2026-11",
+   "policy": "Tsunami Express says you can stay after your car wash for free vacuums and \"complimentary self-service air for your tires\". It's a perk for wash customers, not a public air pump. Only some location pages mention it, so ask an attendant.",
+   "sources": [
+    "https://www.tsunamiexpress.com/"
    ]
   }
  ],

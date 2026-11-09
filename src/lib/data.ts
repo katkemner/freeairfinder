@@ -32,6 +32,7 @@ export type Chain = {
   checked: string; policy: string; sources: string[];
   restrooms?: { note: string; sources: string[] };
   type_label?: string;
+  condition?: 'wash'; // free air only with a car wash
   pressure_check?: 'free' | 'ask' | 'members'; // free tire pressure check, per the chain's own site // e.g. 'Grocery gas station' when the kind's default label doesn't fit
 };
 
@@ -132,6 +133,9 @@ export function meter(l: Loc, now = Date.now()) {
   const s = confState(l, now);
   if (s && s.kind === 'problem') return { ...b, level: 1, text: 'May not be free right now' };
   if (b.cls === 'law') return { ...b, level: 5, text: LAW_NOTE[l.state] ?? 'Free by state law' };
+  const wash = chainBySlug[l.chain]?.condition === 'wash';
+  if (wash && b.cls === 'confirmed') return { ...b, level: 5, text: 'Free with any car wash' };
+  if (wash) return { ...b, level: 4, text: 'Free with a car wash · ask' };
   if (b.cls === 'confirmed' || (s && s.kind === 'fresh')) return { ...b, level: 5, text: 'Free air' };
   const paid = chainBySlug[l.chain]?.paid_note ?? chainBySlug[l.chain]?.meter_note;
   if (b.cls === 'mixed') return { ...b, level: 2, text: `Sometimes free · ${paid ?? 'otherwise about $1.50–$2.50'}` };
@@ -172,7 +176,7 @@ export const prettyHours = (raw: string) => raw.replace(/;\s*/g, ' · ').replace
 export const fmtNum = (n: number) => n.toLocaleString('en-US');
 
 // ── Simple result rows (city/state/chain lists). Mirrors rowData() in public/js/core.js. ──
-const KIND_LABEL: Record<string, string> = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand', air: 'Air machine' };
+const KIND_LABEL: Record<string, string> = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand', air: 'Air machine', wash: 'Car wash' };
 export const placeType = (l: Loc) => (l.chain === 'state-law' || l.chain === 'community' ? KIND_LABEL[l.kind] : chainBySlug[l.chain]?.type_label ?? KIND_LABEL[l.kind] ?? 'Gas station');
 // Short free-air wording for one-line rows: tone 'free' (yellow), 'maybe' (gray), 'bad' (red).
 const LAW_SHORT: Record<string, string> = { CA: 'Free with fuel', CT: 'Free air' };
@@ -181,6 +185,7 @@ export function freeShort(l: Loc, now = Date.now()): { text: string; tone: 'free
   const b = confidenceLabel(l), s = confState(l, now);
   if (s?.kind === 'problem') return { text: 'May not be free', tone: 'bad' };
   if (b.cls === 'law') return { text: LAW_SHORT[l.state] ?? 'Free by law', tone: 'free' };
+  if (chainBySlug[l.chain]?.condition === 'wash') return { text: 'Free with a wash', tone: 'free' };
   const members = /member/i.test(chainBySlug[l.chain]?.paid_note ?? '');
   if (b.cls === 'confirmed' || s?.kind === 'fresh') return { text: members ? 'Free for members' : 'Free air', tone: 'free' };
   if (b.cls === 'mixed') return { text: 'Sometimes free', tone: 'maybe' };

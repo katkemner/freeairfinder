@@ -142,7 +142,8 @@ const typeLabels = Object.fromEntries(meta.chains.filter((c) => c.type_label).ma
 const chainNames = Object.fromEntries(meta.chains.map((c) => [c.slug, c.name.split(' / ')[0]]));
 // Free tire pressure check, from each chain's own site: free (every store) | ask (varies by store) | members
 const pressureCheck = Object.fromEntries(meta.chains.filter((c) => c.pressure_check).map((c) => [c.slug, c.pressure_check]));
-writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, kinds, typeLabels, chainNames, pressureCheck, confirmed, mixed, paidNotes, checked, restroomChains, chainGas, prices, tzs, points }));
+const withWash = meta.chains.filter((c) => c.condition === 'wash').map((c) => c.slug);
+writeFileSync('public/data/points.json', JSON.stringify({ chains: chainSlugs, kinds, typeLabels, chainNames, pressureCheck, confirmed, mixed, paidNotes, withWash, checked, restroomChains, chainGas, prices, tzs, points }));
 // Tiny file for the homepage's country-wide dots (position + color class only).
 {
   const CLS = ['confirmed', 'reported', 'mixed', 'law'];

@@ -268,6 +268,9 @@ window.FAFCore = (function () {
     const recent = x.c && ageDays(x.c[0]) <= FRESH_DAYS ? x.c : null;
     if (recent && recent[1] !== 'working') return { level: 1, text: 'May not be free right now' };
     if (c === 'law') return { level: 5, text: LAW_NOTE[p[7]] || 'Free by state law' };
+    const wash = (data.withWash || []).includes(slug);
+    if (wash && c === 'confirmed') return { level: 5, text: 'Free with any car wash' };
+    if (wash) return { level: 4, text: 'Free with a car wash · ask' };
     if (c === 'confirmed' || (recent && recent[1] === 'working')) return { level: 5, text: 'Free air' };
     const paid = (data.paidNotes || {})[slug];
     if (c === 'mixed') return { level: 2, text: `Sometimes free · ${paid || 'otherwise about $1.50–$2.50'}` };
@@ -479,7 +482,7 @@ window.FAFCore = (function () {
 
 
   // ── Simple rows + details sheet. Mirrors placeType/freeShort/sheetData in src/lib/data.ts. ──
-  const KIND_LABEL = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand', air: 'Air machine' };
+  const KIND_LABEL = { gas: 'Gas station', tire: 'Tire shop', store: 'Store', bike: 'Bike repair stand', air: 'Air machine', wash: 'Car wash' };
   const slugOf = (p) => data.chains[p[2]];
   const placeType = (p) => { const sl = slugOf(p); if (info(p).kd) return KIND_LABEL[info(p).kd]; return (data.typeLabels || {})[sl] || KIND_LABEL[(data.kinds || [])[p[2]]] || 'Gas station'; };
   function cleanRestroom(p) {
@@ -494,6 +497,7 @@ window.FAFCore = (function () {
     const c = cls(p), x = info(p), recent = x.c && ageDays(x.c[0]) <= FRESH_DAYS ? x.c : null;
     if (recent && recent[1] !== 'working') return { text: 'May not be free', tone: 'bad' };
     if (c === 'law') return { text: LAW_SHORT[p[7]] || 'Free by law', tone: 'free' };
+    if ((data.withWash || []).includes(slugOf(p))) return { text: 'Free with a wash', tone: 'free' };
     const members = /member/i.test((data.paidNotes || {})[slugOf(p)] || '');
     if (c === 'confirmed' || recent) return { text: members ? 'Free for members' : 'Free air', tone: 'free' };
     if (c === 'mixed') return { text: 'Sometimes free', tone: 'maybe' };

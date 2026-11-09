@@ -581,6 +581,62 @@
    "sources": [
     "https://www.cenex.com/locations"
    ]
+  },
+  {
+   "slug": "super-star-car-wash",
+   "name": "Super Star Car Wash",
+   "spiders": [
+    "super_star_car_wash_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "confirmed",
+   "checked": "2026-11",
+   "policy": "Super Star Car Wash says every wash comes with free vacuums and tire inflators (\"Stay safe and fill up your tires with free air, on us\"), and its location pages list free tire air inflators. The air is a perk for wash customers, at the vacuum stalls, not a public air pump. Super Star notes amenities can vary by location.",
+   "sources": [
+    "https://www.superstarcarwashaz.com/",
+    "https://www.superstarcarwashaz.com/blog/best-bang-for-your-buck-what-we-offer-free-with-our-washes"
+   ]
+  },
+  {
+   "slug": "caliber-car-wash",
+   "name": "Caliber Car Wash",
+   "spiders": [
+    "caliber_car_wash_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "reported",
+   "checked": "2026-11",
+   "policy": "Caliber Car Wash offers free tire air at its detailing stations for wash customers, so you can check your tire pressure and fill up after your wash. It added tire air starting in 2022, so an older site may not have it yet. Ask an attendant.",
+   "sources": [
+    "https://calibercarwash.com/caliber-announces-snellville-opening/",
+    "https://calibercarwash.com/"
+   ]
+  },
+  {
+   "slug": "tsunami-express",
+   "name": "Tsunami Express Car Wash",
+   "spiders": [
+    "tsunami_express_us"
+   ],
+   "types": [
+    "car_wash"
+   ],
+   "kind": "wash",
+   "condition": "wash",
+   "confidence": "reported",
+   "checked": "2026-11",
+   "policy": "Tsunami Express says you can stay after your car wash for free vacuums and \"complimentary self-service air for your tires\". It's a perk for wash customers, not a public air pump. Only some location pages mention it, so ask an attendant.",
+   "sources": [
+    "https://www.tsunamiexpress.com/"
+   ]
   }
  ],
  "state_law_spiders": [

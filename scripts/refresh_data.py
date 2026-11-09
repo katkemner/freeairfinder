@@ -40,7 +40,7 @@ def main():
     for group in ("chains", "paid_chains"):
         for c in CFG.get(group, []):
             # wawa_full comes from fetch_wawa.py; outscraper_* files are one-time paid pulls (scripts/import_outscraper.py)
-            spiders.update(s for s in c.get("spiders", []) if s not in ("wawa_full", "big_brand_tire_us") and not s.startswith("outscraper_"))
+            spiders.update(s for s in c.get("spiders", []) if s not in ("wawa_full", "big_brand_tire_us", "tsunami_express_us") and not s.startswith("outscraper_"))
 
     failed = []
     for s in sorted(spiders):
@@ -79,6 +79,12 @@ def main():
     except subprocess.CalledProcessError:
         print("  ! CA/CT gas stations: Overpass failed; keeping the old file")
         failed.append("osm_fuel_law_states")
+    # Tsunami Express car washes from its own site (not in All the Places).
+    try:
+        run("python3 scripts/fetch_tsunami.py")
+    except subprocess.CalledProcessError:
+        print("  ! Tsunami Express: location pages failed; keeping the old file")
+        failed.append("tsunami_express_us")
     # Big Brand Tire's own store pages (All the Places' spider for it is broken).
     try:
         run("python3 scripts/fetch_big_brand.py")
