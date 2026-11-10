@@ -11,3 +11,15 @@ One question per post, no "free air near me" in titles, 1-2 posts a month (CLAUD
 ## Outreach leads spotted while searching
 - Local TV/newspaper "tire pressure light on? where to get free air around <city>" stories run every fall
   (e.g. a Charlotte one syndicated on AOL/Yahoo). Point them to the city page. Worth a search each October/November.
+
+## Audit, Nov 10, 2026: town pages and "does [store] have free air" pages
+
+- **No pages for the 3,650 towns with 1-2 spots.** Nobody searches "free air [city]" (Ahrefs: 0 volume for city
+  names), and Google's spam policy names "pages targeted at specific regions or cities that funnel users to one page"
+  and "substantially similar pages" as doorway abuse. Google ran spam updates against scaled content and doorways in
+  2026. Keep the 3-spot minimum for city pages.
+- **Chain page titles already match the question** ("Does Sheetz Have Free Air for Tires?"); no title changes.
+  Sheetz page sits around position 11; it needs links, not rewording.
+- **No separate Walmart / Buc-ee's / AutoZone / Jiffy Lube / Casey's pages for now.** 70-260 searches each, Google's
+  AI answer or the store's own site sits on top, and we can't confirm their policies (rule 8). Possible later: one
+  blog post "Which stores put air in your tires for free?" covering them honestly, within the 1-2 posts a month.
