@@ -118,3 +118,16 @@ Free pressure check ~200 impressions (post Nov 24).
 
 730 visitors (+462%), 1,769 page views (+237%), about 2.4 pages per visitor. Daily visitors: 34 on Nov 2, ~140 on
 Nov 7-9. At that pace: ~4,200 visitors and ~10,000 page views a month.
+
+## Nov 10, 2026: who ranks for the main searches (Ahrefs SERP snapshot, one sample city per search)
+
+| Search | You | FreeAirPump.com (DR 22) | FreeAirPumps.com (DR 0) | Others in top 10 |
+|---|---|---|---|---|
+| free air near me (Atlanta) | #6 (Atlanta page) | #8, #9 | #5 | Yelp #3, Reddit #7 |
+| gas stations with free air | not in top 10 | #2 | #5 | Yelp, Cars.com, Quora, Facebook, Yahoo |
+| free tire air near me | not in top 10 | #3, #5 | #6 | Discount Tire #7, Reddit, Yelp, AirTalk #10 |
+| free air for tires near me (Wichita) | #5 (Wichita page) | #7, #9 | — | Yelp #3, Reddit #6, Jumpstart #8, freeairpump.org #10 |
+| free air pump near me (Wichita) | not in top 10 | #4, #9 | — | Reddit #2, #7, Yelp #3, Jumpstart, freeairpump.org |
+| free air for tires (Wichita) | #9 (Wichita page) | #3, #6 | — | Reddit #2, Yelp #4, Quora, Yahoo |
+
+You: DR 0, 0 referring domains in Ahrefs. FreeAirPump.com: DR 22, 1,024 referring domains to its homepage, ~19k visits/mo.
