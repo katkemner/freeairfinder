@@ -131,3 +131,12 @@ Nov 7-9. At that pace: ~4,200 visitors and ~10,000 page views a month.
 | free air for tires (Wichita) | #9 (Wichita page) | #3, #6 | — | Reddit #2, Yelp #4, Quora, Yahoo |
 
 You: DR 0, 0 referring domains in Ahrefs. FreeAirPump.com: DR 22, 1,024 referring domains to its homepage, ~19k visits/mo.
+
+## Nov 9, 2026: indexing report
+
+1,501 indexed, 150 not: 145 "Crawled - currently not indexed", 3 redirects (normal), 1 canonical alternate (normal),
+1 404 (/cities/woodbury-ct/, crawled Nov 2 when the town had under 3 spots; the page exists now).
+The 145: 137 city pages, 6 "no free air" chain pages (Sunoco, Shell, Love's, Circle K, Valero, Home Depot), 2 state
+pages (Vermont, New Mexico). 136 of them crawled Nov 7. City pages span all sizes (20 with 3 spots, 39 with 10+), in
+the same mix as all city pages, so it's not a thin-page pattern: Google is indexing a new site in batches.
+To do: city pages that drop below 3 spots should redirect to their state page, not 404. Re-check this report Nov 24.
