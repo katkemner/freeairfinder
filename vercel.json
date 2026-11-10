@@ -14,6 +14,506 @@
       "source": "/blog/which-gas-stations-have-free-air/",
       "destination": "/chains/",
       "permanent": true
+    },
+    {
+      "source": "/cities/acampo-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/acampo-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/anza-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/anza-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/auberry-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/auberry-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bala-cynwyd-pa",
+      "destination": "/states/pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bala-cynwyd-pa/",
+      "destination": "/states/pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/barnegat-nj",
+      "destination": "/states/new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/barnegat-nj/",
+      "destination": "/states/new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bass-lake-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bass-lake-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bella-vista-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bella-vista-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bensalem-pa",
+      "destination": "/states/pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bensalem-pa/",
+      "destination": "/states/pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bodfish-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bodfish-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bordentown-nj",
+      "destination": "/states/new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bordentown-nj/",
+      "destination": "/states/new-jersey/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bridgeport-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bridgeport-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/brodheadsville-pa",
+      "destination": "/states/pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/brodheadsville-pa/",
+      "destination": "/states/pennsylvania/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/chester-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/chester-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/coarsegold-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/coarsegold-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/doyle-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/doyle-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/dunlap-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/dunlap-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/friant-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/friant-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/groveland-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/groveland-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/higganum-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/higganum-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/hoopa-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/hoopa-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/idyllwild-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/idyllwild-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/ione-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/ione-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/ithaca-ny",
+      "destination": "/states/new-york/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/ithaca-ny/",
+      "destination": "/states/new-york/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/kernville-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/kernville-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/lake-isabella-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/lake-isabella-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/lakehead-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/lakehead-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/ledyard-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/ledyard-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/leggett-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/leggett-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/lockeford-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/lockeford-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/mad-river-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/mad-river-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/mashantucket-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/mashantucket-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/middle-haddam-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/middle-haddam-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/north-miami-beach-fl",
+      "destination": "/states/florida/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/north-miami-beach-fl/",
+      "destination": "/states/florida/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/north-stonington-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/north-stonington-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/old-mystic-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/old-mystic-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/orleans-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/orleans-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/philo-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/philo-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/piercy-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/piercy-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/pine-valley-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/pine-valley-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/quaker-hill-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/quaker-hill-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/ranchita-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/ranchita-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/redwood-valley-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/redwood-valley-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/stonington-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/stonington-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/thompson-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/thompson-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/weldon-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/weldon-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/whitmore-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/whitmore-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/willow-creek-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/willow-creek-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/wishon-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/wishon-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/wood-village-or",
+      "destination": "/states/oregon/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/wood-village-or/",
+      "destination": "/states/oregon/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/yorkville-ny",
+      "destination": "/states/new-york/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/yorkville-ny/",
+      "destination": "/states/new-york/",
+      "permanent": true
     }
   ],
   "headers": [
