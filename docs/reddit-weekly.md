@@ -23,7 +23,7 @@ Older threads get fewer new readers, but Google and AI answers keep quoting them
 | [r/GoldenCO: Free Gas Station Air?](https://www.reddit.com/r/GoldenCO/comments/1x8fpxw/free_gas_station_air/) (Oct 17) | Free air in Golden | No |
 | [r/pittsburgh: Diabolical](https://www.reddit.com/r/pittsburgh/comments/1xf8s7g/diabolical/) (Oct 26) | Free pumps turning paid | No |
 
-Replies (mention the site only in the three marked Yes):
+Posted by Kat on Nov 10 (all seven). Replies (mention the site only in the three marked Yes):
 
 1. GetGo $3: "Sheetz is still free for air, and there are a bunch around the city (Clairton Blvd, Curry Hollow Rd, William Penn Hwy, Campbells Run Rd). Discount Tire on McKnight Rd will also top you off for free, no purchase needed. After GetGo switched I started mapping the free ones, if it helps: freeairfortires.com"
 2. Athens: "QuikTrip has free air and there are three in Athens (Oconee Connector, Lexington Rd and Atlanta Hwy). Discount Tire on Ultimate Dr and Tire Discounters on Mitchell Bridge Rd will fill you up for free too. For a slow leak, Discount Tire also fixes flats for free if the tire can be patched, so that might solve it for good. I keep a map of free air spots at freeairfortires.com if it helps!"
