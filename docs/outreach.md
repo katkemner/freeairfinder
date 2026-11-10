@@ -226,7 +226,7 @@ Send 3-5 a week, not all at once. Note the date and reply here. Check in Ahrefs 
 | Date sent | Site | Contact | Reply | Linked? |
 |---|---|---|---|---|
 | Nov 4 | Road Ready Foundation | alex@roadreadyfoundation.org | Replied Nov 6 and Nov 9 | |
-| Nov 9 | MoneySmartFamily ($50 offer) | Media@MoneySmartFamily.com | | |
+| Nov 9 | MoneySmartFamily ($50 offer) | Media@MoneySmartFamily.com | Nov 9: Steve said yes, $50 via Zelle after link is live (steveeconaz@gmail.com) | pending |
 | Nov 9 | MoneyPantry ($50 offer) | satrap@moneypantry.com | | |
 | Nov 9 | freesamples.org ($50 offer) | info@freesamples.org | | |
 | (draft) | Hip2Save ($50 offer) | contact@hip2save.com | | |
