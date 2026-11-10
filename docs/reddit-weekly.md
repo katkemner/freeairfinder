@@ -15,7 +15,7 @@ Older threads get fewer new readers, but Google and AI answers keep quoting them
 
 | Thread | Ask | Mentions site? |
 |---|---|---|
-| [r/pittsburgh: GetGo air pump now $3 to use](https://www.reddit.com/r/pittsburgh/comments/1x9bnet/getgo_air_pump_now_3_to_use/) (Oct 18, 755 upvotes) | Where's free air now? | No |
+| [r/pittsburgh: GetGo air pump now $3 to use](https://www.reddit.com/r/pittsburgh/comments/1x9bnet/getgo_air_pump_now_3_to_use/) (Oct 18, 755 upvotes) | Where's free air now? | Yes |
 | [r/Athens: Free Air for Tires?](https://www.reddit.com/r/Athens/comments/1wveqc3/free_air_for_tires/) (Oct 1) | Free pumps for a slow leak | Yes |
 | [r/tuscaloosa: Free tires air pump](https://www.reddit.com/r/tuscaloosa/comments/1xboxqx/free_tires_air_pump/) (Oct 21) | Pumps broken or charge | Yes |
 | [r/palmsprings: two questions](https://www.reddit.com/r/palmsprings/comments/1x7xhrq/ok_two_questions_for_my_ps_peeps/) (Oct 17) | Unreliable pumps | No |
@@ -23,4 +23,13 @@ Older threads get fewer new readers, but Google and AI answers keep quoting them
 | [r/GoldenCO: Free Gas Station Air?](https://www.reddit.com/r/GoldenCO/comments/1x8fpxw/free_gas_station_air/) (Oct 17) | Free air in Golden | No |
 | [r/pittsburgh: Diabolical](https://www.reddit.com/r/pittsburgh/comments/1xf8s7g/diabolical/) (Oct 26) | Free pumps turning paid | No |
 
-Replies are in the chat message of Nov 9 (and below the same day's commit).
+Replies (mention the site only in the three marked Yes):
+
+1. GetGo $3: "Sheetz is still free for air, and there are a bunch around the city (Clairton Blvd, Curry Hollow Rd, William Penn Hwy, Campbells Run Rd). Discount Tire on McKnight Rd will also top you off for free, no purchase needed. After GetGo switched I started mapping the free ones, if it helps: freeairfortires.com"
+2. Athens: "QuikTrip has free air and there are three in Athens (Oconee Connector, Lexington Rd and Atlanta Hwy). Discount Tire on Ultimate Dr and Tire Discounters on Mitchell Bridge Rd will fill you up for free too. For a slow leak, Discount Tire also fixes flats for free if the tire can be patched, so that might solve it for good. I keep a map of free air spots at freeairfortires.com if it helps!"
+3. Tuscaloosa: "The closest one I know is free is the QuikTrip on Buttermilk Rd in Cottondale, about 8 miles out. QT air is free at every store. In town, tire shops like Mavis or Pep Boys will usually top you off if you ask. I have the ones I've found mapped at freeairfortires.com."
+4. Palm Springs: "In California, gas stations have to give free air to anyone who buys fuel, so if a machine wants coins, ask the cashier to turn it on. America's Tire in Palm Springs will also check and fill your tires for free."
+5. Salinas: "The Costco on N Davis Rd has free nitrogen at the Tire Center for members, though not every Costco has a self-serve station, so ask there. Also, any gas station in California has to give you free air if you buy gas. If the machine wants coins, ask inside."
+6. Golden: "Goodyear Auto Service on S Golden Rd does free tire pressure checks and will fill you up. The closest Discount Tire is on W Colfax in Lakewood, and they'll top you off for free too, no purchase needed."
+7. Diabolical: "$3 for air is wild. Sheetz air is still free, and Discount Tire on McKnight will fill them up free too."
+
