@@ -40,3 +40,8 @@ CPCs of $2-3.50 vs about $0.50-1 for free air. Home-services ad rates are higher
 ## Plan if we go
 Start in one state (Ohio) with real local data per city (hours, fees, residents-only, what's accepted, free dump days). Prove it ranks, then expand.
 No thin pages (same rules as free air).
+
+## Build status (Nov 13 2026)
+First version built in this session at /home/user/finddumps (not pushed yet: waiting for an empty private repo katkemner/finddumps).
+Ohio pull: 1,338 Google results (~$4 Outscraper), filtered to 241 public sites: 55 landfills, 44 transfer stations, 126 recycling drop-offs, 15 yard waste, 1 hazardous waste.
+160 pages: home, Ohio, 41 city pages (no near-copies), 116 site pages. Fees/residency/accepted items not added yet.
