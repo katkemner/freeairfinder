@@ -230,6 +230,9 @@ Send 3-5 a week, not all at once. Note the date and reply here. Check in Ahrefs 
 | Nov 9 | MoneyPantry ($50 offer) | satrap@moneypantry.com | | |
 | Nov 9 | freesamples.org ($50 offer) | info@freesamples.org | | |
 | (draft) | Hip2Save ($50 offer) | contact@hip2save.com | | |
+| (draft Nov 13) | Krazy Coupon Lady ($50, GetGo hook, "Not sure where to stop" section) | cakemixmedia@gmail.com | | |
+| (draft Nov 13) | Cars.com (no money, Chicago 33 spots hook) | pr@cars.com | | |
+| Nov 9 | MoneySmartFamily (Steve Economides, $50 Zelle paid Nov 10) | steveeconaz@gmail.com | Yes, wants a call | Live Nov 11, rel="sponsored" |
 | (draft) | Road Ready reply: LinkedIn + link ask | alex@roadreadyfoundation.org | | |
 | (draft) | Thorntons: confirm free air (220 stores) | guestservices@mythorntons.com | | |
 | (draft) | Club Car Wash: confirm tire air (287) | ccwsupport@clubcarwash.com | | |
