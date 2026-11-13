@@ -337,3 +337,5 @@ Emails are probably firstname.lastname@townsquaremedia.com; check each one on th
 **6AM City Austin (76):** "How to keep your car costs down in Austin" uses the same template as the KC article. Use /cities/austin-tx/ (58).
 
 Drafted Nov 13 (no money, local city page hook): Michael Dot Scott, Stacey McAdams, McConnell Adams, Melissa Bartlett, Nathan Bird. Addresses are guessed from the firstname.lastname@townsquaremedia.com pattern. If one bounces, use the station contact page.
+
+Drafted Nov 13: Kids and Car Safety (DR 72), email@kidsandcars.org, winter-dangers page ("Make sure your tires are properly inflated"). Pitch: put the free map next to that tip. No money.
