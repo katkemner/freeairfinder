@@ -107,7 +107,9 @@ Subject: "Question About Your Post" (or "Question: <topic>")
 >
 > I love that you have a whole section about finding air nearby. [one line about their post; add a fix if they list a chain that now charges, e.g. GetGo]
 >
-> Could I pay you $50 to add a link to my map in that section? Happy for it to be marked sponsored.
+> Could I pay you $50 to add a link to my map in that section?
+
+Never offer or accept "marked sponsored": a sponsored link does not count toward DR (lesson from MoneySmartFamily, Nov 2026).
 >
 > I built freeairfortires.com because I could never find free air on Google Maps or a site that consistently updates.
 >
