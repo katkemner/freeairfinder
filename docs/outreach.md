@@ -235,7 +235,7 @@ Send 3-5 a week, not all at once. Note the date and reply here. Check in Ahrefs 
 | (draft Nov 13) | Krazy Coupon Lady ($50, GetGo hook, "Not sure where to stop" section) | cakemixmedia@gmail.com | | |
 | (draft Nov 13) | Cars.com (no money, Chicago 33 spots hook) | pr@cars.com | | |
 | (draft Nov 13) | Family Handyman (no money, rewritten in template) | feedback@familyhandyman.com | | |
-| Nov 13 | Albuquerque Journal (DR 80, no money, 54 ABQ spots hook) | dfriedman@abqjournal.com | YES Nov 13, free; asked her to subscribe to newsletter | Pending: sentence sent |
+| Nov 13 | Albuquerque Journal (DR 80, no money, 54 ABQ spots hook) | dfriedman@abqjournal.com | YES Nov 13, free | Donn says added Nov 13 4:27pm (POSTMORTEM para, links /cities/albuquerque-nm/); not yet visible on live page at 4:30, recheck |
 | (draft Nov 13) | CarParts.com (no money, nofollow) | carparts.research.team@gmail.com | | |
 | Nov 9 | MoneySmartFamily (Steve Economides, $50 Zelle paid Nov 10) | steveeconaz@gmail.com | Yes, wants a call | Live Nov 11, rel="sponsored" |
 | (draft) | Road Ready reply: LinkedIn + link ask | alex@roadreadyfoundation.org | | |
