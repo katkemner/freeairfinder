@@ -335,3 +335,5 @@ Emails are probably firstname.lastname@townsquaremedia.com; check each one on th
 | anchor.travel (21) | Does Every Gas Station Have an Air Pump? | Steve |
 
 **6AM City Austin (76):** "How to keep your car costs down in Austin" uses the same template as the KC article. Use /cities/austin-tx/ (58).
+
+Drafted Nov 13 (no money, local city page hook): Michael Dot Scott, Stacey McAdams, McConnell Adams, Melissa Bartlett, Nathan Bird. Addresses are guessed from the firstname.lastname@townsquaremedia.com pattern. If one bounces, use the station contact page.
