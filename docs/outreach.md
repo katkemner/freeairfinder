@@ -339,3 +339,4 @@ Emails are probably firstname.lastname@townsquaremedia.com; check each one on th
 Drafted Nov 13 (no money, local city page hook): Michael Dot Scott, Stacey McAdams, McConnell Adams, Melissa Bartlett, Nathan Bird. Addresses are guessed from the firstname.lastname@townsquaremedia.com pattern. If one bounces, use the station contact page.
 
 Drafted Nov 13: Kids and Car Safety (DR 72), email@kidsandcars.org, winter-dangers page ("Make sure your tires are properly inflated"). Pitch: put the free map next to that tip. No money.
+Drafted Nov 13: League of American Bicyclists (DR 78, communications@bikeleague.org, "A is for Air", 3,027 bike pumps); USTMA (DR 74, kkleine@ustires.org, PART "check pressure monthly"); Car Care Council (DR 79, info@carcare.org, "inflation improves mpg 3%", replaced the old Nathan Perrine draft).
