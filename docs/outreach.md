@@ -307,3 +307,31 @@ Pages and emails checked live unless noted.
 
 Couldn't verify: NOYS and CARS (sites down), B.R.A.K.E.S. (domain gone), National Safety Council (blocks bots; winter
 checklist reportedly mentions tire pressure, check by hand), Impact Teen Drivers (info@impactteendrivers.org, unverified).
+
+## DR prospects from FreeAirPump's live dofollow backlinks (Ahrefs, Nov 13 2026)
+
+Our DR: 0. DR counts only dofollow links, so rel="sponsored" links (e.g. MoneySmartFamily) don't move it.
+For DR, drop "Happy for it to be marked sponsored" from the template.
+
+**Townsquare Media radio sites:** one article runs on 2-4 station domains, so one yes can add several referring domains.
+Emails are probably firstname.lastname@townsquaremedia.com; check each one on the station's contact page first.
+
+| Author | Article | Domains (DR) | Our local page |
+|---|---|---|---|
+| Michael Dot Scott | Cooler Louisiana Temps: Free Air for Tires (Oct 2025) + Louisiana Cold Snap (Acadiana, 2021) | 973thedawg (48), 1079ishot (43), 999ktdy (38), talkradio960 (28), kpel965 (52), classicrock1051 (30) | /cities/lafayette-la/ (11) |
+| Stacey McAdams | Why Are We Paying So Much For Air? CNY Spots (2022) | wibx950 (52), bigfrog104 (42), lite987 (36), wour (31) | /cities/utica-ny/ (6), /cities/syracuse-ny/ (13) |
+| McConnell Adams | Paying So Much For Air At Gas Stations In Michigan (2020) | witl (43), theticket953 (43), 975now (31), wmmq (27) | /cities/lansing-mi/ (17) |
+| Melissa Bartlett | Solving Amarillo's Problems: Free Air (2023) | kissfm969 (33), 987thebomb (33), thebullamarillo (29), mix941kmxj (28) | /cities/amarillo-tx/ (22) |
+| Nathan Bird | Is It Illegal For Idaho Gas Stations To Charge For Air? (2019) | newsradio1310 (41), mix106radio (35), kezj (32), kool965 (29) | /cities/twin-falls-id/ (8), /cities/boise-id/ (26) |
+
+**Small owner-run blogs** ($50 OK; ask for a normal link, not sponsored):
+
+| Site (DR) | Page | Author |
+|---|---|---|
+| radicalfire.com (37) | Free Air For Tires - 8 Places | Marjolein |
+| freebieshark.com (26) | 2023 Road Trip Tips & Freebies | Jason |
+| frugalreality.com (21) | Best Ways to Get Free Air for Tires Near Me | site owner |
+| carshtuff.com (21) | Tire Pressure: A Complete Guide | — |
+| anchor.travel (21) | Does Every Gas Station Have an Air Pump? | Steve |
+
+**6AM City Austin (76):** "How to keep your car costs down in Austin" uses the same template as the KC article. Use /cities/austin-tx/ (58).
