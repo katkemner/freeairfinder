@@ -238,7 +238,7 @@ Send 3-5 a week, not all at once. Note the date and reply here. Check in Ahrefs 
 | Nov 9 | MoneySmartFamily (Steve Economides, $50 Zelle paid Nov 10) | steveeconaz@gmail.com | Yes, wants a call | Live Nov 11, rel="sponsored" |
 | (draft) | Road Ready reply: LinkedIn + link ask | alex@roadreadyfoundation.org | | |
 | (draft) | Thorntons: confirm free air (220 stores) | guestservices@mythorntons.com | | |
-| (draft) | Club Car Wash: confirm tire air (287) | ccwsupport@clubcarwash.com | | |
+| Nov 13 | Club Car Wash: confirm tire air (287) | ccwsupport@clubcarwash.com | NO (Nov 13): compressors are for cleaning only, not tires. Do not add. | — |
 | (to send) | Hy-Vee: confirm free air (296) | contact form, hy-vee.com | | |
 | (to send) | Rutter's: confirm air machines are free (92) | contact form, rutters.com / 1-800-964-5735 | | |
 | (to send) | Conrad's Tire: free air still at all stores? (~50) | contact page, econrads.com | | |
