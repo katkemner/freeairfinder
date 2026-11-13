@@ -232,6 +232,9 @@ Send 3-5 a week, not all at once. Note the date and reply here. Check in Ahrefs 
 | (draft) | Hip2Save ($50 offer) | contact@hip2save.com | | |
 | (draft Nov 13) | Krazy Coupon Lady ($50, GetGo hook, "Not sure where to stop" section) | cakemixmedia@gmail.com | | |
 | (draft Nov 13) | Cars.com (no money, Chicago 33 spots hook) | pr@cars.com | | |
+| (draft Nov 13) | Family Handyman (no money, rewritten in template) | feedback@familyhandyman.com | | |
+| (draft Nov 13) | Albuquerque Journal (no money, 54 ABQ spots hook) | dfriedman@abqjournal.com | | |
+| (draft Nov 13) | CarParts.com (no money, nofollow) | carparts.research.team@gmail.com | | |
 | Nov 9 | MoneySmartFamily (Steve Economides, $50 Zelle paid Nov 10) | steveeconaz@gmail.com | Yes, wants a call | Live Nov 11, rel="sponsored" |
 | (draft) | Road Ready reply: LinkedIn + link ask | alex@roadreadyfoundation.org | | |
 | (draft) | Thorntons: confirm free air (220 stores) | guestservices@mythorntons.com | | |
