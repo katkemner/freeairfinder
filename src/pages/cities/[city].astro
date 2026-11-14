@@ -84,7 +84,7 @@ const faq = [
     lead={`${locs.length} ${locs.length === 1 ? 'place' : 'places'}`}
     title={`with free air for tires in ${city}, ${state}`}
   ><PriceNote state={state} /></PageHero>
-  <div class="wrap"><p class="city-answer">{summary} Not in {city}? Search any address on <a href="/">{homeAnchor}</a>.</p></div>
+  <div class="wrap"><p class="city-quick">{sure.length > 0 && <span><b>{sure.length}</b> near-certain free</span>}{usually.length > 0 && <span><b>{usually.length}</b> usually free</span>}{open24 > 0 && <span><b>{open24}</b> open 24 hours</span>}<a href="#city-answer">Details</a></p></div>
   <div class="wrap" id="city-lists">
     {law && <p class="note"><strong>{states[state]} law:</strong> {law.summary}</p>}
     <PageFilters target="city-lists" label={`Filter ${city} free air`} />
@@ -95,6 +95,7 @@ const faq = [
         <LocationList items={locs} showCity={false} />
       </div>
     </div>
+    <p class="city-answer" id="city-answer">{summary} Not in {city}? Search any address on <a href="/">{homeAnchor}</a>.</p>
     <InflatorBox />
     <div class="ad-slot" data-slot="city-mid"></div>
     {nearby.length > 0 && (
@@ -125,7 +126,10 @@ const faq = [
   <StickyNear />
 </Base>
 <style>
-  .city-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 4px 0 6px; color: var(--text); }
+  .city-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 22px 0 6px; color: var(--text); }
+  .city-quick { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 2px; font-size: .95rem; color: var(--muted); }
+  .city-quick b { color: var(--text); }
+  .city-quick a { font-size: .9rem; }
   .city-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; margin-top: 8px; }
   .city-map { position: sticky; top: calc(var(--header-h, 63px) + 80px); display: grid; gap: 12px; }
   h2.first { margin-top: 0; }
