@@ -238,3 +238,23 @@ export const BIKE_TIP = ['bike', 'Bike tires?', 'the air hose fits car-style (Sc
 export const PC_TEXT = { free: 'Free pressure check', ask: 'Potential pressure check', members: 'Potential pressure check' } as const;
 export const pressureCheck = (l: Loc) => { const t = chainBySlug[l.chain]?.pressure_check; return t ? PC_TEXT[t] : ''; };
 export const rowFlags = (l: Loc) => [is24(l.hours) ? 'h24' : '', hasRestroom(l) ? 'rr' : '', pressureCheck(l) ? 'pc' : '', l.bike ? 'bike' : ''].filter(Boolean).join(' ');
+
+// Split the policy after its first sentence, so the answer stands alone and the details read as a second short paragraph.
+// Skips periods inside quotes or parentheses.
+export function splitFirstSentence(t: string): [string, string] {
+  let depth = 0, inQ = false;
+  for (let i = 0; i < t.length - 2; i++) {
+    const ch = t[i];
+    if (ch === '"' || ch === '\u201c' || ch === '\u201d') {
+      inQ = !inQ;
+      // A sentence that ends inside a closing quote: ...every time." It's
+      if (!inQ && depth === 0 && /[.!?]/.test(t[i - 1]) && t[i + 1] === ' ' && /[A-Z]/.test(t[i + 2])) return [t.slice(0, i + 1), t.slice(i + 2)];
+    }
+    else if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if ((ch === '.' || ch === '!' || ch === '?') && !inQ && depth === 0 && t[i + 1] === ' ' && /[A-Z]/.test(t[i + 2])) {
+      return [t.slice(0, i + 1), t.slice(i + 2)];
+    }
+  }
+  return [t, ''];
+}

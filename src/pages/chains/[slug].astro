@@ -7,7 +7,7 @@ import InflatorBox from '../../components/InflatorBox.astro';
 import AmenitySummary from '../../components/AmenitySummary.astro';
 import StickyNear from '../../components/StickyNear.astro';
 import { SITE } from '../../config';
-import { chains, byChain, states, stateSlug, fmtNum, groupBy, type Chain } from '../../lib/data';
+import { splitFirstSentence, chains, byChain, states, stateSlug, fmtNum, groupBy, type Chain } from '../../lib/data';
 import { breadcrumbs } from '../../lib/schema';
 
 import PaidChainPage from '../../components/PaidChainPage.astro';
@@ -47,6 +47,7 @@ const faq = [
   { q: `What if the air machine at ${short} charges or is broken?`, a: `Ask an employee. ${isWash ? 'Some sites may not have tire air yet.' : 'Some stations need staff to switch the machine on.'} If a location no longer offers free air, <a href="/report/">let us know</a> and we'll update the listing.` },
 ];
 const others = chains.filter((c) => c.slug !== chain.slug && c.kind === (chain.kind === 'store' ? 'tire' : chain.kind)).slice(0, 6);
+const [policyLead, policyRest] = splitFirstSentence(chain.policy);
 ---
 {paid ? <PaidChainPage chain={paid} others={paidOthers} /> : (
 <Base
@@ -67,7 +68,8 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === (chain.k
       <div class="answer-mark" aria-hidden="true">{yes ? '✓' : '?'}</div>
       <div>
         <span class={`badge ${chain.confidence}`}>{yes ? 'Free here' : mixed ? 'Sometimes free · ask' : 'Usually free · ask'}</span>
-        <p class="answer-text"><strong>{yes ? 'Yes.' : mixed ? 'Sometimes.' : 'Often.'}</strong>{' '}{chain.policy}</p>
+        <p class="answer-text"><strong>{yes ? 'Yes.' : mixed ? 'Sometimes.' : 'Often.'}</strong>{' '}{policyLead}</p>
+        {policyRest && <p class="answer-more">{policyRest}</p>}
         <p class="small muted">Last checked {chain.checked}.
           {chain.sources.length > 0 && <> Sources: {chain.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < chain.sources.length - 1 ? ', ' : ''}</>)}.</>}
         </p>
@@ -118,6 +120,7 @@ const others = chains.filter((c) => c.slug !== chain.slug && c.kind === (chain.k
   .answer.reported .answer-mark { background: var(--pin-reported); }
   .answer.mixed .answer-mark { background: var(--pin-mixed); }
   .answer-text { font-size: 1.12rem; margin: .5em 0; }
+  .answer-more { margin: .2em 0 .6em; color: var(--muted); }
   .two-col { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; }
   @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } .answer { padding: 16px; gap: 12px; } .answer-mark { width: 40px; height: 40px; border-radius: 12px; font-size: 1.1rem; } .answer-text { font-size: 1.04rem; } .chain-map :global(.static-map) { height: 320px !important; } }
 </style>

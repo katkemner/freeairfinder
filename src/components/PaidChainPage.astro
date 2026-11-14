@@ -6,7 +6,7 @@ import PageHero from './PageHero.astro';
 import Faq from './Faq.astro';
 import InflatorBox from './InflatorBox.astro';
 import { SITE } from '../config';
-import { locations, byState, states, stateSlug, chainBySlug, chainName, fmtNum, groupBy } from '../lib/data';
+import { splitFirstSentence, locations, byState, states, stateSlug, chainBySlug, chainName, fmtNum, groupBy } from '../lib/data';
 import { breadcrumbs } from '../lib/schema';
 
 interface Paid { slug: string; name: string; brands: string[]; verdict: string; kind?: string; answer: string; checked: string; sources: string[]; total: number; byState: Record<string, number>; }
@@ -48,6 +48,8 @@ const faq = isStore ? [
   { q: `Is air free at ${c.name} in California?`, a: `Yes, if you buy fuel. California law requires every gas station, including ${c.name}, to give free air and water to fuel customers. In Connecticut it's free at every station while it's open.` },
 ];
 const title = `Does ${titleName} Have Free Air for Tires? ${verdictWord.replace('.', '')}, Plus Free Air Nearby | ${SITE.name}`;
+const [ansLead, ansRest0] = splitFirstSentence(c.answer);
+const ansRest = [ansRest0, !isStore ? `Paid machines usually cost ${PRICE}.` : ''].filter(Boolean).join(' ');
 ---
 <Base
   title={title}
@@ -71,7 +73,8 @@ const title = `Does ${titleName} Have Free Air for Tires? ${verdictWord.replace(
       <div class="answer-mark" aria-hidden="true">{c.verdict === 'Sometimes' ? '?' : '✕'}</div>
       <div>
         <span class="badge mixed">{c.verdict === 'No' ? 'No free air' : c.verdict === 'Usually not' ? 'Usually paid' : 'Varies by station'}</span>
-        <p class="answer-text"><strong>{verdictWord}</strong>{' '}{c.answer}{!isStore && ` Paid machines usually cost ${PRICE}.`}</p>
+        <p class="answer-text"><strong>{verdictWord}</strong>{' '}{ansLead}</p>
+        {ansRest && <p class="answer-more">{ansRest}</p>}
         {lawLine && <p>{lawLine}</p>}
         <p class="small muted">Last checked {checked}.{!isStore && ` ${c.name} doesn't publish a free-air policy.`}{c.sources.length > 0 && <> Sources: {c.sources.map((s, i) => <><a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a>{i < c.sources.length - 1 ? ', ' : ''}</>)}.</>}</p>
       </div>
@@ -125,6 +128,7 @@ const title = `Does ${titleName} Have Free Air for Tires? ${verdictWord.replace(
   .answer p { margin: .4em 0; }
   .answer-mark { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: var(--ink); font: 700 1.4rem var(--display); background: var(--pin-mixed); border: 2px solid var(--ink); }
   .answer-text { font-size: 1.12rem; }
+  .answer-more { margin: .2em 0 .6em; color: var(--muted); }
   .find { margin: 20px 0 8px; padding: 18px 20px; display: grid; gap: 10px; }
   .find-row { display: flex; gap: 10px; }
   .find-row input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--border-2); border-radius: 12px; font: inherit; background: var(--surface); color: var(--text); }
