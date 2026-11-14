@@ -16,16 +16,6 @@
       "permanent": true
     },
     {
-      "source": "/cities/acampo-ca",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/acampo-ca/",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
       "source": "/cities/anza-ca",
       "destination": "/states/california/",
       "permanent": true
@@ -72,16 +62,6 @@
     },
     {
       "source": "/cities/bass-lake-ca/",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/bella-vista-ca",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/bella-vista-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -156,13 +136,13 @@
       "permanent": true
     },
     {
-      "source": "/cities/doyle-ca",
-      "destination": "/states/california/",
+      "source": "/cities/cortland-ny",
+      "destination": "/states/new-york/",
       "permanent": true
     },
     {
-      "source": "/cities/doyle-ca/",
-      "destination": "/states/california/",
+      "source": "/cities/cortland-ny/",
+      "destination": "/states/new-york/",
       "permanent": true
     },
     {
@@ -183,6 +163,16 @@
     {
       "source": "/cities/friant-ca/",
       "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/gales-ferry-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/gales-ferry-ct/",
+      "destination": "/states/connecticut/",
       "permanent": true
     },
     {
@@ -212,6 +202,16 @@
     },
     {
       "source": "/cities/hoopa-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/huron-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/huron-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -252,16 +252,6 @@
     },
     {
       "source": "/cities/kernville-ca/",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/lake-isabella-ca",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/lake-isabella-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -313,6 +303,16 @@
     {
       "source": "/cities/mad-river-ca/",
       "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/marlborough-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/marlborough-ct/",
+      "destination": "/states/connecticut/",
       "permanent": true
     },
     {
@@ -426,12 +426,62 @@
       "permanent": true
     },
     {
+      "source": "/cities/raymond-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/raymond-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
       "source": "/cities/redwood-valley-ca",
       "destination": "/states/california/",
       "permanent": true
     },
     {
       "source": "/cities/redwood-valley-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/rio-dell-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/rio-dell-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/salem-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/salem-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/santa-ysabel-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/santa-ysabel-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/soda-springs-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/soda-springs-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -492,6 +542,16 @@
     },
     {
       "source": "/cities/wishon-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/wofford-heights-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/wofford-heights-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
