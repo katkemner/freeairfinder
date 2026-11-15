@@ -66,6 +66,13 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   <script is:inline defer src={`/js/core.js?v=${V.core}`}></script>
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <slot name="head" />
+  <!-- Analytics counts pages only: searched places and route points are removed from the address before it's sent. -->
+  <script is:inline>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', function (event) {
+      try { var u = new URL(event.url); ['q', 'from', 'to'].forEach(function (k) { u.searchParams.delete(k); }); return Object.assign({}, event, { url: u.toString() }); } catch (e) { return event; }
+    });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

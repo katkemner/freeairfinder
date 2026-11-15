@@ -214,7 +214,7 @@ const examples = [
           ? L.marker([p[0], p[1]], { icon: FAF.tag(pinKind(p), `${pinKind(p) === 'ask' ? 'ASK' : 'FREE'} · ${i + 1}`), title: p[4], alt: `${p[4]}, ${p[5]}` })
           : L.circleMarker([p[0], p[1]], { radius: 6, color: '#0f3d2e', weight: 2, fillColor: FAF.COLORS[c], fillOpacity: 1 });
         m._faf = [p, i];
-        const dir = `https://www.google.com/maps/dir/?api=1&origin=${trip.a.lat},${trip.a.lon}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
+        const dir = `https://www.google.com/maps/dir/?api=1${trip.a.mine ? '' : `&origin=${trip.a.lat},${trip.a.lon}`}&destination=${trip.b.lat},${trip.b.lon}&waypoints=${p[0]},${p[1]}&travelmode=driving`;
         m.on('click', () => { focusCard(i, true); const li = resultsEl.querySelector(`li[data-i="${i}"]`); if (li) C.openSheet(JSON.parse(li.dataset.d)); });
         markers.push(m.addTo(stopLayer));
         const off = s.off < 0.15 ? 'Right on your route' : `${C.miles(s.off).replace(' miles', ' mi').replace(' mile', ' mi')} off route · +${C.minutes(s.detourMin)}`;
@@ -321,7 +321,7 @@ const examples = [
       if (!navigator.geolocation) { statusEl.textContent = 'Your browser doesn\'t share location. Type a city or ZIP instead.'; return; }
       statusEl.textContent = 'Finding your location…';
       navigator.geolocation.getCurrentPosition(
-        (pos) => { myPos = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: 'Your location' }; $('from').value = 'My location'; statusEl.textContent = ''; if ($('to').value.trim()) plan('My location', $('to').value); else $('to').focus(); },
+        (pos) => { myPos = { lat: +pos.coords.latitude.toFixed(3), lon: +pos.coords.longitude.toFixed(3), label: 'Your location', mine: true }; $('from').value = 'My location'; statusEl.textContent = ''; if ($('to').value.trim()) plan('My location', $('to').value); else $('to').focus(); },
         () => { statusEl.textContent = 'Location was blocked. Type a city or ZIP instead.'; },
         { timeout: 10000, maximumAge: 300000 }
       );

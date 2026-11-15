@@ -312,9 +312,10 @@ window.FAFCore = (function () {
 
   // ── Driving times (OSRM table) from one point to many ─────────
   // Returns [{ min, mi }] in the same order as pts, or null if the router isn't reachable.
+  // Privacy: the visitor's own position is rounded to 3 decimals (about 100 m) before it leaves the browser.
   async function driveTimes(from, pts) {
     if (!CFG.routerUrl || !pts.length) return null;
-    const coords = [`${from.lon.toFixed(5)},${from.lat.toFixed(5)}`, ...pts.map((p) => `${(+p[1]).toFixed(5)},${(+p[0]).toFixed(5)}`)].join(';');
+    const coords = [`${from.lon.toFixed(3)},${from.lat.toFixed(3)}`, ...pts.map((p) => `${(+p[1]).toFixed(5)},${(+p[0]).toFixed(5)}`)].join(';');
     try {
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
       const r = await fetch(`${CFG.routerUrl.replace(/\/$/, '')}/table/v1/driving/${coords}?sources=0&annotations=duration,distance`, { signal: ctl.signal });
