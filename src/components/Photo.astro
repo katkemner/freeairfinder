@@ -1,0 +1,20 @@
+---
+import { photoSrc, type Photo } from '../lib/photos';
+interface Props { photo: Photo; priority?: boolean; caption?: boolean; }
+const { photo, priority = false, caption = true } = Astro.props;
+---
+<figure class="photo">
+  <img
+    src={photoSrc(photo, 1200)}
+    srcset={`${photoSrc(photo, 800)} 800w, ${photoSrc(photo, 1200)} 1200w`}
+    sizes="(max-width: 760px) 100vw, 720px"
+    width={photo.w} height={photo.h} alt={photo.alt}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async"
+  />
+  {caption && photo.caption && <figcaption>{photo.caption}</figcaption>}
+</figure>
+<style>
+  .photo { margin: 18px 0 22px; }
+  .photo img { display: block; width: 100%; height: auto; border-radius: var(--radius, 14px); border: 1px solid var(--border); background: var(--surface); }
+  .photo figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+</style>

@@ -1,5 +1,7 @@
 ---
 import Post from '../../layouts/Post.astro';
+import Photo from '../../components/Photo.astro';
+import { PHOTOS } from '../../lib/photos';
 
 const faq = [
   { q: 'How often should you check tire pressure?', a: "At least once a month, plus before a long trip and when the weather turns cold. That's NHTSA's advice, and it includes the spare. Tires slowly lose air on their own, so a monthly check catches it before it matters." },
@@ -53,6 +55,7 @@ const faq = [
   <p>Don't trust the squeeze test or eyeballing the bulge. A tire that's several PSI low usually looks exactly like one that's full.</p>
 
   <h2>Where to check and fill your tires for free</h2>
+  <Photo photo={PHOTOS.machineExcel35} />
   <p>You can check pressure anywhere, but if a tire is low you'll need air. Gas stations known for free air at most stores include <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a> and <a href="/chains/kwik-trip/">Kwik Trip</a>. By law, every gas station in California has to give free air to customers who buy fuel, and every station in Connecticut has to provide it while it's open. Search our map of <a href="/">free air for tires near me</a> to find the closest spot, with hours and driving time.</p>
 
   <h2>What the numbers mean</h2>

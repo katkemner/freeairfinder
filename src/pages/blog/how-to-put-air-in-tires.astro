@@ -1,5 +1,7 @@
 ---
 import Post from '../../layouts/Post.astro';
+import Photo from '../../components/Photo.astro';
+import { PHOTOS } from '../../lib/photos';
 
 const faq = [
   { q: 'How much air should I put in my tires?', a: "The amount on the sticker inside the driver's door jamb. Most cars are 30 to 35 PSI. The number on the tire itself is the maximum it can hold, so don't fill to that." },
@@ -18,6 +20,7 @@ const faq = [
   <p>Tires are best checked cold, before you've driven more than a mile or two. If you have to drive to the air, that's fine: the reading will be a few PSI high, so fill to the sticker number and leave it.</p>
 
   <h2>Filling up, step by step</h2>
+  <Photo photo={PHOTOS.machine35} />
   <ol class="steps">
     <li>Park with the hose in reach of all four tires. Most hoses are short. Pull in so the machine sits near the middle of the car, and turn off the engine.</li>
     <li>Take off all four valve caps first and put them in your pocket. Caps left on the ground are how most of them get lost.</li>

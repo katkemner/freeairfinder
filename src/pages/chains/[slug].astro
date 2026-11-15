@@ -6,6 +6,8 @@ import Faq from '../../components/Faq.astro';
 import InflatorBox from '../../components/InflatorBox.astro';
 import AmenitySummary from '../../components/AmenitySummary.astro';
 import StickyNear from '../../components/StickyNear.astro';
+import Photo from '../../components/Photo.astro';
+import { PHOTOS, CHAIN_PHOTOS, photoSrc } from '../../lib/photos';
 import { SITE } from '../../config';
 import { splitFirstSentence, chains, byChain, states, stateSlug, fmtNum, groupBy, type Chain } from '../../lib/data';
 import { breadcrumbs } from '../../lib/schema';
@@ -48,10 +50,12 @@ const faq = [
 ];
 const others = chains.filter((c) => c.slug !== chain.slug && c.kind === (chain.kind === 'store' ? 'tire' : chain.kind)).slice(0, 6);
 const [policyLead, policyRest] = splitFirstSentence(chain.policy);
+const chainPhoto = !paid && CHAIN_PHOTOS[chain.slug] ? PHOTOS[CHAIN_PHOTOS[chain.slug]] : null;
 ---
 {paid ? <PaidChainPage chain={paid} others={paidOthers} /> : (
 <Base
   title={`Does ${titleName} Have Free Air for Tires? ${fmtNum(locs.length)} Locations | ${SITE.name}`}
+  og={chainPhoto ? { url: photoSrc(chainPhoto, 1200, 'jpg'), w: chainPhoto.w, h: chainPhoto.h, alt: chainPhoto.alt } : undefined}
   description={`${answer.slice(0, 140)} See all ${fmtNum(locs.length)} ${short} locations on a map.`}
   schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -75,6 +79,8 @@ const [policyLead, policyRest] = splitFirstSentence(chain.policy);
         </p>
       </div>
     </div>
+
+    {chainPhoto && <Photo photo={chainPhoto} priority />}
 
     <h2>{short} locations with free air</h2>
     <div class="chain-map"><Map items={locs} height="460px" /></div>
