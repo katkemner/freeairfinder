@@ -4,6 +4,8 @@
 // Options in the iframe address: ?q=Columbus, OH (start with a place) · &n=5 (how many results, 3-10).
 // Not indexed (it's a tool, not a page) and left out of the sitemap.
 import { SITE } from '../config';
+import { locations, fmtNum } from '../lib/data';
+const totalLabel = `${fmtNum(Math.floor(locations.length / 1000) * 1000)}+`;
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const ver = (f: string) => { try { return createHash('md5').update(readFileSync(`public/${f}`)).digest('hex').slice(0, 8); } catch { return '0'; } };
@@ -63,11 +65,11 @@ const logo = readFileSync('scripts/brand/logo-small.svg', 'utf8').trim()
       </form>
       <button type="button" class="near" id="me">Use my location</button>
     </div>
-    <p class="status" id="st" aria-live="polite">Free air for tires at 25,000+ gas stations and tire shops across the US.</p>
+    <p class="status" id="st" aria-live="polite">Free air for tires at {totalLabel} gas stations, tire shops and other places across the US.</p>
     <ol id="out"></ol>
     <div class="foot">
       <a id="all" href={`${SITE.url}/`} target="_blank" rel="noopener">See all on the map</a>
-      <span>Powered by <a href={`${SITE.url}/`} target="_blank" rel="noopener">Free Air for Tires</a></span>
+      <span>Powered by <a href={`${SITE.url}/`} target="_blank" rel="noopener">Free Air for Tires</a> · Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
     </div>
   </div>
   <script is:inline>
