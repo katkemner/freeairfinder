@@ -82,6 +82,7 @@ const faq = [
           <button class="btn accent" type="submit">Find air</button>
         </form>
         <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="svc-credit">Address search: US Census &amp; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="nofollow noopener">OpenStreetMap</a></p>
         <div class="quick">
           {['Columbus, OH', 'Phoenix, AZ', 'Philadelphia, PA', 'Milwaukee, WI'].map((c) => <button type="button" class="quick-chip" data-q={c}>{c}</button>)}
         </div>
@@ -114,6 +115,7 @@ const faq = [
         <div id="filters" class="fbar" aria-label="Filter results"></div>
       </div>
       <ul id="results" class="rows"></ul>
+      <p class="svc-credit">Drive times: <a href="https://project-osrm.org/" target="_blank" rel="nofollow noopener">OSRM</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="nofollow noopener">OpenStreetMap</a> contributors</p>
       <div id="results-empty" class="empty">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>
         <p>Search a city or ZIP, or tap <strong>Near me</strong>, to see the closest free air.</p>

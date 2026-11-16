@@ -60,6 +60,7 @@ const examples = [
       </div>
     </form>
     <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="svc-credit">Address search: US Census &amp; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="nofollow noopener">OpenStreetMap</a> · Routes and drive times: <a href="https://project-osrm.org/" target="_blank" rel="nofollow noopener">OSRM</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="nofollow noopener">OpenStreetMap</a> contributors</p>
     <div class="quick">
       <span class="muted small">Try:</span>
       {examples.map(([a, b]) => <button type="button" class="quick-chip" data-from={a} data-to={b}>{a.split(',')[0]} → {b.split(',')[0]}</button>)}
