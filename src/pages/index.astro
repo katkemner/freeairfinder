@@ -127,7 +127,38 @@ const faq = [
   <section class="wrap">
     <section class="short-answer" aria-labelledby="short-answer-h">
       <h2 id="short-answer-h">What gas stations have free air for tires near me?</h2>
-      <p class="answer-lead"><strong>Short answer:</strong> as of {asOf}, we map {fmtNum(total)} US gas stations and tire shops with free air for tires. Chains with free air at most or all stores include <a href="/chains/wawa/">Wawa</a> ({n('wawa')} stores with gas), <a href="/chains/quiktrip/">QuikTrip</a> ({n('quiktrip')}), <a href="/chains/kwik-trip/">Kwik Trip</a> ({n('kwik-trip')}), <a href="/chains/sheetz/">Sheetz</a> ({n('sheetz')}), <a href="/chains/stewarts-shops/">Stewart's Shops</a>, <a href="/chains/quickchek/">QuickChek</a> and <a href="/chains/family-express/">Family Express</a>. Tire shops <a href="/chains/discount-tire/">Discount Tire</a>, <a href="/chains/les-schwab/">Les Schwab</a> and <a href="/chains/belle-tire/">Belle Tire</a> fill tires for free during store hours. <a href="/free-air-laws/">California and Connecticut</a> require gas stations to provide free air by law ({lawCount} stations). <a href="/chains/kroger/">Kroger</a> fuel centers are free at some stores. Paid air machines usually cost about $1.50 to $2.50.</p>
+      <p class="answer-lead"><strong>Short answer:</strong> as of {asOf}, we map <strong class="answer-num">{fmtNum(total)}</strong> US gas stations and tire shops with free air for tires.</p>
+      <dl class="answer-rows">
+        <div>
+          <dt>Gas stations</dt>
+          <dd>
+            <span class="answer-sub">Chains with free air at most or all stores include:</span>
+            <ul class="chips">
+              <li><a href="/chains/wawa/" aria-label={`Wawa, ${n('wawa')} stores with gas`}>Wawa <span class="chip-n">{n('wawa')}</span></a></li>
+              <li><a href="/chains/quiktrip/" aria-label={`QuikTrip, ${n('quiktrip')} stores`}>QuikTrip <span class="chip-n">{n('quiktrip')}</span></a></li>
+              <li><a href="/chains/kwik-trip/" aria-label={`Kwik Trip, ${n('kwik-trip')} stores`}>Kwik Trip <span class="chip-n">{n('kwik-trip')}</span></a></li>
+              <li><a href="/chains/sheetz/" aria-label={`Sheetz, ${n('sheetz')} stores`}>Sheetz <span class="chip-n">{n('sheetz')}</span></a></li>
+              <li><a href="/chains/stewarts-shops/">Stewart's Shops</a></li>
+              <li><a href="/chains/quickchek/">QuickChek</a></li>
+              <li><a href="/chains/family-express/">Family Express</a></li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Tire shops</dt>
+          <dd>
+            <ul class="chips">
+              <li><a href="/chains/discount-tire/">Discount Tire</a></li>
+              <li><a href="/chains/les-schwab/">Les Schwab</a></li>
+              <li><a href="/chains/belle-tire/">Belle Tire</a></li>
+            </ul>
+            <span class="answer-sub">Fill tires for free during store hours.</span>
+          </dd>
+        </div>
+        <div><dt>By law</dt><dd><a href="/free-air-laws/">California and Connecticut</a> require gas stations to provide free air ({lawCount} stations).</dd></div>
+        <div><dt>Some stores</dt><dd><a href="/chains/kroger/">Kroger</a> fuel centers are free at some stores.</dd></div>
+        <div><dt>Paid machines</dt><dd>Usually cost about $1.50 to $2.50.</dd></div>
+      </dl>
       <div class="card table-card">
         <table>
           <caption class="sr">Chains with free air for tires, store counts and how sure we are</caption>
@@ -564,7 +595,26 @@ const faq = [
 
   .short-answer { margin-top: 56px; }
   .short-answer h2 { margin-top: 0; }
-  .answer-lead { font-size: 1.06rem; line-height: 1.7; max-width: 900px; }
+  .answer-lead { font-size: 1.06rem; line-height: 1.6; max-width: 900px; margin-bottom: 18px; }
+  .answer-num { font-family: var(--mono); font-weight: 600; letter-spacing: -.01em; }
+  .answer-rows { margin: 0 0 24px; max-width: 900px; display: grid; gap: 0; }
+  .answer-rows > div { display: grid; grid-template-columns: 132px 1fr; gap: 6px 16px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .answer-rows > div:last-child { border-bottom: 1px solid var(--border); }
+  .answer-rows dt { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 4px; }
+  .answer-rows dd { margin: 0; line-height: 1.55; }
+  .answer-rows dd > a { color: var(--accent-text); font-weight: 500; text-decoration: none; }
+  .answer-rows dd > a:hover { text-decoration: underline; }
+  .answer-sub { display: block; color: var(--muted); font-size: .92rem; }
+  .answer-sub + .chips { margin-top: 8px; }
+  .chips + .answer-sub { margin-top: 8px; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-weight: 500; font-size: .94rem; text-decoration: none; }
+  .chips a:hover { border-color: var(--accent-text); }
+  .chip-n { font: 600 .74rem var(--mono); color: var(--accent-text); background: var(--accent-soft); padding: 1px 7px; border-radius: 999px; }
+  @media (max-width: 600px) {
+    .answer-rows > div { grid-template-columns: 1fr; gap: 6px; }
+    .answer-rows dt { padding-top: 0; }
+  }
   .short-answer table td:nth-child(3) { font-family: var(--mono); }
   .tire-score { display: inline-block; font: 600 .74rem var(--mono); padding: 1px 7px; border-radius: 6px; margin-right: 4px; background: var(--surface-2); border: 1px solid var(--border); }
   .tire-score.l5 { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
