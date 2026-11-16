@@ -344,3 +344,14 @@ Drafted Nov 13: Kids and Car Safety (DR 72), email@kidsandcars.org, winter-dange
 Drafted Nov 13: League of American Bicyclists (DR 78, communications@bikeleague.org, "A is for Air", 3,027 bike pumps); USTMA (DR 74, kkleine@ustires.org, PART "check pressure monthly"); Car Care Council (DR 79, info@carcare.org, "inflation improves mpg 3%", replaced the old Nathan Perrine draft).
 Drafted Nov 13 ($50 donation offer; $50 "pay" for trade groups): Road Safe Seniors, DRIVE SMART Virginia, Street Survival (Bill Wade, cc survive@), NETS, SADD. Paste-into-form drafts: RVSEF, Tire Industry Association, ADTSEA. Before sending, check the hooks for Road Safe Seniors, DRIVE SMART VA, Street Survival, NETS, SADD and ADTSEA on the live pages (their sites blocked our fetch or load content by JS).
 Drafted Nov 13 ($50, no sponsored line): radicalfire (marjolein@radicalfire.com), FreebieShark (freebieshark@gmail.com), CarShtuff (contact@carshtuff.com). Paste-into-form: Frugal Reality, Anchor.Travel, 20somethingfinance. Held (in Alex Bebiak's road-safety/tire circle): USTMA, TIA, Street Survival, SADD, ADTSEA, NETS, Road Safe Seniors, DRIVE SMART VA, Kids and Car Safety.
+
+## Nov 16, 2026: FreeAirPump.com backlink check (Frey "swap" method)
+
+Pulled every live FreeAirPump link with DR 15+ or traffic. Almost all are already in this doc (Cars.com, Hip2Save,
+Lifehacker, SlashGear x2, MoneyPantry, MoneySmartFamily, Yakima Herald, Mental Floss, 20somethingfinance, MotorBiscuit,
+Krazy Coupon Lady, ABQ Journal, CarShtuff, Townsquare: bigfrog104/wibx950 and newsradio1310). The rest is spam (PBN
+.store/.xyz pages) or nofollow forums (wikiHow, dcurbanmom, budget101, aaroads).
+New:
+- Bobby Rahal Honda of State College blog "How Often Should I Check My Tire Pressure?" (DR 13, 111 visits/mo, dofollow,
+  links "air machines" to FreeAirPump). No email; use the contact form (/contactus). Point to /cities/state-college-pa/ (13).
+- The Coupon Project (DR 49, Josh Patoka, updated Feb 2026): link is nofollow, so no DR value. Skip for now.
