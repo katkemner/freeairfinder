@@ -8,6 +8,12 @@ export const SITE = {
   about: 'Free Air for Tires is a free map of 29,000+ gas stations, tire shops and other places in the US with free air for tires.',
   // Where "report a change" messages go. Swap for a form URL (Tally, Google Forms, Supabase) later.
   contactEmail: 'hello@freeairfortires.com',
+  // Official brand accounts. Used in the footer (rel="me"), the About page and Organization sameAs.
+  socials: [
+    { name: 'X', handle: '@FreeAirForTires', url: 'https://x.com/FreeAirForTires' },
+    { name: 'Reddit', handle: 'u/FreeAirForTires', url: 'https://www.reddit.com/user/FreeAirForTires/' },
+    { name: 'YouTube', handle: '@FreeAirForTires', url: 'https://www.youtube.com/@FreeAirForTires' },
+  ],
   reportFormUrl: '',
   // Optional URL that accepts a JSON POST of {key, place, result, date, note} for
   // "is the air working?" reports (Formspree, a Supabase function, Zapier hook...).

@@ -21,6 +21,7 @@ const nav = [
 ];
 const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
 const moreActive = nav.some((n) => n.more && active(n.href));
+const SOCIAL_ICONS: Record<string, string> = { 'X': '<path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5Z"/>', 'Reddit': '<path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.8 10.8 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.9 10.9 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6 4.3 4.3 0 0 0 0 .7c0 3.4 3.9 6.1 8.8 6.1s8.8-2.7 8.8-6.1a4.3 4.3 0 0 0 0-.7 2.2 2.2 0 0 0 1.1-2ZM7 13.6a1.6 1.6 0 1 1 1.6 1.6A1.6 1.6 0 0 1 7 13.6Zm8.9 4.2a5.9 5.9 0 0 1-3.9 1.2 5.9 5.9 0 0 1-3.9-1.2.4.4 0 0 1 .6-.6 5 5 0 0 0 3.3 1 5 5 0 0 0 3.3-1 .4.4 0 1 1 .6.6Zm-.3-2.6a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6Z"/>', 'YouTube': '<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/>' };
 ---
 <!doctype html>
 <html lang="en">
@@ -117,6 +118,11 @@ const moreActive = nav.some((n) => n.more && active(n.href));
         <a href="/" class="logo footer-logo">{SITE.name}</a>
         <p class="muted">{SITE.about} Every listing says how sure we are: free here, usually free, sometimes free, or free by state law.</p>
         <p class="muted small">Policies can vary by location. Check at the pump before you rely on it.</p>
+        <ul class="socials" aria-label="Free Air for Tires on social media">
+          {SITE.socials.map((sn) => (
+            <li><a href={sn.url} rel="me noopener" target="_blank" aria-label={`${SITE.name} on ${sn.name} (${sn.handle})`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={SOCIAL_ICONS[sn.name]} /><span>{sn.name}</span></a></li>
+          ))}
+        </ul>
       </div>
       <div>
         <h2 class="footer-h">Explore</h2>
@@ -227,6 +233,10 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   .footer-grid a:not(.logo):hover { opacity: 1; color: var(--accent); }
   .footer-logo { margin-bottom: 8px; color: var(--on-ink); font: italic 800 2rem var(--display); text-transform: uppercase; gap: 0; }
   .footer-logo::after { content: '.'; color: var(--accent); }
+  .socials { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .footer-grid .socials a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; font-size: .86rem; opacity: .9; }
+  .footer-grid .socials a:hover { border-color: var(--accent); }
+  .socials svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
   .credits { border-top: 1px solid rgba(255,255,255,.1); margin-top: 36px; padding-top: 18px; color: var(--on-ink-muted); font-size: .78rem; }
   .credits a { color: var(--on-ink-muted); }
   @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > div:first-child { grid-column: 1 / -1; } }
