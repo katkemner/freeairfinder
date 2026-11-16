@@ -10,7 +10,7 @@ export const organization = {
   name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/icon-512.png`,
   description: SITE.about,
   email: SITE.contactEmail,
-  founder: { '@type': 'Person', name: 'Kat', url: `${SITE.url}/about/#who` },
+  founder: { '@type': 'Person', name: 'Kat', url: `${SITE.url}/about/#who`, image: `${SITE.url}/img/photos/kat-free-air-for-tires-founder-480.jpg` },
 };
 
 export const website = {
