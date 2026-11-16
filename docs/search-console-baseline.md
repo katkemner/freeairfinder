@@ -140,3 +140,9 @@ The 145: 137 city pages, 6 "no free air" chain pages (Sunoco, Shell, Love's, Cir
 pages (Vermont, New Mexico). 136 of them crawled Nov 7. City pages span all sizes (20 with 3 spots, 39 with 10+), in
 the same mix as all city pages, so it's not a thin-page pattern: Google is indexing a new site in batches.
 To do: city pages that drop below 3 spots should redirect to their state page, not 404. Re-check this report Nov 24.
+
+## Nov 16, 2026: weekly pull
+
+Skipped: Ahrefs has no projects yet, so no Search Console data. To connect: in Ahrefs Webmaster Tools add
+freeairfortires.com as a project and choose "Import from Google Search Console". Until then, check by hand in
+Search Console: Performance, query "free air near me", Pages tab (homepage should get nearly all clicks).

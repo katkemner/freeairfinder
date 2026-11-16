@@ -4,6 +4,41 @@ Weekly list (Monday task). Reddit is a community, not a billboard: answer the qu
 freeairfortires.com in at most one or two replies a week, never "check my site" or "DM me".
 Reddit links are nofollow; the value is visitors and AI answers that quote threads.
 
+## Nov 16, 2026: Monday check
+
+**No new threads found this week.** Reddit blocks searches from this tool (403 on reddit.com, old.reddit.com and RSS),
+and web search doesn't index Reddit threads under a week old. Same as Nov 9. Two ways to fix it:
+- Kat spends 2 minutes on her phone: open these searches (sorted by new, past week) and pick 3:
+  [free air tires](https://www.reddit.com/search/?q=free+air+tires&sort=new&t=week) ·
+  [tire pressure light](https://www.reddit.com/search/?q=tire+pressure+light&sort=new&t=week) ·
+  [air pump charging](https://www.reddit.com/search/?q=air+pump+tires+charge&sort=new&t=week) ·
+  [r/tires new](https://www.reddit.com/r/tires/new/)
+- Or paste thread links into chat and I'll write the replies.
+
+### Ready-made replies for this week's likely questions (cold snap season)
+
+Edit the place names to fit the thread. Mention the site in at most one.
+
+1. **"Tire pressure light came on this morning, is something wrong?"**
+   "Probably just the cold. Tires lose about 1 PSI for every 10 degrees the temperature drops, and the light comes on
+   when a tire is about 25% low, so a cold morning can tip it over. Check all four with a gauge before you drive much
+   (the right number is on the sticker inside the driver's door, not the one on the tire) and top them up. If the light
+   blinks for a minute when you start the car and then stays on, that's a sensor problem, not low air."
+2. **"Filled my tires and the light is still on"**
+   "Usually it goes off after a few miles of driving. If not, check the spare (some cars monitor it) and see if your car
+   has a TPMS reset button or a reset in the settings menu. If it's blinking at startup, a sensor battery is probably
+   dead; they last around 5 to 10 years."
+3. **"Where can I get free air? The machine here wants $2"** (mention the site here only)
+   "Depends where you are, but chains like Wawa, Sheetz, QuikTrip, Kwik Trip and QuickChek have free air at most stores,
+   and Discount Tire, Les Schwab and Belle Tire will fill you up free with no purchase. In California and Connecticut
+   gas stations have to give free air to customers, so ask the cashier to switch it on. I keep a map of free spots at
+   freeairfortires.com if that helps."
+4. **"Do I need nitrogen? The shop wants to charge me"**
+   "Not really. Regular air is already about 78% nitrogen. Nitrogen leaks a little slower, but checking your pressure
+   once a month does the same job for free. If your tires have green caps you can still top them up with regular air."
+
+Search Console: still no Ahrefs project connected (see search-console-baseline.md).
+
 ## Nov 9, 2026: Monday check
 
 Searched for new threads (Nov 1-9): none indexed yet. This week's list is the October threads below.
