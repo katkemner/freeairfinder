@@ -12,7 +12,7 @@ const dataDate = JSON.parse(readFileSync('./src/data/meta.json', 'utf8')).dataDa
 const postDates = {};
 for (const m of readFileSync('./src/lib/posts.ts', 'utf8').matchAll(/slug: '([^']+)'[\s\S]*?(?:updated|date): '(\d{4}-\d{2}-\d{2})'/g)) postDates[m[1]] = m[2];
 const PAGE_DATES = {
-  '/about/': '2026-10-26',
+  '/about/': '2026-11-16',
   '/privacy/': '2026-11-16',
   '/free-air-laws/': '2026-10-26',
   '/tire-pressure/': '2026-10-26',

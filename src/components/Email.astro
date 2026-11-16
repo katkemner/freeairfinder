@@ -3,9 +3,9 @@
 // parts and joined in the browser (see the "eml" script in Base.astro). Without JavaScript it shows
 // "hello at freeairfortires dot com".
 import { SITE } from '../config';
-interface Props { subject?: string; body?: string; label?: string; class?: string; }
-const { subject, body, label, class: cls = '' } = Astro.props;
-const [user, domain] = SITE.contactEmail.split('@');
+interface Props { subject?: string; body?: string; label?: string; class?: string; address?: string; }
+const { subject, body, label, class: cls = '', address = SITE.contactEmail } = Astro.props;
+const [user, domain] = address.split('@');
 const q = [subject && `subject=${encodeURIComponent(subject)}`, body && `body=${encodeURIComponent(body)}`].filter(Boolean).join('&');
 ---
 <a class={`eml ${cls}`.trim()} data-u={user} data-d={domain} data-q={q || undefined} data-label={label ? '1' : undefined}>{label ?? `${user} at ${domain.replace(/\.([a-z]+)$/, ' dot $1')}`}</a>
