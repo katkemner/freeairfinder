@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../config';
+import Email from '../components/Email.astro';
 ---
 <Base title={`Privacy Policy | ${SITE.name}`} description={`How ${SITE.name} handles your information.`}>
   <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Privacy' }]} title="Privacy policy" />
@@ -10,10 +11,10 @@ import { SITE } from '../config';
     <p><strong>Maps:</strong> map images load from OpenStreetMap's tile servers, which see your IP address and the map area you're viewing, like any website you visit. Fonts are served from this site, not from Google.</p>
     <p><strong>Address search:</strong> if you type a street address, it's sent to our server and on to the US Census Bureau's address lookup (or OpenStreetMap's, as a backup) to find its location. We don't keep it, beyond our hosting provider's short-term server logs. Your last search is remembered only in your own browser so the page can show your area next time.</p>
     <p><strong>Route planner:</strong> when you plan a route, the start and end points are sent to a directions service (OSRM, using OpenStreetMap data) to get the driving route. If you start from "My location", it's rounded to about a city block first, isn't added to the page address, and isn't put in Google Maps direction links (Google Maps uses your phone's location instead). We don't store route points. Typed start and end points appear in the page address so you can share or bookmark the route.</p>
-    <p><strong>"Is it working?" reports:</strong> when you send a report we receive the place, what you found, the date you checked, any optional answers (restrooms, auto-stop air, gas price) and any note you add. If you send it by email, we also see your email address. We use reports only to update listings.</p>
+    <p><strong>"Is it working?" reports:</strong> when you send a report we receive the place, what you found, the date you checked, any optional answers (restrooms, auto-stop air, gas price) and any note you add. If you send it by email, we also see your email address. We use reports only to update listings. We keep report emails for up to 12 months, then delete them. The details used on the map (the place, date and result) are kept without your name or email address.</p>
     <p><strong>Ads and affiliate links:</strong> this site may show ads and use affiliate links (for example, Amazon). Those partners may use cookies to measure clicks and show relevant ads. As an Amazon Associate we earn from qualifying purchases.</p>
     <p><strong>Visitor stats:</strong> we use Vercel Web Analytics to count page views. It uses no cookies and does not identify you. Searched places and route start and end points are removed from the page address before a visit is counted.</p>
-    <p><strong>Contact:</strong> <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+    <p><strong>Contact:</strong> <Email /></p>
     <p class="muted small">Update this page with your ad network's required wording before you turn ads on.</p>
   </div>
 </Base>

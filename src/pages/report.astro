@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../config';
-const subject = encodeURIComponent('Free air report');
-const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / no / broken / needs token):\nDate you checked:\n');
+import Email from '../components/Email.astro';
+const [emailUser, emailDomain] = SITE.contactEmail.split('@');
+const subject = 'Free air report';
+const body = 'Place name:\nAddress:\nIs the air free? (yes / no / broken / needs token):\nDate you checked:\n';
 ---
 <Base title={`Report Free Air or a Change | ${SITE.name}`} description="Was the air free and working? Know a place with free air, or found a listing that's wrong? Tell us and we'll update the map.">
   <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Report' }]} title="Is the air working?" />
@@ -56,7 +58,7 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
       <p class="muted small">Places confirmed in the last 90 days get a <span class="badge fresh">Working recently</span> badge.</p>
       {SITE.reportFormUrl
         ? <a class="btn" href={SITE.reportFormUrl} target="_blank" rel="noopener">Open the report form</a>
-        : <a class="btn" href={`mailto:${SITE.contactEmail}?subject=${subject}&body=${body}`}>Email a report</a>}
+        : <Email class="btn" label="Email a report" subject={subject} body={body} />}
     </div>
 
     <form id="suggest" class="card confirm suggest">
@@ -80,7 +82,8 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
       <p id="sdone" class="note" hidden></p>
     </form>
   </div>
-  <script is:inline define:vars={{ endpoint: SITE.confirmEndpoint, email: SITE.contactEmail }}>
+  <script is:inline define:vars={{ endpoint: SITE.confirmEndpoint, emailUser, emailDomain }}>
+    const email = emailUser + '@' + emailDomain;
     (() => {
       const form = document.getElementById('suggest');
       const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -108,7 +111,8 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
       });
     })();
   </script>
-  <script is:inline define:vars={{ endpoint: SITE.confirmEndpoint, email: SITE.contactEmail }}>
+  <script is:inline define:vars={{ endpoint: SITE.confirmEndpoint, emailUser, emailDomain }}>
+    const email = emailUser + '@' + emailDomain;
     const qs = new URLSearchParams(location.search);
     const key = qs.get('key'), place = qs.get('place');
     if (key && /^[a-z0-9-]{3,60}$/.test(key)) {
@@ -130,7 +134,8 @@ const body = encodeURIComponent('Place name:\nAddress:\nIs the air free? (yes / 
           key, place, result: f.get('result'), date: f.get('date'),
           auto_psi: f.get('auto_psi') || '', restroom_clean: f.get('restroom_clean') || '',
           price_regular: price > 1 && price < 15 ? price.toFixed(2) : '',
-          note: (f.get('note') || '').replace(/[\r\n,]+/g, ' ').trim(),
+          // Plain text only: no line breaks, commas, tabs or quotes, and a leading = + - @ can't act as a spreadsheet formula.
+          note: (f.get('note') || '').replace(/[\r\n,\t"]+/g, ' ').trim().replace(/^[=+\-@]/, "'$&"),
         };
         const done = document.getElementById('done');
         const btn = form.querySelector('button');

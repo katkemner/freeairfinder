@@ -66,6 +66,16 @@ const moreActive = nav.some((n) => n.more && active(n.href));
   <script is:inline defer src={`/js/core.js?v=${V.core}`}></script>
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <slot name="head" />
+  <!-- Contact links: the address is assembled here so bots reading the page source don't see it. -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a.eml[data-u]').forEach(function (a) {
+        var addr = a.dataset.u + '@' + a.dataset.d;
+        a.href = 'mailto:' + addr + (a.dataset.q ? '?' + a.dataset.q : '');
+        if (!a.dataset.label) a.textContent = addr;
+      });
+    });
+  </script>
   <!-- Analytics counts pages only: searched places and route points are removed from the address before it's sent. -->
   <script is:inline>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
