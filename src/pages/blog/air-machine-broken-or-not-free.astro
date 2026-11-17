@@ -1,0 +1,40 @@
+---
+import Post from '../../layouts/Post.astro';
+
+const faq = [
+  { q: 'Can I ask a gas station to turn on the air for free?', a: "Yes, it's worth asking. Many air machines are switched on from the register, and some stations will start a paid machine for free or hand you a token, especially if you bought gas. In California and Connecticut they may have to (see below)." },
+  { q: 'Do gas stations have to give free air?', a: 'Only in California and Connecticut. California requires free air and water for customers who buy fuel. Connecticut requires free air at licensed stations during business hours, whether or not you buy gas. Everywhere else it is up to the station.' },
+  { q: 'How much does a paid air machine cost?', a: 'Usually about $1.50 to $2.50 for a few minutes of air. Many newer machines take cards, so you no longer need quarters.' },
+  { q: 'Where can I get free air if the gas station charges?', a: 'Chains reported to have free air at most or all stores include Wawa, Sheetz, QuikTrip, Kwik Trip, Stewart\'s Shops, QuickChek and Family Express. Tire shops like Discount Tire and Les Schwab will fill your tires for free during store hours, no purchase needed.' },
+];
+---
+<Post slug="air-machine-broken-or-not-free" faq={faq} readMins={5}>
+  <p>You pull up with the tire light on, and the air machine is either dead or asking for $2. It happens a lot: plenty of stations that used to give air away now charge for it.</p>
+  <p>Before you dig for quarters, there are a few things worth trying. Most of them take a minute.</p>
+
+  <h2>1. Ask inside first</h2>
+  <p>A lot of air machines that look broken or paid are switched on from the register. Walk in and ask: "Can you turn on the air?" Some stations will start a paid machine for free or give you a token, especially if you just bought gas. The worst they can say is no.</p>
+  <p>If the machine looks dead, check the simple things too: some machines need you to set the PSI or press a start button before air comes out, and the hose may be hanging on the other side of the machine.</p>
+
+  <h2>2. Know if the station has to give it to you</h2>
+  <p>Two states require free air by law:</p>
+  <ul>
+    <li><b>California:</b> stations must give free air and water to customers who buy fuel. If you filled up, ask for the air to be switched on or for a token.</li>
+    <li><b>Connecticut:</b> licensed stations must provide free air while they're open, whether or not you buy gas. If the station only has a coin machine, it has to give you coins or a token.</li>
+  </ul>
+  <p>If a station refuses, you can report it: in California to your county's weights and measures office, in Connecticut to the Department of Consumer Protection. Our guide to <a href="/free-air-laws/">free air laws</a> has the details. In every other state, air is up to the station.</p>
+
+  <h2>3. Go where air is free by habit</h2>
+  <p>Some chains are reported to give free air at most or all of their stores: <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a>, <a href="/chains/kwik-trip/">Kwik Trip</a>, <a href="/chains/stewarts-shops/">Stewart's Shops</a>, <a href="/chains/quickchek/">QuickChek</a> and <a href="/chains/family-express/">Family Express</a>. If one is nearby, it's usually the easiest fix.</p>
+  <p>Tire shops are the other good bet. <a href="/chains/discount-tire/">Discount Tire</a> and <a href="/chains/les-schwab/">Les Schwab</a> will check and fill your tires for free during store hours, no purchase needed, and <a href="/chains/belle-tire/">Belle Tire</a> says its self-service air is free around the clock. If the tire keeps going flat, Discount Tire also fixes flats for free when the tire can be safely repaired.</p>
+  <p>The big brands are harder to predict. Most <a href="/chains/shell/">Shell</a>, BP, Exxon and Chevron stations are run by independent owners who set their own air policy, so one may be free and the next one charges.</p>
+
+  <h2>4. Find the next free spot</h2>
+  <p>If this machine is a bust, our map can <a href="/">find free air near you</a>, with drive times and an <em>Open now</em> filter so you don't end up at a closed tire shop. Every listing says how sure we are: free here, usually free, sometimes free, or free by state law.</p>
+
+  <h2>5. Tell other drivers</h2>
+  <p>If a place on our map turned out to be broken or charging, tap the listing and choose <em>Report a problem</em>. You can mark it "not working" or "charging for air," and we update the listing so the next driver doesn't waste the trip. Found a free one we're missing? <a href="/report/#suggest">Suggest a free air spot</a>.</p>
+
+  <h2>When paying is fine</h2>
+  <p>If the light is on and the next free spot is miles away, a paid machine is worth it. It usually costs about $1.50 to $2.50, many take cards now, and a few minutes of air is cheaper than driving on a low tire. Once you're filled up, our guide to <a href="/blog/how-to-put-air-in-tires/">putting air in your tires</a> covers how to get the pressure right, and if the light stays on, see <a href="/blog/tire-pressure-light-on/">what the tire pressure light means</a>.</p>
+</Post>
