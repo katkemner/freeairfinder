@@ -17,7 +17,7 @@ const schema: object[] = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description,
   datePublished: post.date, dateModified: (post as any).updated ?? post.date, mainEntityOfPage: url,
   author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
-  image: photo ? { '@type': 'ImageObject', url: photoJpg, width: photo.w, height: photo.h, caption: photo.alt } : `${SITE.url}/og.png`,
+  image: photo ? { '@type': 'ImageObject', url: photoJpg, contentUrl: photoJpg, width: photo.w, height: photo.h, caption: photo.caption ?? photo.alt, description: photo.alt, representativeOfPage: true, creditText: SITE.name, copyrightNotice: `© ${SITE.name}`, creator: { '@id': ORG_ID }, license: `${SITE.url}/about/#data-use`, acquireLicensePage: `${SITE.url}/about/#data-use` } : `${SITE.url}/og.png`,
 }];
 schema.push(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: post.title, path: `/blog/${slug}/` }]));
 if (faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) });
@@ -32,7 +32,7 @@ const related = POSTS.filter((p) => p.slug !== slug);
       <p class="post-meta"><span>{SITE.name}</span><span>·</span>{(post as any).updated ? <time datetime={(post as any).updated}>Updated {fmtDate((post as any).updated)}</time> : <time datetime={post.date}>{fmtDate(post.date)}</time>}<span>·</span><span>{readMins} minute read</span></p>
     </header>
     <div class="wrap post-body">
-      {photo && <Photo photo={photo} priority caption={false} />}
+      {photo && <Photo photo={photo} priority caption={!!(post as any).heroCaption} />}
       <slot />
       <a class="post-cta" href="/?near=1">
         <span><strong>Low on air right now?</strong> See the closest free air, open now, with driving times.</span>
