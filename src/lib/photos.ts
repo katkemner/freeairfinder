@@ -17,7 +17,7 @@ export const PHOTOS = {
   sheetz: P('sheetz-free-air-machine', '4:3', 'Red Sheetz air machine next to a Sheetz gas station canopy', 'The free air machine at a Sheetz store.'),
   valveChuck: P('tire-valve-stem-air-chuck', '16:9', 'Air chuck pressed onto a tire valve stem, where most tire pressure sensors are mounted', 'Most tire pressure sensors sit inside the wheel, attached to the valve stem.'),
   // Illustrative image supplied by the owner (not a photo of a specific station on our map).
-  outOfOrder: P('air-machine-out-of-order', '4:3', 'Gas station free air machine with an out of order sign taped to it', 'Out of order? Ask inside before you give up on a free air machine.'),
+  outOfOrder: P('air-machine-out-of-order', '4:3', 'Gas station free air machine with an Out of Order, Temporarily Out of Service sign taped to it', 'Out of order? Ask inside before you give up on a free air machine.'),
 } as const;
 
 // Chain pages that have our own photo of the chain's air machine.
