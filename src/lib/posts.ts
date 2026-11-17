@@ -1,6 +1,6 @@
 // Blog registry (newest first). Each post is a page in src/pages/blog/.
 export const POSTS = [
-  { slug: 'air-machine-broken-or-not-free', photo: 'machine35' as const, title: 'Air machine broken or not free? What to do',
+  { slug: 'air-machine-broken-or-not-free', photo: 'outOfOrder' as const, title: 'Air machine broken or not free? What to do',
     description: "The gas station air machine is dead or wants $2. Ask inside, know the California and Connecticut free air laws, and where air is free instead.",
     date: '2026-11-17', tag: 'How-to' },
   { slug: 'nitrogen-vs-air-in-tires', photo: 'nitrogenCap' as const, title: 'Nitrogen vs. air in tires: is nitrogen worth it?',

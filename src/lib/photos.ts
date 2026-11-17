@@ -16,6 +16,8 @@ export const PHOTOS = {
   nitrogenCap: P('nitrogen-green-valve-cap', '16:9', 'Green N2 valve cap on a tire, the sign the tire was filled with nitrogen', 'A green cap marked N2 means the tire was filled with nitrogen.'),
   sheetz: P('sheetz-free-air-machine', '4:3', 'Red Sheetz air machine next to a Sheetz gas station canopy', 'The free air machine at a Sheetz store.'),
   valveChuck: P('tire-valve-stem-air-chuck', '16:9', 'Air chuck pressed onto a tire valve stem, where most tire pressure sensors are mounted', 'Most tire pressure sensors sit inside the wheel, attached to the valve stem.'),
+  // Illustrative image supplied by the owner (not a photo of a specific station on our map).
+  outOfOrder: P('air-machine-out-of-order', '4:3', 'Gas station free air machine with an out of order sign taped to it', 'An out of order sign on a free air machine. Ask inside before you give up on it.'),
 } as const;
 
 // Chain pages that have our own photo of the chain's air machine.
