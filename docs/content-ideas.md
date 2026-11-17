@@ -12,6 +12,12 @@ One question per post, no "free air near me" in titles, 1-2 posts a month (CLAUD
   tire-pressure-light-on post covers blinking vs solid but a dedicated "still on after filling" answer (reset button,
   spare, relearn, drive a few miles) could be its own short post or a bigger FAQ in that post. Check volume first.
 
+- **December 2026 post: How long can you drive on a spare tire?** (planned Nov 17, reminder set for Dec 1).
+  Ahrefs Nov 17: 6,100/mo, KD 1; page 1 includes DR 4 (#10) and DR 19 (#7). Cover "Can you drive on a flat tire?"
+  (2,700/mo, KD 1, DR 16 at #6) as a section. Tie-in: compact spares need ~60 PSI and are usually low. Verify
+  speed/distance limits with tire maker sources. Skip: "how to change a tire" (300k, off topic, AI answer + videos),
+  "how to change a flat tire" (all DR 72+), "patch/fix a flat" (video results; good YouTube topics instead).
+
 ## Outreach leads spotted while searching
 - Local TV/newspaper "tire pressure light on? where to get free air around <city>" stories run every fall
   (e.g. a Charlotte one syndicated on AOL/Yahoo). Point them to the city page. Worth a search each October/November.
