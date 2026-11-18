@@ -5,7 +5,7 @@ export const SITE = {
   tagline: 'Find free air for your tires near you',
   // One identical description used everywhere (site, structured data, llms.txt, social profiles).
   // AI assistants trust a source more when every place describes it the same way.
-  about: 'Free Air for Tires is a free map of 29,000+ gas stations, tire shops and other places in the US with free air for tires.',
+  about: 'Free Air for Tires is a free map of 29,000+ places in the US to get air for your tires, each rated by how sure we are it\'s free.',
   // Where "report a change" messages go. Swap for a form URL (Tally, Google Forms, Supabase) later.
   contactEmail: 'hello@freeairfortires.com',
   // Official brand accounts. Used in the footer (rel="me"), the About page and Organization sameAs.
