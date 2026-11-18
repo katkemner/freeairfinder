@@ -8,9 +8,11 @@ import { dataset } from '../lib/schema';
 import { dataDate, fmtDate, stateLaws } from '../lib/data';
 import { SITE } from '../config';
 import { largestClaim } from '../lib/compare';
-import { chains, locations, byChain, byState, states, stateSlug, fmtNum, cityPages } from '../lib/data';
+import { chains, chainBySlug, locations, byChain, byState, states, stateSlug, fmtNum, cityPages } from '../lib/data';
 
 const total = locations.length;
+// Places rated "Free air" (chain confirmed) or "Free by state law"; the rest are usually/sometimes free (ask first).
+const freeSure = locations.filter((l) => l.status === 'law' || chainBySlug[l.chain]?.confidence === 'confirmed').length;
 const hwyCount = locations.filter((l) => l.hwy).length;
 const evCount = locations.filter((l) => l.ev).length;
 const stateCount = byState.size;
@@ -28,7 +30,7 @@ const initials = (s: string) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(B
 
 const faq = [
   { q: 'Which gas stations have free air?', a: 'Chains widely reported to offer free air include <a href="/chains/wawa/">Wawa</a>, <a href="/chains/sheetz/">Sheetz</a>, <a href="/chains/quiktrip/">QuikTrip</a>, <a href="/chains/kwik-trip/">Kwik Trip / Kwik Star</a> and <a href="/chains/stewarts-shops/">Stewart\'s Shops</a>. Tire shops like <a href="/chains/discount-tire/">Discount Tire</a> and <a href="/chains/les-schwab/">Les Schwab</a> also top off tires for free during store hours.' },
-  { q: 'Does any gas station offer free air?', a: `Yes. Wawa, Sheetz, QuikTrip, Kwik Trip, QuickChek and Stewart's Shops offer free air at their stations as a chain policy, and Costco and Kroger often do too. In California and Connecticut, state law requires gas stations to provide free air. We map ${fmtNum(total)} places with free air for tires across the US.` },
+  { q: 'Does any gas station offer free air?', a: `Yes. Wawa, Sheetz, QuikTrip, Kwik Trip, QuickChek and Stewart's Shops offer free air at their stations as a chain policy, and Costco and Kroger often do too. In California and Connecticut, state law requires gas stations to provide free air. We map ${fmtNum(total)} places to get air for your tires across the US, each rated by how sure we are it's free. ${fmtNum(freeSure)} of them are rated free by chain policy or by state law.` },
   { q: 'Can you inflate your tires for free?', a: 'Yes. Gas station chains like Wawa, Sheetz and QuikTrip have free air machines, and tire shops like Discount Tire, Les Schwab and Belle Tire will check and fill your tires for free during store hours. Where air isn\'t free, machines usually cost about $1.50 to $2.50.' },
   { q: 'Where can I get free air for my tires?', a: 'At gas stations with a free air policy, like Wawa, Sheetz, QuikTrip and Kwik Trip, and at tire shops like Discount Tire, Les Schwab and Belle Tire during store hours. In California and Connecticut, every gas station has to provide free air. Search your address above to see the closest one.' },
   { q: 'Where can I get free air near me?', a: 'For free tire air near you, tap <strong>Find free air near me</strong> at the top of this page, or type your address, city or ZIP. You will see the closest free air pumps with driving time, distance, opening hours and how sure we are that the air is free.' },
@@ -62,7 +64,7 @@ const faq = [
         <img class="hero-machine" src="/img/free-air-machine-360.webp" srcset="/img/free-air-machine-360.webp 360w, /img/free-air-machine-640.webp 640w" sizes="270px" width="360" height="685" alt="Gas station air machine with a FREE AIR sign" fetchpriority="high" decoding="async" />
       </picture>
       <div class="hero-inner">
-        <span class="eyebrow"><span class="pulse"></span>{fmtNum(total)} free air stations<span class="eb-extra"> · Updated {new Date(`${dataDate.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</span></span>
+        <span class="eyebrow"><span class="pulse"></span>{fmtNum(total)} places with free air ratings<span class="eb-extra"> · Updated {new Date(`${dataDate.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</span></span>
         <h1 class="hero-title">Free air <br /><span class="accent-text">for tires</span></h1>
         <p class="hero-h1">If you find yourself asking “where can I find free air for tires near me,” look no further.</p>
         <p class="lede">Free tire air near you: gas stations and tire shops with a free air pump, how sure we are it's free, and how far away it is.</p>
