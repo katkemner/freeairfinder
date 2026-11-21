@@ -46,6 +46,8 @@ const faq = [
       ? `Tire shops generally top off tires for anyone during store hours, but staff may be busy. Ask at the service desk.`
       : `Usually not, but policies can vary by store. In California, stations are only required to give free air to fuel customers.` },
   { q: `How many ${short} locations are there?`, a: `We list ${fmtNum(locs.length)} ${short} locations in ${perState.length} state${perState.length === 1 ? '' : 's'}, from the chain's own store list.` },
+  ...(isTire || isWash || isStore ? [] : [{ q: `How do I use the air pump at ${short}?`, a: `Check the pressure on the sticker inside the driver's door (most cars need 30 to 35 PSI). Take off the valve cap, set that PSI on the machine if it has a dial or buttons, and press the hose firmly onto the valve until it beeps or the gauge reads your number. If nothing comes out, ask inside: some machines are switched on from the register. More tips: <a href="/blog/how-to-put-air-in-tires/">how to put air in your tires</a>.` }]),
+  ...((chain as Chain & { faq?: { q: string; a: string }[] }).faq ?? []),
   { q: `What if the air machine at ${short} charges or is broken?`, a: `Ask an employee. ${isWash ? 'Some sites may not have tire air yet.' : 'Some stations need staff to switch the machine on.'} If a location no longer offers free air, <a href="/report/">let us know</a> and we'll update the listing.` },
 ];
 const others = chains.filter((c) => c.slug !== chain.slug && c.kind === (chain.kind === 'store' ? 'tire' : chain.kind)).slice(0, 6);

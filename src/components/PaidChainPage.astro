@@ -9,7 +9,7 @@ import { SITE } from '../config';
 import { splitFirstSentence, locations, byState, states, stateSlug, chainBySlug, chainName, fmtNum, groupBy } from '../lib/data';
 import { breadcrumbs } from '../lib/schema';
 
-interface Paid { slug: string; name: string; brands: string[]; verdict: string; kind?: string; answer: string; checked: string; sources: string[]; total: number; byState: Record<string, number>; }
+interface Paid { faq?: { q: string; a: string }[]; slug: string; name: string; brands: string[]; verdict: string; kind?: string; answer: string; checked: string; sources: string[]; total: number; byState: Record<string, number>; }
 interface Props { chain: Paid; others: { slug: string; name: string }[]; }
 const { chain: c, others } = Astro.props;
 
@@ -44,6 +44,8 @@ const faq = isStore ? [
 ] : [
   { q: `Does ${c.name} have free air?`, a: `${verdictWord} ${c.answer} ${lawLine}`.trim() },
   { q: `How much does air cost at ${c.name}?`, a: `Where ${c.name} charges, air machines usually cost ${PRICE}, for a few minutes of air. Some stations will switch the machine on for free if you ask inside, especially if you bought gas.` },
+  ...(c.faq ?? []),
+  { q: `How do I use the air pump at ${c.name}?`, a: `Check the pressure on the sticker inside the driver's door (most cars need 30 to 35 PSI). Pay with coins or a card if the machine asks, set that PSI if it has a dial or buttons, and press the hose firmly onto the valve until it beeps or the gauge reads your number. If it won't start, ask inside: some stations switch it on from the register.` },
   { q: `Where can I get free air instead of ${c.name}?`, a: `Chains with free air at most or all stores include ${list(bestNational)}. Search your address on our map to see the closest free air pump, with driving time and hours.` },
   { q: `Is air free at ${c.name} in California?`, a: `Yes, if you buy fuel. California law requires every gas station, including ${c.name}, to give free air and water to fuel customers. In Connecticut it's free at every station while it's open.` },
 ];
