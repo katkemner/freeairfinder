@@ -102,6 +102,7 @@ def main():
     run("python3 scripts/fill_osm_addresses.py")
     run("npm run data")
     run("npm run highway")
+    run("npm run map-image")
 
     today = date.today()
     due = []
