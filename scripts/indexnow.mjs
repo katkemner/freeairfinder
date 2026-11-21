@@ -57,7 +57,14 @@ function fingerprint(html) {
   ].join('\n')
     .replace(/\/_astro\/[^"' )]+/g, '')
     .replace(/\?v=[0-9a-f]+/g, '')
-    .replace(/ data-astro-cid-[\w-]+(="[^"]*")?/g, '');
+    .replace(/ data-astro-cid-[\w-]+(="[^"]*")?/g, '')
+    // Weekly refresh noise that appears on most pages: "As of Nov 21, 2026", "Data last refreshed
+    // 2026-11-21", and the gas price box ("$3.40 ▼ 37¢ this week · week of Nov 16"). Without this,
+    // every weekly refresh would resend almost the whole site.
+    .replace(/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}(?:, 20\d\d)?/g, '')
+    .replace(/\b20\d\d-\d\d-\d\d\b/g, '')
+    .replace(/\$\d+\.\d\d/g, '')
+    .replace(/[▲▼][^<]*/g, '');
   return createHash('sha1').update(parts).digest('hex').slice(0, 16);
 }
 
