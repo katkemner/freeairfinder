@@ -10,10 +10,16 @@
     "preview": "astro preview",
     "highway": "python3 scripts/build_extras.py && python3 scripts/check_highway_access.py && python3 scripts/build_extras.py",
     "indexnow": "node scripts/indexnow.mjs",
-    "refresh": "python3 scripts/refresh_data.py"
+    "refresh": "python3 scripts/refresh_data.py",
+    "map-image": "node scripts/build_map_image.mjs && python3 scripts/encode_map_image.py"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
   }
 }

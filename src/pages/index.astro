@@ -43,10 +43,14 @@ const faq = [
   title={`Free Air Near Me: Gas Stations with Free Air for Tires (${fmtNum(total)} Spots)`}
   description={`Free air near me: Wawa, Sheetz, QuikTrip, Kwik Trip and other gas stations with free air, plus Discount Tire. ${fmtNum(total)} spots with hours and drive times.`}
   canonicalPath="/"
+  og={{ url: '/img/free-air-map-us-1600.jpg', w: 1600, h: 1000, alt: `Map of ${fmtNum(total)} places to get air for tires across the US, rated by how sure we are it\'s free` }}
   schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
-  }, dataset(total)]}
+  }, dataset(total), {
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE.url}/#webpage`, url: `${SITE.url}/`, name: 'Free Air Near Me: Gas Stations with Free Air for Tires',
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE.url}/img/free-air-map-us-1600.jpg`, contentUrl: `${SITE.url}/img/free-air-map-us-1600.jpg`, width: 1600, height: 1000, caption: `Map of ${fmtNum(total)} places to get air for tires across the US`, creditText: SITE.name },
+  }]}
 >
   {largestClaim && (
     <a slot="top" class="top-banner" href="/about/#largest">
@@ -161,6 +165,10 @@ const faq = [
         <div><dt>Some stores</dt><dd><a href="/chains/kroger/">Kroger</a> fuel centers are free at some stores.</dd></div>
         <div><dt>Paid machines</dt><dd>Usually cost about $1.50 to $2.50.</dd></div>
       </dl>
+      <figure class="us-map">
+        <img src="/img/free-air-map-us-1600.webp" srcset="/img/free-air-map-us-800.webp 800w, /img/free-air-map-us-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="1000" alt={`Map of ${fmtNum(total)} places to get air for tires across the US: lime pins are free by chain policy or state law, white pins are usually or sometimes free`} loading="lazy" decoding="async" />
+        <figcaption>Every place on our map: <span class="dot sure"></span> free by chain policy or state law ({fmtNum(freeSure)}), <span class="dot ask"></span> usually or sometimes free, ask first ({fmtNum(total - freeSure)}).</figcaption>
+      </figure>
       <div class="card table-card">
         <table>
           <caption class="sr">Chains with free air for tires, store counts and how sure we are</caption>
@@ -596,6 +604,11 @@ const faq = [
   .fbar:empty, .price-wrap:empty { display: none; }
 
   .short-answer { margin-top: 56px; }
+  .us-map { margin: 4px 0 28px; max-width: 900px; }
+  .us-map img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+  .us-map figcaption { font-size: .88rem; color: var(--muted); margin-top: 8px; }
+  .us-map .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin: 0 2px 0 4px; border: 1.5px solid #0f3d2e; }
+  .us-map .dot.sure { background: #b8f53a; } .us-map .dot.ask { background: #fff; border-color: #3d7a62; }
   .short-answer h2 { margin-top: 0; }
   .answer-lead { font-size: 1.06rem; line-height: 1.6; max-width: 900px; margin-bottom: 18px; }
   .answer-num { font-family: var(--mono); font-weight: 600; letter-spacing: -.01em; }
