@@ -22,7 +22,10 @@ Google treats these as one topic, so one page wins them together. "Free air for 
    - laws / stats / guides: their own question ("Is air free at gas stations in California?")
 4. **Blog posts:** one question per post, written as the title (e.g. "How to check tire pressure").
    Never put the main keyword (or "free air for tires near me") in a post title. Mention free air once or twice in the text and link to the
-   homepage. Add something real (our data, chain policies, state law). 1-2 posts a month, not batches.
+   homepage. Add something real (our data, chain policies, state law). Up to 5 posts a month (owner, Nov 23 2026),
+   each answering a real question; no thin or near-duplicate posts. Before writing, check Ahrefs' parent topic: if it
+   is the homepage family ("free air", "gas stations with free air", "free air near me"), answer it on the homepage
+   instead. If an existing post already covers the question, improve that post rather than writing a new one.
 5. **Links to the homepage use varied wording.** Exact-match "free air near me" / "free air for tires near me" only sparingly
    (e.g. one in-text link per blog post, about 1 in 4 city pages). Mix with "find free air near you",
    "the free air map", "Free Air for Tires". No sitewide exact-match links (header/footer).
