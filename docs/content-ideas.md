@@ -33,3 +33,9 @@ One question per post, no "free air near me" in titles, 1-2 posts a month (CLAUD
 - **No separate Walmart / Buc-ee's / AutoZone / Jiffy Lube / Casey's pages for now.** 70-260 searches each, Google's
   AI answer or the store's own site sits on top, and we can't confirm their policies (rule 8). Possible later: one
   blog post "Which stores put air in your tires for free?" covering them honestly, within the 1-2 posts a month.
+
+## Nov 23, 2026 (Monday check)
+- **"Should I check my tires before a road trip?"** Seasonal (Thanksgiving, summer). Could pair with the route planner.
+  Check Ahrefs parent topic first (CLAUDE.md rule 4).
+- Done this week: "Where can I get a flat tire fixed for free?" drafted (branch preview/flat-repair-post).
+

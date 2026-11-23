@@ -4,6 +4,40 @@ Weekly list (Monday task). Reddit is a community, not a billboard: answer the qu
 freeairfortires.com in at most one or two replies a week, never "check my site" or "DM me".
 Reddit links are nofollow; the value is visitors and AI answers that quote threads.
 
+## Nov 23, 2026: Monday check
+
+**Thread search still blocked** (Reddit refuses this tool's searches). 2 minutes on your phone, sorted by new, past week:
+[free air tires](https://www.reddit.com/search/?q=free+air+tires&sort=new&t=week) ·
+[flat tire nail](https://www.reddit.com/search/?q=nail+in+tire+free+repair&sort=new&t=week) ·
+[GetGo air](https://www.reddit.com/search/?q=getgo+air&sort=new&t=week) ·
+[road trip tires](https://www.reddit.com/search/?q=road+trip+tire+pressure&sort=new&t=week) ·
+[r/tires new](https://www.reddit.com/r/tires/new/). Or paste thread links into chat and I'll write the replies.
+
+### Ready-made replies for this week (Thanksgiving travel + new facts)
+
+Mention the site in at most one (the road trip one).
+
+1. **"Nail in my tire, where can I get it fixed without paying a ton?"**
+   "Discount Tire (America's Tire out west) fixes flats free on any tire, even ones you didn't buy there, as long as
+   it's repairable. Big Brand Tire says the same. Les Schwab, Costco and Big O do it free for tires you bought from them,
+   and Walmart+ members get free flat repair at Walmart Auto Care. Leave the nail in until you get there. If the hole
+   is in the sidewall or bigger than about 1/4 inch, it can't be safely patched and you'll need a new tire."
+2. **"Is GetGo really charging for air now?"**
+   "Yep. They started switching to card machines in September, $3 for 5 minutes, after Circle K's parent company bought
+   them. A few stores might still have the old free ones until the new machines go in. Sheetz says it's still free, and
+   Discount Tire will top you off for free during store hours."
+3. **"Does Walmart have free air?"**
+   "Not that I could confirm. There's no Walmart policy on it and people report paying at some stores. If there's an
+   Auto Care Center, ask at the desk, they may check your pressure. If you have Walmart+, flat repairs are free there."
+4. **"Driving for Thanksgiving, anything to check on the tires?"** (site mention here only)
+   "Check all four cold, before you leave, against the sticker in the driver's door, and check the spare too (compact
+   spares need about 60 PSI and are almost always low). Cold mornings drop pressure about 1 PSI per 10 degrees, so the
+   light coming on at a rest stop isn't unusual. If you need air on the way, freeairfortires.com/route/ shows free air
+   stops along your route."
+
+Search Console: still no Ahrefs project connected. Connect it once (Ahrefs Webmaster Tools, "Import from Google
+Search Console") and this check can pull your real clicks every Monday.
+
 ## Nov 16, 2026: Monday check
 
 **No new threads found this week.** Reddit blocks searches from this tool (403 on reddit.com, old.reddit.com and RSS),
