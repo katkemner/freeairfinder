@@ -11,6 +11,7 @@ US = set(json.loads((ROOT / "src/data/meta.json").read_text())["states"])
 out = []
 for c in CFG["paid_chains"]:
     by_state = Counter()
+    seen = set()  # some spiders list a store twice (Casey's: "123_store" and "123_fuel")
     for s in c["spiders"]:
         f = ROOT / "data/raw" / f"{s}.geojson"
         if not f.exists():
@@ -21,6 +22,10 @@ for c in CFG["paid_chains"]:
                 continue
             if p.get("addr:country") not in (None, "US"):
                 continue
+            ref = (p.get("ref") or "").rsplit("_", 1)[0]
+            if ref and (s, ref) in seen:
+                continue
+            seen.add((s, ref))
             st = (p.get("addr:state") or "").upper()
             if st in US:
                 by_state[st] += 1
