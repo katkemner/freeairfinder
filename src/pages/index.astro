@@ -34,6 +34,8 @@ const faq = [
   { q: 'Can you inflate your tires for free?', a: 'Yes. Gas station chains like Wawa, Sheetz and QuikTrip have free air machines, and tire shops like Discount Tire, Les Schwab and Belle Tire will check and fill your tires for free during store hours. Where air isn\'t free, machines usually cost about $1.50 to $2.50.' },
   { q: 'Where can I get free air for my tires?', a: 'At gas stations with a free air policy, like Wawa, Sheetz, QuikTrip and Kwik Trip, and at tire shops like Discount Tire, Les Schwab and Belle Tire during store hours. In California and Connecticut, every gas station has to provide free air. Search your address above to see the closest one.' },
   { q: 'Where can I get free air near me?', a: 'For free tire air near you, tap <strong>Find free air near me</strong> at the top of this page, or type your address, city or ZIP. You will see the closest free air pumps with driving time, distance, opening hours and how sure we are that the air is free.' },
+  { q: 'Where can I put air in my tires?', a: `At most gas stations with an air pump, at tire shops during store hours, and at some grocery fuel centers and warehouse clubs. We map ${fmtNum(total)} places to put air in your tires and rate each one by how sure we are it's free. Free ones include Wawa, Sheetz and QuikTrip stations, tire shops like Discount Tire and Les Schwab, and every gas station in California and Connecticut. Where air isn't free, machines usually cost about $1.50 to $2.50.` },
+  { q: 'Do all gas stations have air pumps?', a: 'Most do, but not all, and many charge for air. Some stations switch the machine on from the register, so ask inside if it looks off. To skip the guesswork, search your address above to see air pumps near you, with the free ones marked.' },
   { q: 'Is free air required by law?', a: 'Only in two states. <a href="/free-air-laws/">California</a> requires free air and water for fuel customers, and <a href="/free-air-laws/">Connecticut</a> requires it at every licensed station while it\'s open, no purchase needed. Everywhere else it\'s up to the station.' },
   { q: 'How accurate is this map?', a: `Locations come from each chain's own store list, and every listing shows how sure we are that the air is free: a chain policy, a reported policy, a store-by-store policy, or a state law. Individual machines can be broken or switched off, so check before you rely on it, and <a href="/report/">tell us</a> if something's wrong.` },
   { q: 'How much air should I put in my tires?', a: 'Use the pressure on the sticker inside the driver\'s door jamb, not the number on the tire sidewall (that\'s the maximum). Check when tires are cold, before driving.' },
@@ -41,7 +43,7 @@ const faq = [
 ---
 <Base
   title={`Free Air Near Me: Gas Stations with Free Air for Tires (${fmtNum(total)} Spots)`}
-  description={`Free air near me: Wawa, Sheetz, QuikTrip, Kwik Trip and other gas stations with free air, plus Discount Tire. ${fmtNum(total)} spots with hours and drive times.`}
+  description={`Free air near me: Wawa, Sheetz, QuikTrip and other gas stations with free air pumps, plus tire shops. ${fmtNum(total)} places to put air in your tires.`}
   canonicalPath="/"
   og={{ url: '/img/free-air-map-us-1600.jpg', w: 1600, h: 1000, alt: `Map of ${fmtNum(total)} places to get air for tires across the US, rated by how sure we are it\'s free` }}
   schema={[{
@@ -275,7 +277,7 @@ const faq = [
       ))}
     </div>
 
-    <div class="section-head"><h2>Free air questions</h2></div>
+    <div class="section-head"><h2>Free air and air pump questions</h2></div>
     <Faq items={faq} />
   </section>
 
