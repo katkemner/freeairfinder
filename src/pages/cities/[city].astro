@@ -53,14 +53,15 @@ const open24 = locs.filter((l) => /24\/7|00:00-24:00/.test(l.hours || '')).lengt
 const sureByChain = [...groupBy(sure, (l) => (l.status === 'law' ? 'state-law' : l.chain)).entries()].sort((a, b) => b[1].length - a[1].length)
   .map(([s, v]) => (s === 'state-law' ? `${v.length} gas station${v.length === 1 ? '' : 's'} covered by ${states[state]} law` : `${chainName(s)} (${v.length})`));
 const listName = (arr: typeof locs) => [...new Set(arr.map((l) => chainName(l.chain)))].join(', ');
-const summary = [
+const summaryParts = [
   `As of ${fmtDate(dataDate)}, there ${locs.length === 1 ? 'is 1 place' : `are ${locs.length} places`} with free air for tires in ${city}, ${state}.`,
   sure.length ? `Free air is near-certain at ${sure.length}: ${sureByChain.join(', ')}.` : '',
   usually.length ? `${usually.length} more are usually free (${listName(usually)}).` : '',
   sometimes.length ? `${sometimes.length} are free at some stores only (${listName(sometimes)}).` : '',
   open24 ? `${open24} ${open24 === 1 ? 'is' : 'are'} open 24 hours.` : '',
   nearby.length ? `There are ${nearby.length}${nearby.length === 12 ? '+' : ''} more within 15 miles.` : '',
-].filter(Boolean).join(' ');
+].filter(Boolean);
+const summary = summaryParts.join(' ');
 // Link back to the homepage with varied wording (exact-match anchor on about 1 in 4 pages; see CLAUDE.md).
 const HOME_ANCHORS = ['free air for tires near me', 'find free air near you', 'the free air map', 'Free Air for Tires'];
 const homeAnchor = HOME_ANCHORS[[...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % HOME_ANCHORS.length];
@@ -95,7 +96,10 @@ const faq = [
         <LocationList items={locs} showCity={false} />
       </div>
     </div>
-    <p class="city-answer" id="city-answer">{summary} Not in {city}? Search any address on <a href="/">{homeAnchor}</a>.</p>
+    <div class="city-answer" id="city-answer">
+      {summaryParts.map((t) => <p>{t}</p>)}
+      <p>Not in {city}? Search any address on <a href="/">{homeAnchor}</a>.</p>
+    </div>
     <InflatorBox />
     <div class="ad-slot" data-slot="city-mid"></div>
     {nearby.length > 0 && (
@@ -126,7 +130,7 @@ const faq = [
   <StickyNear />
 </Base>
 <style>
-  .city-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 22px 0 6px; color: var(--text); }
+  .city-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 22px 0 6px; color: var(--text); } .city-answer p { margin: 0 0 .55em; }
   .city-quick { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 2px; font-size: .95rem; color: var(--muted); }
   .city-quick b { color: var(--text); }
   .city-quick a { font-size: .9rem; }
