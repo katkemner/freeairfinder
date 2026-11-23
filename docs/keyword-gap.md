@@ -64,3 +64,17 @@ rankings for city pages are undercounted. Real visits: Vercel Analytics / Search
 - **Your rankings come almost entirely from city pages** (Ahrefs' Wichita view). The homepage ranks
   for little in Ahrefs' data.
 - **FreeAirNear.me is not a threat** (40 keywords, nearly all its Wichita page).
+
+## Where competitors' traffic comes from (Ahrefs top pages, Nov 23, 2026)
+
+| Site | Top pages | Share |
+|---|---|---|
+| FreeAirPump | Homepage 805 keywords / 22,533 visits; /map/ 947 keywords / 21,221 visits | 99.8% from 2 pages; old product reviews get 0 |
+| FreeAirPumps | Homepage 324 kw / 3,127; /map/ 152 kw / 1,133; then city, state, chain pages (2-86 each) | ~90% from 2 pages |
+| You | Wichita city page 75 kw / 985; homepage 1 kw / 4; then city and chain pages | Homepage barely visible in Ahrefs |
+
+- **You have more content depth** (2,650 pages, blog, laws, stats, tools); FreeAirPump's blog gets no traffic and FreeAirPumps has none.
+- **Their edge is two very strong pages** built on links (FreeAirPump: 1,025 linking sites) and age. Links mostly feed the homepage.
+- **Ahrefs undercounts your homepage:** from Wichita, Google shows your Wichita city page for "near me" searches. Real data (Vercel) agrees: most Google visitors land on city pages.
+- **Don't copy the /map/ page** (second page on the main keyword; CLAUDE.md rule 1). Strengthen the homepage instead.
+- **Levers:** outreach links to the homepage; Search Console connected to Ahrefs for the real nationwide view; homepage "air pump" wording (live Nov 23).

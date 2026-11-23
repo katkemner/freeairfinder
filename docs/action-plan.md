@@ -29,6 +29,9 @@ Last updated: Nov 23, 2026 (evening).
 
 ## Ongoing (no date)
 
+- **Homepage strength (biggest gap, Nov 23 finding):** FreeAirPump gets 99.8% of its traffic from its homepage + /map/ page (800-950 search terms each, 1,025 linking sites). Every outreach link to your homepage closes this gap. Details: docs/keyword-gap.md.
+- **Connect Search Console to Ahrefs (Kat, one time):** Ahrefs only sees Google from one city, so it can't show your homepage's real reach. Ahrefs Webmaster Tools > Import from Google Search Console.
+
 - **Outreach (Kat):** keep link-swap emails going (docs/outreach.md). Next targets: Penny Hoarder, KPEL, Bobby Rahal Honda form, 20somethingfinance, MotorBiscuit, 6AM City/KCtoday, SuperMoney, Winnebago, TheFreeSite, Tampa Bay Times, Motor1, Clark, Cheapism. Look for Edmunds and KBB articles to pitch. Never offer "marked sponsored".
 - **Steve (MoneySmartFamily):** his link is marked sponsored (no ranking credit). If the relationship continues, ask lightly about a regular link or a mention in another post.
 - **Reddit (Kat):** answer 1-2 free-air threads a week, linking the matching city or chain page.
@@ -47,6 +50,7 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Nov 23: shorter paragraphs live: city and state summaries (one fact per line), About (incl. bike pumps), chains list, stats, 4 blog posts. Chain pages: "How far is free air from X?" (our own distance data).
 - Nov 23: post "Where can I get a flat tire fixed for free?" live; air-pump post updated ("How to use a gas station air pump" heading + cost section). Rule 4 now allows up to 5 posts a month.
 
 - Nov 23: homepage "air pump" wording live (meta description, FAQ heading, 2 FAQs; title/H1/hero unchanged). Monitoring Dec 7 + Dec 14.
