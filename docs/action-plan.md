@@ -23,7 +23,7 @@ Last updated: Nov 23, 2026 (evening).
 | Fri Dec 4 | Kat | Call 2-3 Walmart Auto Care Centers: "Do you have free air for tires? Will you check my pressure?" Note city + answer; I update the Walmart page | Do | Dec 4, 12:07pm |
 | Mon Dec 7 | Claude | **Monitor the homepage "air pump" wording (live Nov 23), 2-week check.** Real Google visitors (Vercel, baseline ~190-200/day, homepage 33/week), "free air near me" position, AI citation for "free air for tires near me" (lost Nov 22, before the change), first "air pump" rankings. If traffic dropped, recommend reverting | Measure | Dec 7, 1:19pm |
 | Mon Dec 14 | Claude | **Monitor, 3-week check:** homepage wording (air pump near me, tire air near me, where can I put air in my tires; "free air" terms held?), new chain pages, Sheetz (#11 on Nov 23), vs docs/keyword-gap.md. Decide on city page wording (step 2) | Measure | Dec 14, 1:17pm (existing) |
-| Mon Jan 11 | Claude | January post: "Where can I get a flat tire fixed for free?" (with a short patch-it-yourself section) | Write | Jan 11, 12:11pm |
+| Mon Jan 4 | Claude | Flat repair post: Firestone's free repair offer ended Dec 31; update or remove it, re-check the other chains | Update | Jan 4, 12:11pm |
 | Fri Jan 15 | Kat | Yearly: delete report emails older than 12 months (privacy promise) | Do | Yearly (existing) |
 | Mon Feb 22 | Claude | Quarterly Topic Share recheck vs the Nov 21 baseline (docs/topic-share.md) + recount competitors for the "largest free air map" claim | Measure | Feb 22, 1:22pm |
 
@@ -36,6 +36,8 @@ Last updated: Nov 23, 2026 (evening).
 - **Bios (Kat):** same one-line description on X, Reddit, YouTube and LinkedIn (matches the site's About line).
 
 ## Waiting on a decision
+
+- **Post "Where can I get a flat tire fixed for free?"** (drafted Nov 23, branch `preview/flat-repair-post`) and the **air-pump post update** (branch `preview/air-post-update`): waiting for "publish".
 
 - **City page "air pump" opening sentence:** only after Dec 14, if the homepage change holds. Mind the 200-URL IndexNow cap (send over several weeks).
 - **Earlier queue:** "varies" chain pages listing state-law stations; pump questions on the report form; AAA/Bob Sumerel free air check; trailing-slash redirects; restroom labels; free flat repair label research; LinkedIn newsletter draft.
