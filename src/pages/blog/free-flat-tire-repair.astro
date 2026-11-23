@@ -1,0 +1,60 @@
+---
+import Post from '../../layouts/Post.astro';
+
+const faq = [
+  { q: 'Does Discount Tire fix flats for free?', a: "Yes. Discount Tire and America's Tire repair flats for free on any tire, any brand, wherever you bought it, with no appointment, as long as the tire can be safely repaired." },
+  { q: 'Does Walmart fix flat tires for free?', a: 'For Walmart+ members, yes: flat repair on a qualified tire is free at Walmart Auto Care Centers (Walmart lists it as a $15 value). Scan your Walmart+ QR code in the Walmart app before you pay. Without Walmart+, it costs about $15.' },
+  { q: 'Does Costco fix flat tires for free?', a: 'Only for tires bought and installed at Costco, for members. Those get flat repairs for the life of the tire, following tire industry repair standards.' },
+  { q: 'Can every flat tire be repaired?', a: 'No. Under the tire industry (USTMA) standard, only punctures up to 1/4 inch in the tread area can be repaired. Damage in the sidewall or shoulder, bigger holes, overlapping repairs and tires worn to 2/32 inch need a new tire.' },
+  { q: 'Is a tire plug a safe permanent fix?', a: 'Not by itself. The industry standard calls a plug alone an unacceptable repair: a proper fix is a plug plus a patch from inside, with the tire taken off the wheel. A plug kit can get you to a shop, then have it repaired properly.' },
+];
+---
+<Post slug="free-flat-tire-repair" faq={faq} readMins={5}>
+  <p>A nail in your tire doesn't have to cost anything. Several tire chains repair flats for free, and two of them do it for any tire, no matter where you bought it. The catch: the tire has to be safely repairable, and some free repairs only cover tires you bought there or come with a membership.</p>
+  <p>Here's who does what, mostly from each chain's own website, checked in November 2026.</p>
+
+  <h2>Free for any tire, wherever you bought it</h2>
+  <ul>
+    <li><a href="/chains/discount-tire/"><b>Discount Tire</b></a> and <a href="/chains/americas-tire/"><b>America's Tire</b></a> (the same company): free flat repair for any tire, any brand, purchased anywhere, no appointment needed.</li>
+    <li><a href="/chains/big-brand-tire/"><b>Big Brand Tire &amp; Service</b></a>: says flat tire repairs are always free, even if you didn't buy the tires there.</li>
+    <li><a href="/chains/firestone/"><b>Firestone Complete Auto Care</b></a>: a free flat repair offer at participating stores through December 31, 2026, for standard passenger vehicles and punctures in the tread. A shop supply fee may apply on larger invoices, so ask first.</li>
+  </ul>
+
+  <h2>Free if you bought your tires there</h2>
+  <ul>
+    <li><a href="/chains/les-schwab/"><b>Les Schwab</b></a>: free repairs for the life of tires bought at Les Schwab.</li>
+    <li><a href="/chains/costco/"><b>Costco</b></a>: free flat repairs for the life of the tire, for tires bought and installed at Costco.</li>
+    <li><a href="/chains/big-o-tires/"><b>Big O Tires</b></a>: free flat repairs for the useful life of tires bought there, for the original buyer.</li>
+    <li><a href="/chains/tire-discounters/"><b>Tire Discounters</b></a>: free for the life of tires bought there, when a plug-and-patch repair can fix it. Very low-profile, run-flat and off-road tires are excluded.</li>
+    <li><a href="/chains/belle-tire/"><b>Belle Tire</b></a> and Town Fair Tire also advertise free flat repair. Ask whether it covers tires bought elsewhere before you go.</li>
+  </ul>
+
+  <h2>Free with a membership or a plan</h2>
+  <ul>
+    <li><a href="/chains/walmart/"><b>Walmart+</b></a>: members get free flat repair on a qualified tire at Walmart Auto Care Centers (a $15 value). Scan the Walmart+ QR code in the Walmart app before paying.</li>
+    <li><a href="/chains/sams-club/"><b>Sam's Club</b></a>: members have been reported to get free flat repairs regardless of where the tires came from (Fox Business, 2024). Sam's own page couldn't be checked, so ask your club.</li>
+    <li><a href="/chains/sullivan-tire/"><b>Sullivan Tire</b></a>: free only with its paid tire maintenance and protection plan.</li>
+  </ul>
+  <p>Mavis (and its sister stores NTB, Tire Kingdom and Kauffman), Goodyear, Just Tires and Tires Plus don't advertise free flat repair. Expect to pay after an inspection, usually about $15 to $30.</p>
+
+  <h2>When a flat can't be repaired</h2>
+  <p>Free repair only applies when the tire can be fixed safely. Shops follow the tire industry standard from the U.S. Tire Manufacturers Association (USTMA):</p>
+  <ul>
+    <li>The puncture must be in the <b>tread area</b>, not the sidewall or shoulder.</li>
+    <li>The hole can be no bigger than <b>1/4 inch</b> (6 mm) across.</li>
+    <li>The tire comes off the wheel, and the repair is a <b>plug plus a patch</b> from the inside.</li>
+    <li>Repairs can't overlap, and a tire worn down to <b>2/32 inch</b> of tread gets replaced instead.</li>
+  </ul>
+  <p>If the shop says no, it isn't upselling you. A sidewall repair can fail at speed.</p>
+
+  <h2>Can you patch it yourself?</h2>
+  <p>A plug kit from the auto parts store can get you to a shop, and it's better than driving on a flat. But the USTMA calls a plug alone an unacceptable repair, because it doesn't seal the tire from the inside. Treat a DIY plug as temporary and have the tire repaired properly, which is free at the shops above.</p>
+  <p>Whether you plug it or not, a tire with a slow leak needs air to get there. Check the pressure before you drive, and fill it to the number on your driver's door sticker. Our <a href="/">free air map</a> shows the closest gas stations and tire shops with free air, and our guide to <a href="/blog/how-to-put-air-in-tires/">using a gas station air pump</a> walks through it.</p>
+
+  <h2>Before you go</h2>
+  <ul>
+    <li>Call ahead or check hours: tire shops close earlier than gas stations, and many are closed on Sundays.</li>
+    <li>Leave the nail in. Pulling it out makes the leak worse.</li>
+    <li>If the tire is flat to the rim, use the spare rather than driving on it. Driving on a flat can ruin a tire that could have been repaired for free.</li>
+  </ul>
+</Post>

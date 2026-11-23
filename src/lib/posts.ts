@@ -1,5 +1,8 @@
 // Blog registry (newest first). Each post is a page in src/pages/blog/.
 export const POSTS = [
+  { slug: 'free-flat-tire-repair', title: 'Where can I get a flat tire fixed for free?',
+    description: "Discount Tire, America's Tire and Big Brand Tire fix flats free on any tire. Who else repairs flats for free (Les Schwab, Costco, Walmart+), and when a tire can't be repaired.",
+    date: '2026-11-23', tag: 'How-to' },
   { slug: 'air-machine-broken-or-not-free', photo: 'outOfOrder' as const, title: 'Air machine broken or not free? What to do',
     description: "The gas station air machine is dead or wants $2. Ask inside, know the California and Connecticut free air laws, and where air is free instead.",
     date: '2026-11-17', tag: 'How-to', heroCaption: true },
