@@ -146,3 +146,10 @@ To do: city pages that drop below 3 spots should redirect to their state page, n
 Skipped: Ahrefs has no projects yet, so no Search Console data. To connect: in Ahrefs Webmaster Tools add
 freeairfortires.com as a project and choose "Import from Google Search Console". Until then, check by hand in
 Search Console: Performance, query "free air near me", Pages tab (homepage should get nearly all clicks).
+
+## Nov 23, 2026: real Google visitors (Vercel Analytics; no Search Console connection in Ahrefs yet)
+- Google visitors/day: Nov 14-17: 193-204, Nov 18-21: 182-197, Nov 22: 194 (steady).
+- Week of Nov 16-22: homepage 33 Google visitors; top landing pages are city pages (Las Vegas 23, Chicago 19,
+  Los Angeles 16, Houston 15, Atlanta 14, Columbus 14, Portland 13).
+- Ahrefs lost the homepage AI-overview citation for "free air for tires near me" on Nov 22 (estimate dropped
+  2,618 -> 1,190/mo); real visits didn't change.
