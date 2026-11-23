@@ -37,7 +37,9 @@ const ALIAS: Record<string, string> = { '7-eleven': '7-Eleven (711)' };
 const titleName = ALIAS[c.slug] ?? c.name;
 // Our own data: how far the closest free air (chain policy or state law, another brand) is from this chain's stores.
 const nf = c.nearFree;
-const nearLine = nf ? `At ${nf.within1}% of ${c.name} stores we map, there's a place with free air (by chain policy or state law) within a mile, and at ${nf.within3}% within 3 miles${nf.median != null ? `. The typical ${c.name} is about ${nf.median} miles from the closest one` : ''} (straight-line distance).` : '';
+const nearShare = nf ? `At ${nf.within1}% of ${c.name} stores we map, there's a place with free air (by chain policy or state law) within a mile, and at ${nf.within3}% within 3 miles.` : '';
+const nearTypical = nf && nf.median != null ? `The typical ${c.name} is about ${nf.median} miles from the closest one (straight-line distance).` : '';
+const nearLine = [nearShare, nearTypical].filter(Boolean).join(' ');
 const lawLine = (isStore && lawCA + lawCT === 0) || !inLawStates ? '' : lawCA + lawCT > 0
   ? `In California and Connecticut, yes: state law requires free air at every gas station (in California, for customers who buy fuel). We list ${fmtNum(lawCA + lawCT)} ${c.name} stations there${lawCA && lawCT ? ` (${fmtNum(lawCA)} in California, ${fmtNum(lawCT)} in Connecticut)` : ''}.`
   : `In California and Connecticut, state law requires free air at every gas station, so any ${c.name} station there must provide it.`;
@@ -99,7 +101,9 @@ const ansRest = [ansRest0, !isStore && !c.own_policy ? `Paid machines usually co
     {nearLine && (
       <>
         <h2>How far is free air from {c.name}?</h2>
-        <p>{nearLine} Search an address on <a href="/">the free air map</a> for the closest one, with driving time and hours.</p>
+        <p>{nearShare}</p>
+        {nearTypical && <p>{nearTypical}</p>}
+        <p>Search an address on <a href="/">the free air map</a> for the closest one, with driving time and hours.</p>
       </>
     )}
 
