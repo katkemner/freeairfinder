@@ -1,0 +1,53 @@
+# Free Air for Tires: action plan
+
+One list of everything to check, do, update, write and measure, with dates. Every dated item has a
+reminder; when it fires, the work gets done and the line below is marked done. Owner: **Kat** = you,
+**Claude** = me (I do it, and ask before anything goes live).
+
+Last updated: Nov 23, 2026.
+
+## Dated items
+
+| Date | Owner | What | Type | Reminder |
+|---|---|---|---|---|
+| Tue Nov 24 | Kat | Your to-dos this week: Search Console "Request indexing" for the new chain pages (/chains/walmart/, /chains/getgo/, /chains/caseys/, /chains/bucees/, /chains/autozone/) and the 7 unindexed ones; set up Bing Webmaster Tools + submit sitemap; GoDaddy DNS (A @ 216.150.1.1, CNAME www fdec549b58693753.vercel-dns-017.com); send the Lifehacker, SlashGear and Circle K drafts | Do | Nov 24, 12:13pm |
+| Tue Nov 24 | Kat | Cars.com: follow up with Joe Bruzek on LinkedIn (or email pr@cars.com, "Hi there") if no reply | Do | Nov 24, 12:13pm (same) |
+| Tue Nov 24 | Claude | Publish the scheduled post "Where can I get a free tire pressure check?" (drafted in October) | Write | Nov 24, 1:41pm (existing) |
+| Wed Nov 25 | Kat + Claude | Monthly Search Console review: export Performance (28 days, Queries + Pages) | Measure | Nov 25, 1:23pm (existing) |
+| Sat Nov 28 | Claude | Weekly data refresh (every Saturday) | Update | Weekly (existing) |
+| Sat Nov 28 | Claude | BJ's: if its store list came back in the refresh, build the "Does BJ's have free air?" page (not confirmed / ask the tire center) and send a preview | Write | Nov 28, 5:11pm |
+| Mon Nov 30 | Claude | Reddit threads + Search Console check (every Monday) | Do | Weekly (existing) |
+| Tue Dec 1 | Claude | December post: "How long can you drive on a spare tire?" (draft + preview) | Write | Dec 1, 10:07am (existing) |
+| Wed Dec 2 | Kat + Claude | 7 unindexed chain pages: still not indexed? If so, add unique facts to each | Check | Dec 2, 10:13am (existing) |
+| Thu Dec 3 | Claude | Monthly AI visibility check (Google AI answers for the tracked questions) + your ChatGPT/Perplexity spot check | Measure | Monthly on the 3rd (existing) |
+| Fri Dec 4 | Kat | Call 2-3 Walmart Auto Care Centers: "Do you have free air for tires? Will you check my pressure?" Note city + answer; I update the Walmart page | Do | Dec 4, 12:07pm |
+| Mon Dec 7 | Claude | Homepage "air pump" wording: did the homepage get its Google AI citation back for "free air for tires near me"? Recommend publish or wait | Check | Dec 7, 1:19pm |
+| Mon Dec 14 | Claude | Monitor: AI citation, "air pump" rankings, new chain pages, Sheetz (#11 on Nov 23). Decide on city page wording (step 2) | Measure | Dec 14, 1:17pm (existing) |
+| Mon Jan 11 | Claude | January post: "Where can I get a flat tire fixed for free?" (with a short patch-it-yourself section) | Write | Jan 11, 12:11pm |
+| Fri Jan 15 | Kat | Yearly: delete report emails older than 12 months (privacy promise) | Do | Yearly (existing) |
+| Mon Feb 22 | Claude | Quarterly Topic Share recheck vs the Nov 21 baseline (docs/topic-share.md) + recount competitors for the "largest free air map" claim | Measure | Feb 22, 1:22pm |
+
+## Ongoing (no date)
+
+- **Outreach (Kat):** keep link-swap emails going (docs/outreach.md). Next targets: Penny Hoarder, KPEL, Bobby Rahal Honda form, 20somethingfinance, MotorBiscuit, 6AM City/KCtoday, SuperMoney, Winnebago, TheFreeSite, Tampa Bay Times, Motor1, Clark, Cheapism. Look for Edmunds and KBB articles to pitch. Never offer "marked sponsored".
+- **Steve (MoneySmartFamily):** his link is marked sponsored (no ranking credit). If the relationship continues, ask lightly about a regular link or a mention in another post.
+- **Reddit (Kat):** answer 1-2 free-air threads a week, linking the matching city or chain page.
+- **YouTube (Kat):** one short video a month answering one chain question ("Does Sheetz have free air?").
+- **Bios (Kat):** same one-line description on X, Reddit, YouTube and LinkedIn (matches the site's About line).
+
+## Waiting on a decision
+
+- **Homepage "air pump" wording:** built on branch `preview/air-pump-wording`, held until the Dec 7 check.
+- **City page "air pump" opening sentence:** only after Dec 14, if the homepage change holds. Mind the 200-URL IndexNow cap (send over several weeks).
+- **Earlier queue:** "varies" chain pages listing state-law stations; pump questions on the report form; AAA/Bob Sumerel free air check; trailing-slash redirects; restroom labels; free flat repair label research; LinkedIn newsletter draft.
+
+## Skip (decided)
+
+How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia, Google Business Profile.
+
+## Done (recent)
+
+- Nov 23: 5 new chain pages live (GetGo, Casey's, Buc-ee's, AutoZone, Walmart); 5 URLs sent to Bing.
+- Nov 23: IndexNow rules: data pages count as changed only for title/heading changes; 200-URL cap.
+- Nov 21: chain page FAQs (how to use the air pump, Sheetz, Circle K), homepage pin map, llms.txt heading; weekly refresh (29,045 places).
+- Nov 21: Topic Share baseline (docs/topic-share.md).
