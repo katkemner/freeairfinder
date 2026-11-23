@@ -4,7 +4,7 @@ One list of everything to check, do, update, write and measure, with dates. Ever
 reminder; when it fires, the work gets done and the line below is marked done. Owner: **Kat** = you,
 **Claude** = me (I do it, and ask before anything goes live).
 
-Last updated: Nov 23, 2026.
+Last updated: Nov 23, 2026 (evening).
 
 ## Dated items
 
@@ -21,8 +21,8 @@ Last updated: Nov 23, 2026.
 | Wed Dec 2 | Kat + Claude | 7 unindexed chain pages: still not indexed? If so, add unique facts to each | Check | Dec 2, 10:13am (existing) |
 | Thu Dec 3 | Claude | Monthly AI visibility check (Google AI answers for the tracked questions) + your ChatGPT/Perplexity spot check | Measure | Monthly on the 3rd (existing) |
 | Fri Dec 4 | Kat | Call 2-3 Walmart Auto Care Centers: "Do you have free air for tires? Will you check my pressure?" Note city + answer; I update the Walmart page | Do | Dec 4, 12:07pm |
-| Mon Dec 7 | Claude | Homepage "air pump" wording: did the homepage get its Google AI citation back for "free air for tires near me"? Recommend publish or wait | Check | Dec 7, 1:19pm |
-| Mon Dec 14 | Claude | Monitor: AI citation, "air pump" rankings, new chain pages, Sheetz (#11 on Nov 23). Decide on city page wording (step 2) | Measure | Dec 14, 1:17pm (existing) |
+| Mon Dec 7 | Claude | **Monitor the homepage "air pump" wording (live Nov 23), 2-week check.** Real Google visitors (Vercel, baseline ~190-200/day, homepage 33/week), "free air near me" position, AI citation for "free air for tires near me" (lost Nov 22, before the change), first "air pump" rankings. If traffic dropped, recommend reverting | Measure | Dec 7, 1:19pm |
+| Mon Dec 14 | Claude | **Monitor, 3-week check:** homepage wording (air pump near me, tire air near me, where can I put air in my tires; "free air" terms held?), new chain pages, Sheetz (#11 on Nov 23), vs docs/keyword-gap.md. Decide on city page wording (step 2) | Measure | Dec 14, 1:17pm (existing) |
 | Mon Jan 11 | Claude | January post: "Where can I get a flat tire fixed for free?" (with a short patch-it-yourself section) | Write | Jan 11, 12:11pm |
 | Fri Jan 15 | Kat | Yearly: delete report emails older than 12 months (privacy promise) | Do | Yearly (existing) |
 | Mon Feb 22 | Claude | Quarterly Topic Share recheck vs the Nov 21 baseline (docs/topic-share.md) + recount competitors for the "largest free air map" claim | Measure | Feb 22, 1:22pm |
@@ -37,7 +37,6 @@ Last updated: Nov 23, 2026.
 
 ## Waiting on a decision
 
-- **Homepage "air pump" wording:** built on branch `preview/air-pump-wording`, held until the Dec 7 check.
 - **City page "air pump" opening sentence:** only after Dec 14, if the homepage change holds. Mind the 200-URL IndexNow cap (send over several weeks).
 - **Earlier queue:** "varies" chain pages listing state-law stations; pump questions on the report form; AAA/Bob Sumerel free air check; trailing-slash redirects; restroom labels; free flat repair label research; LinkedIn newsletter draft.
 
@@ -47,6 +46,8 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Nov 23: homepage "air pump" wording live (meta description, FAQ heading, 2 FAQs; title/H1/hero unchanged). Monitoring Dec 7 + Dec 14.
+- Nov 23: keyword gap vs competitors (docs/keyword-gap.md).
 - Nov 23: 5 new chain pages live (GetGo, Casey's, Buc-ee's, AutoZone, Walmart); 5 URLs sent to Bing.
 - Nov 23: IndexNow rules: data pages count as changed only for title/heading changes; 200-URL cap.
 - Nov 21: chain page FAQs (how to use the air pump, Sheetz, Circle K), homepage pin map, llms.txt heading; weekly refresh (29,045 places).
