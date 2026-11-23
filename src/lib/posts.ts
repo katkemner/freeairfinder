@@ -31,7 +31,7 @@ export const POSTS = [
     slug: 'how-to-put-air-in-tires', photo: 'hoseOnValve' as const,
     title: 'How to put air in your tires at a gas station',
     description: 'Find your PSI, work the air machine, and avoid the mistakes that leave you with a tire light still on. Takes about five minutes.',
-    date: '2026-10-25',
+    date: '2026-10-25', updated: '2026-11-23',
     tag: 'How-to',
   },
   {
