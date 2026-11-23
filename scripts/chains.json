@@ -1005,6 +1005,81 @@
    "answer": "Home Depot isn't a gas station and doesn't have air machines for customers' tires. Stores sell portable tire inflators, but for free air you'll need a gas station or tire shop nearby.",
    "checked": "2026-10",
    "sources": []
+  },
+  {
+   "slug": "getgo",
+   "name": "GetGo",
+   "spiders": [],
+   "brands": [
+    "GetGo"
+   ],
+   "verdict": "Usually not",
+   "answer": "GetGo is replacing its free air machines with card readers that charge $3 for 5 minutes. The switch started in September 2026 after Couche-Tard (Circle K's owner) bought the chain, so a few stores may still have an old free machine until the new one arrives.",
+   "checked": "2026-11",
+   "no_count": true,
+   "sources": [
+    "https://www.wtae.com/article/getgo-air-pumps/74211240",
+    "https://www.yahoo.com/news/us/articles/getgo-ending-free-air-tire-160852128.html",
+    "https://www.audacy.com/kdkaradio/news/local/getgo-air"
+   ],
+   "faq": [
+    {
+     "q": "Is GetGo getting rid of free air?",
+     "a": "Yes. GetGo began switching to paid air machines ($3 for 5 minutes) in September 2026, and the company said the new machines will reach all locations. Sheetz, a nearby competitor, still gives free air."
+    }
+   ],
+   "own_policy": true,
+   "cost_answer": "GetGo's new card-reader machines charge $3 for 5 minutes of air. Some stores may still have an old free machine until the new one is installed."
+  },
+  {
+   "slug": "caseys",
+   "name": "Casey's",
+   "spiders": [
+    "caseys_general_store_us"
+   ],
+   "brands": [
+    "Casey's General Store"
+   ],
+   "verdict": "Sometimes",
+   "answer": "Casey's doesn't publish a free air policy, and it varies by store. Drivers report paid machines (about $2) at some stores and no machine at others, so check the machine or ask inside before counting on free air.",
+   "checked": "2026-11",
+   "partial_count": true,
+   "sources": [
+    "https://mymix923.com/is-free-air-in-sedalia-a-thing-of-the-past/"
+   ]
+  },
+  {
+   "slug": "bucees",
+   "name": "Buc-ee's",
+   "spiders": [
+    "bucees_us"
+   ],
+   "brands": [
+    "Buc-ee's"
+   ],
+   "verdict": "Unknown",
+   "answer": "We couldn't confirm whether Buc-ee's tire air is free. Some travelers report paying for air, so check the machine before you count on it.",
+   "checked": "2026-11",
+   "sources": [
+    "https://buc-ees.com/about/car-wash/"
+   ]
+  },
+  {
+   "slug": "autozone",
+   "name": "AutoZone",
+   "spiders": [
+    "autozone"
+   ],
+   "brands": [
+    "AutoZone"
+   ],
+   "verdict": "No",
+   "kind": "store",
+   "answer": "AutoZone stores don't have air machines for customers' tires. Some stores will check your tire pressure if you ask, but it varies, so call ahead. For free air, look for a gas station or tire shop nearby.",
+   "checked": "2026-11",
+   "sources": [
+    "https://tireadvise.com/does-autozone-fill-tires-for-free/"
+   ]
   }
  ]
 }
