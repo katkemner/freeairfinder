@@ -35,7 +35,7 @@ const verdictWord = c.verdict === 'No' ? 'No.' : c.verdict === 'Usually not' ? '
 const inLawStates = lawStations.length > 0 || !!c.byState.CA || !!c.byState.CT;
 const ALIAS: Record<string, string> = { '7-eleven': '7-Eleven (711)' };
 const titleName = ALIAS[c.slug] ?? c.name;
-const lawLine = isStore || !inLawStates ? '' : lawCA + lawCT > 0
+const lawLine = (isStore && lawCA + lawCT === 0) || !inLawStates ? '' : lawCA + lawCT > 0
   ? `In California and Connecticut, yes: state law requires free air at every gas station (in California, for customers who buy fuel). We list ${fmtNum(lawCA + lawCT)} ${c.name} stations there${lawCA && lawCT ? ` (${fmtNum(lawCA)} in California, ${fmtNum(lawCT)} in Connecticut)` : ''}.`
   : `In California and Connecticut, state law requires free air at every gas station, so any ${c.name} station there must provide it.`;
 const bestNational = ['wawa', 'sheetz', 'quiktrip', 'kwik-trip', 'discount-tire', 'les-schwab'].filter((s) => chainBySlug[s]).map((s) => short(chainBySlug[s].name));

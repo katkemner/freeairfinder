@@ -1080,6 +1080,24 @@
    "sources": [
     "https://tireadvise.com/does-autozone-fill-tires-for-free/"
    ]
+  },
+  {
+   "slug": "walmart",
+   "name": "Walmart",
+   "spiders": [
+    "walmart_us"
+   ],
+   "brands": [
+    "Walmart"
+   ],
+   "verdict": "Unknown",
+   "kind": "store",
+   "answer": "We couldn't confirm whether Walmart gives free air. Many Supercenters have an Auto Care Center where staff may check your tire pressure if you ask, and drivers have reported paying for air machines at some Walmart locations. Ask at the Auto Care desk before you count on it.",
+   "checked": "2026-11",
+   "partial_count": true,
+   "sources": [
+    "https://www.motorbiscuit.com/can-you-actually-air-up-your-tires-for-free-at-walmart"
+   ]
   }
  ]
 }
