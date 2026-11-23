@@ -10,6 +10,7 @@
 //   npm run indexnow -- /a/ /b/      just these paths
 //   npm run indexnow -- --dry-run    show what would be sent, send nothing
 //   npm run indexnow -- --init       save fingerprints without sending (first run / reset)
+//   npm run indexnow -- --force      send even if over the 100-URL safety cap
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -20,6 +21,10 @@ const DIST = 'dist';
 const MANIFEST = 'scripts/indexnow-manifest.json';
 const EXCLUDE = [/^\/embed\//, /^\/report\//, /^\/404/]; // same as the sitemap filter
 const CHUNK = 500; // small requests, a few seconds apart
+const CAP = 200; // safety cap per run: above this, send nothing and ask (use --force to send anyway)
+// Data pages (cities, states, chains) only count as changed when a search engine would care: the title,
+// description, canonical or headings changed (titles carry the place counts). Store-hour tweaks don't.
+const DATA_PAGE = /^\/(cities|states|chains|free-air-badge|free-air-widget|route)\//;
 
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith('--')));
@@ -46,9 +51,14 @@ if (paths.length) {
 // Fingerprint what a reader and a search engine see: title, description, structured data and the
 // page's main content. Asset hashes and other build noise are ignored, and so are the shared header
 // and footer, so a sitewide footer tweak doesn't resend every page.
-function fingerprint(html) {
+function fingerprint(html, light = false) {
   const pick = (re) => (html.match(re) || []).join('\n');
-  const parts = [
+  const parts = light ? [
+    pick(/<title>[\s\S]*?<\/title>/g),
+    pick(/<meta name="description"[^>]*>/g),
+    pick(/<link rel="canonical"[^>]*>/g),
+    pick(/<h[12][\s>][\s\S]*?<\/h[12]>/g),
+  ].join('\n').replace(/ data-astro-cid-[\w-]+(="[^"]*")?/g, '') : [
     pick(/<title>[\s\S]*?<\/title>/g),
     pick(/<meta name="description"[^>]*>/g),
     pick(/<link rel="canonical"[^>]*>/g),
@@ -65,6 +75,7 @@ function fingerprint(html) {
     .replace(/\b20\d\d-\d\d-\d\d\b/g, '')
     .replace(/\$\d+\.\d\d/g, '')
     .replace(/[▲▼][^<]*/g, '');
+  if (light) return createHash('sha1').update(parts).digest('hex').slice(0, 16);
   return createHash('sha1').update(parts).digest('hex').slice(0, 16);
 }
 
@@ -82,7 +93,7 @@ const now = {};
 for (const file of walk(DIST)) {
   const path = '/' + relative(DIST, file).replace(/\\/g, '/').replace(/index\.html$/, '');
   if (EXCLUDE.some((re) => re.test(path))) continue;
-  now[path] = fingerprint(readFileSync(file, 'utf8'));
+  now[path] = fingerprint(readFileSync(file, 'utf8'), DATA_PAGE.test(path));
 }
 const before = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : null;
 
@@ -97,6 +108,11 @@ const removed = Object.keys(before).filter((p) => !(p in now));
 const urls = [...changed, ...removed].map((p) => SITE + p);
 console.log(`IndexNow: ${changed.length} new or changed, ${removed.length} removed, ${Object.keys(now).length - changed.length} unchanged.`);
 if (flags.has('--dry-run')) { urls.slice(0, 50).forEach((u) => console.log('  ' + u)); if (urls.length > 50) console.log(`  ... and ${urls.length - 50} more`); process.exit(0); }
+if (urls.length > CAP && !flags.has('--force')) {
+  console.log(`IndexNow: ${urls.length} URLs is over the cap of ${CAP}. Nothing sent, fingerprints NOT updated.`);
+  console.log('  Check why (npm run indexnow -- --dry-run). To send anyway: npm run indexnow -- --force');
+  process.exit(2);
+}
 if (urls.length) await send(urls);
 writeFileSync(MANIFEST, JSON.stringify(now, null, 0) + '\n');
 console.log('IndexNow: fingerprints updated. Commit scripts/indexnow-manifest.json.');

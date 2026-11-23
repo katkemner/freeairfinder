@@ -55,7 +55,7 @@ America's Tire, Firestone, Goodyear Auto Service, Pep Boys, Tires Plus and Just 
 
 The script keeps the old file for any chain whose new download looks broken (30%+ fewer stores), then lists the
 chain policies that are due for a re-check. Update `policy`, `sources` and `checked` in `scripts/chains.json`,
-then `npm run build`, commit and push. Once the deploy is live, run `npm run indexnow` so Bing picks up the changes. It sends only pages whose content changed since the last run (Bing asks for "streaming", not batch mode), then commit `scripts/indexnow-manifest.json`.
+then `npm run build`, commit and push. Once the deploy is live, run `npm run indexnow` so Bing picks up the changes. It sends only pages that changed since the last run (Bing asks for "streaming", not batch mode): new and removed pages, any change on guides and the homepage, and on city, state and chain pages only a changed title, description or heading (store-hour changes and weekly dates are ignored). A normal weekly refresh sends about 100 to 150 pages. Over 200, it sends nothing and stops: check with `npm run indexnow -- --dry-run`, and use `--force` only if the changes are real. Then commit `scripts/indexnow-manifest.json`.
 
 ## Add or change a chain
 
