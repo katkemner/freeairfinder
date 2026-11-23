@@ -28,7 +28,12 @@ const smallCities = [...groupBy(locs, (l) => l.city).entries()]
 const perChain = [...groupBy(locs, (l) => l.chain).entries()].sort((a, b) => b[1].length - a[1].length);
 const sureN = locs.filter((l) => meter(l).level === 5).length;
 const topChains = perChain.filter(([s]) => s !== 'state-law').slice(0, 4).map(([s, v]) => `${chainName(s)} (${fmtNum(v.length)})`);
-const summary = `As of ${fmtDate(dataDate)}, we map ${fmtNum(locs.length)} places with free air for tires in ${name}, ${fmtNum(sureN)} of them near-certain${law ? ` (every gas station in ${name} must offer free air by law)` : ''}.${topChains.length ? ` The biggest chains here: ${topChains.join(', ')}.` : ''}${cities.length ? ` Cities with the most: ${cities.slice(0, 5).map((c) => c.city).join(', ')}.` : ''}`;
+const summaryParts = [
+  `As of ${fmtDate(dataDate)}, we map ${fmtNum(locs.length)} places with free air for tires in ${name}, ${fmtNum(sureN)} of them near-certain${law ? ` (every gas station in ${name} must offer free air by law)` : ''}.`,
+  topChains.length ? `The biggest chains here: ${topChains.join(', ')}.` : '',
+  cities.length ? `Cities with the most: ${cities.slice(0, 5).map((c) => c.city).join(', ')}.` : '',
+].filter(Boolean);
+const summary = summaryParts.join(' ');
 const gasChains = perChain.filter(([s]) => s !== 'state-law' && chainBySlug[s]?.kind !== 'tire').slice(0, 5).map(([s, v]) => `${chainName(s)} (${fmtNum(v.length)} stations${chainBySlug[s]?.confidence === 'mixed' ? ', at some stores' : ''})`);
 const tireChains = perChain.filter(([s]) => chainBySlug[s]?.kind === 'tire').slice(0, 3).map(([s]) => chainName(s).split(' / ')[0]);
 const biggest = cities[0];
@@ -57,7 +62,7 @@ const faq = [
     stats={[{ value: fmtNum(locs.length), label: 'locations' }, { value: String(cities.length || new Set(locs.map((l) => l.city)).size), label: 'cities' }, { value: String(perChain.length), label: perChain.length === 1 ? 'chain' : 'chains' }]}
   ><PriceNote state={code} /></PageHero>
   <div class="wrap">
-    <p class="state-answer">{summary}</p>
+    <div class="state-answer">{summaryParts.map((t) => <p>{t}</p>)}</div>
     {law && (
       <div class="law-box">
         <span class="badge law">Free by state law</span>
@@ -114,7 +119,7 @@ const faq = [
   <StickyNear />
 </Base>
 <style>
-  .state-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 4px 0 18px; }
+  .state-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 4px 0 18px; } .state-answer p { margin: 0 0 .55em; }
   .law-box { display: flex; gap: 12px; align-items: flex-start; flex-direction: column; background: var(--law-soft); border: 1px solid color-mix(in srgb, var(--law) 25%, transparent); border-radius: var(--radius); padding: 18px 20px; margin: 8px 0 20px; }
   .law-box p { margin: 0; }
   .towns { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 20px; }
