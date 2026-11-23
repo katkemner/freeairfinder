@@ -37,7 +37,6 @@ Last updated: Nov 23, 2026 (evening).
 
 ## Waiting on a decision
 
-- **Post "Where can I get a flat tire fixed for free?"** (drafted Nov 23, branch `preview/flat-repair-post`) and the **air-pump post update** (branch `preview/air-post-update`): waiting for "publish".
 
 - **City page "air pump" opening sentence:** only after Dec 14, if the homepage change holds. Mind the 200-URL IndexNow cap (send over several weeks).
 - **Earlier queue:** "varies" chain pages listing state-law stations; pump questions on the report form; AAA/Bob Sumerel free air check; trailing-slash redirects; restroom labels; free flat repair label research; LinkedIn newsletter draft.
@@ -47,6 +46,8 @@ Last updated: Nov 23, 2026 (evening).
 How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia, Google Business Profile.
 
 ## Done (recent)
+
+- Nov 23: post "Where can I get a flat tire fixed for free?" live; air-pump post updated ("How to use a gas station air pump" heading + cost section). Rule 4 now allows up to 5 posts a month.
 
 - Nov 23: homepage "air pump" wording live (meta description, FAQ heading, 2 FAQs; title/H1/hero unchanged). Monitoring Dec 7 + Dec 14.
 - Nov 23: keyword gap vs competitors (docs/keyword-gap.md).
