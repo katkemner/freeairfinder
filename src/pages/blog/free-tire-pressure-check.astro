@@ -1,18 +1,14 @@
 ---
-// DRAFT. POSTS entry to add when publishing:
-// { slug: 'free-tire-pressure-check', title: 'Where can I get a free tire pressure check?',
-//   description: "Most big tire shops will check and set your tire pressure for free, with no appointment and nothing to buy. Which chains do it, how many stores each has, and what to ask for.",
-//   date: '<publish date>', tag: 'Car care' },
 import Post from '../../layouts/Post.astro';
 import { byChain, fmtNum } from '../../lib/data';
 
 // Store counts come from the map data, so they stay current after each monthly refresh.
 const n = (slug: string) => fmtNum(byChain.get(slug)?.length ?? 0);
 const total = (slugs: string[]) => fmtNum(slugs.reduce((s, c) => s + (byChain.get(c)?.length ?? 0), 0));
-const anyTires = ['discount-tire', 'americas-tire', 'les-schwab', 'goodyear', 'just-tires', 'tires-plus', 'sullivan-tire'];
+const anyTires = ['discount-tire', 'americas-tire', 'les-schwab', 'goodyear', 'just-tires', 'tires-plus', 'sullivan-tire', 'tire-discounters', 'big-brand-tire', 'dunn-tire'];
 
 const faq = [
-  { q: 'Will a tire shop check my tire pressure for free?', a: "Yes, at most big chains. Discount Tire, America's Tire, Les Schwab, Goodyear Auto Service, Just Tires, Tires Plus and Sullivan Tire all say they'll check and set your pressure for free during store hours, even if you didn't buy your tires there. Big O Tires, Firestone and Pep Boys usually do too; just ask at the counter." },
+  { q: 'Will a tire shop check my tire pressure for free?', a: "Yes, at most big chains. Discount Tire, America's Tire, Les Schwab, Goodyear Auto Service, Just Tires, Tires Plus, Sullivan Tire, Tire Discounters, Big Brand Tire and Dunn Tire all say they'll check and set your pressure for free during store hours, even if you didn't buy your tires there. Big O Tires, Firestone and Pep Boys usually do too; just ask at the counter." },
   { q: 'Do I need an appointment for a free tire pressure check?', a: "No. Discount Tire, America's Tire and Sullivan Tire say no appointment is needed, and the others treat it as a quick drive-in service. It usually takes a few minutes. Going when the shop is quiet, like mid-morning on a weekday, helps." },
   { q: 'Do I have to buy something to get my tire pressure checked?', a: "Not at the chains that advertise it. Discount Tire's site lists no purchase requirement, and Les Schwab offers free pressure checks at every location. The exceptions are warehouse clubs: Sam's Club checks pressure for members, and Costco's free inflation checks come with tires bought at Costco." },
   { q: 'What PSI should my tires be?', a: "Use the number on the sticker inside your driver's door, not the number on the tire's sidewall. The sidewall number is the maximum the tire can hold, not what your car needs." },
@@ -35,10 +31,13 @@ const faq = [
         <tr><td><a href="/chains/tires-plus/">Tires Plus</a></td><td>{n('tires-plus')}</td><td>Free pressure check, even if it's all you came in for</td></tr>
         <tr><td><a href="/chains/sullivan-tire/">Sullivan Tire</a></td><td>{n('sullivan-tire')}</td><td>Free check and adjustment, as often as you like, no appointment</td></tr>
         <tr><td><a href="/chains/just-tires/">Just Tires</a></td><td>{n('just-tires')}</td><td>Free check, set to the correct PSI</td></tr>
+        <tr><td><a href="/chains/tire-discounters/">Tire Discounters</a></td><td>{n('tire-discounters')}</td><td>Free check and fill, no matter where you bought your tires</td></tr>
+        <tr><td><a href="/chains/big-brand-tire/">Big Brand Tire &amp; Service</a></td><td>{n('big-brand-tire')}</td><td>Free check at every store, set to the pressure your car calls for</td></tr>
+        <tr><td><a href="/chains/dunn-tire/">Dunn Tire</a></td><td>{n('dunn-tire')}</td><td>Free check in the air check area, wherever you bought your tires</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="muted small">Sources: each chain's own website, checked October 2026. Stores can change policies, so if you're unsure, call ahead.</p>
+  <p class="muted small">Sources: each chain's own website, checked November 2026. Stores can change policies, so if you're unsure, call ahead.</p>
 
   <h2>Shops that usually do it if you ask</h2>
   <p>These chains don't promise it on every page, but they generally check tire pressure for free. Ask at the service desk during store hours.</p>
@@ -46,6 +45,7 @@ const faq = [
     <li><a href="/chains/big-o-tires/">Big O Tires</a> ({n('big-o-tires')} stores) says to drive in and they'll check and adjust your pressure for free. Stores are independently owned, so it can vary.</li>
     <li><a href="/chains/firestone/">Firestone Complete Auto Care</a> ({n('firestone')} stores) says it will check and refill your tires free of charge, though some of its offers are tied to a coupon or a tire purchase.</li>
     <li><a href="/chains/pep-boys/">Pep Boys</a> ({n('pep-boys')} stores) says your local store will check your tire pressure for free.</li>
+    <li><a href="/chains/valvoline/">Valvoline Instant Oil Change</a> ({n('valvoline')} stores) says to stop in for a free tire pressure check and air fill-up, but adds that it varies by location.</li>
     <li><a href="/chains/mavis/">Mavis, NTB and Tire Kingdom</a> ({n('mavis')} stores) don't advertise it, but some stores will top off your tires if you ask.</li>
   </ul>
 

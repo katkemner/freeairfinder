@@ -1,5 +1,8 @@
 // Blog registry (newest first). Each post is a page in src/pages/blog/.
 export const POSTS = [
+  { slug: 'free-tire-pressure-check', title: 'Where can I get a free tire pressure check?',
+    description: "Most big tire shops will check and set your tire pressure for free, with no appointment and nothing to buy. Which chains do it, how many stores each has, and what to ask for.",
+    date: '2026-11-24', tag: 'Car care' },
   { slug: 'free-flat-tire-repair', title: 'Where can I get a flat tire fixed for free?',
     description: "Discount Tire, America's Tire and Big Brand Tire fix flats free on any tire. Who else repairs flats for free (Les Schwab, Costco, Walmart+), and when a tire can't be repaired.",
     date: '2026-11-23', tag: 'How-to' },
