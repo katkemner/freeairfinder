@@ -10,7 +10,7 @@ Last updated: Nov 23, 2026 (evening).
 
 | Date | Owner | What | Type | Reminder |
 |---|---|---|---|---|
-| Tue Nov 24 | Kat | Your to-dos this week: Search Console "Request indexing" for the new chain pages (/chains/walmart/, /chains/getgo/, /chains/caseys/, /chains/bucees/, /chains/autozone/) and the 7 unindexed ones; set up Bing Webmaster Tools + submit sitemap; GoDaddy DNS (A @ 216.150.1.1, CNAME www fdec549b58693753.vercel-dns-017.com); send the Lifehacker, SlashGear and Circle K drafts | Do | Nov 24, 12:13pm |
+| Tue Nov 24 | Kat | Your to-dos this week: Search Console "Request indexing" for the new chain pages (/chains/walmart/, /chains/getgo/, /chains/caseys/, /chains/bucees/, /chains/autozone/) and the 7 unindexed ones; set up Bing Webmaster Tools + submit sitemap; GoDaddy DNS (A @ 216.150.1.1, CNAME www fdec549b58693753.vercel-dns-017.com). (Lifehacker, SlashGear and Circle K emails: **sent**, confirmed Nov 24; Circle K sent an auto-reply, ticket 01173968) | Do | Nov 24, 12:13pm |
 | Tue Nov 24 | Kat | Cars.com: follow up with Joe Bruzek on LinkedIn (or email pr@cars.com, "Hi there") if no reply | Do | Nov 24, 12:13pm (same) |
 | Tue Nov 24 | Claude | Publish the scheduled post "Where can I get a free tire pressure check?" (drafted in October) | Write | Nov 24, 1:41pm (existing) |
 | Wed Nov 25 | Kat + Claude | Monthly Search Console review: export Performance (28 days, Queries + Pages) | Measure | Nov 25, 1:23pm (existing) |
