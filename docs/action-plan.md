@@ -1,5 +1,7 @@
 # Free Air for Tires: action plan
 
+**Kat's own to-dos are in [docs/kat-todo.md](kat-todo.md)** (checked every Monday).
+
 One list of everything to check, do, update, write and measure, with dates. Every dated item has a
 reminder; when it fires, the work gets done and the line below is marked done. Owner: **Kat** = you,
 **Claude** = me (I do it, and ask before anything goes live).
