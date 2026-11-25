@@ -355,3 +355,18 @@ New:
 - Bobby Rahal Honda of State College blog "How Often Should I Check My Tire Pressure?" (DR 13, 111 visits/mo, dofollow,
   links "air machines" to FreeAirPump). No email; use the contact form (/contactus). Point to /cities/state-college-pa/ (13).
 - The Coupon Project (DR 49, Josh Patoka, updated Feb 2026): link is nofollow, so no DR value. Skip for now.
+
+## More contacts (researched Nov 25, 2026; all seen on the live page unless marked)
+
+| Site | Email | Whose | Where published | Notes |
+|---|---|---|---|---|
+| MotorBiscuit | feedback@motorbiscuit.com | Corrections | motorbiscuit.com/corrections-commitment/ | **Send first.** Author Henry Cesari likely left (last byline Mar 2026, now freelance at HotCars); no editor named on the About page |
+| MotorBiscuit | contact@motorbiscuit.com | General | motorbiscuit.com/contact-us/ | Backup |
+| SuperMoney | content@supermoney.com | Content | help.supermoney.com (search snippet only) | **Send first**, to Andrew Latham (Content Director, active Nov 2026). Benjamin Locke inactive since Dec 2024 |
+| SuperMoney | press@supermoney.com | Media | help.supermoney.com (search snippet only) | Backup |
+| Motor1 | mustafa.gatollari@gmail.com | Mustafa Gatollari, contributing writer (active Nov 2026) | motor1.com/info/team/mustafa-gatollari/ | **Send first** |
+| Motor1 | jeff.glucker@motor1.com | Jeff Glucker, Senior Editor | motor1.com/info/team/ | Fallback if Mustafa doesn't reply in ~2 weeks |
+| Motor1 | jeff.perez@motor1.com | Jeff Perez, Editor-in-Chief | motor1.com/info/team/ | Save for later |
+| Motor1 | tips@motor1.com, info@motor1.com | Tips / general | article footer; motor1.com/info/contact/ | Corrections only via form motor1.com/info/feedback/ |
+
+Drafts in Gmail (Nov 25): MotorBiscuit (feedback@), SuperMoney (content@, "Hi Andrew"), Motor1 (Mustafa).
