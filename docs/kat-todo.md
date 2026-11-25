@@ -49,5 +49,7 @@ Last updated: Nov 25, 2026.
 
 ## Done
 
+- Nov 25: YouTube video 1 published (https://youtu.be/VOUrDTCiJOE) and embedded in /blog/how-to-put-air-in-tires/.
+
 - Nov 25: Bing Webmaster Tools set up and checked (it was already connected); Google sitemap resubmitted (Success); Bing indexing requested for Cincinnati, Houston, Dallas, San Antonio, Phoenix, Atlanta.
 - Nov 24: Lifehacker, SlashGear and Circle K emails sent.
