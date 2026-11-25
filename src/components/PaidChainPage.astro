@@ -56,13 +56,14 @@ const faq = isStore ? [
   { q: `Where can I get free air instead of ${c.name}?`, a: `${nearLine ? nearLine + ' ' : ''}Chains with free air at most or all stores include ${list(bestNational)}. Search your address on our map to see the closest free air pump, with driving time and hours.` },
   ...(inLawStates ? [{ q: `Is air free at ${c.name} in California?`, a: `Yes, if you buy fuel. California law requires every gas station, including ${c.name}, to give free air and water to fuel customers. In Connecticut it's free at every station while it's open.` }] : []),
 ];
-const title = `Does ${titleName} Have Free Air for Tires? ${verdictWord.replace('.', '')}, Plus Free Air Nearby | ${SITE.name}`;
+const titleLong = `Does ${titleName} Have Free Air for Tires? ${verdictWord.replace('.', '')}, Plus Free Air Nearby | ${SITE.name}`;
+const title = titleLong.length <= 70 ? titleLong : `Does ${titleName} Have Free Air for Tires? ${verdictWord.replace('.', '')}`;
 const [ansLead, ansRest0] = splitFirstSentence(c.answer);
 const ansRest = [ansRest0, !isStore && !c.own_policy ? `Paid machines usually cost ${PRICE}.` : ''].filter(Boolean).join(' ');
 ---
 <Base
   title={title}
-  description={`${verdictWord} ${c.answer}${isStore || c.own_policy ? '' : ` Paid air usually costs ${PRICE}.`} Find free air near any ${c.name}.`.slice(0, 300)}
+  description={[`${verdictWord} ${ansLead} Find free air near any ${c.name}.`, `${verdictWord} ${ansLead}`].find((d) => d.length <= 160) ?? `${verdictWord} ${ansLead}`}
   schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),

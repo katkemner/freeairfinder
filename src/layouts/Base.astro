@@ -7,7 +7,23 @@ import { createHash } from 'node:crypto';
 const ver = (f: string) => { try { return createHash('md5').update(readFileSync(`public/${f}`)).digest('hex').slice(0, 8); } catch { return '0'; } };
 const V = { core: ver('js/core.js'), faf: ver('js/faf.js'), points: ver('data/points.json'), places: ver('data/places.json'), overview: ver('data/overview.json'), bikes: ver('data/bikes.json'), osmgas: ver('data/osmgas.json') };
 interface Props { title: string; description: string; canonicalPath?: string; schema?: object | object[]; ogType?: string; og?: { url: string; w: number; h: number; alt: string }; }
-const { title, description, canonicalPath, schema, ogType = 'website', og } = Astro.props;
+const { title: rawTitle, description: rawDescription, canonicalPath, schema, ogType = 'website', og } = Astro.props;
+// Bing Webmaster Tools flags titles over 70 characters and descriptions outside 25-160 (Nov 2026).
+// Long titles drop the repeated " | Free Air for Tires" ending (they already start with the brand);
+// long descriptions end at the last full sentence that fits, or at a whole word.
+const BRAND_END = ` | ${SITE.name}`;
+const title = rawTitle.length > 70 && rawTitle.endsWith(BRAND_END) ? rawTitle.slice(0, -BRAND_END.length) : rawTitle;
+const fitDescription = (d: string, max = 160) => {
+  d = d.replace(/\s+/g, ' ').trim();
+  if (d.length <= max) return d;
+  const sentences = d.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [];
+  let out = '';
+  for (const s of sentences) { if ((out + s).trim().length > max) break; out += s; }
+  out = out.trim();
+  if (out.length >= 70) return out;
+  const cut = d.slice(0, max - 1); return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '…';
+};
+const description = fitDescription(rawDescription);
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
 const schemas = [organization, website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 const ogImage = og ? new URL(og.url, SITE.url).toString() : `${SITE.url}/og.png`;

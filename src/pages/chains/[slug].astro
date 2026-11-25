@@ -32,7 +32,7 @@ const short = chain.name.split(' / ')[0].replace(' Tire Center', '');
 const isTire = chain.kind === 'tire';
 const isStore = chain.kind === 'store';
 const isWash = chain.kind === 'wash';
-const titleName = ({ quiktrip: 'QuikTrip (QT)', firestone: 'Firestone', goodyear: 'Goodyear' } as Record<string, string>)[chain.slug] ?? short;
+const titleName = ({ quiktrip: 'QuikTrip (QT)', firestone: 'Firestone', goodyear: 'Goodyear', valvoline: 'Valvoline' } as Record<string, string>)[chain.slug] ?? short;
 const yes = chain.confidence === 'confirmed';
 const mixed = chain.confidence === 'mixed';
 const answer = yes ? `Yes. ${chain.policy}` : mixed ? `Sometimes. It depends on the store. ${chain.policy}` : `Often, but it isn't guaranteed. ${chain.policy}`;
@@ -58,7 +58,9 @@ const chainPhoto = !paid && CHAIN_PHOTOS[chain.slug] ? PHOTOS[CHAIN_PHOTOS[chain
 <Base
   title={`Does ${titleName} Have Free Air for Tires? ${fmtNum(locs.length)} Locations | ${SITE.name}`}
   og={chainPhoto ? { url: photoSrc(chainPhoto, 1200, 'jpg'), w: chainPhoto.w, h: chainPhoto.h, alt: chainPhoto.alt } : undefined}
-  description={`${answer.slice(0, 140)} See all ${fmtNum(locs.length)} ${short} locations on a map.`}
+  description={(chain as Chain & { meta_description?: string }).meta_description ?? [`${yes ? 'Yes.' : mixed ? 'Sometimes. It depends on the store.' : "Often, but it isn't guaranteed."} ${splitFirstSentence(chain.policy)[0]} See all ${fmtNum(locs.length)} ${short} locations on a map.`,
+    `${yes ? 'Yes.' : mixed ? 'Sometimes.' : 'Often.'} ${splitFirstSentence(chain.policy)[0]} See all ${fmtNum(locs.length)} locations on a map.`,
+    `${yes ? 'Yes.' : mixed ? 'Sometimes.' : 'Often.'} ${splitFirstSentence(chain.policy)[0]}`].find((d) => d.length <= 160) ?? `${yes ? 'Yes.' : mixed ? 'Sometimes.' : 'Often.'} ${splitFirstSentence(chain.policy)[0]}`}
   schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),

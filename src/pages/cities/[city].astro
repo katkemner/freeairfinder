@@ -80,7 +80,14 @@ const faq = [
 ---
 <Base
   title={`Free Air for Tires in ${city}, ${state}: ${locs.length} Free Air Pumps | ${SITE.name}`}
-  description={`Free air for tires near ${city}, ${state}: ${locs.length} gas stations and tire shops with a free air pump${chainNames.length ? `, including ${chainNames.slice(0, 2).join(' and ')}` : ''}. Addresses, hours and directions.`}
+  description={(() => {
+    const base = `Free air for tires near ${city}, ${state}: ${locs.length} gas stations and tire shops with a free air pump`;
+    const opts = [chainNames.length > 1 ? `${base}, including ${chainNames.slice(0, 2).join(' and ')}. Addresses, hours and directions.` : '',
+      chainNames.length ? `${base}, including ${chainNames[0]}. Addresses, hours and directions.` : '',
+      chainNames.length > 1 ? `${base}, including ${chainNames.slice(0, 2).join(' and ')}.` : '',
+      chainNames.length ? `${base}, including ${chainNames[0]}.` : '', `${base}. Addresses, hours and directions.`, `${base}.`].filter(Boolean);
+    return opts.find((d) => d.length <= 160) ?? opts[opts.length - 1];
+  })()}
   schema={[{
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),

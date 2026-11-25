@@ -13,7 +13,7 @@ const faq = [
 ---
 <Base
   title={`Free Printable Tire Check Card (PDF) | ${SITE.name}`}
-  description="A free one-page tire check card to print and share: find your car's tire pressure, when to check, how to use a gas station air machine, the penny test, and a QR code to find free air near you."
+  description="A free one-page tire check card to print: your tire pressure, when to check, how to use a gas station air machine, the penny test and a QR code to free air."
   schema={[
     { '@context': 'https://schema.org', '@type': 'DigitalDocument', name: '5-Minute Tire Check (printable card)', url: `${SITE.url}${pdf}`, encodingFormat: 'application/pdf', isAccessibleForFree: true, inLanguage: 'en-US', publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url } },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },

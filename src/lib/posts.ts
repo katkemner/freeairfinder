@@ -15,7 +15,7 @@ export const POSTS = [
   {
     slug: 'what-does-a-tire-pressure-sensor-do', photo: 'valveChuck' as const,
     title: 'What does a tire pressure sensor (TPMS) do?',
-    description: "TPMS stands for tire pressure monitoring system. What your car's tire pressure sensors do, where they are, how long they last, what a sensor fault means, and why you still need a gauge.",
+    description: "What your car's tire pressure sensors (TPMS) do, where they are, how long they last, what a sensor fault means, and why you still need a gauge.",
     date: '2026-11-05',
     tag: 'Car care',
   },
@@ -43,7 +43,7 @@ export const POSTS = [
   {
     slug: 'tire-pressure-light-on', photo: 'dashLight' as const,
     title: 'Tire pressure light on or blinking? What it means and how to reset it',
-    description: 'What a solid or blinking tire pressure light means, why it comes on when it gets cold, and how to reset it after you add air (button, dashboard menu, or a short drive).',
+    description: 'What a solid or blinking tire pressure light means, why it comes on in the cold, and how to reset it after you add air.',
     date: '2026-10-25',
     updated: '2026-11-05',
     tag: 'Car care',

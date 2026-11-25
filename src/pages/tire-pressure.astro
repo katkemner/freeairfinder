@@ -16,7 +16,7 @@ const faq = [
 ---
 <Base
   title={`What PSI Should My Tires Be? Tire Pressure Guide | ${SITE.name}`}
-  description="Find the right tire pressure for your car: where to find your PSI, typical pressures for cars, SUVs, trucks and bikes, and why your tire light comes on when it's cold."
+  description="Find the right tire pressure for your car: where to find your PSI, typical pressures for cars, SUVs, trucks and bikes, and why cold weather lowers it."
   schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}
 >
   <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Tire pressure' }]} title="What PSI should my tires be?"

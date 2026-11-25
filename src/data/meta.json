@@ -251,7 +251,8 @@
      "https://cstoredecisions.com/2019/05/15/gasbuddy-report-reveals-highest-rated-restrooms/",
      "https://www.convenience.org/Media/Daily/ND0521186_GasBuddy-Reveals-Top-Rated-Gas-Station-R"
     ]
-   }
+   },
+   "meta_description": "Yes. Kwik Trip (Kwik Star in Iowa) is widely reported to offer free air at its stores in Wisconsin, Minnesota, Iowa and nearby states."
   },
   {
    "slug": "stewarts-shops",
@@ -442,7 +443,8 @@
    "policy": "Sullivan Tire says you can stop by any location for a free air pressure check and adjustment, as often as you like, with no appointment, during business hours.",
    "sources": [
     "https://www.sullivantire.com/learn/tire-classroom/proper-tire-care"
-   ]
+   ],
+   "meta_description": "Yes. Sullivan Tire offers a free air pressure check and adjustment at any location, as often as you like, with no appointment."
   },
   {
    "slug": "royal-farms",
@@ -499,7 +501,8 @@
     "https://help.samsclub.com/app/answers/detail/a_id/2659/~/sams-club-tire-&-battery-center-services"
    ],
    "paid_note": "for Sam's Club members",
-   "type_label": "Warehouse club"
+   "type_label": "Warehouse club",
+   "meta_description": "Often. Sam's Club Tire & Battery Centers check and adjust tire pressure for free for members, even on tires bought elsewhere."
   },
   {
    "slug": "americas-tire",
@@ -669,7 +672,8 @@
    "sources": [
     "https://www.bigbrandtire.com/car-services",
     "https://www.bigbrandtire.com/locations"
-   ]
+   ],
+   "meta_description": "Yes. Big Brand Tire & Service lists a free tire pressure check at every store, and says flat repairs are free even on tires bought elsewhere."
   },
   {
    "slug": "dunn-tire",
@@ -688,7 +692,8 @@
    "policy": "Dunn Tire lists a free pressure check among its lifetime services: drive up to the designated air check area at any Dunn Tire store, regardless of where you bought your tires. Available during store hours (New York, Pennsylvania, Virginia and Arizona).",
    "sources": [
     "https://www.dunntire.com/the-dunn-promise"
-   ]
+   ],
+   "meta_description": "Yes. Dunn Tire offers a free pressure check at the air check area of any store, wherever you bought your tires, during store hours."
   },
   {
    "slug": "valvoline",
@@ -707,7 +712,8 @@
    "policy": "Valvoline says to visit any Valvoline Instant Oil Change for a free tire pressure check and air fill-up, but adds that these checks vary by location and aren't available at some franchise locations. Ask before you pull in; available during store hours.",
    "sources": [
     "https://www.vioc.com/free-services"
-   ]
+   ],
+   "meta_description": "Often. Valvoline Instant Oil Change offers free tire pressure checks and air fill-ups at many stores, but it varies by location, so ask first."
   },
   {
    "slug": "cenex",
@@ -750,7 +756,8 @@
    "sources": [
     "https://www.superstarcarwashaz.com/",
     "https://www.superstarcarwashaz.com/blog/best-bang-for-your-buck-what-we-offer-free-with-our-washes"
-   ]
+   ],
+   "meta_description": "Yes, for wash customers. Super Star Car Wash says every wash comes with free tire inflators at the vacuum stalls."
   },
   {
    "slug": "caliber-car-wash",
