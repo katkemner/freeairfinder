@@ -135,7 +135,7 @@ const faq = [
   <section class="wrap">
     <section class="short-answer" aria-labelledby="short-answer-h">
       <h2 id="short-answer-h">What gas stations have free air for tires near me?</h2>
-      <p class="answer-lead"><strong>Short answer:</strong> as of {asOf}, we map <strong class="answer-num">{fmtNum(total)}</strong> US gas stations and tire shops with free air for tires.</p>
+      <p class="answer-lead"><strong>Short answer:</strong> as of {asOf}, we map <strong class="answer-num">{fmtNum(total)}</strong> US gas stations and tire shops to put air in your tires, and {fmtNum(freeSure)} of them are free by chain policy or state law.</p>
       <dl class="answer-rows">
         <div>
           <dt>Gas stations</dt>
@@ -160,12 +160,12 @@ const faq = [
               <li><a href="/chains/les-schwab/">Les Schwab</a></li>
               <li><a href="/chains/belle-tire/">Belle Tire</a></li>
             </ul>
-            <span class="answer-sub">Fill tires for free during store hours.</span>
+            <span class="answer-sub">Fill tires for free during store hours. Many also do a free tire pressure check: turn on the Pressure check filter on the map.</span>
           </dd>
         </div>
         <div><dt>By law</dt><dd><a href="/free-air-laws/">California and Connecticut</a> require gas stations to provide free air ({lawCount} stations).</dd></div>
         <div><dt>Some stores</dt><dd><a href="/chains/kroger/">Kroger</a> fuel centers are free at some stores.</dd></div>
-        <div><dt>Paid machines</dt><dd>Usually cost about $1.50 to $2.50.</dd></div>
+        <div><dt>Paid machines</dt><dd>Coin or card tire pumps usually cost about $1.50 to $2.50.</dd></div>
       </dl>
       <figure class="us-map">
         <img src="/img/free-air-map-us-1600.webp" srcset="/img/free-air-map-us-800.webp 800w, /img/free-air-map-us-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="1000" alt={`Map of ${fmtNum(total)} places to get air for tires across the US: lime pins are free by chain policy or state law, white pins are usually or sometimes free`} loading="lazy" decoding="async" />
