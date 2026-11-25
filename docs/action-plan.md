@@ -50,6 +50,8 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Nov 25: Bing length fixes live: 0 titles over 70 (was 2,496), 0 descriptions outside 25-160 (was 1,701). Sent the top 190 pages to Bing; the other ~2,400 city pages update on Bing's normal recrawl.
+
 - Nov 25: Bing Webmaster Tools confirmed set up (Nov 17-22: 46 clicks, 968 impressions; Copilot/Bing AI: 459 citations, 53-74% citation share on "free air for tires locations", "gas stations with free air", "free tire air"). Bing indexed Houston, Dallas, San Antonio, Phoenix; Cincinnati and Atlanta "discovered, not crawled" (indexing requested). Bing flags "title too long" (2,496 pages over 70 chars) and descriptions over 160 (1,701 pages).
 - Nov 25: Google sitemap resubmitted (sitemap-index.xml: Success). It had a "temporary processing error", so Google only found city pages through links (Houston indexed, Dallas "unknown to Google").
 - Nov 25: vocabulary live. Homepage short answer fixed (29,045 places to put air in your tires, 16,792 free by policy or law; was "with free air"), free tire pressure check line, "tire pumps". City pages: "That includes N gas stations with air pumps and N tire shops, N of which check tire pressure for free." Baseline for search terms: Ahrefs 101 (FreeAirPump 1,080), Nov 23. Measured Dec 7 / Dec 14.
