@@ -50,6 +50,8 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Nov 25: vocabulary live. Homepage short answer fixed (29,045 places to put air in your tires, 16,792 free by policy or law; was "with free air"), free tire pressure check line, "tire pumps". City pages: "That includes N gas stations with air pumps and N tire shops, N of which check tire pressure for free." Baseline for search terms: Ahrefs 101 (FreeAirPump 1,080), Nov 23. Measured Dec 7 / Dec 14.
+- Nov 24: post "Where can I get a free tire pressure check?" live (10 chains, 3,048 shops).
 - Nov 23: shorter paragraphs live: city and state summaries (one fact per line), About (incl. bike pumps), chains list, stats, 4 blog posts. Chain pages: "How far is free air from X?" (our own distance data).
 - Nov 23: post "Where can I get a flat tire fixed for free?" live; air-pump post updated ("How to use a gas station air pump" heading + cost section). Rule 4 now allows up to 5 posts a month.
 
