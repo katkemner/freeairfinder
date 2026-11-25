@@ -16,6 +16,7 @@ Last updated: Nov 25, 2026.
    - https://www.freeairfortires.com/ (homepage)
 2. **Google Search Console: request indexing** (URL inspection > Request indexing):
    - https://www.freeairfortires.com/cities/dallas-tx/
+   - https://www.freeairfortires.com/blog/how-to-put-air-in-tires/ (has the new video)
    - https://www.freeairfortires.com/blog/free-flat-tire-repair/
    - https://www.freeairfortires.com/blog/free-tire-pressure-check/
    - https://www.freeairfortires.com/chains/walmart/
