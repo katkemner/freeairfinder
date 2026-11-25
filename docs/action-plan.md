@@ -50,6 +50,8 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Nov 25: Bing Webmaster Tools confirmed set up (Nov 17-22: 46 clicks, 968 impressions; Copilot/Bing AI: 459 citations, 53-74% citation share on "free air for tires locations", "gas stations with free air", "free tire air"). Bing indexed Houston, Dallas, San Antonio, Phoenix; Cincinnati and Atlanta "discovered, not crawled" (indexing requested). Bing flags "title too long" (2,496 pages over 70 chars) and descriptions over 160 (1,701 pages).
+- Nov 25: Google sitemap resubmitted (sitemap-index.xml: Success). It had a "temporary processing error", so Google only found city pages through links (Houston indexed, Dallas "unknown to Google").
 - Nov 25: vocabulary live. Homepage short answer fixed (29,045 places to put air in your tires, 16,792 free by policy or law; was "with free air"), free tire pressure check line, "tire pumps". City pages: "That includes N gas stations with air pumps and N tire shops, N of which check tire pressure for free." Baseline for search terms: Ahrefs 101 (FreeAirPump 1,080), Nov 23. Measured Dec 7 / Dec 14.
 - Nov 24: post "Where can I get a free tire pressure check?" live (10 chains, 3,048 shops).
 - Nov 23: shorter paragraphs live: city and state summaries (one fact per line), About (incl. bike pumps), chains list, stats, 4 blog posts. Chain pages: "How far is free air from X?" (our own distance data).
