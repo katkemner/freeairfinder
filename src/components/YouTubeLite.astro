@@ -1,0 +1,40 @@
+---
+// Lightweight YouTube embed: shows our self-hosted thumbnail, loads the player only on tap
+// (keeps the page fast), and adds VideoObject data so search engines know the page has a video.
+import { SITE } from '../config';
+interface Props { id: string; title: string; description: string; uploadDate: string; thumb: string; caption?: string; }
+const { id, title, description, uploadDate, thumb, caption } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: title, description,
+  thumbnailUrl: [`${SITE.url}${thumb}-1280.jpg`], uploadDate,
+  embedUrl: `https://www.youtube.com/embed/${id}`, contentUrl: `https://www.youtube.com/watch?v=${id}`,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+<figure class="yt">
+  <button type="button" class="yt-play" data-yt={id} aria-label={`Play video: ${title}`}>
+    <img src={`${thumb}-1280.webp`} srcset={`${thumb}-640.webp 640w, ${thumb}-1280.webp 1280w`} sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt={title} loading="lazy" decoding="async" />
+    <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.2 34 .2 34 .2s-21.3 0-26.6 1.5c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.8 34 47.8 34 47.8s21.3 0 26.6-1.5c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#e00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+  </button>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script is:inline>
+  document.querySelectorAll('.yt-play').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label').replace('Play video: ', '');
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true; f.width = 1280; f.height = 720;
+    b.replaceWith(f);
+  }, { once: true }));
+</script>
+<style>
+  .yt { margin: 1.2em 0 1.6em; }
+  .yt-play, .yt :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 14px; overflow: hidden; }
+  .yt-play { position: relative; padding: 0; cursor: pointer; background: #000; }
+  .yt-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yt-btn { position: absolute; inset: 0; display: grid; place-items: center; }
+  .yt-play:hover .yt-btn svg path:first-child, .yt-play:focus-visible .yt-btn svg path:first-child { fill: #f00; }
+  .yt figcaption { font-size: .9rem; color: var(--muted); margin-top: .5em; }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Post from '../../layouts/Post.astro';
 import Photo from '../../components/Photo.astro';
+import YouTubeLite from '../../components/YouTubeLite.astro';
 import { PHOTOS } from '../../lib/photos';
 
 const faq = [
@@ -14,6 +15,10 @@ const faq = [
 ---
 <Post slug="how-to-put-air-in-tires" faq={faq} readMins={5}>
   <p>Filling your tires at a gas station takes about five minutes and one number: the pressure on the sticker inside your driver's door. Everything else is technique, and the air machines are not always friendly about it.</p>
+
+  <YouTubeLite id="VOUrDTCiJOE" title="How to Put Air in Your Tires (and where to find free air)"
+    description="How to put air in your tires at a gas station, step by step, and where tire air is free: Wawa, Sheetz, QuikTrip, Discount Tire, and every station in California and Connecticut."
+    uploadDate="2026-11-25" thumb="/img/video/how-to-put-air-in-tires-video" caption="Watch: how to put air in your tires, and where it's free (3 minutes)." />
 
   <h2>Before you pull up</h2>
   <p>Open the driver's door and find the tire sticker on the door jamb (some cars put it on the fuel door or in the glove box). It lists the cold pressure for the front and rear tires, which can be different. Snap a photo of it with your phone so you aren't walking back and forth.</p>
