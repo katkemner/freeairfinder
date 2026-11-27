@@ -780,17 +780,17 @@
     "Circle K"
    ],
    "verdict": "Usually not",
-   "answer": "Most Circle K stores use coin or card air machines. A few offer free air, so check the machine or ask inside.",
-   "checked": "2026-10",
-   "sources": [
-    "https://moneypantry.com/free-air-for-tires/"
-   ],
+   "answer": "Circle K's customer care team told us by email in November 2026 that the air pressure service at Circle K stores requires payment. Expect a coin or card machine, and ask inside before you pay: some stations will turn it on for free.",
+   "checked": "2026-11",
+   "sources": [],
    "faq": [
     {
      "q": "Does Circle K have air pumps for tires?",
-     "a": "Most Circle K stores have an air machine, but it's usually coin or card operated. A few offer free air, so check the machine or ask inside."
+     "a": "Most Circle K stores have an air machine. Circle K's customer care team says the air service requires payment, so expect a coin or card machine."
     }
-   ]
+   ],
+   "own_policy": true,
+   "cost_answer": "Circle K doesn't post a price, and it varies by store. Paid air machines at gas stations usually cost $1.50 to $2.50 for a few minutes."
   },
   {
    "slug": "shell",
