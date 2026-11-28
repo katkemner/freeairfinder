@@ -52,6 +52,8 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Nov 28: Circle K page now cites Circle K Customer Care (email to Kat, Nov 27: "The air pressure service at the Circle K store requires payment"). Dropped the MoneyPantry "a few offer free air" line. Kat keeps the email as the source.
+
 - Nov 25: Bing length fixes live: 0 titles over 70 (was 2,496), 0 descriptions outside 25-160 (was 1,701). Sent the top 190 pages to Bing; the other ~2,400 city pages update on Bing's normal recrawl.
 
 - Nov 25: Bing Webmaster Tools confirmed set up (Nov 17-22: 46 clicks, 968 impressions; Copilot/Bing AI: 459 citations, 53-74% citation share on "free air for tires locations", "gas stations with free air", "free tire air"). Bing indexed Houston, Dallas, San Antonio, Phoenix; Cincinnati and Atlanta "discovered, not crawled" (indexing requested). Bing flags "title too long" (2,496 pages over 70 chars) and descriptions over 160 (1,701 pages).
