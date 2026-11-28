@@ -1,5 +1,5 @@
 {
- "total": 26061,
+ "total": 26062,
  "byChain": {
   "americas-tire": 123,
   "belle-tire": 185,
@@ -32,7 +32,7 @@
   "super-star-car-wash": 116,
   "tire-discounters": 153,
   "tires-plus": 290,
-  "tsunami-express": 74,
+  "tsunami-express": 75,
   "valvoline": 2251,
   "wawa": 1106,
   "zoom-express": 3,
@@ -61,7 +61,7 @@
   "CO": 498,
   "IA": 288,
   "OR": 261,
-  "WI": 744,
+  "WI": 745,
   "MT": 101,
   "ID": 139,
   "NM": 117,
@@ -868,5 +868,5 @@
    ]
   }
  },
- "dataDate": "2026-11-21"
+ "dataDate": "2026-11-28"
 }

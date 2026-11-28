@@ -1,263 +1,263 @@
 {
- "week": "2026-11-16",
+ "week": "2026-11-23",
  "us": {
-  "price": 3.805,
-  "change": -0.19
+  "price": 3.642,
+  "change": -0.163
  },
  "byState": {
   "CT": {
-   "price": 3.908,
-   "change": -0.152,
+   "price": 3.778,
+   "change": -0.13,
    "area": "New England average"
   },
   "ME": {
-   "price": 3.908,
-   "change": -0.152,
+   "price": 3.778,
+   "change": -0.13,
    "area": "New England average"
   },
   "MA": {
-   "price": 3.872,
-   "change": -0.135,
+   "price": 3.724,
+   "change": -0.148,
    "area": "Massachusetts average"
   },
   "NH": {
-   "price": 3.908,
-   "change": -0.152,
+   "price": 3.778,
+   "change": -0.13,
    "area": "New England average"
   },
   "RI": {
-   "price": 3.908,
-   "change": -0.152,
+   "price": 3.778,
+   "change": -0.13,
    "area": "New England average"
   },
   "VT": {
-   "price": 3.908,
-   "change": -0.152,
+   "price": 3.778,
+   "change": -0.13,
    "area": "New England average"
   },
   "DE": {
-   "price": 4.064,
-   "change": -0.082,
+   "price": 3.95,
+   "change": -0.114,
    "area": "Central Atlantic average"
   },
   "DC": {
-   "price": 4.064,
-   "change": -0.082,
+   "price": 3.95,
+   "change": -0.114,
    "area": "Central Atlantic average"
   },
   "MD": {
-   "price": 4.064,
-   "change": -0.082,
+   "price": 3.95,
+   "change": -0.114,
    "area": "Central Atlantic average"
   },
   "NJ": {
-   "price": 4.064,
-   "change": -0.082,
+   "price": 3.95,
+   "change": -0.114,
    "area": "Central Atlantic average"
   },
   "NY": {
-   "price": 4.063,
-   "change": -0.053,
+   "price": 3.972,
+   "change": -0.091,
    "area": "New York average"
   },
   "PA": {
-   "price": 4.064,
-   "change": -0.082,
+   "price": 3.95,
+   "change": -0.114,
    "area": "Central Atlantic average"
   },
   "FL": {
-   "price": 3.525,
-   "change": -0.201,
+   "price": 3.391,
+   "change": -0.134,
    "area": "Florida average"
   },
   "GA": {
-   "price": 3.436,
-   "change": -0.173,
+   "price": 3.305,
+   "change": -0.131,
    "area": "Lower Atlantic average"
   },
   "NC": {
-   "price": 3.436,
-   "change": -0.173,
+   "price": 3.305,
+   "change": -0.131,
    "area": "Lower Atlantic average"
   },
   "SC": {
-   "price": 3.436,
-   "change": -0.173,
+   "price": 3.305,
+   "change": -0.131,
    "area": "Lower Atlantic average"
   },
   "VA": {
-   "price": 3.436,
-   "change": -0.173,
+   "price": 3.305,
+   "change": -0.131,
    "area": "Lower Atlantic average"
   },
   "WV": {
-   "price": 3.436,
-   "change": -0.173,
+   "price": 3.305,
+   "change": -0.131,
    "area": "Lower Atlantic average"
   },
   "IL": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "IN": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "IA": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "KS": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "KY": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "MI": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "MN": {
-   "price": 3.608,
-   "change": -0.241,
+   "price": 3.423,
+   "change": -0.185,
    "area": "Minnesota average"
   },
   "MO": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "NE": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "ND": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "SD": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "OH": {
-   "price": 3.396,
-   "change": -0.372,
+   "price": 3.032,
+   "change": -0.364,
    "area": "Ohio average"
   },
   "OK": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "TN": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "WI": {
-   "price": 3.604,
-   "change": -0.264,
+   "price": 3.38,
+   "change": -0.224,
    "area": "Midwest average"
   },
   "AL": {
-   "price": 3.293,
-   "change": -0.188,
+   "price": 3.125,
+   "change": -0.168,
    "area": "Gulf Coast average"
   },
   "AR": {
-   "price": 3.293,
-   "change": -0.188,
+   "price": 3.125,
+   "change": -0.168,
    "area": "Gulf Coast average"
   },
   "LA": {
-   "price": 3.293,
-   "change": -0.188,
+   "price": 3.125,
+   "change": -0.168,
    "area": "Gulf Coast average"
   },
   "MS": {
-   "price": 3.293,
-   "change": -0.188,
+   "price": 3.125,
+   "change": -0.168,
    "area": "Gulf Coast average"
   },
   "NM": {
-   "price": 3.293,
-   "change": -0.188,
+   "price": 3.125,
+   "change": -0.168,
    "area": "Gulf Coast average"
   },
   "TX": {
-   "price": 3.216,
-   "change": -0.192,
+   "price": 3.033,
+   "change": -0.183,
    "area": "Texas average"
   },
   "CO": {
-   "price": 3.513,
-   "change": -0.233,
+   "price": 3.275,
+   "change": -0.238,
    "area": "Colorado average"
   },
   "ID": {
-   "price": 3.696,
-   "change": -0.25,
+   "price": 3.502,
+   "change": -0.194,
    "area": "Rocky Mountain average"
   },
   "MT": {
-   "price": 3.696,
-   "change": -0.25,
+   "price": 3.502,
+   "change": -0.194,
    "area": "Rocky Mountain average"
   },
   "UT": {
-   "price": 3.696,
-   "change": -0.25,
+   "price": 3.502,
+   "change": -0.194,
    "area": "Rocky Mountain average"
   },
   "WY": {
-   "price": 3.696,
-   "change": -0.25,
+   "price": 3.502,
+   "change": -0.194,
    "area": "Rocky Mountain average"
   },
   "AK": {
-   "price": 4.933,
-   "change": -0.177,
+   "price": 4.805,
+   "change": -0.128,
    "area": "West Coast average"
   },
   "AZ": {
-   "price": 4.933,
-   "change": -0.177,
+   "price": 4.805,
+   "change": -0.128,
    "area": "West Coast average"
   },
   "CA": {
-   "price": 5.387,
-   "change": -0.175,
+   "price": 5.274,
+   "change": -0.113,
    "area": "California average"
   },
   "HI": {
-   "price": 4.933,
-   "change": -0.177,
+   "price": 4.805,
+   "change": -0.128,
    "area": "West Coast average"
   },
   "NV": {
-   "price": 4.933,
-   "change": -0.177,
+   "price": 4.805,
+   "change": -0.128,
    "area": "West Coast average"
   },
   "OR": {
-   "price": 4.933,
-   "change": -0.177,
+   "price": 4.805,
+   "change": -0.128,
    "area": "West Coast average"
   },
   "WA": {
-   "price": 4.714,
-   "change": -0.16,
+   "price": 4.603,
+   "change": -0.111,
    "area": "Washington average"
   }
  },
