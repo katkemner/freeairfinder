@@ -17,7 +17,7 @@ Last updated: Nov 23, 2026 (evening).
 | Tue Nov 24 | Claude | Publish the scheduled post "Where can I get a free tire pressure check?" (drafted in October) | Write | Nov 24, 1:41pm (existing) |
 | Wed Nov 25 | Kat + Claude | Monthly Search Console review: export Performance (28 days, Queries + Pages) | Measure | Nov 25, 1:23pm (existing) |
 | Sat Nov 28 | Claude | Weekly data refresh (every Saturday) | Update | Weekly (existing) |
-| Sat Nov 28 | Claude | BJ's: if its store list came back in the refresh, build the "Does BJ's have free air?" page (not confirmed / ask the tire center) and send a preview | Write | Nov 28, 5:11pm |
+| Sat Dec 5 | Claude | BJ's: Nov 28 check found no store list (All the Places' BJ's scraper returns 0 stores in every run since at least Oct 24; OpenStreetMap was down). Retry after the Dec 5 refresh; if still empty, build the store list from OpenStreetMap or BJ's club locator instead. Then build the "Does BJ's have free air?" page (not confirmed / ask the tire center) and send a preview | Write | Dec 5, 5:11pm |
 | Mon Nov 30 | Claude | Reddit threads + Search Console check (every Monday) | Do | Weekly (existing) |
 | Tue Dec 1 | Claude | December post: "How long can you drive on a spare tire?" (draft + preview) | Write | Dec 1, 10:07am (existing) |
 | Wed Dec 2 | Kat + Claude | 7 unindexed chain pages: still not indexed? If so, add unique facts to each | Check | Dec 2, 10:13am (existing) |
