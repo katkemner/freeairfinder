@@ -52,6 +52,8 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Nov 30: **Google recovery live** (docs/recovery-nov30.md). Google dropped the site Nov 24 (no manual action, no removals, crawling fine). 1,615 thin city pages hidden from Google only (googlebot noindex); 923 kept; Nov 23 page edits undone. No IndexNow run (Bing unaffected by googlebot noindex; next Saturday's refresh will report more than 200 changed pages: send the top pages only, don't --force all).
+
 - Nov 28: Circle K page now cites Circle K Customer Care (email to Kat, Nov 27: "The air pressure service at the Circle K store requires payment"). Dropped the MoneyPantry "a few offer free air" line. Kat keeps the email as the source.
 
 - Nov 25: Bing length fixes live: 0 titles over 70 (was 2,496), 0 descriptions outside 25-160 (was 1,701). Sent the top 190 pages to Bing; the other ~2,400 city pages update on Bing's normal recrawl.
