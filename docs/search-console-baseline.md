@@ -153,3 +153,9 @@ Search Console: Performance, query "free air near me", Pages tab (homepage shoul
   Los Angeles 16, Houston 15, Atlanta 14, Columbus 14, Portland 13).
 - Ahrefs lost the homepage AI-overview citation for "free air for tires near me" on Nov 22 (estimate dropped
   2,618 -> 1,190/mo); real visits didn't change.
+
+## Nov 30, 2026: weekly pull (Vercel Analytics; Ahrefs still not connected to Search Console)
+- Google visitors: week of Nov 16-22: 1,339. Week of Nov 23-29: 235 (almost all on Nov 23-24; 0-3/day since Nov 25).
+- Other engines held: DuckDuckGo 77 -> 100, Yahoo 18 -> 22, Bing 27 -> 21.
+- Cause and recovery steps: docs/recovery-nov30.md and docs/handoff.md. Recovery changes went live Nov 30.
+  Watch Search Console impressions weekly; the December 2026 core update (no start date yet) is the first realistic chance.

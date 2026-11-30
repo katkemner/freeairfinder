@@ -4,6 +4,31 @@ Weekly list (Monday task). Reddit is a community, not a billboard: answer the qu
 freeairfortires.com in at most one or two replies a week, never "check my site" or "DM me".
 Reddit links are nofollow; the value is visitors and AI answers that quote threads.
 
+## Nov 30, 2026: Monday check
+
+**Thread search still blocked.** Sorted by new, past week:
+[free air tires](https://www.reddit.com/search/?q=free+air+tires&sort=new&t=week) ·
+[tire pressure light cold](https://www.reddit.com/search/?q=tire+pressure+light+cold&sort=new&t=week) ·
+[flat tire repair](https://www.reddit.com/search/?q=nail+in+tire+free+repair&sort=new&t=week) ·
+[r/tires new](https://www.reddit.com/r/tires/new/).
+While Google traffic is down, Reddit answers are worth more than usual (people and AI answers read them). No site link
+in any of these; add one only where a map truly answers the question.
+
+### Ready-made replies (first cold week of December)
+
+1. **"Tire light came on the first cold morning, are my tires leaking?"**
+   "Probably not. Tires lose about 1 PSI for every 10 degrees it drops, so a cold snap can set the light off overnight.
+   Check them cold (before driving) and fill to the number on the sticker inside the driver's door, not the number on
+   the tire. If one tire keeps dropping faster than the others, that one has a leak."
+2. **"Does Circle K have free air?"**
+   "I emailed Circle K customer care and they told me straight up the air at their stores requires payment. So expect a
+   coin or card machine. In California and Connecticut it has to be free by law though, and sometimes the cashier will
+   turn it on for you if you ask."
+3. **"How much should air cost at a gas station?"**
+   "Usually $1.50 to $2.50 for a few minutes. Flying J by me is $2.50, coins or card, no refunds. Take all your valve caps
+   off before you pay so the timer isn't running while you fumble. Discount Tire and Les Schwab fill tires free during
+   store hours, and Wawa, Sheetz and QuikTrip have free air at most stores."
+
 ## Nov 23, 2026: Monday check
 
 **Thread search still blocked** (Reddit refuses this tool's searches). 2 minutes on your phone, sorted by new, past week:
