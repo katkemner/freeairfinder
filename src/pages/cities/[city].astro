@@ -12,6 +12,7 @@ import Faq from '../../components/Faq.astro';
 import TireHelp from '../../components/TireHelp.astro';
 import { SITE } from '../../config';
 import { bikePumps, chainBySlug } from '../../lib/data';
+import { cityIndexed } from '../../lib/data';
 import { byCity, cityPages, locations, states, stateSlug, stateLaws, chainName, distanceMi, groupBy, citySet, meter, fmtDate, dataDate } from '../../lib/data';
 import { breadcrumbs, placeList } from '../../lib/schema';
 
@@ -79,6 +80,7 @@ const faq = [
 ];
 ---
 <Base
+  noindexGoogle={!cityIndexed(slug)}
   title={`Free Air for Tires in ${city}, ${state}: ${locs.length} Free Air Pumps | ${SITE.name}`}
   description={(() => {
     const base = `Free air for tires near ${city}, ${state}: ${locs.length} gas stations and tire shops with a free air pump`;
@@ -110,10 +112,7 @@ const faq = [
         <LocationList items={locs} showCity={false} />
       </div>
     </div>
-    <div class="city-answer" id="city-answer">
-      {summaryParts.map((t) => <p>{t}</p>)}
-      <p>Not in {city}? Search any address on <a href="/">{homeAnchor}</a>.</p>
-    </div>
+    <p class="city-answer" id="city-answer">{summary} Not in {city}? Search any address on <a href="/">{homeAnchor}</a>.</p>
     <InflatorBox />
     <div class="ad-slot" data-slot="city-mid"></div>
     {nearby.length > 0 && (
@@ -144,7 +143,7 @@ const faq = [
   <StickyNear />
 </Base>
 <style>
-  .city-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 22px 0 6px; color: var(--text); } .city-answer p { margin: 0 0 .55em; }
+  .city-answer { max-width: 860px; font-size: 1.04rem; line-height: 1.7; margin: 22px 0 6px; color: var(--text); }
   .city-quick { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 2px; font-size: .95rem; color: var(--muted); }
   .city-quick b { color: var(--text); }
   .city-quick a { font-size: .9rem; }

@@ -47,13 +47,13 @@ const bestNational = ['wawa', 'sheetz', 'quiktrip', 'kwik-trip', 'discount-tire'
 
 const faq = isStore ? [
   { q: `Does ${c.name} have free air?`, a: `${verdictWord} ${c.answer}` },
-  { q: `Where can I get free air near ${c.name}?`, a: `${nearLine ? nearLine + ' ' : ''}Chains with free air at most or all stores include ${list(bestNational)}. Search your address on our map to see the closest free air pump, with driving time and hours.` },
+  { q: `Where can I get free air near ${c.name}?`, a: `Chains with free air at most or all stores include ${list(bestNational)}. Search your address on our map to see the closest free air pump, with driving time and hours.` },
 ] : [
   { q: `Does ${c.name} have free air?`, a: `${verdictWord} ${c.answer} ${lawLine}`.trim() },
   { q: `How much does air cost at ${c.name}?`, a: c.cost_answer ?? `Where ${c.name} charges, air machines usually cost ${PRICE}, for a few minutes of air. Some stations will switch the machine on for free if you ask inside, especially if you bought gas.` },
   ...(c.faq ?? []),
   { q: `How do I use the air pump at ${c.name}?`, a: `Check the pressure on the sticker inside the driver's door (most cars need 30 to 35 PSI). Pay with coins or a card if the machine asks, set that PSI if it has a dial or buttons, and press the hose firmly onto the valve until it beeps or the gauge reads your number. If it won't start, ask inside: some stations switch it on from the register.` },
-  { q: `Where can I get free air instead of ${c.name}?`, a: `${nearLine ? nearLine + ' ' : ''}Chains with free air at most or all stores include ${list(bestNational)}. Search your address on our map to see the closest free air pump, with driving time and hours.` },
+  { q: `Where can I get free air instead of ${c.name}?`, a: `Chains with free air at most or all stores include ${list(bestNational)}. Search your address on our map to see the closest free air pump, with driving time and hours.` },
   ...(inLawStates ? [{ q: `Is air free at ${c.name} in California?`, a: `Yes, if you buy fuel. California law requires every gas station, including ${c.name}, to give free air and water to fuel customers. In Connecticut it's free at every station while it's open.` }] : []),
 ];
 const titleLong = `Does ${titleName} Have Free Air for Tires? ${verdictWord.replace('.', '')}, Plus Free Air Nearby | ${SITE.name}`;
@@ -99,14 +99,6 @@ const ansRest = [ansRest0, !isStore && !c.own_policy ? `Paid machines usually co
       <a class="small" href="/?near=1">Or use my location →</a>
     </form>
 
-    {nearLine && (
-      <>
-        <h2>How far is free air from {c.name}?</h2>
-        <p>{nearShare}</p>
-        {nearTypical && <p>{nearTypical}</p>}
-        <p>Search an address on <a href="/">the free air map</a> for the closest one, with driving time and hours.</p>
-      </>
-    )}
 
     {stateRows.length > 0 && (
       <>

@@ -1,3 +1,4 @@
+import cityKeep from '../data/city_keep.json';
 import locationsRaw from '../data/locations.json';
 import meta from '../data/meta.json';
 import confirmationsRaw from '../data/confirmations.json';
@@ -161,6 +162,11 @@ export const cityPages = [...byCity.entries()]
   .filter(([, v]) => v.length >= 3)
   .map(([slug, v]) => ({ slug, city: v[0].city, state: v[0].state, count: v.length }));
 export const citySet = new Set(cityPages.map((c) => c.slug));
+// Nov 30 2026: Google dropped the site on Nov 24. Thin city pages (under 8 places) are kept out of
+// Google (googlebot noindex) unless they had real Google visitors. They stay live for visitors and other engines.
+const KEEP = new Set<string>(cityKeep.slugs);
+export const CITY_INDEX_MIN = 8;
+export const cityIndexed = (slug: string) => (byCity.get(slug)?.length ?? 0) >= CITY_INDEX_MIN || KEEP.has(slug);
 
 export function distanceMi(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
   const R = 3958.8, rad = Math.PI / 180;
