@@ -52,6 +52,8 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Dec 2: indexing check reminder fired. Asked Kat for Sitemaps + Pages screenshots and Dallas URL inspection; Bing re-inspect of Cincinnati/Atlanta. Note: after Nov 30, ~1,615 city pages will show as "Excluded by 'noindex' tag" in Google's Pages report on purpose. The chain-page "How far is free air" section was removed in the Nov 30 revert, so item 2's plan no longer applies; no new chain-page facts until Google shows recovery. Results: pending.
+
 - Nov 30: **Google recovery live** (docs/recovery-nov30.md). Google dropped the site Nov 24 (no manual action, no removals, crawling fine). 1,615 thin city pages hidden from Google only (googlebot noindex); 923 kept; Nov 23 page edits undone. No IndexNow run (Bing unaffected by googlebot noindex; next Saturday's refresh will report more than 200 changed pages: send the top pages only, don't --force all).
 
 - Nov 28: Circle K page now cites Circle K Customer Care (email to Kat, Nov 27: "The air pressure service at the Circle K store requires payment"). Dropped the MoneyPantry "a few offer free air" line. Kat keeps the email as the source.
