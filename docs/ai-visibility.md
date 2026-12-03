@@ -94,9 +94,23 @@ Suggested action: add **AirTalk Wireless** (airtalkwireless.com/blog/what-gas-st
 It's cited in 4 AI Overviews and is a company blog, so a "here's a free map your readers can use" note has a real chance.
 Cars.com and Money Talks News stay top priorities (already on the list).
 
+## Dec 3, 2026 check (Ahrefs serp-overview, US, one location)
+
+- Google AI Overviews citing freeairfortires.com: **0 of 17** (Nov: 0 of 15). Caveat: most snapshots are from Nov 24-30, while
+  Google had demoted the site; they don't reflect the Dec 1 recovery yet. Four are older (Costco Oct 30, safety Oct 31,
+  California Nov 10, "what gas stations" Nov 18).
+- freeairpump.com is cited in 12 of 17 AI Overviews; reddit.com in 12. freeairpumps.com in 8. freeairnear.me shows up on 2
+  ("gas stations with free air", "free air pump near me"). Family Handyman, Money Talks News, Yahoo Finance (Penny Hoarder copy),
+  MoneySmartFamily and AirTalk Wireless are the articles quoted.
+- Organic top 10: only city pages (Wichita, Indianapolis); the homepage isn't top 10 for any main-family term in these snapshots.
+- Bing/Copilot (Kat's Dec 2 screenshot): Copilot's answer for "free air for tires" (Cincinnati) cites freeairfortires.com on almost
+  every line; homepage #4 organic on Bing.
+- Next check Jan 3; compare against post-recovery snapshots.
+
 ## Monthly log
 
 | Month | Google AI Overviews citing us (of 12) | ChatGPT naming us (of 10*) | Perplexity naming us (of 10*) | Notes |
 |---|---|---|---|---|
 | Oct 2026 (baseline) | 0 | not checked | not checked | Site launched Oct 25 |
 | Nov 2026 | 0 (of 15 questions with an AI Overview) | waiting on Kat | waiting on Kat | First organic top-10: Wichita city page #8 for "free air near me" |
+| Dec 2026 | 0 (of 17 questions with an AI Overview) | waiting on Kat | waiting on Kat | SERPs dated Nov 18-Dec 3, mostly during the Google drop (Nov 24-30). Top 10: Wichita #7 (free air for tires, free tire pressure check), Indianapolis #7 (free air pump near me), Wichita #9 (where can i get free air) |
