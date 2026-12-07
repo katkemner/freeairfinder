@@ -51,6 +51,8 @@ How to change a tire, tire plug kits, an alternatives/comparison page, Wikipedia
 
 ## Done (recent)
 
+- Dec 7: "air pump" wording check is moot (wording reverted Nov 30); pressure-check homepage line not proposed (no homepage changes during recovery). **Google dropped again:** Google visitors Dec 1-3: 140, 156, 141; Dec 4: 106 (fell from ~20:00 UTC); Dec 5: 17; Dec 6: 5. No site changes between Nov 30 and the Dec 5 20:18 UTC refresh (docs only), so the site didn't trigger it. December core update not started as of Dec 5. Plan: no changes; watch daily.
+
 - Dec 5: BJ's page parked. All the Places' BJ's file is still empty in the Nov 28 run (and every run since Oct 24). Not rescheduled: no new chain pages while Google recovers. Revisit in January if Kat wants it (build the store list from BJ's club locator).
 
 - Dec 2: indexing check reminder fired. Asked Kat for Sitemaps + Pages screenshots and Dallas URL inspection; Bing re-inspect of Cincinnati/Atlanta. Note: after Nov 30, ~1,615 city pages will show as "Excluded by 'noindex' tag" in Google's Pages report on purpose. The chain-page "How far is free air" section was removed in the Nov 30 revert, so item 2's plan no longer applies; no new chain-page facts until Google shows recovery. Results: pending.
