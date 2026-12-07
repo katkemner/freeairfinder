@@ -159,3 +159,8 @@ Search Console: Performance, query "free air near me", Pages tab (homepage shoul
 - Other engines held: DuckDuckGo 77 -> 100, Yahoo 18 -> 22, Bing 27 -> 21.
 - Cause and recovery steps: docs/recovery-nov30.md and docs/handoff.md. Recovery changes went live Nov 30.
   Watch Search Console impressions weekly; the December 2026 core update (no start date yet) is the first realistic chance.
+
+## Dec 7, 2026: weekly pull (Vercel Analytics)
+- Google visitors/day: Nov 30: 1; Dec 1: 140; Dec 2: 156; Dec 3: 141; Dec 4: 106; Dec 5: 17; Dec 6: 5.
+- Recovered Dec 1-3, dropped again from ~20:00 UTC Dec 4. No site changes Nov 30 - Dec 5 20:18 UTC (docs only).
+- Week of Nov 30 - Dec 6 Google landing pages: homepage 27, Chicago 12, Costco 10, Charlotte 10, North Carolina 9, Indianapolis 8.

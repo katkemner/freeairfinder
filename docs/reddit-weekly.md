@@ -4,6 +4,28 @@ Weekly list (Monday task). Reddit is a community, not a billboard: answer the qu
 freeairfortires.com in at most one or two replies a week, never "check my site" or "DM me".
 Reddit links are nofollow; the value is visitors and AI answers that quote threads.
 
+## Dec 7, 2026: Monday check
+
+**Thread search still blocked.** Sorted by new, past week:
+[free air tires](https://www.reddit.com/search/?q=free+air+tires&sort=new&t=week) ·
+[tire light cold](https://www.reddit.com/search/?q=tire+pressure+light+cold&sort=new&t=week) ·
+[spare tire](https://www.reddit.com/search/?q=how+long+drive+on+spare+tire&sort=new&t=week) ·
+[r/tires new](https://www.reddit.com/r/tires/new/).
+No site links this week (Google is still re-evaluating the site; keep Reddit purely helpful).
+
+### Ready-made replies
+
+1. **"How long can I drive on the donut spare?"**
+   "Check the sticker on the spare itself, but most compact spares are rated for about 50 mph and roughly 50 to 70 miles.
+   They're meant to get you to a tire shop, not through the week. Also check its pressure first: they need about 60 PSI and
+   are almost always low because nobody checks them."
+2. **"Is it normal for all four tires to drop in cold weather?"**
+   "Yep, about 1 PSI for every 10 degrees. Top them up to the door sticker number when the tires are cold. If one keeps
+   dropping more than the others, that's an actual leak."
+3. **"Do gas stations still have free air anywhere?"**
+   "Wawa, Sheetz, QuikTrip and Kwik Trip still do at most stores. Discount Tire and Les Schwab will fill your tires free
+   during store hours. In California and Connecticut it's the law. GetGo and Circle K charge now."
+
 ## Nov 30, 2026: Monday check
 
 **Thread search still blocked.** Sorted by new, past week:
