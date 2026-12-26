@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config';
+const [emailUser, emailDomain] = SITE.contactEmail.split('@');
+---
+<Base title={`Contact Us | ${SITE.name}`} description="Questions, feedback or ideas for Free Air for Tires? Send us a message and we'll get back to you.">
+  <PageHero crumbs={[{ href: '/', label: 'Home' }, { label: 'Contact' }]} title="Contact us" />
+  <div class="wrap narrow">
+    <p>Have a question, an idea, or something we got wrong? Send us a note. We read every message.</p>
+    <p class="muted small">Found a place where the air isn't free, or know one we're missing? The <a href="/report/">report page</a> is the fastest way to fix the map.</p>
+
+    <form id="contact" class="card confirm">
+      <fieldset>
+        <legend>What's it about?</legend>
+        <label class="opt"><input type="radio" name="topic" value="Question" checked /><span class="opt-box"><b>A question</b></span></label>
+        <label class="opt"><input type="radio" name="topic" value="Feedback" /><span class="opt-box"><b>Feedback or an idea</b></span></label>
+        <label class="opt"><input type="radio" name="topic" value="Press or partnership" /><span class="opt-box"><b>Press or partnership</b></span></label>
+      </fieldset>
+      <label class="field"><span>Your name <span class="muted small">(optional)</span></span><input name="name" maxlength="80" autocomplete="name" /></label>
+      <label class="field"><span>Message</span><textarea name="message" rows="6" required maxlength="2000" placeholder="What's on your mind?"></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <p id="cdone" class="note" hidden></p>
+      <p class="muted small">This opens your email app with your message filled in, so we can reply to you. We only use your message to answer it. See our <a href="/privacy/">privacy page</a>.</p>
+    </form>
+  </div>
+  <script is:inline define:vars={{ emailUser, emailDomain }}>
+    (() => {
+      const email = emailUser + '@' + emailDomain;
+      const form = document.getElementById('contact');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const f = new FormData(form);
+        const topic = String(f.get('topic') || 'Question');
+        const name = String(f.get('name') || '').trim();
+        const message = String(f.get('message') || '').trim();
+        const body = `${message}\n\n${name ? 'From: ' + name + '\n' : ''}(Sent from freeairfortires.com/contact/)`;
+        location.href = `mailto:${email}?subject=${encodeURIComponent(topic + ' from Free Air for Tires')}&body=${encodeURIComponent(body)}`;
+        const done = document.getElementById('cdone');
+        done.innerHTML = 'Your email app should open with your message filled in. Just hit send. If nothing opened, email us at <a href="mailto:' + email + '">' + email + '</a>.';
+        done.hidden = false;
+      });
+    })();
+  </script>
+</Base>
+<style>
+  .narrow { max-width: 680px; }
+  .confirm { padding: 24px; display: grid; gap: 16px; margin-top: 20px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+  legend { font-weight: 700; margin-bottom: 10px; }
+  .opt { cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; }
+  .opt-box { display: grid; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px 12px 44px; position: relative; background: var(--surface); color: var(--brand); transition: border-color .15s, background .15s; }
+  .opt-box::before { content: ''; position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--border-2); background: var(--surface); }
+  .opt input:checked + .opt-box { border-color: var(--brand); }
+  .opt input:checked + .opt-box::before { border: 6px solid currentColor; }
+  .opt-box b { color: var(--text); }
+  .opt input:focus-visible + .opt-box { outline: 3px solid color-mix(in srgb, var(--brand) 40%, transparent); }
+  .field { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+  .field input, .field textarea { font: 500 1rem var(--font); color: var(--text); background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .field input:focus, .field textarea:focus { outline: 0; border-color: var(--brand); }
+  .confirm .btn { justify-self: start; }
+</style>
