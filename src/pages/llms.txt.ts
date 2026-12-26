@@ -55,7 +55,7 @@ ${POSTS.map((p) => `- [${p.title}](${u(`/blog/${p.slug}/`)}): ${p.description}`)
 - Independent gas stations in California and Connecticut (where free air is the law): OpenStreetMap (ODbL), leaving out private, fleet-only, closed and diesel-only stations.
 - Free-air policies: checked against chain websites, company statements and news reports (last full check ${fmtDate(dataDate)}).
 - Confidence scale: 5 tires = chain policy or state law; 4 = usually free; 2 = sometimes free; 1 = a recent driver report says it charges or is broken.
-- Contact: ${SITE.contactEmail}
+- Contact: ${SITE.inboxEmail}
 ${SITE.socials.map((sn) => `- ${sn.name}: ${sn.url}`).join('\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../config';
 import Email from '../components/Email.astro';
-const [emailUser, emailDomain] = SITE.contactEmail.split('@');
+const [emailUser, emailDomain] = SITE.inboxEmail.split('@');
 const subject = 'Free air report';
 const body = 'Place name:\nAddress:\nIs the air free? (yes / no / broken / needs token):\nDate you checked:\n';
 ---
@@ -58,7 +58,7 @@ const body = 'Place name:\nAddress:\nIs the air free? (yes / no / broken / needs
       <p class="muted small">Places confirmed in the last 90 days get a <span class="badge fresh">Working recently</span> badge.</p>
       {SITE.reportFormUrl
         ? <a class="btn" href={SITE.reportFormUrl} target="_blank" rel="noopener">Open the report form</a>
-        : <Email class="btn" label="Email a report" subject={subject} body={body} />}
+        : <Email class="btn" address={SITE.inboxEmail} label="Email a report" subject={subject} body={body} />}
     </div>
 
     <form id="suggest" class="card confirm suggest">

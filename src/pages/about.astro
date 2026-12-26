@@ -58,7 +58,7 @@ import Email from '../components/Email.astro';
     <p>You're welcome to quote our numbers, facts and chain policies, with a link to <a href="/">{SITE.url.replace('https://', '')}</a>. Please don't copy the full location list: part of it comes from Google Maps, which we can't relicense. The open-data parts are available directly from <a href="https://www.alltheplaces.xyz/" rel="nofollow noopener">All the Places</a> under CC0, and the OpenStreetMap stations and bike pumps from <a href="https://www.openstreetmap.org/" rel="nofollow noopener">OpenStreetMap</a> under the ODbL (our copies: <a href="/data/osmgas.json">gas stations</a>, <a href="/data/bikes.json">bike pumps</a>).</p>
 
     <h2>Contact</h2>
-    <p>Email <Email />.</p>
+    <p>Email <Email address={SITE.inboxEmail} />.</p>
   </div>
 </Base>
 <style> .narrow { max-width: 780px; } .who { display: flex; gap: 18px; align-items: flex-start; } .who p { margin-top: 0; } .who-photo { flex: none; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); } @media (max-width: 520px) { .who { gap: 14px; } .who-photo { width: 84px; height: 84px; } } li { margin: .4em 0; } </style>

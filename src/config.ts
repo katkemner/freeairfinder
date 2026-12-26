@@ -8,6 +8,8 @@ export const SITE = {
   about: 'Free Air for Tires is a free map of 29,000+ places in the US to get air for your tires, each rated by how sure we are it\'s free.',
   // Where "report a change" messages go. Swap for a form URL (Tally, Google Forms, Supabase) later.
   contactEmail: 'hello@freeairfortires.com',
+  // Inbox people write to (contact, report forms, About, Privacy). Structured data still uses contactEmail until step 2.
+  inboxEmail: 'kat@freeairfortires.com',
   // Official brand accounts. Used in the footer (rel="me"), the About page and Organization sameAs.
   socials: [
     { name: 'X', handle: '@FreeAirForTires', url: 'https://x.com/FreeAirForTires' },
