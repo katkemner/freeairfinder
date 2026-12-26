@@ -16,16 +16,6 @@
       "permanent": true
     },
     {
-      "source": "/cities/acampo-ca",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/acampo-ca/",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
       "source": "/cities/andover-ct",
       "destination": "/states/connecticut/",
       "permanent": true
@@ -42,6 +32,16 @@
     },
     {
       "source": "/cities/anza-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/auberry-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/auberry-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -96,6 +96,16 @@
       "permanent": true
     },
     {
+      "source": "/cities/bodfish-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bodfish-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
       "source": "/cities/bordentown-nj",
       "destination": "/states/new-jersey/",
       "permanent": true
@@ -116,6 +126,16 @@
       "permanent": true
     },
     {
+      "source": "/cities/bridgeport-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/bridgeport-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
       "source": "/cities/brodheadsville-pa",
       "destination": "/states/pennsylvania/",
       "permanent": true
@@ -126,16 +146,6 @@
       "permanent": true
     },
     {
-      "source": "/cities/california-city-ca",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/california-city-ca/",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
       "source": "/cities/chester-ct",
       "destination": "/states/connecticut/",
       "permanent": true
@@ -143,6 +153,16 @@
     {
       "source": "/cities/chester-ct/",
       "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/coarsegold-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/coarsegold-ca/",
+      "destination": "/states/california/",
       "permanent": true
     },
     {
@@ -186,22 +206,32 @@
       "permanent": true
     },
     {
-      "source": "/cities/friant-ca",
+      "source": "/cities/gales-ferry-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/gales-ferry-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/garberville-ca",
       "destination": "/states/california/",
       "permanent": true
     },
     {
-      "source": "/cities/friant-ca/",
+      "source": "/cities/garberville-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
     {
-      "source": "/cities/groveland-ca",
+      "source": "/cities/grenada-ca",
       "destination": "/states/california/",
       "permanent": true
     },
     {
-      "source": "/cities/groveland-ca/",
+      "source": "/cities/grenada-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -216,26 +246,6 @@
       "permanent": true
     },
     {
-      "source": "/cities/hebron-ct",
-      "destination": "/states/connecticut/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/hebron-ct/",
-      "destination": "/states/connecticut/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/higganum-ct",
-      "destination": "/states/connecticut/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/higganum-ct/",
-      "destination": "/states/connecticut/",
-      "permanent": true
-    },
-    {
       "source": "/cities/hoopa-ca",
       "destination": "/states/california/",
       "permanent": true
@@ -246,22 +256,12 @@
       "permanent": true
     },
     {
-      "source": "/cities/huron-ca",
+      "source": "/cities/ione-ca",
       "destination": "/states/california/",
       "permanent": true
     },
     {
-      "source": "/cities/huron-ca/",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/idyllwild-ca",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/idyllwild-ca/",
+      "source": "/cities/ione-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -282,16 +282,6 @@
     },
     {
       "source": "/cities/jacumba-ca/",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/kernville-ca",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/kernville-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -326,12 +316,42 @@
       "permanent": true
     },
     {
+      "source": "/cities/leggett-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/leggett-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/lockeford-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/lockeford-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
       "source": "/cities/lower-lake-ca",
       "destination": "/states/california/",
       "permanent": true
     },
     {
       "source": "/cities/lower-lake-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/mad-river-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/mad-river-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -346,32 +366,22 @@
       "permanent": true
     },
     {
+      "source": "/cities/mashantucket-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/mashantucket-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
       "source": "/cities/middle-haddam-ct",
       "destination": "/states/connecticut/",
       "permanent": true
     },
     {
       "source": "/cities/middle-haddam-ct/",
-      "destination": "/states/connecticut/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/montville-ct",
-      "destination": "/states/connecticut/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/montville-ct/",
-      "destination": "/states/connecticut/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/moodus-ct",
-      "destination": "/states/connecticut/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/moodus-ct/",
       "destination": "/states/connecticut/",
       "permanent": true
     },
@@ -413,6 +423,16 @@
     {
       "source": "/cities/o-neals-ca/",
       "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/old-lyme-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/old-lyme-ct/",
+      "destination": "/states/connecticut/",
       "permanent": true
     },
     {
@@ -476,6 +496,16 @@
       "permanent": true
     },
     {
+      "source": "/cities/portola-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/portola-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
       "source": "/cities/quaker-hill-ct",
       "destination": "/states/connecticut/",
       "permanent": true
@@ -502,16 +532,6 @@
     },
     {
       "source": "/cities/raymond-ca/",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/redway-ca",
-      "destination": "/states/california/",
-      "permanent": true
-    },
-    {
-      "source": "/cities/redway-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
@@ -546,6 +566,16 @@
       "permanent": true
     },
     {
+      "source": "/cities/san-miguel-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/san-miguel-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
       "source": "/cities/santa-ysabel-ca",
       "destination": "/states/california/",
       "permanent": true
@@ -576,6 +606,16 @@
       "permanent": true
     },
     {
+      "source": "/cities/thompson-ct",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/thompson-ct/",
+      "destination": "/states/connecticut/",
+      "permanent": true
+    },
+    {
       "source": "/cities/tomah-wi",
       "destination": "/states/wisconsin/",
       "permanent": true
@@ -592,6 +632,16 @@
     },
     {
       "source": "/cities/twain-harte-ca/",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/warner-springs-ca",
+      "destination": "/states/california/",
+      "permanent": true
+    },
+    {
+      "source": "/cities/warner-springs-ca/",
       "destination": "/states/california/",
       "permanent": true
     },
