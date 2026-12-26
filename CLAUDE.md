@@ -8,10 +8,11 @@ after a deploy `npm run indexnow`. See README.md for details.
 Main keyword: **"free air near me"** (31k searches/mo, the biggest of the group). The homepage owns the whole
 family: "free air near me", "free air for tires near me", "gas stations with free air", "free air for tires".
 Google treats these as one topic, so one page wins them together. "Free air for tires" stays the brand phrase
-(domain, H1, logo).
+(domain, logo, end of every title).
 
 1. **Only the homepage targets the main keyword family.** Title: "Free Air Near Me: Gas Stations with Free Air
-   for Tires (N Spots)". H1: "Free air for tires". Hero line: the "free air for tires near me" question.
+   for Tires (N Spots)". H1: "Free air near me" (changed from "Free air for tires" by the owner, Dec 2026, per the H1 rule
+   in the Frey SEO course). Hero line: the "free air for tires near me" question.
    No other page may use "free air near me" or "free air for tires near me" in its title, H1 or H2s.
    Never create a second page (blog post, landing page, guide) aimed at any phrase in the family.
 2. **The phrase can appear naturally elsewhere.** "Free Air for Tires" is the brand name and ends every
