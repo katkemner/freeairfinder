@@ -164,3 +164,19 @@ Search Console: Performance, query "free air near me", Pages tab (homepage shoul
 - Google visitors/day: Nov 30: 1; Dec 1: 140; Dec 2: 156; Dec 3: 141; Dec 4: 106; Dec 5: 17; Dec 6: 5.
 - Recovered Dec 1-3, dropped again from ~20:00 UTC Dec 4. No site changes Nov 30 - Dec 5 20:18 UTC (docs only).
 - Week of Nov 30 - Dec 6 Google landing pages: homepage 27, Chicago 12, Costco 10, Charlotte 10, North Carolina 9, Indianapolis 8.
+
+## Dec 28, 2026: Monday check (Vercel, referrer google.com)
+
+- Google visitors/day: Dec 12-17: 0-3; Dec 18-21: 159-191; Dec 22: 53; Dec 23-28: 1-8. The Dec 18-21 spike came and went
+  within a week. Week totals: Dec 21-27 about 259 visitors (almost all on Dec 21-22) vs about 367 for Dec 14-20.
+- Top Google landing pages, Dec 21-27: homepage 10, Salt Lake City 9, San Diego 6, San Francisco 6, Columbus 5, Fargo 5,
+  Sandy UT 5, Chicago 4, Cincinnati 4 (city pages carry most of it, as before). Dec 14-20: homepage 10, Champaign 6,
+  Charlotte 6, Ann Arbor 5, Fargo 5, Madison 5.
+- Other engines steady (Dec 18-21 vs Dec 22-27): DuckDuckGo 46 vs 60, Bing 18 vs 11, Yahoo 13 vs 16. Googlebot still
+  crawls with 200s; pages are index,follow. December core update ended Dec 18; January 2027 core update only preannounced.
+  Homepage H1 changed to "Free air near me" on Dec 26, after the drop began, so it isn't the cause.
+- **Cause unknown**, pending Kat's Search Console screenshot (Performance, last 28 days, Pages and Queries; also check
+  Security & Manual actions and the Indexing report).
+- Ahrefs has no projects, so no GSC data there. Connecting Search Console in Ahrefs Webmaster Tools ("Import from Google
+  Search Console") would give real query data for these checks.
+

@@ -39,3 +39,11 @@ One question per post, no "free air near me" in titles, 1-2 posts a month (CLAUD
   Check Ahrefs parent topic first (CLAUDE.md rule 4).
 - Done this week: "Where can I get a flat tire fixed for free?" drafted (branch preview/flat-repair-post).
 
+## Dec 28, 2026 (Monday check)
+Reddit thread search still blocked; ideas from this week's likely questions (cold mornings, holiday driving). Parent topic not checked (Ahrefs units low).
+- **"Why is my tire pressure light still on after I filled the tires?"** Repeat of the Nov 16 idea; still the top cold-season
+  question. Before writing a new post, check whether /blog/tire-pressure-light-on/ already answers it well enough (rule 4:
+  improve the existing post instead of a near-duplicate). Search: https://www.reddit.com/search/?q=tpms+light+still+on+after+filling&sort=new&t=week
+- **"What to do when the air machine is frozen in winter"**: likely covered by /blog/air-machine-broken-or-not-free/;
+  consider a short winter section there rather than a new post. Search: https://www.reddit.com/search/?q=air+machine+frozen&sort=new&t=week
+

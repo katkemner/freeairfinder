@@ -4,6 +4,39 @@ Weekly list (Monday task). Reddit is a community, not a billboard: answer the qu
 freeairfortires.com in at most one or two replies a week, never "check my site" or "DM me".
 Reddit links are nofollow; the value is visitors and AI answers that quote threads.
 
+## Dec 28, 2026: Monday check
+
+**Thread search still blocked** (Reddit refuses this tool's searches). Sorted by new, past week:
+[free air tires](https://www.reddit.com/search/?q=free+air+tires&sort=new&t=week) ·
+[tire pressure light cold](https://www.reddit.com/search/?q=tire+pressure+light+cold&sort=new&t=week) ·
+[TPMS light still on](https://www.reddit.com/search/?q=tpms+light+still+on+after+filling&sort=new&t=week) ·
+[road trip tires](https://www.reddit.com/search/?q=road+trip+tire+pressure&sort=new&t=week) ·
+[r/tires new](https://www.reddit.com/r/tires/new/).
+Google traffic dropped Dec 22 (cause unknown), so helpful Reddit answers matter more than usual. Site mention in reply 4 only.
+
+### Ready-made replies (cold mornings + New Year's driving)
+
+1. **"Tire light came on this morning, it's freezing out. Do I need to do anything?"**
+   "Cold air drops tire pressure, so a tire that was a little low tips over the warning point overnight. Something set to
+   35 PSI on a 70 degree afternoon reads around 31 on a 30 degree morning. Check them before you drive, while they're cold,
+   and fill to the number on the sticker inside the driver's door (not the max on the tire). If one keeps dropping way more
+   than the others, that one has a leak."
+2. **"Filled my tires but the TPMS light is still on?"**
+   "Drive for about 10 minutes, it often turns itself off. If not, some cars (lots of Toyotas) have a TPMS reset or SET
+   button under the steering wheel or in the glove box: hold it with the car on until the light blinks, then drive. Also
+   check the spare if your car has a sensor in it. If the light blinks for about a minute at startup and then stays on,
+   that's a sensor problem, not low air, usually a dead sensor battery. A tire shop can check it."
+3. **"Air machine at the gas station is frozen / broken / wants money, where else can I go?"**
+   "Tire shops are your friend here. Discount Tire (America's Tire in California) will check and fill your tires free
+   during store hours, no purchase needed, and Les Schwab tops off for free too. Belle Tire has free self-serve air 24/7 in
+   MI, OH and IN. Wawa, Sheetz, QuikTrip and Kwik Trip have free air at most stores, though Kwik Trip's pumps can be busy or
+   out of service when it's super cold. And in California and Connecticut it has to be free by law, ask the cashier."
+4. **"Driving a few hundred miles for New Year's, anything to check on the tires?"** (site mention here only)
+   "Check all four cold before you leave against the door sticker, and look at the spare too. Compact spares need about
+   60 PSI and are almost always low because nobody checks them. Cold snaps knock a few PSI off overnight, so check again
+   on the first cold morning of the trip. If you want free air along the way, freeairfortires.com has a map of stations
+   and tire shops that do it free."
+
 ## Dec 7, 2026: Monday check
 
 **Thread search still blocked.** Sorted by new, past week:
